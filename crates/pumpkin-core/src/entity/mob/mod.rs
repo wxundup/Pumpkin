@@ -2473,6 +2473,7 @@ pub trait Mob: EntityBase + Send + Sync {
         &self,
         caller: &dyn EntityBase,
         damage_type: DamageType,
+        position: Option<Vector3<f64>>,
         source: Option<&dyn EntityBase>,
         cause: Option<&dyn EntityBase>,
         damage: f32,
@@ -2483,6 +2484,7 @@ pub trait Mob: EntityBase + Send + Sync {
         self.get_mob_entity().living_entity.actually_hurt(
             caller,
             damage_type,
+            position,
             source,
             cause,
             damage,

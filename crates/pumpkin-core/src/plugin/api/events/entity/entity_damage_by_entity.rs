@@ -1,3 +1,4 @@
+use pumpkin_data::entity::EntityType;
 use pumpkin_macros::{Event, cancellable};
 
 /// An event that occurs when an entity takes damage from another entity.
@@ -9,6 +10,12 @@ pub struct EntityDamageByEntityEvent {
 
     /// The ID of the damaging entity.
     pub damager_id: i32,
+
+    /// The type of the damaging entity, which may have left the world already.
+    pub damager_type: Option<&'static EntityType>,
+
+    /// The ID of the entity responsible for the damage, such as the shooter of an arrow.
+    pub cause_id: Option<i32>,
 
     /// The amount of damage dealt.
     pub damage: f32,

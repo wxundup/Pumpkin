@@ -13,6 +13,7 @@ use pumpkin_data::tag::{self, Taggable};
 use pumpkin_nbt::compound::NbtCompound;
 use pumpkin_protocol::codec::var_int::VarInt;
 use pumpkin_util::math::position::BlockPos;
+use pumpkin_util::math::vector3::Vector3;
 use rand::RngExt;
 use rand::rngs::ThreadRng;
 
@@ -412,14 +413,20 @@ impl Mob for ArmadilloEntity {
         &self,
         caller: &dyn EntityBase,
         damage_type: DamageType,
+        position: Option<Vector3<f64>>,
         source: Option<&dyn EntityBase>,
         cause: Option<&dyn EntityBase>,
         damage: f32,
     ) {
         self.mob_entity.reset_love_ticks();
-        self.mob_entity
-            .living_entity
-            .actually_hurt(caller, damage_type, source, cause, damage);
+        self.mob_entity.living_entity.actually_hurt(
+            caller,
+            damage_type,
+            position,
+            source,
+            cause,
+            damage,
+        );
         if self.mob_entity.is_no_ai() || self.mob_entity.living_entity.is_dead_or_dying() {
             return;
         }
@@ -626,6 +633,7 @@ mod tests {
             armadillo.actually_hurt(
                 armadillo.as_ref(),
                 DamageType::MOB_ATTACK,
+                None,
                 Some(attacker.as_ref()),
                 Some(attacker.as_ref()),
                 damage,

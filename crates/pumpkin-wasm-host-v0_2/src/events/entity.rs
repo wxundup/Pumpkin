@@ -871,6 +871,8 @@ impl ToFromWasmEvent for EntityDamageByEntityEvent {
         Self {
             entity_id: data.entity_id,
             damager_id: data.damager_id,
+            damager_type: None,
+            cause_id: None,
             damage: data.damage,
             cause: data.cause,
             cancelled: data.cancelled,

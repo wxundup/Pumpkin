@@ -4289,6 +4289,27 @@ impl LivingEntity {
         damage
     }
 
+    fn fire_damaged_event(
+        &self,
+        damage_type: DamageType,
+        position: Option<Vector3<f64>>,
+        source: Option<&dyn EntityBase>,
+        cause: Option<&dyn EntityBase>,
+        damage: f32,
+    ) {
+        if let Some(server) = self.entity.world.load().server.upgrade() {
+            let event = crate::plugin::api::events::entity::entity_damaged::EntityDamagedEvent {
+                entity_id: self.entity.entity_id,
+                damage_type,
+                source_id: source.map(|source| source.get_entity().entity_id),
+                cause_id: cause.map(|cause| cause.get_entity().entity_id),
+                position: position.or_else(|| source.map(|source| source.get_entity().pos.load())),
+                damage,
+            };
+            server.plugin_manager.fire_blocking(&server, event);
+        }
+    }
+
     #[allow(clippy::too_many_lines)]
     pub fn damage_with_context(
         &self,
@@ -4332,6 +4353,8 @@ impl LivingEntity {
                 crate::plugin::api::events::entity::entity_damage_by_entity::EntityDamageByEntityEvent {
                     entity_id: self.entity.entity_id,
                     damager_id: damager.get_entity().entity_id,
+                    damager_type: Some(damager.get_entity().entity_type),
+                    cause_id: cause.map(|cause| cause.get_entity().entity_id),
                     damage: amount,
                     cause: format!("{damage_type:?}"),
                     cancelled: false,
@@ -4409,6 +4432,9 @@ impl LivingEntity {
             amount *= 5.0;
         }
 
+        let in_cooldown = self.hurt_cooldown.load(Relaxed) > 10
+            && !damage_type.has_tag(&tag::DamageType::MINECRAFT_BYPASSES_COOLDOWN);
+
         // Check for item blocking (`LivingEntity.applyItemBlocking`) before armor/magic/cooldown
         let pre_block_amount = amount;
         let damage_blocked =
@@ -4428,6 +4454,9 @@ impl LivingEntity {
                                 .map(|s| s.get_entity().entity_type.resource_name.to_string()),
                         },
                     );
+                }
+                if !in_cooldown {
+                    self.fire_damaged_event(damage_type, position, source, cause, 0.0);
                 }
                 return false;
             }
@@ -4452,9 +4481,7 @@ impl LivingEntity {
         // Vanilla `hurtServer` damage cooldown, on the damage before armor: within it only
         // the part above the last hit lands
         let last_damage = self.last_damage_taken.load();
-        let (incoming, took_full_damage) = if self.hurt_cooldown.load(Relaxed) > 10
-            && !damage_type.has_tag(&tag::DamageType::MINECRAFT_BYPASSES_COOLDOWN)
-        {
+        let (incoming, took_full_damage) = if in_cooldown {
             if amount <= last_damage {
                 return false;
             }
@@ -4485,8 +4512,8 @@ impl LivingEntity {
         // Vanilla `actuallyHurt`: armor, absorption and health come before the hurt animation,
         // the sound and the knockback.
         match caller.get_mob() {
-            Some(mob) => mob.actually_hurt(caller, damage_type, source, cause, incoming),
-            None => self.actually_hurt(caller, damage_type, source, cause, incoming),
+            Some(mob) => mob.actually_hurt(caller, damage_type, position, source, cause, incoming),
+            None => self.actually_hurt(caller, damage_type, position, source, cause, incoming),
         }
         let play_sound = took_full_damage && self.health.load() > 0.0;
 
@@ -4600,6 +4627,7 @@ impl LivingEntity {
         &self,
         caller: &dyn EntityBase,
         damage_type: DamageType,
+        position: Option<Vector3<f64>>,
         source: Option<&dyn EntityBase>,
         cause: Option<&dyn EntityBase>,
         damage: f32,
@@ -4619,6 +4647,8 @@ impl LivingEntity {
         let original_damage = damage_amount;
         let current_abs = self.absorption.load();
         let absorbed_damage = original_damage - dmg_to_health;
+
+        self.fire_damaged_event(damage_type, position, source, cause, dmg_to_health);
 
         if absorbed_damage > 0.0 {
             let new_abs = (current_abs - absorbed_damage).max(0.0);
