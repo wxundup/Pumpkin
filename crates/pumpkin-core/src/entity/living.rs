@@ -3559,6 +3559,8 @@ impl LivingEntity {
         }
 
         let player_pos = self.entity.pos.load();
+        // Vanilla `DamageSource.getSourcePosition` falls back to the direct entity
+        let position = position.or_else(|| source.map(|source| source.get_entity().pos.load()));
         let angle_rad = position.map_or(std::f64::consts::PI, |pos| {
             let look_vec = Vector3::rotation_vector(0.0, f64::from(self.entity.head_yaw.load()));
             let mut to_source = pos - player_pos;
