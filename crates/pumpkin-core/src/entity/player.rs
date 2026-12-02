@@ -339,7 +339,7 @@ use super::combat::{
 };
 use super::hunger::HungerManager;
 use super::item::ItemEntity;
-use super::living::LivingEntity;
+use super::living::{LivingEntity, prevents_equipment_drop};
 use super::mob::warden_spawn_tracker::WardenSpawnTracker;
 use super::{Entity, EntityBase, GearDamage, NBTStorage, NBTStorageInit};
 use pumpkin_data::potion::Effect;
@@ -6108,26 +6108,22 @@ impl Player {
         let keep_inventory = { self.world().level_info.load().game_rules.keep_inventory };
 
         if !keep_inventory {
-            let mut main_inv = self
-                .inventory()
-                .main_inventory
-                .write()
-                .unwrap_or_else(std::sync::PoisonError::into_inner);
-            for item in main_inv.iter_mut() {
-                if !item.is_empty() {
-                    let stack = std::mem::replace(item, ItemStack::EMPTY.clone());
-                    self.increment_stat(
-                        statistics::StatisticCategory::Dropped,
-                        stack.item.id as i32,
-                        stack.item_count as i32,
-                    );
-                    self.increment_custom_stat(
-                        statistics::CustomStatistic::Drop,
-                        stack.item_count as i32,
-                    );
-                    self.world().drop_stack(&block_pos, stack);
+            // Vanilla `Player.dropEquipment`: `destroyVanishingCursedItems`, then `Inventory.dropAll`
+            let inventory = self.inventory();
+            for slot in 0..inventory.size() {
+                let stack = inventory.remove_stack(slot);
+                if stack.is_empty() || prevents_equipment_drop(&stack) {
+                    continue;
                 }
+                self.world().drop_stack(&block_pos, stack);
             }
+            let mut emptied: Vec<_> = inventory
+                .equipment_slots
+                .values()
+                .map(|slot| (slot.clone(), ItemStack::EMPTY.clone()))
+                .collect();
+            emptied.push((EquipmentSlot::MAIN_HAND, ItemStack::EMPTY.clone()));
+            self.living_entity.send_equipment_changes(&emptied);
         }
 
         // Reset air supply & drowning ticks on death
