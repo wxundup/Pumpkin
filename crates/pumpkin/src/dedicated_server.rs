@@ -4,7 +4,7 @@ use std::{
     time::Instant,
 };
 
-use pumpkin::DedicatedServerOptions;
+use crate::DedicatedServerOptions;
 use pumpkin_config::{LoadConfiguration, PumpkinConfig};
 use pumpkin_core::{
     PumpkinServer, SERVER_EXIT_CODE, data::VanillaData, plugin::loader::PluginLoader,
@@ -18,7 +18,7 @@ use tracing::{debug, info, warn};
 const CARGO_PKG_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 #[allow(clippy::too_many_lines)]
-pub async fn run(options: DedicatedServerOptions) {
+pub async fn run(options: DedicatedServerOptions, extra_loaders: Vec<Arc<dyn PluginLoader>>) {
     let time = Instant::now();
 
     let exec_dir = std::env::current_dir().unwrap_or_else(|_| std::path::PathBuf::from("."));
@@ -117,7 +117,8 @@ pub async fn run(options: DedicatedServerOptions) {
         config.advanced.plugins.verify_signatures,
     ));
     let native_wit_loader = Arc::new(wasm_loader.native_wit_loader());
-    let plugin_loaders: Vec<Arc<dyn PluginLoader>> = vec![wasm_loader, native_wit_loader];
+    let mut plugin_loaders: Vec<Arc<dyn PluginLoader>> = vec![wasm_loader, native_wit_loader];
+    plugin_loaders.extend(extra_loaders);
 
     let pumpkin_server = PumpkinServer::new(
         config.basic,

@@ -7,7 +7,7 @@ use std::{
     time::Instant,
 };
 
-use pumpkin::GameTestOptions;
+use crate::GameTestOptions;
 use pumpkin_config::{AdvancedConfiguration, BasicConfiguration, TelemetryConfig};
 use pumpkin_core::{
     STOP_INTERRUPT,
