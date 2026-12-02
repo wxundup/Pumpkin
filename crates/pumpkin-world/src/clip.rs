@@ -146,18 +146,25 @@ pub fn intersects_aabb_with_hit(
     max: Vector3<f64>,
 ) -> Option<(f64, BlockDirection, Vector3<f64>, bool)> {
     let dir = to.sub(&from);
+    if dir.length_squared() < 1.0e-7 {
+        return None;
+    }
+
+    // Vanilla `VoxelShape.clip` tests the start of the ray a bit along the ray.
+    let test_point = from + dir * 0.001;
+    if (min.x..max.x).contains(&test_point.x)
+        && (min.y..max.y).contains(&test_point.y)
+        && (min.z..max.z).contains(&test_point.z)
+    {
+        let direction = BlockDirection::get_nearest(-dir.x, -dir.y, -dir.z);
+        return Some((0.0, direction, test_point, true));
+    }
+
     let mut tmin: f64 = 0.0;
     let mut tmax: f64 = 1.0;
 
     let mut hit_axis = None;
     let mut hit_is_min = false;
-
-    let is_inside = from.x >= min.x
-        && from.x <= max.x
-        && from.y >= min.y
-        && from.y <= max.y
-        && from.z >= min.z
-        && from.z <= max.z;
 
     macro_rules! check_axis {
         ($axis:ident, $dir_axis:ident, $min_axis:ident, $max_axis:ident) => {{
@@ -193,27 +200,21 @@ pub fn intersects_aabb_with_hit(
     check_axis!(y, y, y, y);
     check_axis!(z, z, z, z);
 
-    if tmax < 0.0 || tmin > 1.0 {
+    // Vanilla `AABB.clip` hits a face only strictly between the ends of the ray.
+    if tmin >= 1.0 {
         return None;
     }
 
-    let direction = if is_inside {
-        BlockDirection::get_nearest(-dir.x, -dir.y, -dir.z)
-    } else {
-        match (hit_axis, hit_is_min) {
-            (Some("x"), true) => BlockDirection::West,
-            (Some("x"), false) => BlockDirection::East,
-            (Some("y"), true) => BlockDirection::Down,
-            (Some("y"), false) => BlockDirection::Up,
-            (Some("z"), true) => BlockDirection::North,
-            (Some("z"), false) => BlockDirection::South,
-            _ => BlockDirection::get_nearest(-dir.x, -dir.y, -dir.z),
-        }
+    let direction = match (hit_axis?, hit_is_min) {
+        ("x", true) => BlockDirection::West,
+        ("x", false) => BlockDirection::East,
+        ("y", true) => BlockDirection::Down,
+        ("y", false) => BlockDirection::Up,
+        (_, true) => BlockDirection::North,
+        (_, false) => BlockDirection::South,
     };
 
-    let t_hit = tmin.max(0.0);
-    let hit_pos = from + dir * t_hit;
-    Some((t_hit, direction, hit_pos, is_inside))
+    Some((tmin, direction, from + dir * tmin, false))
 }
 
 fn clip_block_shapes(
