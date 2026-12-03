@@ -2458,6 +2458,58 @@ impl pumpkin::plugin::player::HostPlayer for PluginHostState {
         Ok(player.get_absorption())
     }
 
+    fn is_immobile(&mut self, player: Resource<Player>) -> wasmtime::Result<bool> {
+        Ok(self.get(&player)?.is_immobile())
+    }
+
+    fn is_sleeping(&mut self, player: Resource<Player>) -> wasmtime::Result<bool> {
+        Ok(self.get(&player)?.is_sleeping())
+    }
+
+    fn has_client_loaded(&mut self, player: Resource<Player>) -> wasmtime::Result<bool> {
+        Ok(self.get(&player)?.has_client_loaded())
+    }
+
+    fn is_on_climbable(&mut self, player: Resource<Player>) -> wasmtime::Result<bool> {
+        Ok(self.get(&player)?.on_climbable())
+    }
+
+    fn get_open_screen_sync_id(
+        &mut self,
+        player: Resource<Player>,
+    ) -> wasmtime::Result<Option<u8>> {
+        Ok(self.get(&player)?.open_screen_sync_id())
+    }
+
+    fn get_open_gui_sync_id(
+        &mut self,
+        player: Resource<Player>,
+        inventory: Resource<pumpkin::plugin::inventory::Inventory>,
+    ) -> wasmtime::Result<Option<u8>> {
+        use pumpkin_wasm_host_common::state::InventoryProvider;
+
+        let InventoryProvider::Generic(inventory) = self.get(&inventory)? else {
+            return Ok(None);
+        };
+        let player = self.get(&player)?;
+        let current = player
+            .current_screen_handler
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone();
+        let current = current
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        Ok(current
+            .as_any()
+            .downcast_ref::<PluginScreenHandler>()
+            // The same allocation, whatever type the handle names it by.
+            .filter(|shown| {
+                std::ptr::addr_eq(Arc::as_ptr(&shown.inventory), Arc::as_ptr(inventory))
+            })
+            .map(|_| current.sync_id()))
+    }
+
     fn get_killer(
         &mut self,
         player: Resource<Player>,

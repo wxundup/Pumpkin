@@ -42,6 +42,10 @@ interface inventory {
         /// Returns the generic 36-slot inventory handle (hotbar + main storage).
         as-inventory: func() -> inventory;
 
+        /// Sends the whole inventory to the client again, which takes back what the client
+        /// predicted for a cancelled click.
+        sync: func();
+
         /// Returns the item currently held in the specified hand.
         get-item-in-hand: func(hand: hand) -> option<item-stack>;
         /// Sets the item in the specified hand.

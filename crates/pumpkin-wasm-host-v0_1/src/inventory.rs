@@ -283,6 +283,11 @@ impl HostInventory for PluginHostState {
 }
 
 impl HostPlayerInventory for PluginHostState {
+    fn sync(&mut self, res: Resource<WitPlayerInventory>) -> wasmtime::Result<()> {
+        self.get(&res)?.sync_inventory_to_client();
+        Ok(())
+    }
+
     fn as_inventory(
         &mut self,
         res: Resource<WitPlayerInventory>,

@@ -7069,6 +7069,21 @@ impl Player {
             .store(current_id % 100 + 1, Ordering::Relaxed);
     }
 
+    /// The sync id of the screen this player has open. `None` while it is the player's own
+    /// inventory, which is always open.
+    #[must_use]
+    pub fn open_screen_sync_id(&self) -> Option<u8> {
+        let current = self
+            .current_screen_handler
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone();
+        let current = current
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        (!current.as_any().is::<PlayerScreenHandler>()).then(|| current.sync_id())
+    }
+
     pub fn close_handled_screen(&self) {
         let (sync_id, bedrock_window_type) = {
             let current_handler_guard = self

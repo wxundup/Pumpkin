@@ -1273,6 +1273,28 @@ interface player {
         /// Sets the selected advancement tab for this player (must be a root advancement ID).
         set-selected-advancement-tab: func(tab-id: option<string>);
 
+        /// Whether the player is dead or dying, so it cannot act.
+        is-immobile: func() -> bool;
+
+        /// Whether the player sleeps in a bed.
+        is-sleeping: func() -> bool;
+
+        /// Whether the client has finished loading the world after a join or a respawn.
+        has-client-loaded: func() -> bool;
+
+        /// Whether the player stands in a climbable block such as a ladder or a vine.
+        is-on-climbable: func() -> bool;
+
+        /// The sync id of the screen the player has open, such as a chest or a plugin GUI.
+        /// Nothing while only the player's own inventory is open.
+        get-open-screen-sync-id: func() -> option<u8>;
+
+        /// The sync id of the plugin GUI the player has open, when it shows `inventory`.
+        ///
+        /// `open-gui` takes the GUI, so a plugin keeps the result of `gui.get-inventory` to
+        /// recognise its own menu later, for example in a click packet.
+        get-open-gui-sync-id: func(inventory: borrow<inventory>) -> option<u8>;
+
         /// Returns a Java-specific player handle, if the player is connected via Java Edition.
         ///
         /// This allows access to Java-exclusive features like sending specific packets
