@@ -1704,6 +1704,7 @@ impl ToFromWasmEvent for AreaEffectCloudApplyEvent {
         cleanup_event(&event, state);
         if let Event::AreaEffectCloudApplyEvent(data) = event {
             self.cancelled = data.cancelled;
+            self.affected_entities = data.affected_entities;
         }
     }
 
@@ -2223,6 +2224,7 @@ impl ToFromWasmEvent for PotionSplashEvent {
         cleanup_event(&event, state);
         if let Event::PotionSplashEvent(data) = event {
             self.cancelled = data.cancelled;
+            self.affected_entities = data.affected_entities;
         }
     }
 
@@ -2324,5 +2326,42 @@ impl ToFromWasmEvent for VillagerReputationChangeEvent {
             },
             _ => panic!("unexpected event type"),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use pumpkin_util::math::position::BlockPos;
+
+    use super::*;
+
+    #[test]
+    fn potion_splash_takes_back_the_affected_entities() {
+        let mut state = PluginHostState::new();
+        let mut event = PotionSplashEvent::new(
+            1,
+            BlockPos::new(0, 64, 0),
+            "minecraft:splash_potion".to_owned(),
+            vec![2, 3, 4],
+        );
+        let Event::PotionSplashEvent(mut data) = event.to_wasm_event(&mut state) else {
+            panic!("wrong case");
+        };
+        data.affected_entities.retain(|id| *id != 3);
+        event.apply_wasm_event(Event::PotionSplashEvent(data), &mut state);
+        assert_eq!(event.affected_entities, vec![2, 4]);
+        assert!(!event.cancelled);
+    }
+
+    #[test]
+    fn area_effect_cloud_apply_takes_back_the_affected_entities() {
+        let mut state = PluginHostState::new();
+        let mut event = AreaEffectCloudApplyEvent::new(1, vec![2, 3]);
+        let Event::AreaEffectCloudApplyEvent(mut data) = event.to_wasm_event(&mut state) else {
+            panic!("wrong case");
+        };
+        data.affected_entities.clear();
+        event.apply_wasm_event(Event::AreaEffectCloudApplyEvent(data), &mut state);
+        assert!(event.affected_entities.is_empty());
     }
 }

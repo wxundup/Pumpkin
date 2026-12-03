@@ -216,6 +216,24 @@ impl HostLivingEntity for PluginHostState {
         Ok(())
     }
 
+    fn get_active_effects(
+        &mut self,
+        this: Resource<WitLivingEntity>,
+    ) -> wasmtime::Result<Vec<crate::pumpkin::plugin::status_effect::StatusEffectInstance>> {
+        let entity = self.get(&this)?;
+        let Some(living) = entity.get_living_entity() else {
+            return Ok(Vec::new());
+        };
+        let effects = living
+            .active_effects
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        Ok(effects
+            .values()
+            .filter_map(crate::status_effect::to_wasm_status_effect_instance)
+            .collect())
+    }
+
     fn get_attribute_value(
         &mut self,
         this: Resource<WitLivingEntity>,
@@ -517,6 +535,31 @@ impl crate::pumpkin::plugin::world::HostLivingEntityWithStore<PluginHostState>
                     source.as_deref(),
                     cause.as_deref(),
                 )
+            })
+            .await
+    }
+
+    async fn add_effect(
+        mut host: Access<'_, PluginHostState, Self>,
+        this: Resource<WitLivingEntity>,
+        effect: crate::pumpkin::plugin::status_effect::StatusEffectInstance,
+    ) -> wasmtime::Result<()> {
+        let (entity, plugin) = {
+            let state = host.get();
+            (state.get(&this)?.clone(), active_plugin(state)?)
+        };
+        let Some(effect) = crate::status_effect::from_wasm_status_effect_instance(&effect) else {
+            return Ok(());
+        };
+        plugin
+            .store
+            .pump_blocking(&mut host, move || {
+                // A player also has advancements that watch its effects.
+                if let Some(player) = entity.get_player() {
+                    player.add_effect(effect);
+                } else if let Some(living) = entity.get_living_entity() {
+                    living.add_effect(effect);
+                }
             })
             .await
     }

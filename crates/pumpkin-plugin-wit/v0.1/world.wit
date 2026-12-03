@@ -13,6 +13,7 @@ interface %world {
     use game-rules.{game-rule, game-rule-value};
 
     use uuid.{uuid};
+    use status-effect.{status-effect-instance};
 
     /// Equipment slots available on living entities (mobs, armor stands, players).
     enum equipment-slot {
@@ -535,6 +536,9 @@ interface %world {
         /// The entity this one belongs to: the shooter of a projectile, the thrower behind an
         /// area effect cloud, or the owner of a tamed mob. The owner may be offline.
         get-owner: func() -> option<uuid>;
+
+        /// The effects a thrown potion or an area effect cloud applies. Empty for other entities.
+        get-potion-effects: func() -> list<status-effect-instance>;
     }
 
     /// Represents a living entity with health, combat stats, attributes, and equipment (mobs, players, armor stands).
@@ -564,6 +568,12 @@ interface %world {
 
         get-absorption: func() -> f32;
         set-absorption: func(amount: f32);
+
+        /// Adds a status effect, as `player.add-effect` does for players.
+        add-effect: func(effect: status-effect-instance);
+
+        /// The status effects the entity has now.
+        get-active-effects: func() -> list<status-effect-instance>;
 
         // Attributes
         get-attribute-value: func(attr: attribute) -> f64;

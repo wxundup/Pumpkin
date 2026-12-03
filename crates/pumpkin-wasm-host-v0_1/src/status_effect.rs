@@ -239,3 +239,73 @@ pub fn to_wasm_status_effect_instance(
         show_icon: effect.show_icon,
     })
 }
+
+/// The effect a guest described. `None` for a type the server does not know.
+#[must_use]
+pub fn from_wasm_status_effect_instance(
+    effect: &status_effect::StatusEffectInstance,
+) -> Option<pumpkin_data::potion::Effect> {
+    let effect_type = from_wasm_status_effect_type(effect.effect_type);
+    Some(pumpkin_data::potion::Effect {
+        effect_type: pumpkin_data::effect::StatusEffect::from_name(effect_type.to_name())?,
+        duration: i32::try_from(effect.duration).unwrap_or(i32::MAX),
+        amplifier: effect.amplifier,
+        ambient: effect.ambient,
+        show_particles: effect.show_particles,
+        show_icon: effect.show_icon,
+        blend: false,
+    })
+}
+
+/// An effect of a potion item or an area effect cloud, in the order `PotionContents` reads them.
+#[must_use]
+pub fn potion_effect_to_wasm(
+    (effect_type, duration, amplifier, ambient, show_particles, show_icon): (
+        &'static pumpkin_data::effect::StatusEffect,
+        i32,
+        u8,
+        bool,
+        bool,
+        bool,
+    ),
+) -> Option<status_effect::StatusEffectInstance> {
+    to_wasm_status_effect_instance(&pumpkin_data::potion::Effect {
+        effect_type,
+        duration,
+        amplifier,
+        ambient,
+        show_particles,
+        show_icon,
+        blend: false,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use pumpkin_data::effect::StatusEffect;
+
+    use super::*;
+
+    #[test]
+    fn an_effect_survives_the_round_trip() {
+        let wasm = potion_effect_to_wasm((&StatusEffect::POISON, 900, 1, false, true, true))
+            .expect("poison is a known effect");
+        assert_eq!(wasm.duration, 900);
+        assert_eq!(wasm.amplifier, 1);
+        let back = from_wasm_status_effect_instance(&wasm).expect("poison is a known effect");
+        assert_eq!(
+            back.effect_type.minecraft_name,
+            StatusEffect::POISON.minecraft_name
+        );
+        assert_eq!(back.duration, 900);
+        assert!(back.show_particles && back.show_icon && !back.ambient);
+    }
+
+    #[test]
+    fn an_infinite_potion_effect_reads_as_zero_ticks() {
+        // -1 is vanilla's infinite duration, which the unsigned WIT field cannot carry.
+        let wasm = potion_effect_to_wasm((&StatusEffect::SPEED, -1, 0, false, true, true))
+            .expect("speed is a known effect");
+        assert_eq!(wasm.duration, 0);
+    }
+}

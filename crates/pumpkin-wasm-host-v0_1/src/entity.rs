@@ -763,6 +763,51 @@ impl HostEntity for PluginHostState {
         Ok(owner.map(|id| crate::pumpkin::plugin::uuid::Uuid::to_wit(&id)))
     }
 
+    fn get_potion_effects(
+        &mut self,
+        this: Resource<Entity>,
+    ) -> wasmtime::Result<Vec<crate::pumpkin::plugin::status_effect::StatusEffectInstance>> {
+        use pumpkin_core::{
+            entity::{
+                area_effect_cloud::AreaEffectCloudEntity,
+                projectile::{
+                    lingering_potion::LingeringPotionEntity, splash_potion::SplashPotionEntity,
+                },
+            },
+            item::potion::PotionContents,
+        };
+
+        let entity = self.get(&this)?;
+        let any = entity.cast_any();
+        let stack = |stack: &std::sync::RwLock<pumpkin_data::item_stack::ItemStack>| {
+            let stack = stack
+                .read()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            PotionContents::read_potion_effects(&stack)
+        };
+        let effects = any
+            .downcast_ref::<SplashPotionEntity>()
+            .map(|potion| stack(&potion.item_stack))
+            .or_else(|| {
+                any.downcast_ref::<LingeringPotionEntity>()
+                    .map(|potion| stack(&potion.item_stack))
+            })
+            .or_else(|| {
+                any.downcast_ref::<AreaEffectCloudEntity>().map(|cloud| {
+                    cloud
+                        .effects
+                        .lock()
+                        .unwrap_or_else(std::sync::PoisonError::into_inner)
+                        .clone()
+                })
+            })
+            .unwrap_or_default();
+        Ok(effects
+            .into_iter()
+            .filter_map(crate::status_effect::potion_effect_to_wasm)
+            .collect())
+    }
+
     fn drop(&mut self, rep: Resource<Entity>) -> wasmtime::Result<()> {
         self.drop(rep)
     }
