@@ -564,6 +564,24 @@ pub(crate) fn text_component_from_resource(
         .clone()
 }
 
+/// A packet as the connection queues it: the id as a `VarInt`, then the fields.
+fn frame_raw_packet(packet_id: i32, payload: &[u8]) -> bytes::Bytes {
+    let mut framed = Vec::with_capacity(5 + payload.len());
+    // The 7 bit groups of the id, lowest first, as two's complement.
+    let mut id = packet_id.cast_unsigned();
+    loop {
+        let group = (id & 0x7F) as u8;
+        id >>= 7;
+        if id == 0 {
+            framed.push(group);
+            break;
+        }
+        framed.push(group | 0x80);
+    }
+    framed.extend_from_slice(payload);
+    framed.into()
+}
+
 fn plugin_from_state(state: &PluginHostState) -> wasmtime::Result<Arc<WasmPlugin>> {
     state
         .plugin
@@ -3692,6 +3710,33 @@ impl pumpkin::plugin::player::HostJavaPlayer for PluginHostState {
 impl pumpkin::plugin::player::HostJavaPlayerWithStore<PluginHostState>
     for HasSelf<PluginHostState>
 {
+    async fn send_raw_packet(
+        mut host: Access<'_, PluginHostState, Self>,
+        player: Resource<pumpkin::plugin::player::JavaPlayer>,
+        packet_id: i32,
+        payload: Vec<u8>,
+        observe: bool,
+    ) -> wasmtime::Result<()> {
+        let (player, plugin) = {
+            let state = host.get();
+            (state.get(&player)?.clone(), plugin_from_state(state)?)
+        };
+        let packet = frame_raw_packet(packet_id, &payload);
+        // An observed packet fires `PacketSentEvent`, which this plugin may handle.
+        plugin
+            .store
+            .pump_blocking(&mut host, move || {
+                if let Some(client) = player.client.java() {
+                    if observe {
+                        client.try_enqueue_packet_data(packet);
+                    } else {
+                        client.try_enqueue_packet_data_unobserved(packet);
+                    }
+                }
+            })
+            .await
+    }
+
     #[allow(clippy::too_many_lines)]
     async fn show_dialog(
         mut host: Access<'_, PluginHostState, Self>,
@@ -4272,5 +4317,23 @@ impl pumpkin::plugin::player::HostBedrockPlayerWithStore<PluginHostState>
         };
 
         plugin.store.pump_reentry(&mut host, operation).await?
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use pumpkin_protocol::{codec::var_int::VarInt, ser::NetworkReadExt};
+
+    use super::frame_raw_packet;
+
+    #[test]
+    fn a_raw_packet_starts_with_its_id_as_a_var_int() {
+        for id in [0, 1, 0x7F, 0x80, 0x1234, i32::MAX, -1] {
+            let framed = frame_raw_packet(id, &[0xAA, 0xBB]);
+            let mut reader = &framed[..];
+            let VarInt(read) = reader.get_var_int().expect("a var int");
+            assert_eq!(read, id);
+            assert_eq!(reader, [0xAA, 0xBB]);
+        }
     }
 }

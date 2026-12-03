@@ -808,6 +808,13 @@ impl HostEntity for PluginHostState {
             .collect())
     }
 
+    fn get_shared_flags(&mut self, this: Resource<Entity>) -> wasmtime::Result<u8> {
+        let flags = &self.get(&this)?.get_entity().flags;
+        Ok(flags
+            .load(std::sync::atomic::Ordering::Relaxed)
+            .cast_unsigned())
+    }
+
     fn drop(&mut self, rep: Resource<Entity>) -> wasmtime::Result<()> {
         self.drop(rep)
     }

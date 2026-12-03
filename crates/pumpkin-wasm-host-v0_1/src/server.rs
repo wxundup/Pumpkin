@@ -73,6 +73,12 @@ impl pumpkin::plugin::server::HostServer for PluginHostState {
         })
     }
 
+    fn reserve_entity_ids(&mut self, _res: Resource<Server>, count: u32) -> wasmtime::Result<i32> {
+        let count = i32::try_from(count)
+            .map_err(|_| wasmtime::Error::msg("Cannot reserve that many entity ids"))?;
+        Ok(pumpkin_core::entity::Entity::reserve_ids(count))
+    }
+
     fn get_difficulty(&mut self, _res: Resource<Server>) -> wasmtime::Result<Difficulty> {
         let server = self
             .server

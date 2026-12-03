@@ -537,6 +537,11 @@ interface %world {
         /// area effect cloud, or the owner of a tamed mob. The owner may be offline.
         get-owner: func() -> option<uuid>;
 
+        /// The shared flags byte of the entity metadata (on fire, sneaking, sprinting, swimming,
+        /// invisible, glowing, gliding), as the server sends it. A plugin needs it to rewrite a
+        /// single flag for one viewer without clearing the others.
+        get-shared-flags: func() -> u8;
+
         /// The effects a thrown potion or an area effect cloud applies. Empty for other entities.
         get-potion-effects: func() -> list<status-effect-instance>;
     }

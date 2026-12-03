@@ -160,6 +160,10 @@ interface server {
         /// Returns the current difficulty level of the server.
         get-difficulty: func() -> difficulty;
 
+        /// Reserves `count` entity ids that the server will not hand out, for entities that
+        /// exist only as packets. Returns the first one, the others follow it.
+        reserve-entity-ids: func(count: u32) -> s32;
+
         /// Returns the total number of players currently connected to the server.
         get-player-count: func() -> u32;
 

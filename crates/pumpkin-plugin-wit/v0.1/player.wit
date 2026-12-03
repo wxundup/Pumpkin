@@ -1391,6 +1391,12 @@ interface player {
 
         /// Sends an entity status / animation event packet to the Java player for a specific entity ID.
         send-entity-status: func(entity-id: s32, status: entity-status);
+
+        /// Sends a play packet from its id and encoded fields, without the length prefix.
+        ///
+        /// The typed `send-packet` cannot encode every packet. With `observe` unset the packet
+        /// does not fire `packet-sent-event`, so a plugin does not see its own packets again.
+        send-raw-packet: func(packet-id: s32, payload: list<u8>, observe: bool);
     }
 
     /// A handle to a player connected via the Bedrock Edition.
