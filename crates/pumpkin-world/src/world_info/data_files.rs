@@ -17,6 +17,7 @@ use crate::world_info::{
 // Vanilla ChunkMap.FORCED_TICKET_LEVEL is the entity-ticking level (31 in 26.3).
 const FORCED_TICKET_LEVEL: i32 = 31;
 const CHUNK_TICKETS_FILE: &str = "chunk_tickets.dat";
+const WORLD_CLOCKS_FILE: &str = "world_clocks.dat";
 
 #[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Debug)]
 pub struct DataFileRoot<T> {
@@ -138,14 +139,32 @@ pub(super) fn find_overworld_data_file(level_folder: &Path, name: &str) -> Optio
         Ok(false) => {}
     }
 
-    let overworld = level_folder
-        .join("dimensions")
-        .join("minecraft")
-        .join("overworld");
-    let path = minecraft_data_dir(&overworld).join(name);
+    let path = paper_overworld_data_dir(level_folder).join(name);
     match path.try_exists() {
         Ok(true) | Err(_) => Some(path),
         Ok(false) => None,
+    }
+}
+
+/// Paper 26.x keeps the server data of a world in the overworld's dimension folder.
+fn paper_overworld_data_dir(level_folder: &Path) -> PathBuf {
+    minecraft_data_dir(
+        &level_folder
+            .join("dimensions")
+            .join("minecraft")
+            .join("overworld"),
+    )
+}
+
+/// The `world_clocks.dat` to read. Paper's overworld copy wins over the root one, which Paper
+/// leaves behind with every clock at 0; [`write_world_clocks`] keeps both current.
+#[must_use]
+pub fn world_clocks_file(level_folder: &Path) -> PathBuf {
+    let paper = paper_overworld_data_dir(level_folder).join(WORLD_CLOCKS_FILE);
+    if paper.exists() {
+        paper
+    } else {
+        minecraft_data_dir(level_folder).join(WORLD_CLOCKS_FILE)
     }
 }
 
@@ -749,7 +768,7 @@ pub fn write_game_rules(
 }
 
 pub fn read_world_clocks(level_folder: &Path) -> WorldClocksData {
-    let path = minecraft_data_dir(level_folder).join("world_clocks.dat");
+    let path = world_clocks_file(level_folder);
     if !path.exists() {
         return WorldClocksData::default();
     }
@@ -797,9 +816,6 @@ pub fn write_world_clocks(
     level_folder: &Path,
     clocks: &WorldClocksData,
 ) -> Result<(), WorldInfoError> {
-    let dir = ensure_minecraft_data_dir(level_folder)?;
-    let path = dir.join("world_clocks.dat");
-
     let mut inner = NbtCompound::new();
     for (dim_name, clock) in &clocks.clocks {
         let mut dim_compound = NbtCompound::new();
@@ -811,10 +827,15 @@ pub fn write_world_clocks(
     let mut root = NbtCompound::new();
     root.put_compound("data", inner);
 
-    let file = File::create(&path)?;
-
-    pumpkin_nbt::nbt_compress::write_gzip_compound_tag(root, file)
-        .map_err(|e| WorldInfoError::SerializationError(e.to_string()))
+    let paper = paper_overworld_data_dir(level_folder);
+    if paper.join(WORLD_CLOCKS_FILE).exists() {
+        write_data_file(&paper, WORLD_CLOCKS_FILE, root.clone())?;
+    }
+    write_data_file(
+        &ensure_minecraft_data_dir(level_folder)?,
+        WORLD_CLOCKS_FILE,
+        root,
+    )
 }
 
 /// Reads trader spawn settings, preferring root data over Paper's overworld copy.

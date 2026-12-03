@@ -18,11 +18,11 @@ use crate::world_info::{
     DataPacks, MAXIMUM_SUPPORTED_LEVEL_VERSION, MAXIMUM_SUPPORTED_WORLD_DATA_VERSION,
     MINIMUM_SUPPORTED_LEVEL_VERSION, MINIMUM_SUPPORTED_WORLD_DATA_VERSION, WorldVersion,
     data_files::{
-        find_overworld_data_file, minecraft_data_dir, read_game_rules, read_wandering_trader,
-        read_weather, read_world_clocks, read_world_gen_settings, write_custom_boss_events_stub,
-        write_game_rules, write_random_sequences_stub, write_scheduled_events_stub,
-        write_scoreboard_stub, write_stopwatches_stub, write_wandering_trader, write_weather,
-        write_world_clocks, write_world_gen_settings,
+        find_overworld_data_file, read_game_rules, read_wandering_trader, read_weather,
+        read_world_clocks, read_world_gen_settings, world_clocks_file,
+        write_custom_boss_events_stub, write_game_rules, write_random_sequences_stub,
+        write_scheduled_events_stub, write_scoreboard_stub, write_stopwatches_stub,
+        write_wandering_trader, write_weather, write_world_clocks, write_world_gen_settings,
     },
     default_data_packs,
 };
@@ -413,10 +413,7 @@ impl WorldInfoReader for AnvilLevelInfo {
             level_data.game_rules = read_game_rules(level_folder);
         }
 
-        if minecraft_data_dir(level_folder)
-            .join("world_clocks.dat")
-            .exists()
-        {
+        if world_clocks_file(level_folder).exists() {
             let clocks = read_world_clocks(level_folder);
             if let Some(overworld) = clocks.clocks.get("minecraft:overworld") {
                 level_data.day_time = overworld.total_ticks;
@@ -777,6 +774,43 @@ mod test {
         AnvilLevelInfo.write_world_info(&loaded, directory.path())?;
         assert!(!root_path.exists());
         assert_eq!(fs::read(path)?, original);
+        Ok(())
+    }
+
+    /// Paper leaves a root `world_clocks.dat` at 0 next to the real clocks in its overworld copy.
+    #[test]
+    fn paper_world_clocks_win_over_the_stale_root_copy() -> Result<(), Box<dyn std::error::Error>> {
+        let directory = paper_settings_fixture()?;
+        let write_clock = |dir: &Path, ticks: i64| -> Result<(), Box<dyn std::error::Error>> {
+            let mut clock = NbtCompound::new();
+            clock.put_long("total_ticks", ticks);
+            let mut data = NbtCompound::new();
+            data.put_compound("minecraft:overworld", clock);
+            let mut root = NbtCompound::new();
+            root.put_compound("data", data);
+            write_gzip_compound_tag(root, File::create(dir.join("world_clocks.dat"))?)?;
+            Ok(())
+        };
+        let paper_data = directory
+            .path()
+            .join("dimensions/minecraft/overworld/data/minecraft");
+        write_clock(&paper_data, 1_657_000)?;
+        write_clock(&minecraft_data_dir(directory.path()), 0)?;
+
+        let mut loaded = AnvilLevelInfo.read_world_info(directory.path())?;
+        assert_eq!(loaded.day_time, 1_657_000);
+
+        loaded.day_time = 1_700_000;
+        AnvilLevelInfo.write_world_info(&loaded, directory.path())?;
+        assert_eq!(
+            AnvilLevelInfo.read_world_info(directory.path())?.day_time,
+            1_700_000
+        );
+        fs::remove_file(paper_data.join("world_clocks.dat"))?;
+        assert_eq!(
+            AnvilLevelInfo.read_world_info(directory.path())?.day_time,
+            1_700_000
+        );
         Ok(())
     }
 
