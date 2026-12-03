@@ -295,6 +295,18 @@ fn level_data_from_nbt(data: &NbtCompound, seed: i64) -> LevelData {
     if let Some(clear_weather_time) = data.get_int("clearWeatherTime") {
         level_data.clear_weather_time = clear_weather_time;
     }
+    if let Some(raining) = data.get_bool("raining") {
+        level_data.raining = raining;
+    }
+    if let Some(rain_time) = data.get_int("rainTime") {
+        level_data.rain_time = rain_time;
+    }
+    if let Some(thundering) = data.get_bool("thundering") {
+        level_data.thundering = thundering;
+    }
+    if let Some(thunder_time) = data.get_int("thunderTime") {
+        level_data.thunder_time = thunder_time;
+    }
     if let Some(spawn_delay) = data.get_int("WanderingTraderSpawnDelay") {
         level_data.wandering_trader_spawn_delay = spawn_delay;
     }
@@ -433,6 +445,10 @@ impl WorldInfoReader for AnvilLevelInfo {
         if find_overworld_data_file(level_folder, "weather.dat").is_some() {
             let weather = read_weather(level_folder);
             level_data.clear_weather_time = weather.clear_weather_time;
+            level_data.raining = weather.raining;
+            level_data.rain_time = weather.rain_time;
+            level_data.thundering = weather.thundering;
+            level_data.thunder_time = weather.thunder_time;
         }
 
         if find_overworld_data_file(level_folder, "wandering_trader.dat").is_some() {
@@ -514,9 +530,14 @@ impl WorldInfoWriter for AnvilLevelInfo {
         }
 
         // weather.dat
-        let mut weather = read_weather(level_folder);
-        weather.clear_weather_time = info.clear_weather_time;
-        weather.data_version = data_version;
+        let weather = crate::world_info::data_files::WeatherData {
+            clear_weather_time: info.clear_weather_time,
+            raining: info.raining,
+            rain_time: info.rain_time,
+            thundering: info.thundering,
+            thunder_time: info.thunder_time,
+            data_version,
+        };
         if let Err(e) = write_weather(level_folder, &weather) {
             error!("Failed to write weather.dat: {e}");
         }
@@ -1041,6 +1062,10 @@ mod test {
         original.day_time = 12_345;
         original.end_day_time = 300_000;
         original.game_time = 4_811_165;
+        original.raining = true;
+        original.rain_time = 1200;
+        original.thundering = true;
+        original.thunder_time = 600;
         original.map_id = 3;
         original
             .enabled_features
@@ -1114,6 +1139,10 @@ mod test {
             border_warning_blocks: 5.0,
             border_warning_time: 15.0,
             clear_weather_time: 0,
+            raining: false,
+            rain_time: 0,
+            thundering: false,
+            thunder_time: 0,
             wandering_trader_spawn_delay: 24_000,
             wandering_trader_spawn_chance: 25,
             data_packs: DataPacks {

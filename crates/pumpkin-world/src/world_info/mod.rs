@@ -112,6 +112,15 @@ pub struct LevelData {
     /// Persisted to `data/minecraft/weather.dat`.
     #[serde(rename = "clearWeatherTime", skip_serializing, default)]
     pub clear_weather_time: i32,
+    /// Persisted to `data/minecraft/weather.dat`, as are the three below.
+    #[serde(rename = "raining", skip_serializing, default)]
+    pub raining: bool,
+    #[serde(rename = "rainTime", skip_serializing, default)]
+    pub rain_time: i32,
+    #[serde(rename = "thundering", skip_serializing, default)]
+    pub thundering: bool,
+    #[serde(rename = "thunderTime", skip_serializing, default)]
+    pub thunder_time: i32,
 
     /// Persisted to `data/minecraft/wandering_trader.dat`.
     #[serde(
@@ -609,6 +618,10 @@ impl LevelData {
             end_day_time: 0,
             game_time: 0,
             clear_weather_time: -1,
+            raining: false,
+            rain_time: 0,
+            thundering: false,
+            thunder_time: 0,
             wandering_trader_spawn_delay: data_files::DEFAULT_WANDERING_TRADER_SPAWN_DELAY,
             wandering_trader_spawn_chance: data_files::DEFAULT_WANDERING_TRADER_SPAWN_CHANCE,
         }

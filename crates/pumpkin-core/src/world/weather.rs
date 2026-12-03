@@ -1,5 +1,7 @@
 use super::World;
+use pumpkin_data::dimension::Dimension;
 use pumpkin_protocol::java::client::play::{CGameEvent, GameEvent};
+use pumpkin_world::world_info::LevelData;
 use rand::RngExt;
 
 // Weather timing constants
@@ -13,6 +15,12 @@ const THUNDER_DURATION_MIN: i32 = 3_600;
 const THUNDER_DURATION_MAX: i32 = 15_600;
 
 const WEATHER_TRANSITION_SPEED: f32 = 0.01;
+
+/// Vanilla `Level.canHaveWeather`.
+#[must_use]
+pub fn can_have_weather(dimension: &Dimension) -> bool {
+    dimension.has_skylight && !dimension.has_ceiling && *dimension != Dimension::THE_END
+}
 
 pub struct Weather {
     pub clear_weather_time: i32,
@@ -52,6 +60,27 @@ impl Weather {
         }
     }
 
+    /// The saved weather, with vanilla `ServerLevel.prepareWeather` for the levels.
+    #[must_use]
+    pub fn from_level_data(info: &LevelData, dimension: &Dimension) -> Self {
+        let mut weather = Self::new();
+        if !can_have_weather(dimension) {
+            return weather;
+        }
+        weather.clear_weather_time = info.clear_weather_time;
+        weather.raining = info.raining;
+        weather.rain_time = info.rain_time;
+        weather.thundering = info.thundering;
+        weather.thunder_time = info.thunder_time;
+        if weather.raining {
+            weather.rain_level = 1.0;
+            if weather.thundering {
+                weather.thunder_level = 1.0;
+            }
+        }
+        weather
+    }
+
     pub fn set_weather_parameters(
         &mut self,
         world: &World,
@@ -77,10 +106,12 @@ impl Weather {
         }
     }
 
+    /// Vanilla `ServerLevel.advanceWeatherCycle`.
     pub fn tick_weather(&mut self, world: &World) {
         if !world.can_have_weather() {
             return;
         }
+        let was_raining = self.raining;
         if self.should_advance_cycle(world) {
             self.advance_weather_cycle();
         }
@@ -110,6 +141,23 @@ impl Weather {
         }
 
         if (self.old_thunder_level - self.thunder_level).abs() > f32::EPSILON {
+            world.broadcast_packet_all(&CGameEvent::new(
+                GameEvent::ThunderLevelChange,
+                self.thunder_level,
+            ));
+        }
+
+        if was_raining != self.raining {
+            let event = if was_raining {
+                GameEvent::EndRaining
+            } else {
+                GameEvent::BeginRaining
+            };
+            world.broadcast_packet_all(&CGameEvent::new(event, 0.0));
+            world.broadcast_packet_all(&CGameEvent::new(
+                GameEvent::RainLevelChange,
+                self.rain_level,
+            ));
             world.broadcast_packet_all(&CGameEvent::new(
                 GameEvent::ThunderLevelChange,
                 self.thunder_level,

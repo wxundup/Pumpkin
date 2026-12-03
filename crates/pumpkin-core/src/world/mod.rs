@@ -517,6 +517,7 @@ impl World {
             .unwrap_or_default();
 
         let level_time = LevelTime::from_level_data(&level_info.load(), &dimension);
+        let weather = Weather::from_level_data(&level_info.load(), &dimension);
 
         Self {
             uuid: Uuid::new_v4(),
@@ -530,7 +531,7 @@ impl World {
             worldborder: std::sync::Mutex::new(worldborder),
             level_time: std::sync::Mutex::new(level_time),
             dimension,
-            weather: std::sync::Mutex::new(Weather::new()),
+            weather: std::sync::Mutex::new(weather),
             block_registry,
             sea_level: generation_settings.sea_level,
             min_y: i32::from(generation_settings.shape.min_y),
@@ -3503,9 +3504,7 @@ impl World {
     }
 
     fn can_have_weather(&self) -> bool {
-        self.dimension.has_skylight
-            && !self.dimension.has_ceiling
-            && self.dimension != Dimension::THE_END
+        weather::can_have_weather(&self.dimension)
     }
 
     /// Thunder only counts while it rains, in a dimension that has weather.

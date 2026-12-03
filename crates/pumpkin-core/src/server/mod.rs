@@ -643,8 +643,8 @@ impl Server {
             .write_world_info(&level_data, &self.basic_config.get_world_path())
     }
 
-    /// Copies the state the worlds keep while running (time) into the level data before
-    /// it is written.
+    /// Copies the state the worlds keep while running (time, weather) into the level data
+    /// before it is written.
     fn sync_level_info_from_worlds(&self) {
         let worlds = self.worlds.load();
         let time_of = |dimension: &Dimension| {
@@ -661,6 +661,16 @@ impl Server {
         };
         let overworld = time_of(&Dimension::OVERWORLD);
         let end = time_of(&Dimension::THE_END);
+        let weather = worlds
+            .iter()
+            .find(|world| world.dimension == Dimension::OVERWORLD)
+            .map(|world| {
+                world
+                    .weather
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner)
+                    .clone()
+            });
         self.level_info.rcu(|current| {
             let mut info = (**current).clone();
             if let Some((day_time, game_time)) = overworld {
@@ -669,6 +679,13 @@ impl Server {
             }
             if let Some((end_day_time, _)) = end {
                 info.end_day_time = end_day_time;
+            }
+            if let Some(weather) = &weather {
+                info.clear_weather_time = weather.clear_weather_time;
+                info.raining = weather.raining;
+                info.rain_time = weather.rain_time;
+                info.thundering = weather.thundering;
+                info.thunder_time = weather.thunder_time;
             }
             info
         });
