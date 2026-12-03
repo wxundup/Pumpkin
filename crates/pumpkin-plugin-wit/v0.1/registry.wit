@@ -1,0 +1,19 @@
+package pumpkin:plugin@0.1.0;
+
+/// Lookups in the game's registries.
+interface registry {
+    /// A registry whose entries carry tags.
+    enum tag-kind {
+        block,
+        item,
+        entity-type,
+        damage-type,
+    }
+
+    /// Whether the registry entry `id` is in `tag`, with the datapack tags the server was
+    /// built with.
+    ///
+    /// `id` and `tag` may leave out the `minecraft:` namespace, and `tag` may start with `#`.
+    /// An unknown entry or tag gives `false`.
+    has-tag: func(kind: tag-kind, id: string, tag: string) -> bool;
+}

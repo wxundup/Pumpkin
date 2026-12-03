@@ -77,6 +77,8 @@ world plugin {
     import potions;
     /// Provides entity status / animation event types.
     import entity-statuses;
+    /// Registry lookups, such as tags.
+    import registry;
 
     // --- Plugin-provided exports ---
 

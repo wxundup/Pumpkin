@@ -34,6 +34,24 @@ interface %world {
         creative-only,
     }
 
+    /// Which shape of a block stops a `clip` ray, as vanilla `ClipContext.Block`.
+    enum clip-block {
+        /// The shape entities collide with.
+        collider,
+        /// The shape the crosshair selects.
+        outline,
+        /// The shape that blocks sight.
+        visual,
+    }
+
+    /// Which fluids stop a `clip` ray, as vanilla `ClipContext.Fluid`.
+    enum clip-fluid {
+        none,
+        /// Source blocks and waterlogged blocks.
+        source,
+        any,
+    }
+
     /// Defines how a block reacts when pushed by a piston.
     enum piston-behavior {
         /// Normal behavior; the block can be pushed and pulled.
@@ -959,6 +977,12 @@ interface %world {
         ray-trace-block: func(start: position, end: position, include-fluids: bool) -> option<ray-trace-block-result>;
 
         /// Performs a raycast from start position to end position to find the closest entity hit.
+        /// Casts a ray against block shapes as vanilla does, and returns the first hit.
+        ///
+        /// Unlike `ray-trace-block` it tests the real shapes of slabs, fences and other partial
+        /// blocks instead of whole cells.
+        clip: func(start: position, end: position, block: clip-block, fluid: clip-fluid) -> option<ray-trace-block-result>;
+
         ray-trace-entity: func(start: position, end: position) -> option<ray-trace-entity-result>;
 
         /// Performs a raycast from start position to end position to find all entities hit along the ray.

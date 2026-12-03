@@ -973,6 +973,44 @@ impl pumpkin::plugin::world::HostWorld for PluginHostState {
         }))
     }
 
+    fn clip(
+        &mut self,
+        world: Resource<World>,
+        start: WitPosition,
+        end: WitPosition,
+        block: pumpkin::plugin::world::ClipBlock,
+        fluid: pumpkin::plugin::world::ClipFluid,
+    ) -> wasmtime::Result<Option<WitRayTraceBlockResult>> {
+        use pumpkin::plugin::world::{ClipBlock as WitBlock, ClipFluid as WitFluid};
+        use pumpkin_world::clip::{ClipBlock, ClipContext, ClipFluid};
+
+        let world = self.get(&world)?.clone();
+        let context = ClipContext::new(
+            super::events::from_wasm_position(start),
+            super::events::from_wasm_position(end),
+            match block {
+                WitBlock::Collider => ClipBlock::Collider,
+                WitBlock::Outline => ClipBlock::Outline,
+                WitBlock::Visual => ClipBlock::Visual,
+            },
+            match fluid {
+                WitFluid::None => ClipFluid::None,
+                WitFluid::Source => ClipFluid::SourceOnly,
+                WitFluid::Any => ClipFluid::Any,
+            },
+        );
+        let hit = world.clip(&context);
+        Ok((!hit.is_miss).then(|| WitRayTraceBlockResult {
+            pos: WitBlockPos {
+                x: hit.block_pos.0.x,
+                y: hit.block_pos.0.y,
+                z: hit.block_pos.0.z,
+            },
+            face: to_wasm_block_direction(hit.direction),
+            hit_pos: super::events::to_wasm_position(hit.location),
+        }))
+    }
+
     fn ray_trace_entity(
         &mut self,
         world: Resource<World>,
