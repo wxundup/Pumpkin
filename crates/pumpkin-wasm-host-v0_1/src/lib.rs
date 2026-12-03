@@ -46,7 +46,22 @@ pub mod text;
 pub mod uuid;
 pub mod world;
 
-pub use crate::bindings::{Plugin, pumpkin};
+pub use crate::bindings::pumpkin;
+
+/// The guest exports of a plugin.
+pub struct Plugin {
+    exports: bindings::Plugin,
+    /// `handle-extended-event`. Plugins built against the released API 0.1 do not export it.
+    pub handle_extended_event: Option<wasmtime::component::Func>,
+}
+
+impl std::ops::Deref for Plugin {
+    type Target = bindings::Plugin;
+
+    fn deref(&self) -> &Self::Target {
+        &self.exports
+    }
+}
 
 mod resource_with {
     use super::pumpkin::plugin;
@@ -364,7 +379,7 @@ impl pumpkin::plugin::potions::Host for PluginHostState {}
 impl pumpkin::plugin::entity_statuses::Host for PluginHostState {}
 
 pub fn add_to_linker(linker: &mut Linker<PluginHostState>) -> wasmtime::Result<()> {
-    Plugin::add_to_linker::<_, HasSelf<_>>(linker, |state: &mut PluginHostState| state)?;
+    bindings::Plugin::add_to_linker::<_, HasSelf<_>>(linker, |state: &mut PluginHostState| state)?;
     Ok(())
 }
 
@@ -381,10 +396,15 @@ pub async fn init_plugin(
 ) -> Result<(Plugin, Store<PluginHostState>, PluginMetadata), PluginInitError> {
     let mut store = Store::new(engine, PluginHostState::new());
     store.limiter(|state| &mut state.limits);
-    let plugin = legacy_sync_reentry
-        .scope_bootstrap(plugin_pre.instantiate_async(&mut store))
+    let instance = legacy_sync_reentry
+        .scope_bootstrap(plugin_pre.instance_pre().instantiate_async(&mut store))
         .await
         .map_err(PluginInitError::InstantiationFailed)?;
+    let plugin = Plugin {
+        exports: bindings::Plugin::new(&mut store, &instance)
+            .map_err(PluginInitError::InstantiationFailed)?,
+        handle_extended_event: instance.get_func(&mut store, "handle-extended-event"),
+    };
 
     legacy_sync_reentry
         .scope_bootstrap(plugin.call_init_plugin(&mut store))

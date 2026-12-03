@@ -1023,6 +1023,15 @@ interface player {
         heal: func(amount: f32);
         /// Deals damage to the player by a specified amount with a damage type.
         damage: func(amount: f32, damage-type: damage-type);
+
+        /// Deals damage that is attributed to other entities.
+        ///
+        /// `source` is the entity that deals the hit directly, such as an arrow. `cause` is
+        /// the entity responsible for it, such as the shooter. Returns whether the hit landed.
+        damage-by: func(amount: f32, damage-type: damage-type, source: option<borrow<entity>>, cause: option<borrow<entity>>) -> bool;
+
+        /// The player who last hurt this player, while the game still credits them with a kill.
+        get-killer: func() -> option<uuid>;
         /// Kills the player instantly.
         kill: func();
 

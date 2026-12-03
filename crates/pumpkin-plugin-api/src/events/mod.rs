@@ -24,6 +24,8 @@ pub mod dialog;
 pub mod enchantment;
 /// Entity events.
 pub mod entity;
+/// Events added to API 0.1 after its release.
+pub mod extended;
 /// Hanging entity events.
 pub mod hanging;
 /// Inventory events.
@@ -45,6 +47,10 @@ pub use block::*;
 pub use dialog::*;
 pub use enchantment::*;
 pub use entity::*;
+pub use extended::{
+    EntityDamageByEntityExtendedEvent, EntityDamagedEvent, ExtendedEventHandler,
+    FromIntoExtendedEvent,
+};
 pub use hanging::*;
 pub use inventory::*;
 pub use packet::*;
@@ -57,6 +63,9 @@ pub use world::*;
 pub(crate) static NEXT_HANDLER_ID: AtomicU32 = AtomicU32::new(0);
 pub(crate) static EVENT_HANDLERS: Mutex<BTreeMap<u32, Arc<dyn ErasedEventHandler>>> =
     Mutex::new(BTreeMap::new());
+pub(crate) static EXTENDED_EVENT_HANDLERS: Mutex<
+    BTreeMap<u32, Arc<dyn extended::ErasedExtendedEventHandler>>,
+> = Mutex::new(BTreeMap::new());
 
 /// Connects an event marker type to its WIT-generated data type and [`EventType`] discriminant.
 ///

@@ -23,6 +23,7 @@ pub mod cleanup;
 pub mod dialog;
 pub mod enchantment;
 pub mod entity;
+pub mod extended;
 pub mod hanging;
 pub mod inventory;
 pub mod player;

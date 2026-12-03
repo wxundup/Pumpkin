@@ -2,13 +2,16 @@ use std::{collections::HashMap, sync::Arc};
 use wasmtime::component::Resource;
 
 use crate::{
-    events::{ToFromWasmEvent, WasmPluginEventHandler},
+    events::{
+        ToFromWasmEvent, WasmPluginEventHandler,
+        extended::{ToFromExtendedEvent, WasmPluginExtendedEventHandler},
+    },
     pumpkin::{
         self,
         plugin::{
             command::Command,
             context::{Context as WitContext, MarketplaceMetadata},
-            event::{EventPriority, EventType},
+            event::{EventPriority, EventType, ExtendedEventType},
             permission::{Permission, PermissionDefault, PermissionLevel},
             server::Server,
         },
@@ -27,6 +30,31 @@ fn register_typed_event<E: pumpkin_core::plugin::Payload + ToFromWasmEvent + Clo
         ctx.register_event_blocking::<E, _>(Arc::clone(handler), priority);
     } else {
         ctx.register_event_nonblocking::<E, _>(Arc::clone(handler), priority);
+    }
+}
+
+const fn from_wit_event_priority(priority: EventPriority) -> pumpkin_core::plugin::EventPriority {
+    match priority {
+        EventPriority::Highest => pumpkin_core::plugin::EventPriority::Highest,
+        EventPriority::High => pumpkin_core::plugin::EventPriority::High,
+        EventPriority::Normal => pumpkin_core::plugin::EventPriority::Normal,
+        EventPriority::Low => pumpkin_core::plugin::EventPriority::Low,
+        EventPriority::Lowest => pumpkin_core::plugin::EventPriority::Lowest,
+    }
+}
+
+fn register_extended_typed_event<
+    E: pumpkin_core::plugin::Payload + ToFromExtendedEvent + 'static,
+>(
+    ctx: &Context,
+    handler: WasmPluginExtendedEventHandler,
+    priority: pumpkin_core::plugin::EventPriority,
+    blocking: bool,
+) {
+    if blocking {
+        ctx.register_event_blocking::<E, _>(Arc::new(handler), priority);
+    } else {
+        ctx.register_event_nonblocking::<E, _>(Arc::new(handler), priority);
     }
 }
 
@@ -1436,6 +1464,50 @@ fn register_hanging_event(
 impl pumpkin::plugin::context::Host for PluginHostState {}
 
 impl pumpkin::plugin::context::HostContext for PluginHostState {
+    fn register_extended_event(
+        &mut self,
+        context: Resource<WitContext>,
+        handler_id: u32,
+        event_type: ExtendedEventType,
+        event_priority: EventPriority,
+        blocking: bool,
+    ) -> wasmtime::Result<()> {
+        use pumpkin_core::plugin::entity::{
+            entity_damage_by_entity::EntityDamageByEntityEvent, entity_damaged::EntityDamagedEvent,
+        };
+
+        let priority = from_wit_event_priority(event_priority);
+        let plugin = self
+            .plugin
+            .as_ref()
+            .and_then(std::sync::Weak::upgrade)
+            .ok_or_else(|| wasmtime::Error::msg("Plugin instance not available"))?;
+        if plugin
+            .instance::<crate::Plugin>()
+            .handle_extended_event
+            .is_none()
+        {
+            return Err(wasmtime::Error::msg(
+                "Plugin registered an extended event without exporting `handle-extended-event`",
+            ));
+        }
+        let ctx = self.get(&context)?.as_ref();
+        let handler = WasmPluginExtendedEventHandler { handler_id, plugin };
+        match event_type {
+            ExtendedEventType::EntityDamagedEvent => {
+                register_extended_typed_event::<EntityDamagedEvent>(
+                    ctx, handler, priority, blocking,
+                );
+            }
+            ExtendedEventType::EntityDamageByEntityEvent => {
+                register_extended_typed_event::<EntityDamageByEntityEvent>(
+                    ctx, handler, priority, blocking,
+                );
+            }
+        }
+        Ok(())
+    }
+
     #[allow(clippy::too_many_lines)]
     fn register_event(
         &mut self,
@@ -1446,13 +1518,7 @@ impl pumpkin::plugin::context::HostContext for PluginHostState {
         blocking: bool,
     ) -> wasmtime::Result<()> {
         // Updated return type
-        let priority = match event_priority {
-            EventPriority::Highest => pumpkin_core::plugin::EventPriority::Highest,
-            EventPriority::High => pumpkin_core::plugin::EventPriority::High,
-            EventPriority::Normal => pumpkin_core::plugin::EventPriority::Normal,
-            EventPriority::Low => pumpkin_core::plugin::EventPriority::Low,
-            EventPriority::Lowest => pumpkin_core::plugin::EventPriority::Lowest,
-        };
+        let priority = from_wit_event_priority(event_priority);
 
         // Use ? to trap if the plugin was dropped or the context handle is dead
         let plugin = self

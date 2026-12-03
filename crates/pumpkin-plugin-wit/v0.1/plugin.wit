@@ -119,3 +119,16 @@ world plugin {
     /// Dispatches a chunk generation phase to the plugin.
     export handle-generate-phase: func(generator-id: u32, phase: generation-phase, chunk: chunk-buffer);
 }
+
+/// The `plugin` world with the exports that were added after the release of API 0.1.
+///
+/// The host treats these exports as optional, so components built for `plugin` still load.
+world plugin-extended {
+    include plugin;
+
+    use event.{extended-event};
+    use server.{server};
+
+    /// Called for a handler registered with `context.register-extended-event`.
+    export handle-extended-event: func(event-id: u32, server: server, event: extended-event) -> extended-event;
+}

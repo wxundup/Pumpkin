@@ -2435,4 +2435,50 @@ interface event {
         raid-trigger-event(raid-trigger-event-data),
         lightning-strike-event(lightning-strike-event-data),
     }
+
+    /// A landed or fully blocked hit, after armor, effects and absorption.
+    ///
+    /// It fires before the health and absorption of the entity change.
+    record entity-damaged-event-data {
+        /// The entity that was hit.
+        entity-id: s32,
+        /// The entity that dealt the hit directly, such as an arrow.
+        source-id: option<s32>,
+        /// The entity responsible for the hit, such as the shooter of an arrow.
+        cause-id: option<s32>,
+        damage-type: damage-type,
+        /// The damage to health. A blocked hit has 0.
+        damage: f32,
+        /// Where the damage came from.
+        position: option<position>,
+    }
+
+    /// `entity-damage-by-entity-event-data` with the type of the damager and the
+    /// entity responsible for it.
+    record entity-damage-by-entity-extended-event-data {
+        entity-id: s32,
+        damager-id: s32,
+        /// The registry name of the damager's type. The damager may have left the world already.
+        damager-type: option<string>,
+        /// The entity responsible for the damage, such as the shooter of an arrow.
+        cause-id: option<s32>,
+        damage: f32,
+        cause: string,
+        cancelled: bool
+    }
+
+    /// Events added to API 0.1 after its release.
+    ///
+    /// `event-type` and `event` cannot grow without breaking plugins built against the
+    /// released interface, so these travel through `context.register-extended-event` and
+    /// the `handle-extended-event` export of the `plugin-extended` world.
+    enum extended-event-type {
+        entity-damaged-event,
+        entity-damage-by-entity-event,
+    }
+
+    variant extended-event {
+        entity-damaged-event(entity-damaged-event-data),
+        entity-damage-by-entity-event(entity-damage-by-entity-extended-event-data),
+    }
 }

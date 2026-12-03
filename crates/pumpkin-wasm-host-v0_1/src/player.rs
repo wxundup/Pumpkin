@@ -2448,6 +2448,23 @@ impl pumpkin::plugin::player::HostPlayer for PluginHostState {
         Ok(player.get_absorption())
     }
 
+    fn get_killer(
+        &mut self,
+        player: Resource<Player>,
+    ) -> wasmtime::Result<Option<pumpkin::plugin::uuid::Uuid>> {
+        let living = &self.get(&player)?.living_entity;
+        // Vanilla forgets the attacker once the memory time has run out.
+        let remembered = living
+            .last_hurt_by_player_memory_time
+            .load(Ordering::Relaxed)
+            > 0;
+        Ok(living
+            .last_hurt_by_player
+            .load()
+            .filter(|_| remembered)
+            .map(|id| Uuid::to_wit(&id)))
+    }
+
     fn set_absorption(
         &mut self,
         player: Resource<Player>,
@@ -2986,6 +3003,40 @@ impl pumpkin::plugin::player::HostPlayerWithStore<PluginHostState> for HasSelf<P
             .store
             .pump_blocking(&mut host, move || {
                 player.damage(&*player, amount, damage_type);
+            })
+            .await
+    }
+
+    async fn damage_by(
+        mut host: Access<'_, PluginHostState, Self>,
+        player: Resource<Player>,
+        amount: f32,
+        damage_type: WitDamageType,
+        source: Option<Resource<crate::pumpkin::plugin::world::Entity>>,
+        cause: Option<Resource<crate::pumpkin::plugin::world::Entity>>,
+    ) -> wasmtime::Result<bool> {
+        let (player, source, cause, plugin) = {
+            let state = host.get();
+            (
+                state.get(&player)?.clone(),
+                source.map(|s| state.get(&s).cloned()).transpose()?,
+                cause.map(|c| state.get(&c).cloned()).transpose()?,
+                plugin_from_state(state)?,
+            )
+        };
+        let damage_type = from_wit_damage_type(damage_type);
+
+        plugin
+            .store
+            .pump_blocking(&mut host, move || {
+                player.damage_with_context(
+                    &*player,
+                    amount,
+                    damage_type,
+                    None,
+                    source.as_deref(),
+                    cause.as_deref(),
+                )
             })
             .await
     }

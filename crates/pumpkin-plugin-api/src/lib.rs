@@ -68,7 +68,7 @@
 
 use crate::{
     commands::{COMMAND_HANDLERS, COMMAND_SUGGESTION_HANDLERS},
-    events::EVENT_HANDLERS,
+    events::{EVENT_HANDLERS, EXTENDED_EVENT_HANDLERS},
     logging::WitSubscriber,
     scheduler::TASK_HANDLERS,
     text::TextComponent,
@@ -205,7 +205,7 @@ pub mod wit {
     wit_bindgen::generate!({
         skip: ["init-plugin"],
         path: "../pumpkin-plugin-wit/v0.1",
-        world: "plugin",
+        world: "plugin-extended",
         chainable_methods: [
             "pumpkin:plugin/command@0.1.0#command",
             "pumpkin:plugin/command@0.1.0#command-node",
@@ -266,6 +266,26 @@ impl wit::Guest for Component {
     /// Returns the event unchanged if no handler is registered for the given id.
     fn handle_event(event_id: u32, server: Server, event: events::Event) -> events::Event {
         let handler = EVENT_HANDLERS
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .get(&event_id)
+            .cloned();
+        if let Some(handler) = handler {
+            handler.handle_erased(server, event)
+        } else {
+            event
+        }
+    }
+
+    /// WIT entry point — dispatches an event that was added after the release of API 0.1.
+    ///
+    /// Returns the event unchanged if no handler is registered for the given id.
+    fn handle_extended_event(
+        event_id: u32,
+        server: Server,
+        event: events::extended::ExtendedEvent,
+    ) -> events::extended::ExtendedEvent {
+        let handler = EXTENDED_EVENT_HANDLERS
             .lock()
             .unwrap_or_else(|e| e.into_inner())
             .get(&event_id)

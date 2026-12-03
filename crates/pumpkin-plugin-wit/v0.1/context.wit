@@ -1,7 +1,7 @@
 /// The core context provided to a plugin during initialization and event handling.
 interface context {
     use server.{server};
-    use event.{event-type, event-priority};
+    use event.{event-type, event-priority, extended-event-type};
     use command.{command};
     use permission.{permission};
 
@@ -38,6 +38,11 @@ interface context {
         /// * `event-priority`: When this handler should be called relative to others.
         /// * `blocking`: Whether the event should wait for this handler to finish.
         register-event: func(handler-id: u32, event-type: event-type, event-priority: event-priority, blocking: bool);
+
+        /// Registers a handler for an event that was added after the release of API 0.1.
+        ///
+        /// The handler is called through the `handle-extended-event` export.
+        register-extended-event: func(handler-id: u32, event-type: extended-event-type, event-priority: event-priority, blocking: bool);
 
         /// Registers a new command.
         ///

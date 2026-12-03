@@ -487,4 +487,37 @@ impl crate::pumpkin::plugin::world::HostLivingEntityWithStore<PluginHostState>
             })
             .await
     }
+
+    async fn damage_by(
+        mut host: Access<'_, PluginHostState, Self>,
+        this: Resource<WitLivingEntity>,
+        amount: f32,
+        damage_type: WitDamageType,
+        source: Option<Resource<Entity>>,
+        cause: Option<Resource<Entity>>,
+    ) -> wasmtime::Result<bool> {
+        let (entity, source, cause, plugin) = {
+            let state = host.get();
+            (
+                state.get(&this)?.clone(),
+                source.map(|s| state.get(&s).cloned()).transpose()?,
+                cause.map(|c| state.get(&c).cloned()).transpose()?,
+                active_plugin(state)?,
+            )
+        };
+        let damage_type = from_wit_damage_type(damage_type);
+        plugin
+            .store
+            .pump_blocking(&mut host, move || {
+                entity.damage_with_context(
+                    &*entity,
+                    amount,
+                    damage_type,
+                    None,
+                    source.as_deref(),
+                    cause.as_deref(),
+                )
+            })
+            .await
+    }
 }
