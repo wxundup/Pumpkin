@@ -56,6 +56,7 @@ bindgen!({
         "pumpkin:plugin/world@0.1.0.[method]entity.remove-passenger": async | store | trappable,
         "pumpkin:plugin/world@0.1.0.[method]entity.set-swimming": async | store | trappable,
         "pumpkin:plugin/world@0.1.0.[method]entity.set-vehicle": async | store | trappable,
+        "pumpkin:plugin/world@0.1.0.[method]entity.set-velocity": async | store | trappable,
         "pumpkin:plugin/world@0.1.0.[method]entity.teleport": async | store | trappable,
         "pumpkin:plugin/world@0.1.0.[method]living-entity.add-effect": async | store | trappable,
         "pumpkin:plugin/world@0.1.0.[method]living-entity.damage": async | store | trappable,

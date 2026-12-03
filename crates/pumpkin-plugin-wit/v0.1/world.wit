@@ -940,6 +940,15 @@ interface %world {
         /// Returns a list of all entities in this world.
         get-entities: func() -> list<entity>;
 
+        /// Finds an entity or player in this world by its runtime entity ID.
+        get-entity-by-id: func(id: s32) -> option<entity>;
+
+        /// Finds an entity or player in this world by its UUID.
+        get-entity-by-uuid: func(id: uuid) -> option<entity>;
+
+        /// Returns all entities (including players) within the axis-aligned bounding box defined by `min` and `max`.
+        get-entities-in-box: func(min: position, max: position) -> list<entity>;
+
         /// Spawns a lightning bolt at the specified position.
         strike-lightning: func(pos: position, effect-only: bool);
 

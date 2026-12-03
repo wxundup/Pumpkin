@@ -145,21 +145,6 @@ impl HostEntity for PluginHostState {
             .load(std::sync::atomic::Ordering::Relaxed))
     }
 
-    fn set_velocity(
-        &mut self,
-        entity: Resource<Entity>,
-        velocity: Position,
-    ) -> wasmtime::Result<()> {
-        let entity = self.get(&entity)?;
-        entity
-            .get_entity()
-            .velocity
-            .store(pumpkin_util::math::vector3::Vector3::new(
-                velocity.0, velocity.1, velocity.2,
-            ));
-        Ok(())
-    }
-
     fn get_velocity(&mut self, entity: Resource<Entity>) -> wasmtime::Result<Position> {
         let entity = self.get(&entity)?;
         Ok(to_wasm_position(entity.get_entity().velocity.load()))
@@ -823,6 +808,30 @@ impl HostEntity for PluginHostState {
 impl crate::pumpkin::plugin::world::HostEntityWithStore<PluginHostState>
     for HasSelf<PluginHostState>
 {
+    async fn set_velocity(
+        mut host: Access<'_, PluginHostState, Self>,
+        entity: Resource<Entity>,
+        velocity: Position,
+    ) -> wasmtime::Result<()> {
+        let (entity, plugin) = {
+            let state = host.get();
+            (state.get(&entity)?.clone(), active_plugin(state)?)
+        };
+        let velocity = Vector3::new(velocity.0, velocity.1, velocity.2);
+        // Storing the velocity alone never reaches a client: nothing sends it for an entity
+        // that does not move on its own, and a client simulates its own player.
+        plugin
+            .store
+            .pump_blocking(&mut host, move || {
+                if let Some(player) = entity.get_player() {
+                    player.set_velocity(velocity);
+                } else {
+                    entity.get_entity().set_velocity(velocity);
+                }
+            })
+            .await
+    }
+
     async fn teleport(
         mut host: Access<'_, PluginHostState, Self>,
         entity: Resource<Entity>,

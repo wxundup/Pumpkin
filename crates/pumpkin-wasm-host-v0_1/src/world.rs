@@ -868,6 +868,48 @@ impl pumpkin::plugin::world::HostWorld for PluginHostState {
         Self::get_wit_biome(biome)
     }
 
+    fn get_entity_by_id(
+        &mut self,
+        world: Resource<World>,
+        id: i32,
+    ) -> wasmtime::Result<Option<Resource<pumpkin::plugin::entity::Entity>>> {
+        let world = self.get(&world)?.clone();
+        world
+            .get_entity_by_id(id)
+            .map(|entity| self.add(entity))
+            .transpose()
+    }
+
+    fn get_entity_by_uuid(
+        &mut self,
+        world: Resource<World>,
+        id: crate::pumpkin::plugin::uuid::Uuid,
+    ) -> wasmtime::Result<Option<Resource<pumpkin::plugin::entity::Entity>>> {
+        let world = self.get(&world)?.clone();
+        let uuid = <crate::pumpkin::plugin::uuid::Uuid as crate::uuid::UuidExt>::from_wit(&id);
+        // The entity index does not hold players.
+        world
+            .get_player_by_uuid(uuid)
+            .map(|player| player as Arc<dyn pumpkin_core::entity::EntityBase>)
+            .or_else(|| world.get_entity_by_uuid(uuid))
+            .map(|entity| self.add(entity))
+            .transpose()
+    }
+
+    fn get_entities_in_box(
+        &mut self,
+        world: Resource<World>,
+        min: WitPosition,
+        max: WitPosition,
+    ) -> wasmtime::Result<Vec<Resource<pumpkin::plugin::entity::Entity>>> {
+        let world = self.get(&world)?.clone();
+        world
+            .get_all_at_box(&ordered_box(min, max))
+            .into_iter()
+            .map(|entity| self.add(entity))
+            .collect()
+    }
+
     fn get_entities(
         &mut self,
         world: Resource<World>,
@@ -2336,9 +2378,34 @@ pub(crate) fn to_wit_biome(
     Ok(unsafe { std::mem::transmute::<u8, pumpkin::plugin::biomes::Biome>(index as u8) })
 }
 
+/// The box between two corners given in any order.
+const fn ordered_box(
+    a: WitPosition,
+    b: WitPosition,
+) -> pumpkin_util::math::boundingbox::BoundingBox {
+    use pumpkin_util::math::vector3::Vector3;
+    pumpkin_util::math::boundingbox::BoundingBox::new(
+        Vector3::new(a.0.min(b.0), a.1.min(b.1), a.2.min(b.2)),
+        Vector3::new(a.0.max(b.0), a.1.max(b.1), a.2.max(b.2)),
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_box_takes_its_corners_in_any_order() {
+        let ordered = ordered_box((4.0, -1.0, 2.0), (1.0, 5.0, 3.0));
+        assert_eq!(
+            (ordered.min.x, ordered.min.y, ordered.min.z),
+            (1.0, -1.0, 2.0)
+        );
+        assert_eq!(
+            (ordered.max.x, ordered.max.y, ordered.max.z),
+            (4.0, 5.0, 3.0)
+        );
+    }
 
     #[test]
     fn wit_particle_ids_match_internal_particle_ids() {
