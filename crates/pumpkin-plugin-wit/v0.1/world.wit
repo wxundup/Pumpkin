@@ -26,6 +26,13 @@ interface %world {
         saddle,
     }
 
+    /// Who may pick up an arrow that is stuck in a block.
+    enum arrow-pickup {
+        disallowed,
+        allowed,
+        creative-only,
+    }
+
     /// Defines how a block reacts when pushed by a piston.
     enum piston-behavior {
         /// Normal behavior; the block can be pushed and pulled.
@@ -524,6 +531,10 @@ interface %world {
 
         /// Returns whether this entity is an AI-driven mob.
         is-mob: func() -> bool;
+
+        /// The entity this one belongs to: the shooter of a projectile, the thrower behind an
+        /// area effect cloud, or the owner of a tamed mob. The owner may be offline.
+        get-owner: func() -> option<uuid>;
     }
 
     /// Represents a living entity with health, combat stats, attributes, and equipment (mobs, players, armor stands).
@@ -905,6 +916,11 @@ interface %world {
 
         /// Spawns an entity of the specified type at the given position.
         spawn-entity: func(entity-type: entity-type, pos: position) -> entity;
+
+        /// Spawns an arrow that flies with exactly `velocity`, in blocks per tick.
+        ///
+        /// `owner` gets the credit for its hits. Returns nothing when the spawn is refused.
+        spawn-arrow: func(owner: option<borrow<entity>>, pos: position, velocity: position, pickup: arrow-pickup) -> option<entity>;
 
         /// Returns a list of all entities in this world.
         get-entities: func() -> list<entity>;

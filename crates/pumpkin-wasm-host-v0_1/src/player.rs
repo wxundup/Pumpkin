@@ -2285,14 +2285,6 @@ impl pumpkin::plugin::player::HostPlayer for PluginHostState {
         self.ray_trace_block(player, max_distance, include_fluids)
     }
 
-    fn launch_projectile(
-        &mut self,
-        _player: Resource<Player>,
-        _type_: crate::pumpkin::plugin::player::ProjectileType,
-    ) -> wasmtime::Result<Option<Resource<crate::pumpkin::plugin::world::Entity>>> {
-        Ok(None)
-    }
-
     fn set_tab_list_header_footer(
         &mut self,
         player: Resource<Player>,
@@ -3039,6 +3031,39 @@ impl pumpkin::plugin::player::HostPlayerWithStore<PluginHostState> for HasSelf<P
                 )
             })
             .await
+    }
+
+    async fn launch_projectile(
+        mut host: Access<'_, PluginHostState, Self>,
+        player: Resource<Player>,
+        type_: crate::pumpkin::plugin::player::ProjectileType,
+    ) -> wasmtime::Result<Option<Resource<crate::pumpkin::plugin::world::Entity>>> {
+        use crate::pumpkin::plugin::player::ProjectileType;
+        use pumpkin_core::entity::projectile::launch::{Launchable, launch};
+
+        let (player, plugin) = {
+            let state = host.get();
+            (state.get(&player)?.clone(), plugin_from_state(state)?)
+        };
+        let kind = match type_ {
+            ProjectileType::Arrow => Launchable::Arrow,
+            ProjectileType::Snowball => Launchable::Snowball,
+            ProjectileType::Egg => Launchable::Egg,
+            ProjectileType::EnderPearl => Launchable::EnderPearl,
+            ProjectileType::SplashPotion => Launchable::SplashPotion,
+            ProjectileType::Fireball => Launchable::Fireball,
+            ProjectileType::SmallFireball => Launchable::SmallFireball,
+            ProjectileType::Trident => Launchable::Trident,
+            ProjectileType::WindCharge => Launchable::WindCharge,
+        };
+        // Launching fires `ProjectileLaunchEvent`, which this plugin may handle.
+        let projectile = plugin
+            .store
+            .pump_blocking(&mut host, move || launch(player.get_entity(), kind))
+            .await?;
+        projectile
+            .map(|projectile| host.get().add(projectile))
+            .transpose()
     }
 
     async fn kill(

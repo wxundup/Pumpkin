@@ -26,6 +26,7 @@ pub mod eye_of_ender;
 pub mod fireball;
 pub mod firework_rocket;
 pub mod fishing_bobber;
+pub mod launch;
 pub mod lingering_potion;
 pub mod llama_spit;
 pub mod owner;

@@ -744,6 +744,25 @@ impl HostEntity for PluginHostState {
         Ok(entity.get_mob().is_some())
     }
 
+    fn get_owner(
+        &mut self,
+        this: Resource<Entity>,
+    ) -> wasmtime::Result<Option<crate::pumpkin::plugin::uuid::Uuid>> {
+        use crate::uuid::UuidExt;
+        use pumpkin_core::entity::area_effect_cloud::AreaEffectCloudEntity;
+
+        let entity = self.get(&this)?;
+        let owner = entity
+            .get_projectile_owner()
+            .and_then(|owner| owner.uuid())
+            .or_else(|| {
+                let cloud = entity.cast_any().downcast_ref::<AreaEffectCloudEntity>()?;
+                cloud.owner.uuid()
+            })
+            .or_else(|| entity.get_mob()?.get_owner_uuid());
+        Ok(owner.map(|id| crate::pumpkin::plugin::uuid::Uuid::to_wit(&id)))
+    }
+
     fn drop(&mut self, rep: Resource<Entity>) -> wasmtime::Result<()> {
         self.drop(rep)
     }

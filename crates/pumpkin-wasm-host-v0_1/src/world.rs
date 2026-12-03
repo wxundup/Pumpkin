@@ -1247,6 +1247,38 @@ impl pumpkin::plugin::world::HostWorldWithStore<PluginHostState> for HasSelf<Plu
         host.get().add(entity)
     }
 
+    async fn spawn_arrow(
+        mut host: Access<'_, PluginHostState, Self>,
+        world: Resource<World>,
+        owner: Option<Resource<pumpkin::plugin::world::Entity>>,
+        pos: WitPosition,
+        velocity: WitPosition,
+        pickup: pumpkin::plugin::world::ArrowPickup,
+    ) -> wasmtime::Result<Option<Resource<pumpkin::plugin::world::Entity>>> {
+        use pumpkin::plugin::world::ArrowPickup as WitPickup;
+        use pumpkin_core::entity::projectile::{arrow::ArrowPickup, launch::spawn_arrow};
+
+        let owner = owner
+            .map(|owner| host.get().get(&owner).cloned())
+            .transpose()?;
+        let (world, plugin) = world_and_plugin(host.get(), &world)?;
+        let pos = super::events::from_wasm_position(pos);
+        let velocity = super::events::from_wasm_position(velocity);
+        let pickup = match pickup {
+            WitPickup::Disallowed => ArrowPickup::Disallowed,
+            WitPickup::Allowed => ArrowPickup::Allowed,
+            WitPickup::CreativeOnly => ArrowPickup::CreativeOnly,
+        };
+        let arrow = plugin
+            .store
+            .pump_blocking(&mut host, move || {
+                let owner = owner.as_ref().map(|owner| owner.get_entity());
+                spawn_arrow(&world, owner, pos, velocity, pickup)
+            })
+            .await?;
+        arrow.map(|arrow| host.get().add(arrow)).transpose()
+    }
+
     async fn strike_lightning(
         mut host: Access<'_, PluginHostState, Self>,
         world: Resource<World>,
