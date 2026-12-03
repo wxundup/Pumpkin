@@ -637,9 +637,60 @@ impl Server {
     }
 
     pub fn save_world_info(&self) -> Result<(), WorldInfoError> {
+        self.sync_level_info_from_worlds();
         let level_data = self.level_info.load();
         self.world_info_writer
             .write_world_info(&level_data, &self.basic_config.get_world_path())
+    }
+
+    /// Copies the state the worlds keep while running (time) into the level data before
+    /// it is written.
+    fn sync_level_info_from_worlds(&self) {
+        let worlds = self.worlds.load();
+        let time_of = |dimension: &Dimension| {
+            worlds
+                .iter()
+                .find(|world| world.dimension == *dimension)
+                .map(|world| {
+                    let time = world
+                        .level_time
+                        .lock()
+                        .unwrap_or_else(std::sync::PoisonError::into_inner);
+                    (time.time_of_day, time.world_age)
+                })
+        };
+        let overworld = time_of(&Dimension::OVERWORLD);
+        let end = time_of(&Dimension::THE_END);
+        self.level_info.rcu(|current| {
+            let mut info = (**current).clone();
+            if let Some((day_time, game_time)) = overworld {
+                info.day_time = day_time;
+                info.game_time = game_time;
+            }
+            if let Some((end_day_time, _)) = end {
+                info.end_day_time = end_day_time;
+            }
+            info
+        });
+    }
+
+    /// Vanilla writes the level data with every autosave, not only at a stop or `/save-all`.
+    fn autosave_world_info(&self) {
+        let worlds = self.worlds.load();
+        let Some(overworld) = worlds
+            .iter()
+            .find(|world| world.dimension == Dimension::OVERWORLD)
+        else {
+            return;
+        };
+        let autosave = overworld.level.autosave_ticks as i64;
+        if autosave > 0
+            && overworld.level.save_enabled.load(Ordering::Relaxed)
+            && overworld.get_world_age() % autosave == 0
+            && let Err(err) = self.save_world_info()
+        {
+            error!("Failed to save level.dat: {err}");
+        }
     }
 
     /// Writes the saved data vanilla keeps in `MinecraftServer.savedDataStorage`.
@@ -1090,13 +1141,7 @@ impl Server {
         for world in self.worlds.load().iter() {
             world.shutdown().await;
         }
-        let level_data = self.level_info.load();
-        // then lets save the world info
-
-        if let Err(err) = self
-            .world_info_writer
-            .write_world_info(&level_data, &self.basic_config.get_world_path())
-        {
+        if let Err(err) = self.save_world_info() {
             error!("Failed to save level.dat: {err}");
         }
         if let Err(err) = self.save_server_data() {
@@ -1549,6 +1594,7 @@ impl Server {
 
         // Global tasks
         self.player_data_storage.tick(self);
+        self.autosave_world_info();
     }
 
     /// Vanilla `tickChildren` "timeSync": every 20 ticks, also while frozen.

@@ -33,6 +33,8 @@ pub const LEVEL_DAT_FILE_NAME: &str = "level.dat";
 pub const LEVEL_DAT_BACKUP_FILE_NAME: &str = "level.dat_old";
 
 const LEVEL_DATA_TAG: &str = "Data";
+const OVERWORLD_CLOCK: &str = "minecraft:overworld";
+const END_CLOCK: &str = "minecraft:the_end";
 const WORLD_GEN_SETTINGS_TAG: &str = "WorldGenSettings";
 
 pub struct AnvilLevelInfo;
@@ -287,6 +289,9 @@ fn level_data_from_nbt(data: &NbtCompound, seed: i64) -> LevelData {
     if let Some(day_time) = data.get_long("DayTime") {
         level_data.day_time = day_time;
     }
+    if let Some(game_time) = data.get_long("Time") {
+        level_data.game_time = game_time;
+    }
     if let Some(clear_weather_time) = data.get_int("clearWeatherTime") {
         level_data.clear_weather_time = clear_weather_time;
     }
@@ -352,6 +357,7 @@ fn level_data_to_nbt(info: &LevelData, data: &mut NbtCompound) {
     data.put_compound("Version", world_version_to_nbt(&info.world_version));
     data.put_int("version", info.level_version);
     data.put_int("map_id", info.map_id);
+    data.put_long("Time", info.game_time);
     put_world_gen_settings_seed(data, info.world_gen_settings.seed);
 }
 
@@ -415,8 +421,11 @@ impl WorldInfoReader for AnvilLevelInfo {
 
         if world_clocks_file(level_folder).exists() {
             let clocks = read_world_clocks(level_folder);
-            if let Some(overworld) = clocks.clocks.get("minecraft:overworld") {
+            if let Some(overworld) = clocks.clocks.get(OVERWORLD_CLOCK) {
                 level_data.day_time = overworld.total_ticks;
+            }
+            if let Some(end) = clocks.clocks.get(END_CLOCK) {
+                level_data.end_day_time = end.total_ticks;
             }
         }
 
@@ -487,16 +496,18 @@ impl WorldInfoWriter for AnvilLevelInfo {
             error!("Failed to write world_gen_settings.dat: {e}");
         }
 
-        // world_clocks.dat – persist the overworld day_time; preserve other
+        // world_clocks.dat – persist the overworld and End clocks; preserve other
         let mut clocks = read_world_clocks(level_folder);
         clocks.data_version = data_version;
-        clocks
-            .clocks
-            .entry("minecraft:overworld".to_string())
-            .and_modify(|c| c.total_ticks = info.day_time)
-            .or_insert(crate::world_info::data_files::DimensionClock {
-                total_ticks: info.day_time,
-            });
+        for (clock, total_ticks) in [
+            (OVERWORLD_CLOCK, info.day_time),
+            (END_CLOCK, info.end_day_time),
+        ] {
+            clocks.clocks.insert(
+                clock.to_string(),
+                crate::world_info::data_files::DimensionClock { total_ticks },
+            );
+        }
 
         if let Err(e) = write_world_clocks(level_folder, &clocks) {
             error!("Failed to write world_clocks.dat: {e}");
@@ -1028,6 +1039,8 @@ mod test {
         original.border_size = 2048.0;
         original.border_center_x = 8.0;
         original.day_time = 12_345;
+        original.end_day_time = 300_000;
+        original.game_time = 4_811_165;
         original.map_id = 3;
         original
             .enabled_features
@@ -1058,6 +1071,7 @@ mod test {
         assert_eq!(data.get_double("BorderSize"), Some(2048.0));
         assert_eq!(data.get_double("BorderCenterX"), Some(8.0));
         assert_eq!(data.get_int("map_id"), Some(3));
+        assert_eq!(data.get_long("Time"), Some(4_811_165));
         assert!(data.get_long("LastPlayed").is_some_and(|played| played > 0));
 
         let version = data.get_compound("Version").unwrap();
@@ -1114,6 +1128,8 @@ mod test {
             enabled_features_missing: false,
             data_version: 4189,
             day_time: 1727,
+            end_day_time: 0,
+            game_time: 0,
             difficulty: Difficulty::Normal,
             difficulty_locked: false,
             game_rules: GameRuleRegistry {

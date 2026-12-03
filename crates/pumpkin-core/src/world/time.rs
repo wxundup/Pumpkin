@@ -1,4 +1,6 @@
+use pumpkin_data::dimension::Dimension;
 use pumpkin_protocol::{bedrock::client::set_time::CSetTime, java::client::play::CUpdateTime};
+use pumpkin_world::world_info::LevelData;
 
 use super::World;
 
@@ -104,6 +106,19 @@ impl LevelTime {
     pub const fn load_from(&mut self, time_of_day: i64, world_age: i64) {
         self.time_of_day = time_of_day;
         self.world_age = world_age;
+    }
+
+    /// The saved time: the End keeps its own clock, the other dimensions follow the overworld's.
+    #[must_use]
+    pub fn from_level_data(info: &LevelData, dimension: &Dimension) -> Self {
+        let time_of_day = if *dimension == Dimension::THE_END {
+            info.end_day_time
+        } else {
+            info.day_time
+        };
+        let mut time = Self::new();
+        time.load_from(time_of_day, info.game_time);
+        time
     }
 
     /// Vanilla `ServerLevel.tickTime`. Callers that emit periodic `CUpdateTime`

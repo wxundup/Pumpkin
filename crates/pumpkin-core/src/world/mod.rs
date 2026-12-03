@@ -516,6 +516,8 @@ impl World {
             .map(|data| raid::Raids::from_saved(&data))
             .unwrap_or_default();
 
+        let level_time = LevelTime::from_level_data(&level_info.load(), &dimension);
+
         Self {
             uuid: Uuid::new_v4(),
             level,
@@ -526,7 +528,7 @@ impl World {
             island_schedule: std::sync::Mutex::default(),
             scoreboard: std::sync::Mutex::new(Scoreboard::default()),
             worldborder: std::sync::Mutex::new(worldborder),
-            level_time: std::sync::Mutex::new(LevelTime::new()),
+            level_time: std::sync::Mutex::new(level_time),
             dimension,
             weather: std::sync::Mutex::new(Weather::new()),
             block_registry,
