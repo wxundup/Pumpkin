@@ -959,6 +959,30 @@ impl ToFromWasmEvent for PlayerInteractEntityEvent {
         })
     }
 
+    fn apply_wasm_event(&mut self, event: Event, state: &mut PluginHostState) {
+        if let Event::PlayerInteractEntityEvent(data) = event {
+            // The handler may remove or move the entity. Keep the original Arc instead of
+            // looking it up again, and retain the InteractAt hit position absent from WIT.
+            self.player = consume_player(state, &data.player);
+            self.action = from_wasm_entity_interaction_action(data.action);
+            self.sneaking = data.sneaking;
+            self.cancelled = data.cancelled;
+            if data.entity_id != self.target.get_entity().entity_id {
+                let world = self.player.world();
+                let target = world.get_entity_by_id(data.entity_id).or_else(|| {
+                    world.get_player_by_id(data.entity_id).map(|player| {
+                        player as std::sync::Arc<dyn pumpkin_core::entity::EntityBase>
+                    })
+                });
+                if let Some(target) = target {
+                    self.target = target;
+                } else {
+                    self.cancelled = true;
+                }
+            }
+        }
+    }
+
     fn from_wasm_event(event: Event, state: &mut PluginHostState) -> Self {
         match event {
             Event::PlayerInteractEntityEvent(data) => {
