@@ -237,15 +237,82 @@ fn component(kind: DataComponent, tx: &mut Tx) -> Res<bool> {
             item_set(tx)?;
         }
         C::BreakSound => sound_holder(tx)?,
-        // These hold block predicates, sounds or songs in layouts this module does not rewrite.
-        // The client falls back to what the item has by default.
-        C::CanPlaceOn
-        | C::CanBreak
-        | C::BlocksAttacks
-        | C::PiercingWeapon
-        | C::KineticWeapon
-        | C::Instrument
-        | C::JukeboxPlayable => return Ok(false),
+        C::CanPlaceOn | C::CanBreak => {
+            let mut readable = true;
+            tx.copy_list(|tx| {
+                tx.copy_optional(|tx| holder_set(tx, t::BLOCK, t::BLOCK_REVERSE).map(drop))?;
+                // Block properties by name: an exact value, or a range of two optional values.
+                tx.copy_optional(|tx| {
+                    tx.copy_list(|tx| {
+                        tx.copy_string()?;
+                        let text = |tx: &mut Tx| tx.copy_string().map(drop);
+                        if tx.copy_bool()? {
+                            text(tx)
+                        } else {
+                            tx.copy_optional(text)?;
+                            tx.copy_optional(text)
+                        }
+                    })
+                })?;
+                tx.copy_optional(text::nbt)?;
+                exact_components(tx)?;
+                // shortcut: partial component predicates are not rewritten and cost the
+                // component; rewrite them when an item on the server uses one.
+                readable &= tx.copy_var_int()? == 0;
+                Ok(())
+            })?;
+            return Ok(readable);
+        }
+        C::BlocksAttacks => {
+            tx.copy(8)?;
+            tx.copy_list(|tx| {
+                tx.copy(4)?;
+                tx.copy_optional(same_set)?;
+                tx.copy(8).map(drop)
+            })?;
+            tx.copy(12)?;
+            tx.copy_optional(same_set)?;
+            tx.copy_optional(sound_holder)?;
+            tx.copy_optional(sound_holder)?;
+        }
+        C::PiercingWeapon => {
+            tx.copy(2)?;
+            tx.copy_optional(sound_holder)?;
+            tx.copy_optional(sound_holder)?;
+        }
+        C::KineticWeapon => {
+            tx.copy_var_int()?;
+            tx.copy_var_int()?;
+            for _ in 0..3 {
+                tx.copy_optional(|tx| {
+                    tx.copy_var_int()?;
+                    tx.copy(8).map(drop)
+                })?;
+            }
+            tx.copy(8)?;
+            tx.copy_optional(sound_holder)?;
+            tx.copy_optional(sound_holder)?;
+        }
+        // An instrument by registry id plus one, or zero and its sound, use time, range,
+        // durability cost and description. 26.2 has no durability cost.
+        C::Instrument => {
+            if tx.copy_var_int()? == 0 {
+                sound_holder(tx)?;
+                tx.copy(8)?;
+                tx.read_var_int()?;
+                text::nbt(tx)?;
+            }
+        }
+        // A song by registry id plus one, or zero and its sound, description, length and
+        // comparator output.
+        C::JukeboxPlayable => {
+            if tx.copy_var_int()? == 0 {
+                sound_holder(tx)?;
+                text::nbt(tx)?;
+                tx.copy(4)?;
+                tx.copy_var_int()?;
+            }
+        }
         _ => tx.copy_rest(),
     }
     Ok(true)
@@ -411,6 +478,71 @@ mod tests {
         // 26.3 calls it attack_animation, 26.2 swing_animation. `waxed` comes later in 26.3 only.
         let attack = i32::from(DataComponent::AttackAnimation.to_id());
         assert!(lookup(t::DATA_COMPONENT, attack).is_some());
+    }
+
+    fn value(kind: DataComponent, input: &[u8]) -> Option<Vec<u8>> {
+        let mut tx = Tx::new(input);
+        match component(kind, &mut tx) {
+            Ok(true) if tx.input.is_empty() => Some(tx.out),
+            _ => None,
+        }
+    }
+
+    #[test]
+    fn weapon_and_song_components_get_the_sound_ids_of_the_client() {
+        // The last sound of 26.3 has another id in 26.2.
+        let sound = (0..4000)
+            .rev()
+            .find_map(|id| lookup(t::SOUND, id).map(|old| (id, old)));
+        let (new, old) = sound.unwrap_or_default();
+        assert_ne!(new, old);
+        let holder = |id: i32| var_int(id + 1);
+        // Piercing weapon: two flags, a sound, no hit sound.
+        let mut input = vec![1, 0, 1];
+        input.extend(holder(new));
+        input.push(0);
+        let mut expected = vec![1, 0, 1];
+        expected.extend(holder(old));
+        expected.push(0);
+        assert_eq!(value(DataComponent::PiercingWeapon, &input), Some(expected));
+        // A song by id is unchanged. An inline instrument loses its durability cost.
+        assert_eq!(value(DataComponent::JukeboxPlayable, &[3]), Some(vec![3]));
+        let mut input = vec![0];
+        input.extend(holder(new));
+        input.extend([0; 8]);
+        input.extend([5, 8, 0, 0]);
+        let mut expected = vec![0];
+        expected.extend(holder(old));
+        expected.extend([0; 8]);
+        expected.extend([8, 0, 0]);
+        assert_eq!(value(DataComponent::Instrument, &input), Some(expected));
+    }
+
+    #[test]
+    fn block_list_of_can_break_drops_blocks_the_client_lacks() {
+        // A block that 26.2 shows as a stand-in, and stone.
+        let new = (0..4000)
+            .find(|id| {
+                lookup(t::BLOCK, *id).is_some_and(|old| lookup(t::BLOCK_REVERSE, old) != Some(*id))
+            })
+            .unwrap_or(0);
+        let (poplar, stone) = (new, 1);
+        assert_ne!(new, 0);
+        // One predicate: the blocks `new` and stone, nothing else.
+        let mut input = vec![1, 1];
+        input.extend(var_int(3));
+        input.extend(var_int(poplar));
+        input.extend(var_int(stone));
+        input.extend([0, 0, 0, 0]);
+        let mut expected = vec![1, 1, 2];
+        expected.extend(var_int(lookup(t::BLOCK, stone).unwrap_or(-1)));
+        expected.extend([0, 0, 0, 0]);
+        assert_eq!(value(DataComponent::CanBreak, &input), Some(expected));
+        // A partial component predicate is not rewritten: the component is dropped.
+        assert_eq!(
+            value(DataComponent::CanBreak, &[1, 0, 0, 0, 0, 1, 0, 10, 0]),
+            None
+        );
     }
 
     #[test]

@@ -36,6 +36,18 @@ pub fn clientbound(state: ConnectionState, id: i32, payload: &[u8]) -> Res<Optio
                 tags(&mut tx)?;
                 mapped
             }
+            clientbound::config::DISCONNECT | clientbound::config::SHOW_DIALOG => {
+                text::nbt(&mut tx)?;
+                mapped
+            }
+            clientbound::config::RESOURCE_PACK_PUSH => {
+                play::resource_pack(&mut tx)?;
+                mapped
+            }
+            clientbound::config::SERVER_LINKS => {
+                play::server_links(&mut tx)?;
+                mapped
+            }
             _ => {
                 tx.copy_rest();
                 mapped

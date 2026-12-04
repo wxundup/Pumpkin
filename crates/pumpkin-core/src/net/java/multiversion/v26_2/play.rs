@@ -9,6 +9,9 @@ use super::super::tables_26_2 as t;
 use super::item::{exact_components, holds_ids, particle, sound_holder, stack};
 use super::{chunk, map_packet, recipe, tags, text};
 
+/// The metadata index of the item an item display shows.
+const ITEM_DISPLAY_ITEM: u8 = 23;
+
 /// The 26.2 id of `swing`, which 26.3 replaced with `punch`.
 const SWING: i32 = 63;
 
@@ -259,6 +262,45 @@ pub fn clientbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>
                 text::nbt(tx)?;
             }
         }
+        p::SET_OBJECTIVE => {
+            tx.copy_string()?;
+            // Create and update carry the title, the render type and a number format.
+            if matches!(tx.copy_u8()?, 0 | 2) {
+                text::nbt(tx)?;
+                tx.copy_var_int()?;
+                tx.copy_optional(number_format)?;
+            }
+        }
+        p::SET_SCORE => {
+            tx.copy_string()?;
+            tx.copy_string()?;
+            tx.copy_var_int()?;
+            tx.copy_optional(text::nbt)?;
+            tx.copy_optional(number_format)?;
+        }
+        p::SET_PLAYER_TEAM => {
+            tx.copy_string()?;
+            // Create and update carry the display name, three settings, the colour, and the
+            // prefix and suffix.
+            if matches!(tx.copy_u8()?, 0 | 2) {
+                text::nbt(tx)?;
+                tx.copy(1)?;
+                for _ in 0..3 {
+                    tx.copy_var_int()?;
+                }
+                text::nbt(tx)?;
+                text::nbt(tx)?;
+            }
+        }
+        p::PLAYER_INFO_UPDATE => player_info(tx)?,
+        p::SHOW_DIALOG => {
+            // A dialog by registry id plus one, or zero and the dialog itself.
+            if tx.copy_var_int()? == 0 {
+                text::nbt(tx)?;
+            }
+        }
+        p::RESOURCE_PACK_PUSH => resource_pack(tx)?,
+        p::SERVER_LINKS => server_links(tx)?,
         p::BLOCK_ENTITY_DATA => {
             tx.copy(8)?;
             tx.copy_var_int()?;
@@ -483,6 +525,16 @@ fn entity_data(tx: &mut Tx) -> Res<()> {
             return Ok(());
         }
         let kind = tx.read_var_int()?;
+        // A dye colour. Only the cushion has one, and the client sees a cushion as an item
+        // display, so the colour becomes the item it shows: a carpet.
+        if kind == 43 {
+            let colour = usize::try_from(tx.read_var_int()?).map_err(|_| Malformed)?;
+            let carpet = *t::CARPETS.get(colour).ok_or(Malformed)?;
+            tx.put(&[ITEM_DISPLAY_ITEM, 7, 1]);
+            tx.put_var_int(carpet);
+            tx.put(&[0, 0]);
+            continue;
+        }
         let (keep, value) = tx.sub(|tx| entity_data_value(kind, tx))?;
         if keep {
             tx.put_u8(index);
@@ -550,11 +602,6 @@ fn entity_data_value(kind: i32, tx: &mut Tx) -> Res<bool> {
             tx.copy(16)?;
         }
         41 => profile(tx)?,
-        // A dye colour, which only entities new in 26.3 use.
-        43 => {
-            tx.read_var_int()?;
-            return Ok(false);
-        }
         _ => return Err(Malformed),
     }
     Ok(true)
@@ -579,6 +626,82 @@ fn profile(tx: &mut Tx) -> Res<()> {
         tx.copy_optional(string)?;
     }
     tx.copy_optional(|tx| tx.copy(1).map(drop))
+}
+
+/// How a score is shown: blank, with a style, or as a fixed text.
+fn number_format(tx: &mut Tx) -> Res<()> {
+    if tx.copy_var_int()? != 0 {
+        text::nbt(tx)?;
+    }
+    Ok(())
+}
+
+/// The actions as a bit set, then for each player the fields of the actions that are set.
+fn player_info(tx: &mut Tx) -> Res<()> {
+    let actions = tx.copy_u8()?;
+    tx.copy_list(|tx| {
+        tx.copy(16)?;
+        // add_player: name and profile properties
+        if actions & 1 != 0 {
+            tx.copy_string()?;
+            tx.copy_list(|tx| {
+                tx.copy_string()?;
+                tx.copy_string()?;
+                tx.copy_optional(|tx| tx.copy_string().map(drop))
+            })?;
+        }
+        // initialize_chat: session id, key expiry, key and its signature
+        if actions & 2 != 0 {
+            tx.copy_optional(|tx| {
+                tx.copy(24)?;
+                tx.copy_byte_array()?;
+                tx.copy_byte_array().map(drop)
+            })?;
+        }
+        // update_game_mode, update_listed, update_latency
+        if actions & 4 != 0 {
+            tx.copy_var_int()?;
+        }
+        if actions & 8 != 0 {
+            tx.copy(1)?;
+        }
+        if actions & 0x10 != 0 {
+            tx.copy_var_int()?;
+        }
+        // update_display_name
+        if actions & 0x20 != 0 {
+            tx.copy_optional(text::nbt)?;
+        }
+        // update_list_order, update_hat
+        if actions & 0x40 != 0 {
+            tx.copy_var_int()?;
+        }
+        if actions & 0x80 != 0 {
+            tx.copy(1)?;
+        }
+        Ok(())
+    })
+}
+
+/// Id, address, hash, the required flag and an optional prompt.
+pub fn resource_pack(tx: &mut Tx) -> Res<()> {
+    tx.copy(16)?;
+    tx.copy_string()?;
+    tx.copy_string()?;
+    tx.copy(1)?;
+    tx.copy_optional(text::nbt)
+}
+
+/// Links with a known label by id or a label of their own.
+pub fn server_links(tx: &mut Tx) -> Res<()> {
+    tx.copy_list(|tx| {
+        if tx.copy_bool()? {
+            tx.copy_var_int()?;
+        } else {
+            text::nbt(tx)?;
+        }
+        tx.copy_string().map(drop)
+    })
 }
 
 /// Finds the filter mask of a chat message, the one part of it that 26.2 reads another way.
@@ -714,24 +837,69 @@ mod tests {
     }
 
     #[test]
-    fn entity_data_drops_the_dye_colour() {
-        // Index 0 byte 1, index 9 dye colour 3, index 2 var int 5, end.
-        let input = [4, 0, 0, 1, 9, 43, 3, 2, 1, 5, 0xff];
+    fn cushion_colour_becomes_the_carpet_of_an_item_display() {
+        // Index 0 byte 1, index 8 dye colour 14 (red), end.
+        let input = [4, 0, 0, 1, 8, 43, 14, 0xff];
+        let mut expected = vec![4, 0, 0, 1, ITEM_DISPLAY_ITEM, 7, 1];
+        put_var_int(&mut expected, t::CARPETS.get(14).copied().unwrap_or(0));
+        expected.extend([0, 0, 0xff]);
+        assert_eq!(body(cb::play::SET_ENTITY_DATA, &input), expected);
         assert_eq!(
-            body(cb::play::SET_ENTITY_DATA, &input),
-            vec![4, 0, 0, 1, 2, 1, 5, 0xff]
+            client(cb::play::SET_ENTITY_DATA, &[4, 8, 43, 16, 0xff]),
+            Err(Malformed)
         );
     }
 
     #[test]
-    fn entity_without_a_stand_in_is_not_spawned() {
+    fn cushion_spawns_as_an_item_display() {
         let cushion = i32::from(EntityType::CUSHION.id);
-        assert_eq!(lookup(t::ENTITY_TYPE, cushion), None);
-        let mut input = vec![4];
-        input.extend([0; 16]);
-        put_var_int(&mut input, cushion);
-        input.extend([0; 29]);
-        assert_eq!(client(cb::play::ADD_ENTITY, &input), Ok(None));
+        let display = i32::from(EntityType::ITEM_DISPLAY.id);
+        assert_eq!(
+            lookup(t::ENTITY_TYPE, cushion),
+            lookup(t::ENTITY_TYPE, display)
+        );
+        assert!(lookup(t::ENTITY_TYPE, cushion).is_some());
+    }
+
+    #[test]
+    fn team_and_objective_text_is_rewritten() {
+        // {hover_event:{action:"show_entity",id:<id>}}
+        let text = |id: &str| {
+            let mut out = vec![10, 10, 0, 11];
+            out.extend(b"hover_event");
+            out.extend([8, 0, 6]);
+            out.extend(b"action");
+            out.extend([0, 11]);
+            out.extend(b"show_entity");
+            out.extend([8, 0, 2, b'i', b'd', 0, id.len() as u8]);
+            out.extend(id.as_bytes());
+            out.extend([0, 0]);
+            out
+        };
+        let (hover, shown) = (text("cushion"), text("minecraft:item_display"));
+        // Objective "o", create, title, render type 0, no number format.
+        let mut input = vec![1, b'o', 0];
+        input.extend(&hover);
+        input.extend([0, 0]);
+        let mut expected = vec![1, b'o', 0];
+        expected.extend(&shown);
+        expected.extend([0, 0]);
+        assert_eq!(body(cb::play::SET_OBJECTIVE, &input), expected);
+        // Removing an objective has no text.
+        assert_eq!(
+            body(cb::play::SET_OBJECTIVE, &[1, b'o', 1]),
+            vec![1, b'o', 1]
+        );
+        // Player info with only a display name for one player.
+        let mut input = vec![0x20, 1];
+        input.extend([7; 16]);
+        input.push(1);
+        input.extend(&hover);
+        let mut expected = vec![0x20, 1];
+        expected.extend([7; 16]);
+        expected.push(1);
+        expected.extend(&shown);
+        assert_eq!(body(cb::play::PLAYER_INFO_UPDATE, &input), expected);
     }
 
     #[test]

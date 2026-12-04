@@ -198,14 +198,12 @@ mod tests {
     }
 
     #[test]
-    fn hover_entity_without_stand_in_is_removed() {
-        let mut expected = vec![10];
-        text_entry(&mut expected, "text", "x");
-        expected.push(0);
+    fn hover_entity_gets_the_stand_in() {
         assert_eq!(
             run(&hover_text("show_entity", "minecraft:cushion", false)),
-            Ok(expected)
+            Ok(hover_text("show_entity", "minecraft:item_display", false))
         );
+        assert_eq!(stand_in(&[("a", "")], b"minecraft:a"), Some(""));
     }
 
     #[test]

@@ -41,6 +41,8 @@ RENAMES = [
     (r"^minecraft:straw_bed$", "minecraft:yellow_bed"),
     (r"^minecraft:([a-z_]+)_cushion$", r"minecraft:\1_carpet"),
     (r"^minecraft:[a-z_]+_map$", "minecraft:filled_map"),
+    # Shown as an item display that holds a carpet of the cushion's colour.
+    (r"^minecraft:cushion$", "minecraft:item_display"),
     (r"^minecraft:block\.poplar_leaves\.(.*)$", r"minecraft:block.cherry_leaves.\1"),
     (r"^minecraft:block\.poplar_leaves\.ambient$", "minecraft:intentionally_empty"),
     (r"^minecraft:block\.red_shrub\.(.*)$", r"minecraft:block.grass.\1"),
@@ -56,9 +58,7 @@ RENAMES = [
     (r"^minecraft:ocean_ruin_warm$", "minecraft:monument"),
 ]
 # Registries where an entry without a stand-in is dropped instead of failing the build.
-# An entity with no stand-in is not shown: its metadata fits no entity the client knows.
-DROP_OK = {"minecraft:data_component_type", "minecraft:custom_stat", "minecraft:command_argument_type",
-           "minecraft:entity_type"}
+DROP_OK = {"minecraft:data_component_type", "minecraft:custom_stat", "minecraft:command_argument_type"}
 
 
 def stand_in(name, old_entries):
@@ -249,6 +249,11 @@ def names(key):
 out.append("/// Names the client lacks, for text that refers to an item or entity by name, and their stand-ins.\n")
 out.append(f"pub static ITEM_NAMES: &[(&str, &str)] = {names('minecraft:item')};\n")
 out.append(f"pub static ENTITY_NAMES: &[(&str, &str)] = {names('minecraft:entity_type')};\n")
+
+
+out.append("/// The client's carpet items by dye colour id. A cushion is shown as one.\n")
+carpets = [ids(old_reg, "minecraft:item")[f"minecraft:{c}_carpet"] for c in COLORS]
+out.append(f"pub static CARPETS: &[i32] = &{carpets};\n")
 
 
 def state_bits(blocks):
