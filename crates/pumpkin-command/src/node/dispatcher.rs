@@ -134,6 +134,31 @@ impl<S: CommandSource> CommandDispatcher<S> {
         self.deactivate_plugin_command(primary_name);
     }
 
+    /// Moves a root command to another name.
+    ///
+    /// `new_name` then runs what `name` ran, under the same requirements, and `name` is free
+    /// for a new command. Registering over an existing name would only add to its node and
+    /// keep its requirements. Returns `false` when `name` does not exist or `new_name` is taken.
+    pub fn rename_command(&mut self, name: &str, new_name: &str) -> bool {
+        let name = Self::normalize_command_name(name);
+        let new_name = Self::normalize_command_name(new_name);
+        if self.tree.get(&new_name).is_some() {
+            return false;
+        }
+        let Some(old) = self.tree.remove_from_root(&name) else {
+            return false;
+        };
+        let node = &self.tree[old];
+        let mut moved = CommandArgumentBuilder::new(new_name, node.meta.description.clone())
+            .overwrite_requirements(node.owned.requirements.clone());
+        // A redirect alone does not run a command that takes no arguments.
+        if let Some(executor) = &node.owned.command {
+            moved = moved.executes_arc(executor.clone());
+        }
+        self.register(moved.redirect(Redirection::Local(old.into())));
+        true
+    }
+
     /// Makes every root command registered by a plugin source unavailable.
     pub fn deactivate_commands_from_source(&mut self, source: &str) {
         let primary_names = self
@@ -1028,6 +1053,32 @@ mod test {
         let source = DummySource::dummy();
         let result = dispatcher.execute_input("simple", &source);
         assert_eq!(result, Ok(1));
+    }
+
+    #[test]
+    fn renamed_command_frees_its_name_and_keeps_its_behaviour() {
+        let mut dispatcher = CommandDispatcher::new();
+        let old: fn(&CommandContext) -> CommandExecutorResult = |_| Ok(1);
+        let new: fn(&CommandContext) -> CommandExecutorResult = |_| Ok(2);
+        dispatcher.register(CommandArgumentBuilder::new("team", "Vanilla teams").executes(old));
+        let source = DummySource::dummy();
+
+        assert!(dispatcher.rename_command("team", "minecraft:team"));
+        assert_eq!(dispatcher.execute_input("minecraft:team", &source), Ok(1));
+        assert!(
+            dispatcher
+                .execute_input("team", &source)
+                .is_err_and(|error| error.error_type == &DISPATCHER_UNKNOWN_COMMAND)
+        );
+
+        dispatcher.register(CommandArgumentBuilder::new("team", "Plugin teams").executes(new));
+        assert_eq!(dispatcher.execute_input("team", &source), Ok(2));
+        assert_eq!(dispatcher.execute_input("minecraft:team", &source), Ok(1));
+
+        // Neither a missing command nor a taken name is moved.
+        assert!(!dispatcher.rename_command("missing", "other"));
+        assert!(!dispatcher.rename_command("team", "minecraft:team"));
+        assert_eq!(dispatcher.execute_input("team", &source), Ok(2));
     }
 
     #[test]

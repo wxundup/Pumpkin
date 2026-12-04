@@ -41,6 +41,16 @@ impl WasmCommand {
         self.builder = self.builder.executes(executor);
         self
     }
+
+    #[must_use]
+    pub fn requires(
+        mut self,
+        requirement: impl Into<pumpkin_core::command::node::Requirement>,
+    ) -> Self {
+        use pumpkin_core::command::argument_builder::ArgumentBuilder;
+        self.builder = self.builder.requires(requirement);
+        self
+    }
 }
 
 pub enum WasmCommandNode {
@@ -67,6 +77,18 @@ impl WasmCommandNode {
         match self {
             Self::Literal(b) => Self::Literal(b.executes(executor)),
             Self::Argument(b) => Self::Argument(b.executes(executor)),
+        }
+    }
+
+    #[must_use]
+    pub fn requires(
+        self,
+        requirement: impl Into<pumpkin_core::command::node::Requirement>,
+    ) -> Self {
+        use pumpkin_core::command::argument_builder::ArgumentBuilder;
+        match self {
+            Self::Literal(b) => Self::Literal(b.requires(requirement)),
+            Self::Argument(b) => Self::Argument(b.requires(requirement)),
         }
     }
 

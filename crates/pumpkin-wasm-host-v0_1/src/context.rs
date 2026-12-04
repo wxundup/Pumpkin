@@ -1,5 +1,5 @@
 use std::{collections::HashMap, sync::Arc};
-use wasmtime::component::Resource;
+use wasmtime::component::{Access, HasSelf, Resource};
 
 use crate::{
     events::{
@@ -1755,27 +1755,6 @@ impl pumpkin::plugin::context::HostContext for PluginHostState {
         Ok(())
     }
 
-    fn register_command(
-        &mut self,
-        context: Resource<WitContext>,
-        command: Resource<Command>,
-        permission: String,
-    ) -> wasmtime::Result<()> {
-        use pumpkin_core::command::argument_builder::ArgumentBuilder;
-
-        let command = self.take(command)?;
-        let context = self.get(&context)?.clone();
-        let aliases = if command.names.len() > 1 {
-            command.names[1..].to_vec()
-        } else {
-            Vec::new()
-        };
-        let node = command.builder.build();
-        context.register_command_with_aliases(node, &aliases, permission);
-
-        Ok(())
-    }
-
     fn register_permission(
         &mut self,
         context: Resource<WitContext>,
@@ -1840,5 +1819,59 @@ impl pumpkin::plugin::context::HostContext for PluginHostState {
 
     fn drop(&mut self, rep: Resource<WitContext>) -> wasmtime::Result<()> {
         self.drop(rep)
+    }
+}
+
+// Both resend the command tree, which asks this plugin's own node requirements.
+impl pumpkin::plugin::context::HostContextWithStore<PluginHostState> for HasSelf<PluginHostState> {
+    async fn register_command(
+        mut host: Access<'_, PluginHostState, Self>,
+        context: Resource<WitContext>,
+        command: Resource<Command>,
+        permission: String,
+    ) -> wasmtime::Result<()> {
+        use pumpkin_core::command::argument_builder::ArgumentBuilder;
+
+        let (context, command, plugin) = {
+            let state = host.get();
+            let command = state.take(command)?;
+            let context = state.get(&context)?.clone();
+            let plugin = state
+                .plugin
+                .as_ref()
+                .and_then(std::sync::Weak::upgrade)
+                .ok_or_else(|| wasmtime::Error::msg("Plugin instance not available"))?;
+            (context, command, plugin)
+        };
+        let aliases = command.names.get(1..).unwrap_or_default().to_vec();
+        let node = command.builder.build();
+        plugin
+            .store
+            .pump_blocking(&mut host, move || {
+                context.register_command_with_aliases(node, &aliases, permission);
+            })
+            .await
+    }
+
+    async fn rename_command(
+        mut host: Access<'_, PluginHostState, Self>,
+        context: Resource<WitContext>,
+        name: String,
+        new_name: String,
+    ) -> wasmtime::Result<bool> {
+        let (context, plugin) = {
+            let state = host.get();
+            let context = state.get(&context)?.clone();
+            let plugin = state
+                .plugin
+                .as_ref()
+                .and_then(std::sync::Weak::upgrade)
+                .ok_or_else(|| wasmtime::Error::msg("Plugin instance not available"))?;
+            (context, plugin)
+        };
+        plugin
+            .store
+            .pump_blocking(&mut host, move || context.rename_command(&name, &new_name))
+            .await
     }
 }

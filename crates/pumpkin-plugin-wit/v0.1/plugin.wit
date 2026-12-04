@@ -130,7 +130,11 @@ world plugin-extended {
 
     use event.{extended-event};
     use server.{server};
+    use command.{command-sender as requirement-sender};
 
     /// Called for a handler registered with `context.register-extended-event`.
     export handle-extended-event: func(event-id: u32, server: server, event: extended-event) -> extended-event;
+
+    /// Decides whether a sender may see and run a node that called `require-with-handler-id`.
+    export handle-command-requirement: func(handler-id: u32, sender: requirement-sender, server: server) -> bool;
 }

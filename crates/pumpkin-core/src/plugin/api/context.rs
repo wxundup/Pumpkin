@@ -314,6 +314,22 @@ impl Context {
         self.reload_commands_for_everyone();
     }
 
+    /// Moves a root command to another name and resends the command tree.
+    ///
+    /// Returns `false` when `name` does not exist or `new_name` is taken.
+    pub fn rename_command(&self, name: &str, new_name: &str) -> bool {
+        let mut renamed = false;
+        self.server.command_dispatcher.rcu(|dispatcher| {
+            let mut new_dispatcher = (**dispatcher).clone();
+            renamed = new_dispatcher.rename_command(name, new_name);
+            Arc::new(new_dispatcher)
+        });
+        if renamed {
+            self.reload_commands_for_everyone();
+        }
+        renamed
+    }
+
     pub(crate) fn unregister_commands(&self) {
         let source = self.metadata.name.clone();
         self.server.command_dispatcher.rcu(|dispatcher| {

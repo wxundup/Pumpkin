@@ -191,6 +191,13 @@ impl<S: CommandSource> Tree<S> {
         node
     }
 
+    /// Detaches a command from the root, so its name can be registered again.
+    /// The node itself stays in the tree, since redirects may still point at it.
+    pub fn remove_from_root(&mut self, name: &str) -> Option<CommandNodeId> {
+        self[ROOT_NODE_ID].children_mut_ref().remove(name);
+        self.command_node_mappings.remove(name)
+    }
+
     /// Adds a child to a given node.
     ///
     /// # Panics

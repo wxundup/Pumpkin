@@ -54,6 +54,8 @@ pub struct Plugin {
     exports: bindings::Plugin,
     /// `handle-extended-event`. Plugins built against the released API 0.1 do not export it.
     pub handle_extended_event: Option<wasmtime::component::Func>,
+    /// `handle-command-requirement`, optional for the same reason.
+    pub handle_command_requirement: Option<wasmtime::component::Func>,
 }
 
 impl std::ops::Deref for Plugin {
@@ -405,6 +407,7 @@ pub async fn init_plugin(
         exports: bindings::Plugin::new(&mut store, &instance)
             .map_err(PluginInitError::InstantiationFailed)?,
         handle_extended_event: instance.get_func(&mut store, "handle-extended-event"),
+        handle_command_requirement: instance.get_func(&mut store, "handle-command-requirement"),
     };
 
     legacy_sync_reentry

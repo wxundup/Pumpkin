@@ -19,6 +19,33 @@ pub(crate) static COMMAND_HANDLERS: Mutex<BTreeMap<u32, Arc<dyn CommandHandler>>
 pub(crate) static COMMAND_SUGGESTION_HANDLERS: Mutex<
     BTreeMap<u32, Arc<dyn CommandSuggestionHandler>>,
 > = Mutex::new(BTreeMap::new());
+pub(crate) static COMMAND_REQUIREMENT_HANDLERS: Mutex<
+    BTreeMap<u32, Arc<dyn CommandRequirementHandler>>,
+> = Mutex::new(BTreeMap::new());
+
+/// Decides who may see and run a command node.
+///
+/// The server asks while it parses a command and while it builds a player's command tree, so
+/// an implementation should only read state. Any `Fn(&CommandSender, &Server) -> bool` works.
+pub trait CommandRequirementHandler: Send + Sync {
+    /// Whether `sender` may use the node.
+    fn test(&self, sender: &CommandSender, server: &Server) -> bool;
+}
+
+impl<F: Fn(&CommandSender, &Server) -> bool + Send + Sync> CommandRequirementHandler for F {
+    fn test(&self, sender: &CommandSender, server: &Server) -> bool {
+        self(sender, server)
+    }
+}
+
+fn register_requirement(handler: impl CommandRequirementHandler + 'static) -> u32 {
+    let id = NEXT_COMMAND_ID.fetch_add(1, Ordering::Relaxed);
+    COMMAND_REQUIREMENT_HANDLERS
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .insert(id, Arc::new(handler));
+    id
+}
 
 /// Handles the execution of a registered command.
 ///
@@ -111,6 +138,13 @@ impl Command {
 
         self.execute_with_handler_id(id)
     }
+
+    /// Limits this command to the senders `handler` accepts, on top of its permission node.
+    ///
+    /// Returns `self` to allow builder-style chaining.
+    pub fn require<H: CommandRequirementHandler + 'static>(self, handler: H) -> Self {
+        self.require_with_handler_id(register_requirement(handler))
+    }
 }
 
 impl CommandNode {
@@ -128,6 +162,13 @@ impl CommandNode {
             .insert(id, Arc::new(handler));
 
         self.execute_with_handler_id(id)
+    }
+
+    /// Limits this node, and everything below it, to the senders `handler` accepts.
+    ///
+    /// Returns `self` to allow builder-style chaining.
+    pub fn require<H: CommandRequirementHandler + 'static>(self, handler: H) -> Self {
+        self.require_with_handler_id(register_requirement(handler))
     }
 
     /// Attaches a server-side suggestion handler to this argument node.

@@ -240,5 +240,8 @@ interface command {
         constructor(names: list<string>, description: string);
         then: func(node: command-node);
         execute-with-handler-id: func(handler-id: u32);
+        /// Shows and runs this command only for the senders the handler accepts.
+        /// The plugin has to export `handle-command-requirement`.
+        require-with-handler-id: func(handler-id: u32);
     }
 }

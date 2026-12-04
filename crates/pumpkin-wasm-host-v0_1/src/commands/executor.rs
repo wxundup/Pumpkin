@@ -8,6 +8,7 @@ use pumpkin_util::text::{
 use crate::pumpkin::plugin::command::{
     CommandError as CommandErrorWit, CommandSender, CommandSuggestions, SuggestionRequest,
 };
+use pumpkin_core::command::context::command_source::CommandSource;
 use pumpkin_core::{
     command::{
         context::command_context::CommandContext,
@@ -214,4 +215,69 @@ impl SuggestionProvider for WasmCommandSuggestionProvider {
             }
         })
     }
+}
+
+/// A node requirement that asks the plugin's `handle-command-requirement` export.
+///
+/// The server evaluates requirements while it parses a command and while it builds a player's
+/// command tree, so the guest handler should only read state.
+pub fn guest_requirement(
+    state: &PluginHostState,
+    handler_id: u32,
+) -> wasmtime::Result<impl Fn(&CommandSource) -> bool + Send + Sync + 'static> {
+    let plugin = state
+        .plugin
+        .as_ref()
+        .and_then(std::sync::Weak::upgrade)
+        .ok_or_else(|| wasmtime::Error::msg("Plugin dropped"))?;
+    let server = state
+        .server
+        .clone()
+        .ok_or_else(|| wasmtime::Error::msg("Server not initialized"))?;
+    // The command tree outlives the plugin, so it must not keep the plugin alive.
+    let plugin = Arc::downgrade(&plugin);
+
+    Ok(move |source: &CommandSource| {
+        let Some(plugin) = plugin.upgrade() else {
+            return false;
+        };
+        let Some(function) = plugin
+            .instance::<crate::Plugin>()
+            .handle_command_requirement
+        else {
+            tracing::error!(
+                handler_id,
+                "Plugin does not export `handle-command-requirement`"
+            );
+            return false;
+        };
+        let sender = source.output.clone();
+        let guest_server = server.clone();
+        let call = plugin.store.call_guest(move |mut guest| {
+            Box::pin(async move {
+                let (sender, guest_server) = guest.with(|mut store| {
+                    let sender = store.data_mut().add(sender)?;
+                    match store.data_mut().add(guest_server) {
+                        Ok(guest_server) => Ok::<_, wasmtime::Error>((sender, guest_server)),
+                        Err(error) => {
+                            store.data_mut().discard(sender);
+                            Err(error)
+                        }
+                    }
+                })?;
+                let (allowed,) = guest
+                    .call_func::<(
+                        u32,
+                        Resource<CommandSender>,
+                        Resource<crate::pumpkin::plugin::server::Server>,
+                    ), (bool,)>(function, (handler_id, sender, guest_server))
+                    .await?;
+                Ok(allowed)
+            })
+        });
+        block_on(&server, call).unwrap_or_else(|error| {
+            tracing::error!(handler_id, %error, "Wasm command requirement failed");
+            false
+        })
+    })
 }

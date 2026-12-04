@@ -50,6 +50,13 @@ interface context {
         /// * `permission`: The required permission node to execute this command.
         register-command: func(command: command, permission: string);
 
+        /// Moves a root command to another name and resends the command tree.
+        ///
+        /// `new-name` then runs what `name` ran, under the same requirements, and `name` is free
+        /// for a new command, for example to replace a built-in command and keep the original
+        /// reachable. Returns `false` when `name` does not exist or `new-name` is taken.
+        rename-command: func(name: string, new-name: string) -> bool;
+
         /// Registers a permission node with the server.
         register-permission: func(permission: permission) -> result<_, string>;
 

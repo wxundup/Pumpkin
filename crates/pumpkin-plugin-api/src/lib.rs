@@ -67,7 +67,7 @@
 //! ```
 
 use crate::{
-    commands::{COMMAND_HANDLERS, COMMAND_SUGGESTION_HANDLERS},
+    commands::{COMMAND_HANDLERS, COMMAND_REQUIREMENT_HANDLERS, COMMAND_SUGGESTION_HANDLERS},
     events::{EVENT_HANDLERS, EXTENDED_EVENT_HANDLERS},
     logging::WitSubscriber,
     scheduler::TASK_HANDLERS,
@@ -295,6 +295,22 @@ impl wit::Guest for Component {
         } else {
             event
         }
+    }
+
+    /// WIT entry point — asks the requirement registered for `handler_id`.
+    ///
+    /// Refuses the sender if no requirement is registered for the given id.
+    fn handle_command_requirement(
+        handler_id: u32,
+        sender: command::CommandSender,
+        server: Server,
+    ) -> bool {
+        let handler = COMMAND_REQUIREMENT_HANDLERS
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .get(&handler_id)
+            .cloned();
+        handler.is_some_and(|handler| handler.test(&sender, &server))
     }
 
     /// WIT entry point — dispatches an incoming command invocation to the registered handler for `command_id`.

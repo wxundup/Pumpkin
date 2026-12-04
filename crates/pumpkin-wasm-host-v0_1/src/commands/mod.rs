@@ -1,7 +1,7 @@
 use wasmtime::component::{Access, HasSelf, Resource};
 
 use crate::{
-    commands::executor::{WasmCommandExecutor, WasmCommandSuggestionProvider},
+    commands::executor::{WasmCommandExecutor, WasmCommandSuggestionProvider, guest_requirement},
     pumpkin::{
         self,
         plugin::{
@@ -268,6 +268,18 @@ impl pumpkin::plugin::command::HostCommand for PluginHostState {
         let command_res = self.get_mut(&command)?;
         let cmd = std::mem::replace(command_res, WasmCommand::new(Vec::new(), String::new()));
         *command_res = cmd.executes(executor);
+        Ok(())
+    }
+
+    fn require_with_handler_id(
+        &mut self,
+        command: Resource<Command>,
+        handler_id: u32,
+    ) -> wasmtime::Result<()> {
+        let requirement = guest_requirement(self, handler_id)?;
+        let command_res = self.get_mut(&command)?;
+        let cmd = std::mem::replace(command_res, WasmCommand::new(Vec::new(), String::new()));
+        *command_res = cmd.requires(requirement);
         Ok(())
     }
 
@@ -635,12 +647,14 @@ impl pumpkin::plugin::command::HostCommandNode for PluginHostState {
 
     fn require_with_handler_id(
         &mut self,
-        _node: Resource<CommandNode>,
-        _handler_id: u32,
+        node: Resource<CommandNode>,
+        handler_id: u32,
     ) -> wasmtime::Result<()> {
-        Err(wasmtime::Error::msg(
-            "require_with_handler_id not implemented",
-        ))
+        let requirement = guest_requirement(self, handler_id)?;
+        let resource = self.get_mut(&node)?;
+        let builder = std::mem::replace(resource, WasmCommandNode::Literal(literal("")));
+        *resource = builder.requires(requirement);
+        Ok(())
     }
 
     fn drop(&mut self, rep: Resource<CommandNode>) -> wasmtime::Result<()> {
