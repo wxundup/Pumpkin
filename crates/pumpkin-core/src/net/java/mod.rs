@@ -531,8 +531,26 @@ impl JavaClient {
     /// (cancellable) for packets in the play state when `observe` is set, so packet-level
     /// plugins (anti-cheats, protocol libraries) see every outbound packet. `observe` is
     /// `false` for packets a plugin injected itself, to avoid echoing them back.
+    ///
+    /// Clients of a version the server translates itself count as current here. Their packet
+    /// and the extra packets are rewritten after the event, so plugins see 26.3 for them too.
     fn translate_outgoing(&self, packet_data: Bytes, observe: bool) -> (Option<Bytes>, Vec<Bytes>) {
-        let current_version = self.version.load() == CURRENT_MC_VERSION;
+        let (packet_data, extras) = self.fire_outgoing(packet_data, observe);
+        let version = self.version.load();
+        if !multiversion::translates(version) {
+            return (packet_data, extras);
+        }
+        let state = self.connection_state.load();
+        let rewrite = |packet| multiversion::clientbound(version, state, packet);
+        (
+            packet_data.and_then(rewrite),
+            extras.into_iter().filter_map(rewrite).collect(),
+        )
+    }
+
+    fn fire_outgoing(&self, packet_data: Bytes, observe: bool) -> (Option<Bytes>, Vec<Bytes>) {
+        let version = self.version.load();
+        let current_version = version == CURRENT_MC_VERSION || multiversion::translates(version);
         if current_version
             && (!observe || !matches!(self.connection_state.load(), ConnectionState::Play))
         {
@@ -876,8 +894,20 @@ impl JavaClient {
         server: &Arc<Server>,
         packet: &RawPacket,
     ) -> Result<(), Box<dyn PumpkinError>> {
-        // The multiversion plugin has converted older clients' packets to 26.3 by now.
+        // Older clients' packets are converted to 26.3 here or by the multiversion plugin.
         let version = CURRENT_MC_VERSION;
+        let translated;
+        let packet = if multiversion::translates(self.version.load()) {
+            let Some(packet) =
+                multiversion::serverbound(self.version.load(), ConnectionState::Play, packet)
+            else {
+                return Ok(());
+            };
+            translated = packet;
+            &translated
+        } else {
+            packet
+        };
 
         let event_payload;
         let (packet_id, mut payload) = if server

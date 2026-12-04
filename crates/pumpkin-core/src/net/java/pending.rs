@@ -44,7 +44,7 @@ use crate::{
     server::Server,
 };
 
-use super::{JavaClient, JavaReadHalf, JavaWriteHalf};
+use super::{JavaClient, JavaReadHalf, JavaWriteHalf, multiversion};
 
 const BRAND_CHANNEL_PREFIX: &str = "minecraft:brand";
 
@@ -213,6 +213,7 @@ impl PendingConnection {
     /// Server for the connection packet events, only for clients below 26.3 after handshake.
     fn translating_server(&self) -> Option<Arc<Server>> {
         if self.version.load() == CURRENT_MC_VERSION
+            || multiversion::translates(self.version.load())
             || self.connection_state.load() == ConnectionState::HandShake
         {
             return None;
@@ -230,6 +231,9 @@ impl PendingConnection {
             return;
         }
         let (payload, extras) = self.translate_outgoing(Bytes::from(packet_buf)).await;
+        let payload = payload.and_then(|payload| {
+            multiversion::clientbound(self.version.load(), self.connection_state.load(), payload)
+        });
         if let Some(payload) = payload
             && let Err(err) = self.network_writer.write_packet(payload).await
         {
@@ -440,6 +444,12 @@ impl PendingConnection {
         packet: &RawPacket,
     ) -> Result<Option<PacketHandlerResult>, ReadingError> {
         let Some(packet) = self.translate_incoming(packet).await else {
+            return Ok(None);
+        };
+        // The handshake itself is read before the version is known and is the same in all.
+        let Some(packet) =
+            multiversion::serverbound(self.version.load(), self.connection_state.load(), &packet)
+        else {
             return Ok(None);
         };
         let packet = &packet;

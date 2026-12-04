@@ -1,12 +1,12 @@
-use pumpkin_data::{
-    packet::{CURRENT_MC_VERSION, LOWEST_SUPPORTED_MC_VERSION},
-    translation,
-};
+use pumpkin_data::{packet::CURRENT_MC_VERSION, translation};
 use pumpkin_protocol::{ConnectionState, java::server::handshake::SHandShake};
 use pumpkin_util::{text::TextComponent, version::JavaMinecraftVersion};
 use tracing::debug;
 
-use crate::{net::java::pending::PendingConnection, server::Server};
+use crate::{
+    net::java::{multiversion, pending::PendingConnection},
+    server::Server,
+};
 use std::sync::Arc;
 
 impl PendingConnection {
@@ -29,24 +29,22 @@ impl PendingConnection {
             .await;
             return;
         }
-        if self.connection_state.load() != ConnectionState::Status {
-            let protocol = version;
+        let accepted = &server.advanced_config.networking.java.accepted_versions;
+        if self.connection_state.load() != ConnectionState::Status
+            && !multiversion::accepts(self.version.load(), accepted)
+        {
             // A plugin translating this version (see `register_java_versions`) admits it.
-            if server
-                .plugin_manager
-                .java_versions
-                .admits_protocol(protocol)
-            {
+            if server.plugin_manager.java_versions.admits_protocol(version) {
                 return;
             }
-            if protocol < LOWEST_SUPPORTED_MC_VERSION.protocol_version() as u32 {
+            if version < CURRENT_MC_VERSION.protocol_version() as u32 {
                 self.kick(TextComponent::translate_cross(
                     translation::java::MULTIPLAYER_DISCONNECT_OUTDATED_CLIENT,
                     translation::bedrock::DISCONNECTIONSCREEN_OUTDATEDCLIENT,
                     [TextComponent::text(CURRENT_MC_VERSION.to_string())],
                 ))
                 .await;
-            } else if protocol > CURRENT_MC_VERSION.protocol_version() as u32 {
+            } else {
                 self.kick(TextComponent::translate_cross(
                     translation::java::MULTIPLAYER_DISCONNECT_OUTDATED_SERVER,
                     translation::bedrock::DISCONNECTIONSCREEN_OUTDATEDSERVER,

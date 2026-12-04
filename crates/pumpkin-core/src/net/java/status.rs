@@ -7,7 +7,8 @@ use pumpkin_protocol::{
 use std::sync::Arc;
 
 use crate::{
-    net::java::pending::PendingConnection, plugin::server::list_ping::ServerListPingEvent,
+    net::java::{multiversion, pending::PendingConnection},
+    plugin::server::list_ping::ServerListPingEvent,
     server::Server,
 };
 use tracing::debug;
@@ -23,13 +24,15 @@ impl PendingConnection {
                 .unwrap_or_else(std::sync::PoisonError::into_inner)
                 .get_status_response(client_version.protocol_version())
         };
-        // Show translated versions as compatible in the server list.
+        // The list shows a version as compatible when the answer repeats its protocol number.
         let client_protocol = client_version.protocol_version();
-        if client_protocol >= 0
-            && server
-                .plugin_manager
-                .java_versions
-                .admits_protocol(client_protocol as u32)
+        let accepted = &server.advanced_config.networking.java.accepted_versions;
+        if (multiversion::accepts(client_version, accepted)
+            || client_protocol >= 0
+                && server
+                    .plugin_manager
+                    .java_versions
+                    .admits_protocol(client_protocol as u32))
             && let Some(version) = &mut status_response.version
         {
             version.protocol = client_protocol as u32;

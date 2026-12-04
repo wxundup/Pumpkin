@@ -53,6 +53,11 @@ pub struct JavaConfig {
     /// Byte limits for books edited by clients.
     #[toml(default = Self::default().book_size)]
     pub book_size: BookSizeConfig,
+    /// Older Java versions whose clients may join, by name, for example `["26.2"]`.
+    /// The server translates its packets for them. Clients of the server's own version
+    /// can always join. A version the server cannot translate is ignored.
+    #[toml(default = Self::default().accepted_versions)]
+    pub accepted_versions: Vec<String>,
 }
 
 impl Default for JavaConfig {
@@ -76,6 +81,7 @@ impl Default for JavaConfig {
             authentication: AuthenticationConfig::default(),
             packet_limiter: PacketLimiterConfig::default(),
             book_size: BookSizeConfig::default(),
+            accepted_versions: Vec::new(),
         }
     }
 }
@@ -105,6 +111,13 @@ pub(crate) fn from_toml<'de>(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn accepted_versions_default_to_none_and_parse_from_toml() {
+        assert!(JavaConfig::default().accepted_versions.is_empty());
+        let config: JavaConfig = toml::from_str(r#"accepted_versions = ["26.2"]"#).unwrap();
+        assert_eq!(config.accepted_versions, vec!["26.2".to_string()]);
+    }
 
     #[test]
     fn default_keep_alive_time() {
