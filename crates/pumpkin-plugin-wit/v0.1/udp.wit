@@ -1,0 +1,37 @@
+/// UDP sockets the server owns for a plugin.
+///
+/// A socket from `wasi:sockets` has to be polled from a task, once per tick at most. The server
+/// reads these sockets itself and calls the plugin when datagrams have arrived.
+interface udp {
+    /// A datagram that arrived on a socket.
+    record datagram {
+        /// Who sent it, as `ip:port`. An IPv6 address is in brackets: `[::1]:24454`.
+        address: string,
+        /// The payload.
+        data: list<u8>,
+    }
+
+    /// A bound UDP socket. Dropping it closes it.
+    resource udp-socket {
+        /// Binds a socket to `address`, written as `ip:port`.
+        ///
+        /// The server calls the task handler `handler-id` whenever datagrams have arrived. The
+        /// handler takes them with `receive`. One call can stand for many datagrams.
+        ///
+        /// Needs the `network.udp.bind` permission, as a `wasi:sockets` bind does, and the same
+        /// `loopback_only` rule applies.
+        bind: static func(address: string, handler-id: u32) -> result<udp-socket, string>;
+
+        /// Takes up to `max` waiting datagrams, oldest first. Never waits.
+        ///
+        /// The server keeps 4096 datagrams for a plugin that falls behind and drops the rest.
+        receive: func(max: u32) -> list<datagram>;
+
+        /// Sends `data` to `address`. Never waits: a full send buffer is an error and the
+        /// datagram is lost. Needs a permission that allows sending UDP to `address`.
+        send-to: func(address: string, data: list<u8>) -> result<_, string>;
+
+        /// The address the socket is bound to, with the real port when it was bound to port 0.
+        local-address: func() -> option<string>;
+    }
+}

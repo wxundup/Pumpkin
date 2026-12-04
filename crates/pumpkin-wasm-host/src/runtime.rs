@@ -686,6 +686,8 @@ pub async fn on_load(
 
                     store.data_mut().permissions = filtered_permissions;
                     store.data_mut().wasi_ctx = wasi_ctx;
+                    store.data_mut().socket_addr_check =
+                        Arc::new(move |addr, reason| socket_policy.allows(addr, reason));
                     store.data_mut().wasi_http_hooks.allow_outbound = allow_http_outbound;
                     store.data_mut().server = Some(server);
                     store.data_mut().name = Some(name);

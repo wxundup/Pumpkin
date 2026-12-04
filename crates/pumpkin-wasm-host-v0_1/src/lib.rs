@@ -44,6 +44,7 @@ pub mod scoreboard;
 pub mod server;
 pub mod status_effect;
 pub mod text;
+pub mod udp;
 pub mod uuid;
 pub mod world;
 
@@ -126,6 +127,9 @@ mod resource_with {
     }
     impl FromResource for plugin::boss_bar::BossBar {
         type Internal = Arc<Mutex<crate::boss_bar::PluginBossBar>>;
+    }
+    impl FromResource for plugin::udp::UdpSocket {
+        type Internal = crate::udp::PluginUdpSocket;
     }
     impl FromResource for plugin::text::TextComponent {
         type Internal = TextComponent;

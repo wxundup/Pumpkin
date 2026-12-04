@@ -79,6 +79,8 @@ world plugin {
     import entity-statuses;
     /// Registry lookups, such as tags.
     import registry;
+    /// UDP sockets that wake the plugin when datagrams arrive.
+    import udp;
 
     // --- Plugin-provided exports ---
 

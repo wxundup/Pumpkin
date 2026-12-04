@@ -107,6 +107,8 @@ pub mod recipe;
 pub mod scheduler;
 /// Scoreboard team management and builder utilities.
 pub mod team;
+/// UDP sockets that call the plugin when datagrams arrive.
+pub mod udp;
 /// Custom world and chunk generation utilities and traits.
 pub mod worldgen;
 
