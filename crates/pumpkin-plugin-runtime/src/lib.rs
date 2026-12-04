@@ -1873,4 +1873,26 @@ mod tests {
             .expect_err("future calls should retain the driver failure");
         assert!(call_error.to_string().contains("finalizer failed"));
     }
+
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn a_store_knows_the_thread_that_polls_its_guest_call() {
+        let spawner = Arc::new(TestSpawner {
+            runtime: tokio::runtime::Handle::current(),
+        });
+        let mode = StoreMode::Sequential;
+        let executor =
+            LegacyStore::start(test_store(mode), LegacySyncReentry::new(), spawner, mode)
+                .await
+                .expect("start test Store driver");
+        let handle = executor.handle();
+        assert!(!handle.is_polled_by_current_thread());
+
+        let inner = handle.clone();
+        let inside = handle
+            .call_guest(move |_| Box::pin(async move { Ok(inner.is_polled_by_current_thread()) }))
+            .await
+            .expect("guest call");
+        assert!(inside);
+        assert!(!handle.is_polled_by_current_thread());
+    }
 }

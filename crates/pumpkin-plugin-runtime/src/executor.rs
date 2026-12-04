@@ -1,5 +1,6 @@
 use std::{
     any::Any,
+    cell::RefCell,
     collections::{HashMap, VecDeque},
     future::{Future, poll_fn},
     ops::Deref,
@@ -25,6 +26,29 @@ use crate::{
     lifecycle::{DriverError, DriverJoin, DriverState, Lifecycle},
     policy::{LegacySyncReentry, StorePolicy},
 };
+
+thread_local! {
+    /// The Stores whose guest calls this thread is polling right now.
+    static POLLED_STORES: RefCell<Vec<usize>> = const { RefCell::new(Vec::new()) };
+}
+
+/// Lists a Store in [`POLLED_STORES`] for one poll of a guest call.
+struct PolledStore;
+
+impl PolledStore {
+    fn enter(store: usize) -> Self {
+        POLLED_STORES.with(|stores| stores.borrow_mut().push(store));
+        Self
+    }
+}
+
+impl Drop for PolledStore {
+    fn drop(&mut self) {
+        POLLED_STORES.with(|stores| {
+            stores.borrow_mut().pop();
+        });
+    }
+}
 
 const STORE_QUEUE_CAPACITY: usize = 64;
 const REENTRY_QUEUE_CAPACITY: usize = 64;
@@ -336,9 +360,15 @@ where
             root_admission,
         } = self;
         let failure_for_scope = Arc::clone(&guest_call_failure);
-        let output = scope(context, async move {
+        let store = Arc::as_ptr(&reentry) as usize;
+        let future = scope(context, async move {
             let _active_context = reentry.enter_active_context(context);
             call(make_scope(failure_for_scope)).await
+        });
+        tokio::pin!(future);
+        let output = poll_fn(|cx| {
+            let _polled = PolledStore::enter(store);
+            future.as_mut().poll(cx)
         })
         .await;
         let guest_call_failure = guest_call_failure.message();
@@ -971,6 +1001,16 @@ where
 
         self.receive_result(receiver, "Wasm plugin guest call did not complete")
             .await
+    }
+
+    /// Whether the calling thread is inside a guest call of this Store.
+    ///
+    /// A synchronous host import runs there. If it blocks on another guest call of the same
+    /// Store, that call waits behind the one that waits for it, so callers check this first.
+    #[must_use]
+    pub fn is_polled_by_current_thread(&self) -> bool {
+        let store = Arc::as_ptr(&self.shared.reentry) as usize;
+        POLLED_STORES.with(|stores| stores.borrow().contains(&store))
     }
 
     /// Awaits host work in the active guest call's chain with the reentry depth incremented

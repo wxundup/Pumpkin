@@ -243,6 +243,20 @@ impl WasmPlugin {
     }
 }
 
+impl WasmPlugin {
+    /// Whether a guest call made now could never run.
+    ///
+    /// A synchronous host import of this plugin is on the stack and waits for plugin handlers.
+    /// The store runs one guest call at a time, so a handler of the same plugin would wait
+    /// behind the call that waits for it. It is skipped instead: a plugin does not hear the
+    /// events its own synchronous host calls cause, such as `packet-sent-event` for a message
+    /// it sends.
+    #[must_use]
+    pub fn would_wait_on_itself(&self) -> bool {
+        pumpkin_core::plugin::is_waiting_on_handlers() && self.store.is_polled_by_current_thread()
+    }
+}
+
 impl Drop for WasmPlugin {
     fn drop(&mut self) {
         self.store.discard();

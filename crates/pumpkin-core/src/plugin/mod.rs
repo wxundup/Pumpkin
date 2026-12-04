@@ -615,6 +615,36 @@ impl Default for PluginManager {
     }
 }
 
+thread_local! {
+    static BLOCKING_WAITS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+/// Marks the thread as waiting for plugin handlers inside synchronous code.
+///
+/// A handler that would need the waiting thread to make progress uses
+/// [`is_waiting_on_handlers`] to step aside.
+pub struct BlockingWait;
+
+impl BlockingWait {
+    #[must_use]
+    pub fn enter() -> Self {
+        BLOCKING_WAITS.with(|waits| waits.set(waits.get() + 1));
+        Self
+    }
+}
+
+impl Drop for BlockingWait {
+    fn drop(&mut self) {
+        BLOCKING_WAITS.with(|waits| waits.set(waits.get().saturating_sub(1)));
+    }
+}
+
+/// Whether synchronous code on this thread is waiting for plugin handlers.
+#[must_use]
+pub fn is_waiting_on_handlers() -> bool {
+    BLOCKING_WAITS.with(|waits| waits.get() > 0)
+}
+
 impl PluginManager {
     /// Create a new plugin manager with the given extra loaders and the native fallback loader
     #[must_use]
@@ -2356,6 +2386,7 @@ impl PluginManager {
 
     fn block_on_dispatch(server: &Arc<Server>, dispatch: Pin<&mut dyn Future<Output = ()>>) {
         let dispatch = || server.runtime.block_on(dispatch);
+        let _waiting = BlockingWait::enter();
         if tokio::runtime::Handle::try_current().is_ok() {
             tokio::task::block_in_place(dispatch);
         } else {

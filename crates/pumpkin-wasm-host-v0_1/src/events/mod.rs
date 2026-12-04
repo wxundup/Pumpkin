@@ -317,6 +317,9 @@ impl WasmPluginEventHandler {
 impl<E: Payload + ToFromWasmEvent + Clone + 'static> EventRoHandler<E> for WasmPluginEventHandler {
     fn handle<'a>(&'a self, server: &'a Arc<Server>, event: &'a E) -> BoxFuture<'a, ()> {
         Box::pin(async {
+            if self.plugin.would_wait_on_itself() {
+                return;
+            }
             let pending = Box::new(NotifiedEvent(event.clone()));
             if let Err(error) = self.dispatch(server.clone(), pending).await {
                 tracing::error!(handler_id = self.handler_id, %error, "Wasm event handler failed");
@@ -328,6 +331,9 @@ impl<E: Payload + ToFromWasmEvent + Clone + 'static> EventRoHandler<E> for WasmP
 impl<E: Payload + ToFromWasmEvent + Clone + 'static> EventRwHandler<E> for WasmPluginEventHandler {
     fn handle<'a>(&'a self, server: &'a Arc<Server>, event: &'a mut E) -> BoxFuture<'a, ()> {
         Box::pin(async {
+            if self.plugin.would_wait_on_itself() {
+                return;
+            }
             let pending = Box::new(BlockingEvent(event.clone()));
             match self.dispatch(server.clone(), pending).await {
                 Ok(updated_event) => {

@@ -128,6 +128,9 @@ impl<E: pumpkin_core::plugin::Payload + ToFromExtendedEvent + 'static> EventRoHa
 {
     fn handle<'a>(&'a self, server: &'a Arc<Server>, event: &'a E) -> BoxFuture<'a, ()> {
         Box::pin(async {
+            if self.plugin.would_wait_on_itself() {
+                return;
+            }
             let event = event.to_extended_event();
             if let Err(error) = self.dispatch(server.clone(), event).await {
                 tracing::error!(handler_id = self.handler_id, %error, "Wasm extended event handler failed");
@@ -141,6 +144,9 @@ impl<E: pumpkin_core::plugin::Payload + ToFromExtendedEvent + 'static> EventRwHa
 {
     fn handle<'a>(&'a self, server: &'a Arc<Server>, event: &'a mut E) -> BoxFuture<'a, ()> {
         Box::pin(async {
+            if self.plugin.would_wait_on_itself() {
+                return;
+            }
             match self
                 .dispatch(server.clone(), event.to_extended_event())
                 .await
