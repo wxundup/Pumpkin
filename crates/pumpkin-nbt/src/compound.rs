@@ -1,7 +1,7 @@
 //! Storage and convenience methods for NBT compound tags.
 
 use std::collections::HashMap;
-use std::fmt::{Display, Formatter};
+use std::fmt::{Display, Formatter, Write};
 use uuid::Uuid;
 
 use crate::deserializer::NbtReadHelper;
@@ -405,6 +405,31 @@ fn is_bare_snbt_key(key: &str) -> bool {
             .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'.' | b'_' | b'+' | b'-'))
 }
 
+/// Vanilla `StringTag.quoteAndEscape`: quotes with whichever of `"` and `'` does not come
+/// first in `text`, so only that quote needs escaping.
+fn write_quoted_snbt(f: &mut Formatter<'_>, text: &str) -> std::fmt::Result {
+    let quote = match text.chars().find(|c| matches!(c, '"' | '\'')) {
+        Some('"') => '\'',
+        _ => '"',
+    };
+    f.write_char(quote)?;
+    for c in text.chars() {
+        match c {
+            '\\' => f.write_str(r"\\")?,
+            _ if c == quote => write!(f, r"\{c}")?,
+            // Vanilla `SnbtGrammar.escapeControlCharacters`
+            '\u{8}' => f.write_str(r"\b")?,
+            '\t' => f.write_str(r"\t")?,
+            '\n' => f.write_str(r"\n")?,
+            '\u{c}' => f.write_str(r"\f")?,
+            '\r' => f.write_str(r"\r")?,
+            _ if c < ' ' => write!(f, r"\x{:02X}", c as u8)?,
+            _ => f.write_char(c)?,
+        }
+    }
+    f.write_char(quote)
+}
+
 /// SNBT display implementation for `NbtCompound`
 impl Display for NbtCompound {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
@@ -433,7 +458,7 @@ impl Display for NbtTag {
             Self::Long(v) => write!(f, "{v}L"),
             Self::Float(v) => write!(f, "{v}f"),
             Self::Double(v) => write!(f, "{v}d"),
-            Self::String(v) => write!(f, "\"{v}\""), // TODO: Proper escaping needed for robust SNBT
+            Self::String(v) => write_quoted_snbt(f, v),
             Self::Compound(v) => write!(f, "{v}"),
             Self::ByteArray(v) => {
                 f.write_str("[B;")?;
@@ -481,8 +506,16 @@ impl Display for NbtTag {
 
 #[cfg(test)]
 mod tests {
-    use super::NbtCompound;
+    use super::{NbtCompound, NbtTag};
     use uuid::Uuid;
+
+    #[test]
+    fn snbt_escapes_strings_like_vanilla() {
+        let snbt = |text: &str| NbtTag::String(text.into()).to_string();
+        assert_eq!(snbt(r#"say "hi" \ bye"#), r#"'say "hi" \\ bye'"#);
+        assert_eq!(snbt(r#"it's "x""#), r#""it's \"x\"""#);
+        assert_eq!(snbt("a\tb\n\u{1}"), r#""a\tb\n\x01""#);
+    }
 
     #[test]
     fn snbt_quotes_keys_that_are_not_bare() {
