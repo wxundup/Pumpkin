@@ -663,6 +663,12 @@ impl HostEntity for PluginHostState {
         Ok(())
     }
 
+    fn get_nbt(&mut self, this: Resource<Entity>) -> wasmtime::Result<String> {
+        let mut nbt = pumpkin_nbt::compound::NbtCompound::new();
+        self.get(&this)?.write_nbt(&mut nbt);
+        Ok(nbt.to_string())
+    }
+
     fn get_custom_data(
         &mut self,
         this: Resource<Entity>,

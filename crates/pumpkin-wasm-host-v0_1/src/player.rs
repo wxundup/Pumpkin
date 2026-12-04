@@ -3208,6 +3208,45 @@ impl pumpkin::plugin::player::HostPlayerWithStore<PluginHostState> for HasSelf<P
             .await
     }
 
+    async fn close_screen(
+        mut host: Access<'_, PluginHostState, Self>,
+        player: Resource<Player>,
+    ) -> wasmtime::Result<()> {
+        let (player, plugin) = {
+            let state = host.get();
+            (state.get(&player)?.clone(), plugin_from_state(state)?)
+        };
+        plugin
+            .store
+            .pump_blocking(&mut host, move || player.close_handled_screen())
+            .await
+    }
+
+    async fn drop_item(
+        mut host: Access<'_, PluginHostState, Self>,
+        player: Resource<Player>,
+        stack: Resource<pumpkin::plugin::item_stack::ItemStack>,
+    ) -> wasmtime::Result<()> {
+        let (player, stack, plugin) = {
+            let state = host.get();
+            let stack = state.take(stack)?;
+            (
+                state.get(&player)?.clone(),
+                stack,
+                plugin_from_state(state)?,
+            )
+        };
+        plugin
+            .store
+            .pump_blocking(&mut host, move || {
+                let stack = stack.blocking_lock().clone();
+                if !stack.is_empty() {
+                    player.drop_item(stack);
+                }
+            })
+            .await
+    }
+
     async fn open_gui(
         mut host: Access<'_, PluginHostState, Self>,
         player: Resource<Player>,

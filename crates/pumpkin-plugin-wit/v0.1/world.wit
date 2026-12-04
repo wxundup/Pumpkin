@@ -562,6 +562,10 @@ interface %world {
 
         /// The effects a thrown potion or an area effect cloud applies. Empty for other entities.
         get-potion-effects: func() -> list<status-effect-instance>;
+
+        /// Everything the server saves for this entity, with its passengers, as SNBT text.
+        /// `world.spawn-entity-from-nbt` reads it back.
+        get-nbt: func() -> string;
     }
 
     /// Represents a living entity with health, combat stats, attributes, and equipment (mobs, players, armor stands).
@@ -966,6 +970,25 @@ interface %world {
 
         /// Returns all entities (including players) within the axis-aligned bounding box defined by `min` and `max`.
         get-entities-in-box: func(min: position, max: position) -> list<entity>;
+
+        /// Spawns the entity a `get-nbt` text describes, with its passengers, at `pos`.
+        ///
+        /// `entity-type` decides the kind of entity; the `id` in the text is not read. The entity
+        /// keeps the UUID in the text, so the call fails while an entity with that UUID exists.
+        spawn-entity-from-nbt: func(entity-type: entity-type, pos: position, nbt: string) -> result<entity, string>;
+
+        /// Loads a chunk and keeps it loaded until `release-chunk`, generating it if it is new.
+        ///
+        /// The chunk arrives in the background; `get-chunk` returns it once it is there. Returns
+        /// `false` if a plugin holds the chunk already. The hold ends when the server stops.
+        load-chunk: func(x: s32, z: s32) -> bool;
+
+        /// Lets go of a chunk taken with `load-chunk`. Returns `false` if it was not held.
+        release-chunk: func(x: s32, z: s32) -> bool;
+
+        /// Whether a chunk is fully generated, in memory or on disk. Reads the chunk from disk
+        /// if it is not loaded.
+        is-chunk-generated: func(x: s32, z: s32) -> bool;
 
         /// Spawns a lightning bolt at the specified position.
         strike-lightning: func(pos: position, effect-only: bool);

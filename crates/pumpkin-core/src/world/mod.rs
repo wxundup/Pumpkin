@@ -345,6 +345,8 @@ pub struct World {
     pub forced_chunks: std::sync::Mutex<FxHashSet<Vector2<i32>>>,
     /// `GameTest` force leases, separate from persistent `/forceload` chunks.
     pub(crate) game_test_forced_chunks: std::sync::Mutex<FxHashMap<Vector2<i32>, usize>>,
+    /// Chunks that plugins keep loaded through [`World::hold_chunk`].
+    held_chunks: std::sync::Mutex<FxHashSet<Vector2<i32>>>,
     /// Block entities indexed by chunk, so ticking only visits the currently
     /// active chunks instead of scanning every loaded block entity each tick.
     pub block_entities: DashMap<Vector2<i32>, FxHashMap<BlockPos, Arc<dyn BlockEntity>>>,
@@ -374,6 +376,45 @@ impl PartialEq for World {
 impl Eq for World {}
 
 impl World {
+    /// Loads a chunk and keeps it loaded until [`Self::release_chunk`], generating it if it is
+    /// new. The chunk arrives in the background. Returns `false` if it was held already.
+    pub fn hold_chunk(&self, pos: Vector2<i32>) -> bool {
+        let added = self
+            .held_chunks
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .insert(pos);
+        if added {
+            let mut loading = self
+                .level
+                .chunk_loading
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            loading.add_force_ticket(pos);
+            loading.send_change();
+        }
+        added
+    }
+
+    /// Lets go of a chunk taken with [`Self::hold_chunk`]. Returns `false` if it was not held.
+    pub fn release_chunk(&self, pos: Vector2<i32>) -> bool {
+        let removed = self
+            .held_chunks
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .remove(&pos);
+        if removed {
+            let mut loading = self
+                .level
+                .chunk_loading
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            loading.remove_force_ticket(pos);
+            loading.send_change();
+        }
+        removed
+    }
+
     const TAB_LIST_ADD_FLAGS: u8 = PlayerInfoFlags::ADD_PLAYER.bits()
         | PlayerInfoFlags::UPDATE_LISTED.bits()
         | PlayerInfoFlags::UPDATE_GAME_MODE.bits()
@@ -556,6 +597,7 @@ impl World {
             pending_forced_entity_chunks: std::sync::Mutex::new(FxHashSet::default()),
             forced_chunks: std::sync::Mutex::new(forced_chunks),
             game_test_forced_chunks: std::sync::Mutex::new(FxHashMap::default()),
+            held_chunks: std::sync::Mutex::new(FxHashSet::default()),
             server,
             block_entities: DashMap::new(),
             pending_block_entity_migrations: crossbeam::queue::SegQueue::new(),

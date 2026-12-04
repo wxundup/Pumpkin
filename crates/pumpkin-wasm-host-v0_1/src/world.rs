@@ -608,6 +608,16 @@ impl pumpkin::plugin::world::HostWorld for PluginHostState {
         })
     }
 
+    fn load_chunk(&mut self, world: Resource<World>, x: i32, z: i32) -> wasmtime::Result<bool> {
+        let pos = pumpkin_util::math::vector2::Vector2::new(x, z);
+        Ok(self.get(&world)?.hold_chunk(pos))
+    }
+
+    fn release_chunk(&mut self, world: Resource<World>, x: i32, z: i32) -> wasmtime::Result<bool> {
+        let pos = pumpkin_util::math::vector2::Vector2::new(x, z);
+        Ok(self.get(&world)?.release_chunk(pos))
+    }
+
     fn get_chunk(
         &mut self,
         world: Resource<World>,
@@ -1325,6 +1335,54 @@ impl pumpkin::plugin::world::HostWorldWithStore<PluginHostState> for HasSelf<Plu
             .pump_blocking(&mut host, move || world.spawn_entity(spawned_entity))
             .await?;
         host.get().add(entity)
+    }
+
+    async fn spawn_entity_from_nbt(
+        mut host: Access<'_, PluginHostState, Self>,
+        world: Resource<World>,
+        entity_type: pumpkin::plugin::entity_types::EntityType,
+        pos: WitPosition,
+        nbt: String,
+    ) -> wasmtime::Result<Result<Resource<pumpkin::plugin::world::Entity>, String>> {
+        use pumpkin_core::entity::r#type::{load_entity, self_and_passengers};
+
+        let (world, plugin) = world_and_plugin(host.get(), &world)?;
+        let nbt = match parse_entity_nbt(&nbt) {
+            Ok(nbt) => nbt,
+            Err(error) => return Ok(Err(error)),
+        };
+        let entity_type = super::entity::from_wit_entity_type(entity_type)?;
+        let pos = pumpkin_util::math::vector3::Vector3::new(pos.0, pos.1, pos.2);
+        let entity = load_entity(entity_type, pos, &nbt, &world);
+        entity.get_entity().set_pos(pos);
+        let entities = self_and_passengers(&entity);
+        if world.entities.load().iter().any(|existing| {
+            entities
+                .iter()
+                .any(|e| e.get_entity().entity_uuid == existing.get_entity().entity_uuid)
+        }) {
+            return Ok(Err("An entity with this UUID exists already".to_owned()));
+        }
+        plugin
+            .store
+            .pump_blocking(&mut host, move || {
+                for entity in entities {
+                    world.spawn_entity(entity);
+                }
+            })
+            .await?;
+        Ok(Ok(host.get().add(entity)?))
+    }
+
+    async fn is_chunk_generated(
+        mut host: Access<'_, PluginHostState, Self>,
+        world: Resource<World>,
+        x: i32,
+        z: i32,
+    ) -> wasmtime::Result<bool> {
+        let world = host.get().get(&world)?.clone();
+        let pos = pumpkin_util::math::vector2::Vector2::new(x, z);
+        Ok(world.level.is_chunk_fully_generated(pos).await)
     }
 
     async fn spawn_arrow(
@@ -2428,6 +2486,18 @@ const fn ordered_box(
     )
 }
 
+/// Reads the SNBT text of `entity.get-nbt`.
+fn parse_entity_nbt(nbt: &str) -> Result<pumpkin_nbt::compound::NbtCompound, String> {
+    use pumpkin_core::command::{snbt::SnbtParser, string_reader::StringReader};
+
+    let mut reader = StringReader::new(nbt);
+    match SnbtParser::parse_for_commands(&mut reader) {
+        Ok(pumpkin_nbt::tag::NbtTag::Compound(compound)) => Ok(compound),
+        Ok(_) => Err("The NBT is not a compound".to_owned()),
+        Err(error) => Err(format!("Invalid NBT: {}", error.message.get_text())),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2494,5 +2564,30 @@ mod tests {
         for (wit, internal) in cases {
             assert_eq!(from_wit_sound(wit).ok(), Some(internal));
         }
+    }
+
+    #[test]
+    fn entity_nbt_text_reads_back_with_quotes_and_odd_keys() {
+        use pumpkin_nbt::{compound::NbtCompound, tag::NbtTag};
+
+        let mut inner = NbtCompound::new();
+        inner.put_string(
+            "minecraft:custom name",
+            r#"{"text":"Bob \\ \"the\" trader"}"#.to_owned(),
+        );
+        inner.put("Health", NbtTag::Float(12.5));
+        let mut nbt = NbtCompound::new();
+        nbt.put_string("id", "minecraft:villager".to_owned());
+        nbt.put("Offers", NbtTag::Compound(inner));
+        nbt.put(
+            "Pos",
+            NbtTag::List(vec![NbtTag::Double(1.5), NbtTag::Double(-64.0)]),
+        );
+        nbt.put("UUID", NbtTag::IntArray(vec![1, -2, 3, -4]));
+
+        let back = parse_entity_nbt(&nbt.to_string()).expect("the text parses");
+        assert_eq!(back, nbt);
+        assert!(parse_entity_nbt("12b").is_err());
+        assert!(parse_entity_nbt("{id:").is_err());
     }
 }

@@ -2475,10 +2475,23 @@ interface event {
     enum extended-event-type {
         entity-damaged-event,
         entity-damage-by-entity-event,
+        block-dispense-item-event,
     }
 
     variant extended-event {
         entity-damaged-event(entity-damaged-event-data),
         entity-damage-by-entity-event(entity-damage-by-entity-extended-event-data),
+        block-dispense-item-event(block-dispense-item-event-data),
+    }
+
+    /// A dispenser is about to dispense `item`, a copy of the stack in the dispenser.
+    ///
+    /// It fires after `block-dispense-event`, unless that was cancelled. Cancelling keeps the
+    /// item in the dispenser.
+    record block-dispense-item-event-data {
+        %world: %world,
+        block-pos: block-pos,
+        item: item-stack,
+        cancelled: bool,
     }
 }

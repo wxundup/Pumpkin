@@ -9,7 +9,8 @@ use std::{
 };
 
 pub use crate::wit::pumpkin::plugin::event::{
-    EntityDamageByEntityExtendedEventData, EntityDamagedEventData, ExtendedEvent, ExtendedEventType,
+    BlockDispenseItemEventData, EntityDamageByEntityExtendedEventData, EntityDamagedEventData,
+    ExtendedEvent, ExtendedEventType,
 };
 use crate::{Context, Result, Server, events::EventPriority};
 
@@ -122,5 +123,25 @@ impl FromIntoExtendedEvent for EntityDamageByEntityExtendedEvent {
 
     fn data_into_event(data: Self::Data) -> ExtendedEvent {
         ExtendedEvent::EntityDamageByEntityEvent(data)
+    }
+}
+
+/// A dispenser is about to dispense an item. The data carries a copy of the stack; setting
+/// `cancelled` keeps the item in the dispenser.
+pub struct BlockDispenseItemEvent;
+
+impl FromIntoExtendedEvent for BlockDispenseItemEvent {
+    const EVENT_TYPE: ExtendedEventType = ExtendedEventType::BlockDispenseItemEvent;
+    type Data = BlockDispenseItemEventData;
+
+    fn data_from_event(event: ExtendedEvent) -> core::result::Result<Self::Data, ExtendedEvent> {
+        match event {
+            ExtendedEvent::BlockDispenseItemEvent(data) => Ok(data),
+            other => Err(other),
+        }
+    }
+
+    fn data_into_event(data: Self::Data) -> ExtendedEvent {
+        ExtendedEvent::BlockDispenseItemEvent(data)
     }
 }

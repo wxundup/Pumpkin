@@ -1013,6 +1013,19 @@ impl Level {
         }
     }
 
+    /// Whether a chunk has reached full status. Unlike [`Self::is_chunk_generated`], a
+    /// partly generated chunk on disk does not count.
+    pub async fn is_chunk_fully_generated(&self, pos: Vector2<i32>) -> bool {
+        if self.is_chunk_loaded(&pos) {
+            return true;
+        }
+        let (tx, mut rx) = tokio::sync::mpsc::channel(1);
+        self.chunk_saver
+            .fetch_chunks(&self.level_folder, &[pos], tx)
+            .await;
+        matches!(rx.recv().await, Some(LoadedData::Loaded(chunk)) if chunk.status == pumpkin_data::chunk::ChunkStatus::Full)
+    }
+
     pub fn is_chunk_loaded(&self, coordinates: &Vector2<i32>) -> bool {
         self.loaded_chunks.contains_key(coordinates)
     }

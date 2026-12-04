@@ -1295,6 +1295,12 @@ interface player {
         /// recognise its own menu later, for example in a click packet.
         get-open-gui-sync-id: func(inventory: borrow<inventory>) -> option<u8>;
 
+        /// Closes the screen the player has open, as the server does when a container goes away.
+        close-screen: func();
+
+        /// Drops a stack in front of the player, as if they had thrown it.
+        drop-item: func(stack: item-stack);
+
         /// Returns a Java-specific player handle, if the player is connected via Java Edition.
         ///
         /// This allows access to Java-exclusive features like sending specific packets

@@ -44,7 +44,7 @@ const fn from_wit_event_priority(priority: EventPriority) -> pumpkin_core::plugi
 }
 
 fn register_extended_typed_event<
-    E: pumpkin_core::plugin::Payload + ToFromExtendedEvent + 'static,
+    E: pumpkin_core::plugin::Payload + ToFromExtendedEvent + Clone + 'static,
 >(
     ctx: &Context,
     handler: WasmPluginExtendedEventHandler,
@@ -1503,6 +1503,11 @@ impl pumpkin::plugin::context::HostContext for PluginHostState {
                 register_extended_typed_event::<EntityDamageByEntityEvent>(
                     ctx, handler, priority, blocking,
                 );
+            }
+            ExtendedEventType::BlockDispenseItemEvent => {
+                register_extended_typed_event::<
+                    pumpkin_core::plugin::block::block_dispense_item::BlockDispenseItemEvent,
+                >(ctx, handler, priority, blocking);
             }
         }
         Ok(())

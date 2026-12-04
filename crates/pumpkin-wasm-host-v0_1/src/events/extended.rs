@@ -8,20 +8,23 @@ use std::sync::Arc;
 use pumpkin_core::{
     plugin::{
         BoxFuture, EventRoHandler, EventRwHandler,
+        block::block_dispense_item::BlockDispenseItemEvent,
         entity::{
             entity_damage_by_entity::EntityDamageByEntityEvent, entity_damaged::EntityDamagedEvent,
         },
     },
     server::Server,
 };
-use pumpkin_wasm_host_common::plugin::WasmPlugin;
+use pumpkin_wasm_host_common::{plugin::WasmPlugin, state::PluginHostState};
+use tokio::sync::Mutex;
 use wasmtime::component::Resource;
 
-use super::{from_wasm_position, to_wasm_entity_type, to_wasm_position};
+use super::{from_wasm_position, to_wasm_block_position, to_wasm_entity_type, to_wasm_position};
 use crate::{
     living_entity::{from_wit_damage_type, to_wit_damage_type},
     pumpkin::plugin::event::{
-        EntityDamageByEntityExtendedEventData, EntityDamagedEventData, ExtendedEvent,
+        BlockDispenseItemEventData, EntityDamageByEntityExtendedEventData, EntityDamagedEventData,
+        ExtendedEvent,
     },
 };
 
@@ -32,14 +35,15 @@ pub struct WasmPluginExtendedEventHandler {
 
 /// Conversion between a server event and its `extended-event` case.
 pub trait ToFromExtendedEvent {
-    fn to_extended_event(&self) -> ExtendedEvent;
+    /// Builds the case, adding the resources it carries to `state`.
+    fn to_extended_event(&self, state: &mut PluginHostState) -> ExtendedEvent;
 
-    /// Takes over what a blocking handler may change.
-    fn apply_extended_event(&mut self, event: ExtendedEvent);
+    /// Takes over what a blocking handler may change and drops the resources of the case.
+    fn apply_extended_event(&mut self, event: ExtendedEvent, state: &mut PluginHostState);
 }
 
 impl ToFromExtendedEvent for EntityDamagedEvent {
-    fn to_extended_event(&self) -> ExtendedEvent {
+    fn to_extended_event(&self, _state: &mut PluginHostState) -> ExtendedEvent {
         ExtendedEvent::EntityDamagedEvent(EntityDamagedEventData {
             entity_id: self.entity_id,
             source_id: self.source_id,
@@ -51,11 +55,11 @@ impl ToFromExtendedEvent for EntityDamagedEvent {
     }
 
     // The hit has landed, so there is nothing to change.
-    fn apply_extended_event(&mut self, _event: ExtendedEvent) {}
+    fn apply_extended_event(&mut self, _event: ExtendedEvent, _state: &mut PluginHostState) {}
 }
 
 impl ToFromExtendedEvent for EntityDamageByEntityEvent {
-    fn to_extended_event(&self) -> ExtendedEvent {
+    fn to_extended_event(&self, _state: &mut PluginHostState) -> ExtendedEvent {
         ExtendedEvent::EntityDamageByEntityEvent(EntityDamageByEntityExtendedEventData {
             entity_id: self.entity_id,
             damager_id: self.damager_id,
@@ -67,10 +71,35 @@ impl ToFromExtendedEvent for EntityDamageByEntityEvent {
         })
     }
 
-    fn apply_extended_event(&mut self, event: ExtendedEvent) {
+    fn apply_extended_event(&mut self, event: ExtendedEvent, _state: &mut PluginHostState) {
         if let ExtendedEvent::EntityDamageByEntityEvent(data) = event {
             self.cancelled = data.cancelled;
             self.damage = data.damage;
+        }
+    }
+}
+
+impl ToFromExtendedEvent for BlockDispenseItemEvent {
+    fn to_extended_event(&self, state: &mut PluginHostState) -> ExtendedEvent {
+        let world = state
+            .add(self.world.clone())
+            .expect("failed to add world resource");
+        let item = state
+            .add(Arc::new(Mutex::new(self.item.clone())))
+            .expect("failed to add item stack resource");
+        ExtendedEvent::BlockDispenseItemEvent(BlockDispenseItemEventData {
+            world,
+            block_pos: to_wasm_block_position(self.block_pos),
+            item,
+            cancelled: self.cancelled,
+        })
+    }
+
+    fn apply_extended_event(&mut self, event: ExtendedEvent, state: &mut PluginHostState) {
+        if let ExtendedEvent::BlockDispenseItemEvent(data) = event {
+            state.discard_to_be_removed(&data.world);
+            state.discard_to_be_removed(&data.item);
+            self.cancelled = data.cancelled;
         }
     }
 }
@@ -89,11 +118,13 @@ pub fn entity_damaged_from_wasm(data: &EntityDamagedEventData) -> EntityDamagedE
 }
 
 impl WasmPluginExtendedEventHandler {
-    async fn dispatch(
+    /// Sends a copy of the event through the guest handler and returns it with the handler's
+    /// changes applied.
+    async fn dispatch<E: ToFromExtendedEvent + Send + 'static>(
         &self,
         server: Arc<Server>,
-        event: ExtendedEvent,
-    ) -> wasmtime::Result<ExtendedEvent> {
+        mut event: E,
+    ) -> wasmtime::Result<E> {
         let handler_id = self.handler_id;
         let function = self
             .plugin
@@ -106,24 +137,38 @@ impl WasmPluginExtendedEventHandler {
             .store
             .call_guest(move |mut guest| {
                 Box::pin(async move {
-                    let server_res = guest.with(|mut store| store.data_mut().add(server))?;
+                    let (wasm_event, server_res) = guest.with(|mut store| {
+                        let wasm_event = event.to_extended_event(store.data_mut());
+                        match store.data_mut().add(server) {
+                            Ok(resource) => Ok((wasm_event, resource)),
+                            Err(error) => {
+                                event.apply_extended_event(wasm_event, store.data_mut());
+                                Err(error)
+                            }
+                        }
+                    })?;
+                    // Lowering hands the resources to the guest. Only a returned event gives
+                    // them back to the host.
                     let (returned_event,) = guest
                         .call_func::<(
                             u32,
                             Resource<crate::pumpkin::plugin::server::Server>,
                             ExtendedEvent,
                         ), (ExtendedEvent,)>(
-                            function, (handler_id, server_res, event)
+                            function, (handler_id, server_res, wasm_event)
                         )
                         .await?;
-                    Ok(returned_event)
+                    guest.with(|mut store| {
+                        event.apply_extended_event(returned_event, store.data_mut());
+                    });
+                    Ok(event)
                 })
             })
             .await
     }
 }
 
-impl<E: pumpkin_core::plugin::Payload + ToFromExtendedEvent + 'static> EventRoHandler<E>
+impl<E: pumpkin_core::plugin::Payload + ToFromExtendedEvent + Clone + 'static> EventRoHandler<E>
     for WasmPluginExtendedEventHandler
 {
     fn handle<'a>(&'a self, server: &'a Arc<Server>, event: &'a E) -> BoxFuture<'a, ()> {
@@ -131,15 +176,14 @@ impl<E: pumpkin_core::plugin::Payload + ToFromExtendedEvent + 'static> EventRoHa
             if self.plugin.would_wait_on_itself() {
                 return;
             }
-            let event = event.to_extended_event();
-            if let Err(error) = self.dispatch(server.clone(), event).await {
+            if let Err(error) = self.dispatch(server.clone(), event.clone()).await {
                 tracing::error!(handler_id = self.handler_id, %error, "Wasm extended event handler failed");
             }
         })
     }
 }
 
-impl<E: pumpkin_core::plugin::Payload + ToFromExtendedEvent + 'static> EventRwHandler<E>
+impl<E: pumpkin_core::plugin::Payload + ToFromExtendedEvent + Clone + 'static> EventRwHandler<E>
     for WasmPluginExtendedEventHandler
 {
     fn handle<'a>(&'a self, server: &'a Arc<Server>, event: &'a mut E) -> BoxFuture<'a, ()> {
@@ -147,11 +191,8 @@ impl<E: pumpkin_core::plugin::Payload + ToFromExtendedEvent + 'static> EventRwHa
             if self.plugin.would_wait_on_itself() {
                 return;
             }
-            match self
-                .dispatch(server.clone(), event.to_extended_event())
-                .await
-            {
-                Ok(returned_event) => event.apply_extended_event(returned_event),
+            match self.dispatch(server.clone(), event.clone()).await {
+                Ok(updated_event) => *event = updated_event,
                 Err(error) => {
                     tracing::error!(
                         handler_id = self.handler_id,
@@ -181,7 +222,9 @@ mod tests {
             position: Some(Vector3::new(1.0, 2.0, 3.0)),
             damage: 4.5,
         };
-        let ExtendedEvent::EntityDamagedEvent(data) = event.to_extended_event() else {
+        let ExtendedEvent::EntityDamagedEvent(data) =
+            event.to_extended_event(&mut PluginHostState::new())
+        else {
             panic!("wrong case");
         };
         let back = entity_damaged_from_wasm(&data);
@@ -204,7 +247,9 @@ mod tests {
             cause: "explosion".to_owned(),
             cancelled: false,
         };
-        let ExtendedEvent::EntityDamageByEntityEvent(mut data) = event.to_extended_event() else {
+        let ExtendedEvent::EntityDamageByEntityEvent(mut data) =
+            event.to_extended_event(&mut PluginHostState::new())
+        else {
             panic!("wrong case");
         };
         assert_eq!(data.damager_type.as_deref(), Some("minecraft:tnt"));
@@ -212,7 +257,10 @@ mod tests {
 
         data.cancelled = true;
         data.damage = 1.0;
-        event.apply_extended_event(ExtendedEvent::EntityDamageByEntityEvent(data));
+        event.apply_extended_event(
+            ExtendedEvent::EntityDamageByEntityEvent(data),
+            &mut PluginHostState::new(),
+        );
         assert!(event.cancelled);
         assert!((event.damage - 1.0).abs() < f32::EPSILON);
         // What the guest cannot change stays as the server had it.

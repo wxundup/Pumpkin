@@ -306,7 +306,18 @@ impl DispenserBlock {
         if let Some(server) = ctx.world.server.upgrade() {
             event = server.plugin_manager.fire_blocking(&server, event);
         }
-        if event.cancelled {
+        let mut item_event =
+            crate::plugin::api::events::block::block_dispense_item::BlockDispenseItemEvent::new(
+                ctx.world.clone(),
+                *ctx.position,
+                item.clone(),
+            );
+        if !event.cancelled
+            && let Some(server) = ctx.world.server.upgrade()
+        {
+            item_event = server.plugin_manager.fire_blocking(&server, item_event);
+        }
+        if event.cancelled || item_event.cancelled {
             ctx.world
                 .sync_world_event(WorldEvent::SoundDispenserFail, *ctx.position, 0);
             return;
