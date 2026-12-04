@@ -407,6 +407,13 @@ mod tests {
     }
 
     #[test]
+    fn renamed_component_keeps_its_place() {
+        // 26.3 calls it attack_animation, 26.2 swing_animation. `waxed` comes later in 26.3 only.
+        let attack = i32::from(DataComponent::AttackAnimation.to_id());
+        assert!(lookup(t::DATA_COMPONENT, attack).is_some());
+    }
+
+    #[test]
     fn truncated_stack_is_malformed() {
         assert_eq!(run(&[1], stack), Err(Malformed));
         assert_eq!(run(&[1, 1, 1, 0, 3], stack), Err(Malformed));

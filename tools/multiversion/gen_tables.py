@@ -35,6 +35,8 @@ RENAMES = [
     (r"^minecraft:(?:red|orange|yellow)_poplar_leaves$", "minecraft:pale_oak_leaves"),
     (r"^minecraft:(.*)poplar(.*)$", r"minecraft:\1birch\2"),
     (r"^minecraft:red_shrub$", "minecraft:dead_bush"),
+    # The same component under its 26.2 name.
+    (r"^minecraft:attack_animation$", "minecraft:swing_animation"),
     (r"^minecraft:shelf_mushroom$", "minecraft:brown_mushroom"),
     (r"^minecraft:straw_bed$", "minecraft:yellow_bed"),
     (r"^minecraft:([a-z_]+)_cushion$", r"minecraft:\1_carpet"),
