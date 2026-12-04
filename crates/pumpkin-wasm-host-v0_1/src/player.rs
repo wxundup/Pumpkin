@@ -2160,6 +2160,16 @@ impl pumpkin::plugin::player::HostPlayer for PluginHostState {
         Ok(player.can_see(&other.gameprofile.id))
     }
 
+    fn can_see_ref(
+        &mut self,
+        this: Resource<Player>,
+        other: Resource<Player>,
+    ) -> wasmtime::Result<bool> {
+        let other = self.get(&other)?;
+        let player = self.get(&this)?;
+        Ok(player.can_see(&other.gameprofile.id))
+    }
+
     fn can_see_player(
         &mut self,
         player: Resource<Player>,

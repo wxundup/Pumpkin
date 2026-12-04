@@ -132,7 +132,7 @@ pub use wit::pumpkin::plugin::{
     game_events as game_events_wit, gui, i18n, inventory as inventory_wit, ipc, item_stack,
     java_dialogs, java_packets, particles, permission, player, potions as potions_wit,
     recipe as recipe_wit, registry, scoreboard, screens as screens_wit, server,
-    statistics as statistics_wit, text, uuid, world,
+    sounds as sounds_wit, statistics as statistics_wit, status_effect, text, uuid, world,
 };
 
 // Convenience re-exports of commonly-used plugin types so plugin authors can

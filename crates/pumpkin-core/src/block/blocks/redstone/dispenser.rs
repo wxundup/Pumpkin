@@ -318,6 +318,7 @@ impl DispenserBlock {
             item_event = server.plugin_manager.fire_blocking(&server, item_event);
         }
         if event.cancelled || item_event.cancelled {
+            *item = item_event.item;
             ctx.world
                 .sync_world_event(WorldEvent::SoundDispenserFail, *ctx.position, 0);
             return;

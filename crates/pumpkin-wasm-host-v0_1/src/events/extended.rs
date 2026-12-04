@@ -97,6 +97,11 @@ impl ToFromExtendedEvent for BlockDispenseItemEvent {
 
     fn apply_extended_event(&mut self, event: ExtendedEvent, state: &mut PluginHostState) {
         if let ExtendedEvent::BlockDispenseItemEvent(data) = event {
+            if let Ok(item) = state.get(&data.item)
+                && let Ok(item) = item.try_lock()
+            {
+                self.item = item.clone();
+            }
             state.discard_to_be_removed(&data.world);
             state.discard_to_be_removed(&data.item);
             self.cancelled = data.cancelled;

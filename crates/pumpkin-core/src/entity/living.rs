@@ -95,6 +95,8 @@ pub struct LivingEntity {
     pub health: AtomicCell<f32>,
     /// The current absorption (yellow hearts) on the entity.
     pub absorption: AtomicCell<f32>,
+    /// Absorption consumed by the hit whose landed event is being dispatched.
+    pub last_hit_absorption: AtomicCell<f32>,
     pub item_use_time: AtomicI32,
     pub item_in_use: std::sync::Mutex<Option<ItemStack>>,
     pub active_hand: std::sync::Mutex<Option<Hand>>,
@@ -509,6 +511,7 @@ impl LivingEntity {
             remove_stinger_time: AtomicI32::new(0),
             last_damage_taken: AtomicCell::new(0.0),
             absorption: AtomicCell::new(0.0),
+            last_hit_absorption: AtomicCell::new(0.0),
             death_time: AtomicU8::new(0),
             dead: AtomicBool::new(false),
             item_use_time: AtomicI32::new(0),
@@ -4320,6 +4323,29 @@ impl LivingEntity {
         source: Option<&dyn EntityBase>,
         cause: Option<&dyn EntityBase>,
     ) -> bool {
+        self.damage_with_context_options(
+            caller,
+            amount,
+            damage_type,
+            position,
+            source,
+            cause,
+            false,
+        )
+    }
+
+    #[allow(clippy::too_many_lines, clippy::too_many_arguments)]
+    pub fn damage_with_context_options(
+        &self,
+        caller: &dyn EntityBase,
+        amount: f32,
+        damage_type: DamageType,
+        position: Option<Vector3<f64>>,
+        source: Option<&dyn EntityBase>,
+        cause: Option<&dyn EntityBase>,
+        true_damage: bool,
+    ) -> bool {
+        self.last_hit_absorption.store(0.0);
         let mut amount = amount;
 
         // Check invulnerability before applying damage
@@ -4432,13 +4458,17 @@ impl LivingEntity {
             amount *= 5.0;
         }
 
-        let in_cooldown = self.hurt_cooldown.load(Relaxed) > 10
+        let in_cooldown = !true_damage
+            && self.hurt_cooldown.load(Relaxed) > 10
             && !damage_type.has_tag(&tag::DamageType::MINECRAFT_BYPASSES_COOLDOWN);
 
         // Check for item blocking (`LivingEntity.applyItemBlocking`) before armor/magic/cooldown
         let pre_block_amount = amount;
-        let damage_blocked =
-            self.apply_item_blocking(caller, &world, &damage_type, amount, position, source);
+        let damage_blocked = if true_damage {
+            0.0
+        } else {
+            self.apply_item_blocking(caller, &world, &damage_type, amount, position, source)
+        };
         let was_blocked = damage_blocked > 0.0;
         if was_blocked {
             amount = (amount - damage_blocked).max(0.0);
@@ -4462,7 +4492,8 @@ impl LivingEntity {
             }
         }
 
-        if damage_type.has_tag(&tag::DamageType::MINECRAFT_DAMAGES_HELMET)
+        if !true_damage
+            && damage_type.has_tag(&tag::DamageType::MINECRAFT_DAMAGES_HELMET)
             && !self
                 .entity_equipment
                 .lock()
@@ -4487,10 +4518,14 @@ impl LivingEntity {
             }
             (amount - last_damage, false)
         } else {
-            self.hurt_cooldown.store(20, Relaxed);
+            if !true_damage {
+                self.hurt_cooldown.store(20, Relaxed);
+            }
             (amount, true)
         };
-        self.last_damage_taken.store(amount);
+        if !true_damage {
+            self.last_damage_taken.store(amount);
+        }
 
         // Record the source once the hit is confirmed.
         *self
@@ -4512,8 +4547,24 @@ impl LivingEntity {
         // Vanilla `actuallyHurt`: armor, absorption and health come before the hurt animation,
         // the sound and the knockback.
         match caller.get_mob() {
-            Some(mob) => mob.actually_hurt(caller, damage_type, position, source, cause, incoming),
-            None => self.actually_hurt(caller, damage_type, position, source, cause, incoming),
+            Some(mob) => mob.actually_hurt(
+                caller,
+                damage_type,
+                position,
+                source,
+                cause,
+                incoming,
+                true_damage,
+            ),
+            None => self.actually_hurt(
+                caller,
+                damage_type,
+                position,
+                source,
+                cause,
+                incoming,
+                true_damage,
+            ),
         }
         let play_sound = took_full_damage && self.health.load() > 0.0;
 
@@ -4623,6 +4674,11 @@ impl LivingEntity {
 
     /// Vanilla `LivingEntity.actuallyHurt`: armor, enchantments and effects, then absorption and
     /// health. A mob that overrides it through `Mob::actually_hurt` calls this first.
+    /// `true_damage` skips armor, enchantments, effects and absorption.
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "mirrors Mob::actually_hurt, which forwards every argument"
+    )]
     pub(crate) fn actually_hurt(
         &self,
         caller: &dyn EntityBase,
@@ -4631,23 +4687,33 @@ impl LivingEntity {
         source: Option<&dyn EntityBase>,
         cause: Option<&dyn EntityBase>,
         damage: f32,
+        true_damage: bool,
     ) {
         let world = self.entity.world.load();
-        let damage_after_armor =
-            self.get_damage_after_armor_absorb(caller, damage, &damage_type, cause.or(source));
-        let effective_amount = self.get_damage_after_magic_absorb(
-            damage_after_armor,
-            &damage_type,
-            caller,
-            cause.or(source),
-        );
+        let effective_amount = if true_damage {
+            damage
+        } else {
+            let damage_after_armor =
+                self.get_damage_after_armor_absorb(caller, damage, &damage_type, cause.or(source));
+            self.get_damage_after_magic_absorb(
+                damage_after_armor,
+                &damage_type,
+                caller,
+                cause.or(source),
+            )
+        };
         let damage_amount = effective_amount.max(0.0);
-        let dmg_to_health = (damage_amount - self.absorption.load()).max(0.0);
+        let current_abs = if true_damage {
+            0.0
+        } else {
+            self.absorption.load()
+        };
+        let dmg_to_health = (damage_amount - current_abs).max(0.0);
 
         let original_damage = damage_amount;
-        let current_abs = self.absorption.load();
         let absorbed_damage = original_damage - dmg_to_health;
 
+        self.last_hit_absorption.store(absorbed_damage);
         self.fire_damaged_event(damage_type, position, source, cause, dmg_to_health);
 
         if absorbed_damage > 0.0 {

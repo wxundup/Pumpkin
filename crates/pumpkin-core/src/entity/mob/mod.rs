@@ -2469,6 +2469,10 @@ pub trait Mob: EntityBase + Send + Sync {
     /// Vanilla `LivingEntity.actuallyHurt`: armor, absorption and health. A mob that overrides it
     /// calls `LivingEntity::actually_hurt` first, like `super.actuallyHurt` in vanilla. Animals lose
     /// their love mode first, as in vanilla `Animal.actuallyHurt`.
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "carries the whole hit, like vanilla's DamageSource"
+    )]
     fn actually_hurt(
         &self,
         caller: &dyn EntityBase,
@@ -2477,6 +2481,7 @@ pub trait Mob: EntityBase + Send + Sync {
         source: Option<&dyn EntityBase>,
         cause: Option<&dyn EntityBase>,
         damage: f32,
+        true_damage: bool,
     ) {
         if self.as_animal().is_some() {
             self.get_mob_entity().reset_love_ticks();
@@ -2488,6 +2493,7 @@ pub trait Mob: EntityBase + Send + Sync {
             source,
             cause,
             damage,
+            true_damage,
         );
     }
 

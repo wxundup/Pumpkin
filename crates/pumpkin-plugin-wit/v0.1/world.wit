@@ -559,6 +559,8 @@ interface %world {
         /// invisible, glowing, gliding), as the server sends it. A plugin needs it to rewrite a
         /// single flag for one viewer without clearing the others.
         get-shared-flags: func() -> u8;
+        /// Sets an arrow's damage per block/tick of speed. Returns false for other entities.
+        set-arrow-damage: func(amount: f64) -> bool;
 
         /// The effects a thrown potion or an area effect cloud applies. Empty for other entities.
         get-potion-effects: func() -> list<status-effect-instance>;
@@ -591,9 +593,14 @@ interface %world {
         /// `source` is the entity that deals the hit directly, such as an arrow. `cause` is
         /// the entity responsible for it, such as the shooter. Returns whether the hit landed.
         damage-by: func(amount: f32, damage-type: damage-type, source: option<borrow<entity>>, cause: option<borrow<entity>>) -> bool;
+        /// Attributed damage with no armor, enchantment, effect, absorption or hurt cooldown reductions.
+        /// Preserves totems, cancellation, invulnerability and the cooldown of other hits.
+        damage-true-by: func(amount: f32, damage-type: damage-type, source: option<borrow<entity>>, cause: option<borrow<entity>>) -> bool;
         is-dead: func() -> bool;
 
         get-absorption: func() -> f32;
+        /// Absorption consumed by the hit inside its entity-damaged handler.
+        get-last-hit-absorption: func() -> f32;
         set-absorption: func(amount: f32);
 
         /// Adds a status effect, as `player.add-effect` does for players.

@@ -62,6 +62,21 @@ const fn map_entity_pose(pose: InternalEntityPose) -> EntityPose {
 }
 
 impl HostEntity for PluginHostState {
+    fn set_arrow_damage(&mut self, this: Resource<Entity>, amount: f64) -> wasmtime::Result<bool> {
+        let entity = self.get(&this)?;
+        let Some(arrow) = entity
+            .cast_any()
+            .downcast_ref::<pumpkin_core::entity::projectile::arrow::ArrowEntity>()
+        else {
+            return Ok(false);
+        };
+        if !amount.is_finite() || amount < 0.0 {
+            return Ok(false);
+        }
+        arrow.set_base_damage(amount);
+        Ok(true)
+    }
+
     fn get_id(&mut self, entity: Resource<Entity>) -> wasmtime::Result<u32> {
         let entity = self.get(&entity)?;
         Ok(entity.get_entity().entity_id as u32)

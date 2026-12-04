@@ -1210,6 +1210,7 @@ interface player {
         show-player: func(other: player);
         /// Checks if this player can see another specified player.
         can-see: func(other: player) -> bool;
+        can-see-ref: func(other: borrow<player>) -> bool;
         /// Checks if this player can see another specified player.
         can-see-player: func(other: player) -> bool;
 

@@ -133,6 +133,16 @@ pub fn from_wit_damage_type(wit: WitDamageType) -> pumpkin_data::damage::DamageT
 }
 
 impl HostLivingEntity for PluginHostState {
+    fn get_last_hit_absorption(
+        &mut self,
+        this: Resource<WitLivingEntity>,
+    ) -> wasmtime::Result<f32> {
+        Ok(self
+            .get(&this)?
+            .get_living_entity()
+            .map_or(0.0, |l| l.last_hit_absorption.load()))
+    }
+
     fn as_entity(&mut self, this: Resource<WitLivingEntity>) -> wasmtime::Result<Resource<Entity>> {
         self.add(self.get(&this)?.clone())
     }
@@ -534,6 +544,50 @@ impl crate::pumpkin::plugin::world::HostLivingEntityWithStore<PluginHostState>
                     None,
                     source.as_deref(),
                     cause.as_deref(),
+                )
+            })
+            .await
+    }
+
+    async fn damage_true_by(
+        mut host: Access<'_, PluginHostState, Self>,
+        this: Resource<WitLivingEntity>,
+        amount: f32,
+        damage_type: WitDamageType,
+        source: Option<Resource<Entity>>,
+        cause: Option<Resource<Entity>>,
+    ) -> wasmtime::Result<bool> {
+        let (entity, source, cause, plugin) = {
+            let state = host.get();
+            (
+                state.get(&this)?.clone(),
+                source.map(|s| state.get(&s).cloned()).transpose()?,
+                cause.map(|c| state.get(&c).cloned()).transpose()?,
+                active_plugin(state)?,
+            )
+        };
+        let damage_type = from_wit_damage_type(damage_type);
+        plugin
+            .store
+            .pump_blocking(&mut host, move || {
+                let Some(living) = entity.get_living_entity() else {
+                    return false;
+                };
+                if let Some(player) = entity.get_player()
+                    && let Some(attacker) = cause.as_deref().or(source.as_deref())
+                    && (!player.world().level_info.load().game_rules.pvp
+                        || !attacker.do_teams_allow_damage(&*entity))
+                {
+                    return false;
+                }
+                living.damage_with_context_options(
+                    &*entity,
+                    amount,
+                    damage_type,
+                    None,
+                    source.as_deref(),
+                    cause.as_deref(),
+                    true,
                 )
             })
             .await

@@ -65,6 +65,7 @@ bindgen!({
         "pumpkin:plugin/world@0.1.0.[method]living-entity.add-effect": async | store | trappable,
         "pumpkin:plugin/world@0.1.0.[method]living-entity.damage": async | store | trappable,
         "pumpkin:plugin/world@0.1.0.[method]living-entity.damage-by": async | store | trappable,
+        "pumpkin:plugin/world@0.1.0.[method]living-entity.damage-true-by": async | store | trappable,
         "pumpkin:plugin/world@0.1.0.[method]mob.clear-ai-goals": async | store | trappable,
         "pumpkin:plugin/world@0.1.0.[method]world.create-explosion": async | store | trappable,
         "pumpkin:plugin/world@0.1.0.[method]world.is-chunk-generated": async | store | trappable,

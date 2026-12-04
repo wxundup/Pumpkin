@@ -419,7 +419,15 @@ mod tests {
         ));
         pig.mob_entity.set_love_ticks(600, None);
 
-        pig.actually_hurt(pig.as_ref(), DamageType::GENERIC, None, None, None, 1.0);
+        pig.actually_hurt(
+            pig.as_ref(),
+            DamageType::GENERIC,
+            None,
+            None,
+            None,
+            1.0,
+            false,
+        );
         let in_love = pig.mob_entity.is_in_love();
         world.level.shutdown().await;
 
