@@ -82,7 +82,7 @@ pub fn build_java_mapping() -> String {
     output.push_str("}\n\n");
 
     output.push_str("pub trait ToWitClientboundJava {\n");
-    output.push_str("    fn to_wit(&self) -> ClientboundPacket;\n");
+    output.push_str("    fn to_wit(&self) -> Option<ClientboundPacket>;\n");
     output.push_str("}\n\n");
 
     for state in client_states {
@@ -115,7 +115,8 @@ pub fn build_java_mapping() -> String {
     output.push_str("    None\n");
     output.push_str("}\n\n");
 
-    output
+    // A value that does not fit gives `None` instead of panicking the host.
+    output.replace(".unwrap()", ".ok()?")
 }
 
 pub fn build_bedrock_mapping() -> String {
@@ -160,7 +161,7 @@ pub fn build_bedrock_mapping() -> String {
     output.push_str("}\n\n");
 
     output.push_str("pub trait ToWitClientboundBedrock {\n");
-    output.push_str("    fn to_wit(&self) -> BClientboundPacket;\n");
+    output.push_str("    fn to_wit(&self) -> Option<BClientboundPacket>;\n");
     output.push_str("}\n\n");
 
     process_packets(
@@ -189,7 +190,8 @@ pub fn build_bedrock_mapping() -> String {
     output.push_str("    None\n");
     output.push_str("}\n\n");
 
-    output
+    // A value that does not fit gives `None` instead of panicking the host.
+    output.replace(".unwrap()", ".ok()?")
 }
 
 fn narrow(mode: MappingMode) -> &'static str {
@@ -851,7 +853,10 @@ fn emit_struct_output(
                 "impl ToWitClientbound{} for {}::{} {{\n",
                 side, rust_path_prefix, struct_name_with_lt
             ));
-            output.push_str(&format!("    fn to_wit(&self) -> {} {{\n", wit_type));
+            output.push_str(&format!(
+                "    fn to_wit(&self) -> Option<{}> {{\n        Some({{\n",
+                wit_type
+            ));
             output.push_str(prep_code);
             output.push_str(&format!(
                 "        {}::{}(crate::pumpkin::plugin::{}::{} {{\n",
@@ -859,7 +864,7 @@ fn emit_struct_output(
             ));
             output.push_str(field_inits);
             output.push_str("        })\n");
-            output.push_str("    }\n");
+            output.push_str("        })\n    }\n");
             output.push_str("}\n\n");
         }
         MappingMode::Downcast => {
@@ -867,7 +872,7 @@ fn emit_struct_output(
                 "    if let Some(p) = any.downcast_ref::<{}::{}>() {{\n",
                 rust_path_prefix, struct_name
             ));
-            output.push_str("        return Some(p.to_wit());\n");
+            output.push_str("        return p.to_wit();\n");
             output.push_str("    }\n");
         }
     }
@@ -989,7 +994,10 @@ fn process_enum(
                 "impl ToWitClientbound{} for {}::{} {{\n",
                 side, rust_path_prefix, enum_name_with_lt
             ));
-            output.push_str(&format!("    fn to_wit(&self) -> {} {{\n", wit_type));
+            output.push_str(&format!(
+                "    fn to_wit(&self) -> Option<{}> {{\n        Some({{\n",
+                wit_type
+            ));
             output.push_str("        match self {\n");
             for v in &e.variants {
                 if let Some(arm) = generate_to_wit_arm(v, variant_prefix, &wit_case, &wit_ns) {
@@ -999,7 +1007,7 @@ fn process_enum(
                 }
             }
             output.push_str("        }\n");
-            output.push_str("    }\n");
+            output.push_str("        })\n    }\n");
             output.push_str("}\n\n");
         }
 
@@ -1008,7 +1016,7 @@ fn process_enum(
                 "    if let Some(p) = any.downcast_ref::<{}::{}>() {{\n",
                 rust_path_prefix, enum_name
             ));
-            output.push_str("        return Some(p.to_wit());\n");
+            output.push_str("        return p.to_wit();\n");
             output.push_str("    }\n");
         }
     }
