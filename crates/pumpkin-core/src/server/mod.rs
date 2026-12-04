@@ -158,6 +158,8 @@ pub struct Server {
     pub aggregated_tick_times_nanos: AtomicI64,
     /// Total number of ticks processed by the server
     pub tick_count: AtomicI32,
+    /// The address the Java listener is bound to, once it is.
+    pub java_address: std::sync::OnceLock<std::net::SocketAddr>,
     /// Owns the server-wide tick profiling session used by `/debug`.
     pub(crate) debug_profiler: debug_profiler::DebugProfiler,
     /// The metrics recording session driven by `/perf`
@@ -397,6 +399,7 @@ impl Server {
             tick_times_nanos: std::sync::Mutex::new([0; 100]),
             aggregated_tick_times_nanos: AtomicI64::new(0),
             tick_count: AtomicI32::new(0),
+            java_address: std::sync::OnceLock::new(),
             debug_profiler: debug_profiler::DebugProfiler::new(),
             perf_profiler: perf_profiler::PerfProfiler::default(),
             tasks: TaskTracker::new(),
@@ -556,6 +559,15 @@ impl Server {
         F::Output: Send + 'static,
     {
         self.tasks.spawn_on(task, &self.runtime)
+    }
+
+    /// Where the Java listener is bound, or where the config says it will be.
+    #[must_use]
+    pub fn java_address(&self) -> std::net::SocketAddr {
+        self.java_address
+            .get()
+            .copied()
+            .unwrap_or(self.advanced_config.networking.java.address)
     }
 
     pub fn get_world_from_dimension(&self, dimension: &Dimension) -> Arc<World> {

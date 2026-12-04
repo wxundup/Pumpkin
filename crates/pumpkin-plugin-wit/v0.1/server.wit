@@ -233,6 +233,12 @@ interface server {
         /// Returns whether the server is in online mode (authenticates with Mojang).
         is-online-mode: func() -> bool;
 
+        /// Returns the IP address the Java Edition listener is bound to, such as `0.0.0.0`.
+        get-java-address: func() -> string;
+
+        /// Returns the port the Java Edition listener is bound to.
+        get-java-port: func() -> u16;
+
         /// Returns the server's Message of the Day (MOTD).
         get-motd: func() -> string;
 

@@ -374,6 +374,8 @@ impl PumpkinServer {
             let addr = listener.local_addr().unwrap_or_else(|_| {
                 std::net::SocketAddr::new(std::net::IpAddr::V4(std::net::Ipv4Addr::UNSPECIFIED), 0)
             });
+            // Plugins ask for the real port when the config says 0.
+            let _ = server.java_address.set(addr);
 
             if server.advanced_config.networking.query.enabled {
                 info!("Query protocol is enabled. Starting...");

@@ -316,6 +316,24 @@ impl pumpkin::plugin::server::HostServer for PluginHostState {
         Ok(server.advanced_config.networking.java.online_mode)
     }
 
+    fn get_java_address(&mut self, _rep: Resource<Server>) -> wasmtime::Result<String> {
+        let server = self
+            .server
+            .as_ref()
+            .ok_or_else(|| wasmtime::Error::msg("Server not available"))?;
+
+        Ok(server.java_address().ip().to_string())
+    }
+
+    fn get_java_port(&mut self, _rep: Resource<Server>) -> wasmtime::Result<u16> {
+        let server = self
+            .server
+            .as_ref()
+            .ok_or_else(|| wasmtime::Error::msg("Server not available"))?;
+
+        Ok(server.java_address().port())
+    }
+
     fn get_motd(&mut self, _rep: Resource<Server>) -> wasmtime::Result<String> {
         let server = self
             .server
