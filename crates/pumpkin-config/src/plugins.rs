@@ -1,4 +1,7 @@
-use std::collections::HashMap;
+use std::{
+    collections::HashMap,
+    path::{Path, PathBuf},
+};
 
 use serde::{Deserialize, Serialize};
 
@@ -79,6 +82,17 @@ impl Default for PluginsConfig {
     }
 }
 
+impl PluginsConfig {
+    /// The folder a plugin keeps its files in: its override, or `plugins/data/<name>`.
+    #[must_use]
+    pub fn data_folder(&self, plugin: &str) -> PathBuf {
+        self.overrides
+            .get(plugin)
+            .and_then(|o| o.data_folder.clone())
+            .unwrap_or_else(|| Path::new("plugins").join("data").join(plugin))
+    }
+}
+
 /// Settings for a single plugin, letting a server owner turn it off or change
 /// its permissions, unsigned execution policy, memory limit, or environment variables.
 #[derive(Deserialize, Serialize, Clone, Debug, toml_spanner::Toml)]
@@ -107,6 +121,9 @@ pub struct PluginOverride {
     /// Custom environment variables passed directly to this plugin's WASI environment.
     #[toml(default = Self::default().environment)]
     pub environment: HashMap<String, String>,
+    /// Where this plugin keeps its files, instead of `plugins/data/<name>`.
+    /// A relative path starts at the server folder.
+    pub data_folder: Option<PathBuf>,
 }
 
 impl Default for PluginOverride {
@@ -119,6 +136,7 @@ impl Default for PluginOverride {
             blocked_permissions: Vec::new(),
             loopback_only: None,
             environment: HashMap::new(),
+            data_folder: None,
         }
     }
 }
@@ -164,6 +182,7 @@ mod tests {
             allowed_permissions = ["network:tcp"]
             blocked_permissions = ["fs:write:data"]
             loopback_only = false
+            data_folder = "plugins/MyPlugin"
 
             [overrides.my_plugin.environment]
             API_KEY = "12345"
@@ -189,5 +208,10 @@ mod tests {
         assert_eq!(override_cfg.blocked_permissions, vec!["fs:write:data"]);
         assert_eq!(override_cfg.loopback_only, Some(false));
         assert_eq!(override_cfg.environment.get("API_KEY").unwrap(), "12345");
+        assert_eq!(
+            config.data_folder("my_plugin"),
+            Path::new("plugins/MyPlugin")
+        );
+        assert_eq!(config.data_folder("other"), Path::new("plugins/data/other"));
     }
 }

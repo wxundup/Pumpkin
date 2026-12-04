@@ -1,6 +1,6 @@
 use std::{
     fs,
-    path::{Path, PathBuf},
+    path::PathBuf,
     sync::{
         Arc, OnceLock, PoisonError, RwLock,
         atomic::{AtomicBool, Ordering},
@@ -121,7 +121,11 @@ impl Context {
     /// A string representing the path to the data folder.
     #[must_use]
     pub fn get_data_folder(&self) -> PathBuf {
-        let path = Path::new("plugins").join("data").join(&self.metadata.name);
+        let path = self
+            .server
+            .advanced_config
+            .plugins
+            .data_folder(&self.metadata.name);
         if !path.exists() {
             let _ = fs::create_dir_all(&path);
         }

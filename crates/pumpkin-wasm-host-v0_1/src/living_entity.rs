@@ -211,7 +211,7 @@ impl HostLivingEntity for PluginHostState {
     ) -> wasmtime::Result<()> {
         let entity = self.get(&this)?;
         if let Some(living) = entity.get_living_entity() {
-            living.absorption.store(amount);
+            living.set_absorption(amount);
         }
         Ok(())
     }
