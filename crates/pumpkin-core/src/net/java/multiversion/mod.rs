@@ -13,12 +13,23 @@ use pumpkin_util::version::JavaMinecraftVersion;
 use tracing::debug;
 
 pub mod buf;
-#[rustfmt::skip]
-mod tables_26_2;
+mod v26_1;
 mod v26_2;
 
 /// The older versions this build can translate, newest first.
-pub const TRANSLATED_VERSIONS: &[JavaMinecraftVersion] = &[JavaMinecraftVersion::V_26_2];
+pub const TRANSLATED_VERSIONS: &[JavaMinecraftVersion] =
+    &[JavaMinecraftVersion::V_26_2, JavaMinecraftVersion::V_26_1];
+
+type Translate = fn(ConnectionState, i32, &[u8]) -> buf::Res<Option<(i32, Vec<u8>)>>;
+
+/// The clientbound and serverbound translators of a version.
+fn translators(version: JavaMinecraftVersion) -> Option<(Translate, Translate)> {
+    match version {
+        JavaMinecraftVersion::V_26_2 => Some((v26_2::clientbound, v26_2::serverbound)),
+        JavaMinecraftVersion::V_26_1 => Some((v26_1::clientbound, v26_1::serverbound)),
+        _ => None,
+    }
+}
 
 /// Whether packets of a client of `version` pass through the translation.
 #[must_use]
@@ -45,12 +56,12 @@ pub fn clientbound(
     state: ConnectionState,
     packet: Bytes,
 ) -> Option<Bytes> {
-    if !translates(version) {
+    let Some((translate, _)) = translators(version) else {
         return Some(packet);
-    }
+    };
     let mut input = buf::Tx::new(&packet);
     let id = input.read_var_int().ok()?;
-    match v26_2::clientbound(state, id, input.input) {
+    match translate(state, id, input.input) {
         Ok(Some((id, payload))) => {
             let mut framed = Vec::with_capacity(payload.len() + 3);
             buf::put_var_int(&mut framed, id);
@@ -74,13 +85,13 @@ pub fn serverbound(
     state: ConnectionState,
     packet: &RawPacket,
 ) -> Option<RawPacket> {
-    if !translates(version) {
+    let Some((_, translate)) = translators(version) else {
         return Some(RawPacket {
             id: packet.id,
             payload: packet.payload.clone(),
         });
-    }
-    match v26_2::serverbound(state, packet.id, &packet.payload) {
+    };
+    match translate(state, packet.id, &packet.payload) {
         Ok(Some((id, payload))) => Some(RawPacket {
             id,
             payload: payload.into(),
@@ -104,13 +115,21 @@ mod tests {
     /// see `pumpkin/versions-test` in the Marked SMP repository. Each line is
     /// `state direction name id hex`. Does nothing unless both variables are set.
     #[test]
+    #[expect(clippy::print_stdout, reason = "reports the packets left untranslated")]
     fn translate_samples() {
+        use std::fmt::Write;
+
         let (Ok(input), Ok(output)) = (
             std::env::var("MULTIVERSION_SAMPLES"),
             std::env::var("MULTIVERSION_TRANSLATED"),
         ) else {
             return;
         };
+        let version = match std::env::var("MULTIVERSION_VERSION").as_deref() {
+            Ok("26.1") => JavaMinecraftVersion::V_26_1,
+            _ => JavaMinecraftVersion::V_26_2,
+        };
+        let (clientbound, serverbound) = translators(version).unwrap();
         let mut out = String::new();
         let mut malformed = Vec::new();
         let samples = std::fs::read_to_string(input).unwrap();
@@ -127,14 +146,17 @@ mod tests {
                 .collect();
             let id = parts[3].parse().unwrap();
             let result = if parts[1] == "clientbound" {
-                v26_2::clientbound(state, id, &payload)
+                clientbound(state, id, &payload)
             } else {
-                v26_2::serverbound(state, id, &payload)
+                serverbound(state, id, &payload)
             };
             let translated = match result {
                 Ok(Some((id, bytes))) => {
-                    let hex: String = bytes.iter().map(|byte| format!("{byte:02x}")).collect();
-                    format!("{id} {hex}")
+                    let mut line = format!("{id} ");
+                    for byte in &bytes {
+                        let _ = write!(line, "{byte:02x}");
+                    }
+                    line
                 }
                 Ok(None) => "drop".to_string(),
                 Err(_) => {
@@ -142,10 +164,7 @@ mod tests {
                     continue;
                 }
             };
-            out.push_str(&format!(
-                "{} {} {} {translated}\n",
-                parts[0], parts[1], parts[2]
-            ));
+            let _ = writeln!(out, "{} {} {} {translated}", parts[0], parts[1], parts[2]);
         }
         std::fs::write(output, out).unwrap();
         malformed.dedup();
@@ -158,9 +177,10 @@ mod tests {
         assert!(accepts(CURRENT_MC_VERSION, &[]));
         assert!(!accepts(JavaMinecraftVersion::V_26_2, &[]));
         assert!(accepts(JavaMinecraftVersion::V_26_2, &listed));
+        assert!(accepts(JavaMinecraftVersion::V_26_1, &["26.1".to_string()]));
         assert!(!accepts(
-            JavaMinecraftVersion::V_26_1,
-            &["26.1".to_string()]
+            JavaMinecraftVersion::V_1_21_11,
+            &["1.21.11".to_string()]
         ));
         assert!(!accepts(JavaMinecraftVersion::Unknown, &listed));
     }

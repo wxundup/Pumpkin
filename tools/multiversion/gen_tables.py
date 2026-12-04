@@ -4,7 +4,9 @@
 Input is Mojang's own data: the data generator output of the server jar of each version,
 made with `java -DbundlerMainClass=net.minecraft.data.Main -jar server.jar --reports --server --output gen`.
 
-usage: gen_tables.py <gen dir of the server version> <gen dir of the client version> <client version name> <out.rs>
+usage: gen_tables.py <gen dir of the server version> <gen dir of the client version> <client version names> <out.rs>
+
+The names are those of every release with the client's protocol number, separated by commas.
 """
 import json
 import os
@@ -35,6 +37,25 @@ RENAMES = [
     (r"^minecraft:(?:red|orange|yellow)_poplar_leaves$", "minecraft:pale_oak_leaves"),
     (r"^minecraft:(.*)poplar(.*)$", r"minecraft:\1birch\2"),
     (r"^minecraft:red_shrub$", "minecraft:dead_bush"),
+    # 26.2 content for 26.1 clients: cinnabar as red sandstone, sulfur as sandstone.
+    (r"^minecraft:(?:polished_)?cinnabar(?:_brick)?_(slab|stairs|wall)$", r"minecraft:red_sandstone_\1"),
+    (r"^minecraft:(?:polished_)?sulfur(?:_brick)?_(slab|stairs|wall)$", r"minecraft:sandstone_\1"),
+    (r"^minecraft:chiseled_cinnabar$", "minecraft:chiseled_red_sandstone"),
+    (r"^minecraft:chiseled_sulfur$", "minecraft:chiseled_sandstone"),
+    (r"^minecraft:polished_cinnabar$", "minecraft:smooth_red_sandstone"),
+    (r"^minecraft:polished_sulfur$", "minecraft:smooth_sandstone"),
+    (r"^minecraft:cinnabar_bricks$", "minecraft:cut_red_sandstone"),
+    (r"^minecraft:sulfur_bricks$", "minecraft:cut_sandstone"),
+    (r"^minecraft:cinnabar$", "minecraft:red_sandstone"),
+    (r"^minecraft:(?:potent_)?sulfur$", "minecraft:sandstone"),
+    (r"^minecraft:sulfur_spike$", "minecraft:pointed_dripstone"),
+    (r"^minecraft:music_disc_bounce$", "minecraft:music_disc_13"),
+    (r"^minecraft:sulfur_cube_bucket$", "minecraft:bucket"),
+    (r"^minecraft:sulfur_cube_spawn_egg$", "minecraft:slime_spawn_egg"),
+    (r"^minecraft:noxious_gas(?:_cloud)?$", "minecraft:sneeze"),
+    (r"^minecraft:sulfur_bubbles$", "minecraft:bubble_pop"),
+    (r"^minecraft:sulfur_cube_goo$", "minecraft:item_slime"),
+    (r"^minecraft:team_color$", "minecraft:color"),
     # The same component under its 26.2 name.
     (r"^minecraft:attack_animation$", "minecraft:swing_animation"),
     (r"^minecraft:shelf_mushroom$", "minecraft:brown_mushroom"),
@@ -56,9 +77,12 @@ RENAMES = [
     (r"^minecraft:ancient_city$", "minecraft:trial_chambers"),
     (r"^minecraft:desert_pyramid$", "minecraft:village_desert"),
     (r"^minecraft:ocean_ruin_warm$", "minecraft:monument"),
+    # Any other sound the client lacks is silent. Only sound names have dots.
+    (r"^minecraft:[a-z_0-9]+\.[a-z_0-9.]+$", "minecraft:intentionally_empty"),
 ]
 # Registries where an entry without a stand-in is dropped instead of failing the build.
-DROP_OK = {"minecraft:data_component_type", "minecraft:custom_stat", "minecraft:command_argument_type"}
+DROP_OK = {"minecraft:data_component_type", "minecraft:custom_stat", "minecraft:command_argument_type",
+           "minecraft:attribute", "minecraft:block_entity_type", "minecraft:entity_type", "minecraft:particle_type"}
 
 
 def stand_in(name, old_entries):
@@ -221,14 +245,14 @@ out.append(rust_runs("BLOCK_STATE", state_table()))
 for const, key in (("BLOCK", "minecraft:block"), ("ITEM", "minecraft:item"), ("ENTITY_TYPE", "minecraft:entity_type"),
                    ("PARTICLE", "minecraft:particle_type"), ("SOUND", "minecraft:sound_event"),
                    ("DATA_COMPONENT", "minecraft:data_component_type"), ("CUSTOM_STAT", "minecraft:custom_stat"),
-                   ("COMMAND_ARGUMENT", "minecraft:command_argument_type"), ("MAP_DECORATION", "minecraft:map_decoration_type")):
+                   ("COMMAND_ARGUMENT", "minecraft:command_argument_type"), ("MAP_DECORATION", "minecraft:map_decoration_type"),
+                   ("ATTRIBUTE", "minecraft:attribute"), ("BLOCK_ENTITY_TYPE", "minecraft:block_entity_type")):
     out.append(rust_runs(const, forward(key)))
 for const, key in (("ITEM_REVERSE", "minecraft:item"), ("DATA_COMPONENT_REVERSE", "minecraft:data_component_type"),
                    ("BLOCK_REVERSE", "minecraft:block"), ("ENTITY_TYPE_REVERSE", "minecraft:entity_type")):
     out.append(rust_runs(const, reverse(key)))
 # Static registries that are equal in both versions need no table. Fail when that stops being true.
-for key in ("minecraft:fluid", "minecraft:mob_effect", "minecraft:attribute", "minecraft:block_entity_type", "minecraft:potion",
-            "minecraft:game_event", "minecraft:menu", "minecraft:villager_profession", "minecraft:villager_type",
+for key in ("minecraft:fluid", "minecraft:mob_effect", "minecraft:potion", "minecraft:menu", "minecraft:villager_profession", "minecraft:villager_type",
             "minecraft:consume_effect_type", "minecraft:recipe_display", "minecraft:slot_display",
             "minecraft:recipe_book_category", "minecraft:number_format_type", "minecraft:position_source_type",
             "minecraft:stat_type", "minecraft:point_of_interest_type", "minecraft:data_component_predicate_type",
@@ -237,7 +261,25 @@ for key in ("minecraft:fluid", "minecraft:mob_effect", "minecraft:attribute", "m
         sys.exit(f"{key} differs between the versions and has no table")
 out.append("/// The built-in registries of the client. It takes tags for these and for `REGISTRIES`.\n")
 out.append("pub static STATIC_REGISTRIES: &[&str] = &[" + ", ".join(json.dumps(k) for k in sorted(old_reg)) + "];\n")
-out.append(f"/// The version in the client's `minecraft:core` data pack.\npub const VERSION_NAME: &str = {json.dumps(old_name)};\n")
+out.append("/// The versions of the `minecraft:core` data pack that clients with this protocol can have.\n")
+out.append(f"pub static VERSION_NAMES: &[&str] = &{json.dumps(old_name.split(','))};\n")
+swing = old_packets["play"]["serverbound"]["minecraft:swing"]["protocol_id"]
+out.append(f"/// The client's id of the serverbound `swing`, which 26.3 replaced with `punch`.\npub const SWING: i32 = {swing};\n")
+old_particles = ids(old_reg, "minecraft:particle_type")
+out.append("/// The client's particle for particles that have no stand-in.\n")
+out.append(f"pub const PARTICLE_FALLBACK: i32 = {old_particles['minecraft:poof']};\n")
+# Before 26.2 a bed was drawn through a block entity that the server sent with the chunk.
+bed = -1 if "minecraft:bed" in ids(new_reg, "minecraft:block_entity_type") else ids(old_reg, "minecraft:block_entity_type").get("minecraft:bed", -1)
+beds = sorted(s["id"] for name, b in old_blocks.items() if name.endswith("_bed") for s in b["states"]) if bed >= 0 else []
+bed_runs = []
+for state in beds:
+    if bed_runs and bed_runs[-1][0] + bed_runs[-1][1] == state:
+        bed_runs[-1][1] += 1
+    else:
+        bed_runs.append([state, 1])
+out.append("/// The client's block entity type for beds, or -1 when it has none, and its bed block states as runs.\n")
+out.append(f"pub const BED_ENTITY: i32 = {bed};\n")
+out.append("pub static BED_STATES: &[(u32, u32)] = &[" + ", ".join(f"({a}, {n})" for a, n in bed_runs) + "];\n")
 def names(key):
     """Entries only the new version has, with the name of their stand-in or an empty string."""
     new, old = ids(new_reg, key), ids(old_reg, key)
@@ -266,6 +308,9 @@ out.append("/// Registry, the entries the client has in its own data, and networ
 out.append("pub static REGISTRIES: &[(&str, &[&str], &[u8])] = &[\n")
 for registry, fallback in SYNCED.items():
     entries = registry_entries(old_dir, registry)
+    # A registry with vanilla entries on the server and none on the client is new to the client.
+    if not entries and registry_entries(new_dir, registry):
+        continue
     data = b""
     if fallback is not None:
         with open(os.path.join(old_dir, "data", "minecraft", registry, fallback + ".json")) as f:

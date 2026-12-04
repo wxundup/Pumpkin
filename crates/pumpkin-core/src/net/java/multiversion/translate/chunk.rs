@@ -1,8 +1,8 @@
 //! Chunk sections and light data.
 
-use super::super::buf::{Malformed, Res, Tx, lookup};
-use super::super::tables_26_2 as t;
+use super::super::tables as t;
 use super::text;
+use crate::net::java::multiversion::buf::{Malformed, Res, Tx, lookup};
 
 /// A bit set. 26.3 sends its bytes, lowest bits first. 26.2 takes 64-bit words.
 pub fn bit_set(tx: &mut Tx) -> Res<()> {
@@ -40,17 +40,48 @@ pub fn chunk(tx: &mut Tx) -> Res<()> {
     })?;
     let len = tx.read_len()?;
     let mut data = Tx::new(tx.take(len)?);
+    let mut beds = Vec::new();
+    let mut sections = 0;
     while !data.input.is_empty() {
-        section(&mut data)?;
+        section(&mut data, sections, &mut beds)?;
+        sections += 1;
     }
     tx.put_var_int(data.out.len() as i32);
     tx.put(&data.out);
-    // Block entity types are equal in both versions.
-    tx.copy_list(|tx| {
-        tx.copy(3)?;
-        tx.copy_var_int()?;
-        text::nbt(tx)
-    })?;
+    // shortcut: the packet does not say how deep the world goes, so beds get their block
+    // entity only in worlds of the two vanilla heights; track the dimension to cover others.
+    let bottom = match sections {
+        24 => -64,
+        16 => 0,
+        _ => {
+            beds.clear();
+            0
+        }
+    };
+    let mut kept = Vec::new();
+    for _ in 0..tx.read_len()? {
+        let (kind, entity) = tx.sub(|tx| {
+            tx.copy(3)?;
+            let kind = tx.map_var_int(t::BLOCK_ENTITY_TYPE)?;
+            text::nbt(tx)?;
+            Ok(kind)
+        })?;
+        if kind.is_some() {
+            kept.push(entity);
+        }
+    }
+    tx.put_var_int((kept.len() + beds.len()) as i32);
+    for entity in &kept {
+        tx.put(entity);
+    }
+    // A block entity is its x and z in one byte, its y, its type and its data, here none.
+    for (section, index) in beds {
+        let y = bottom + section * 16 + (index >> 8) as i32;
+        tx.put_u8(((index & 15) << 4 | (index >> 4 & 15)) as u8);
+        tx.put(&(y as i16).to_be_bytes());
+        tx.put_var_int(t::BED_ENTITY);
+        tx.put_u8(0);
+    }
     light(tx)
 }
 
@@ -63,7 +94,16 @@ fn words(entries: usize, bits: u32) -> Res<usize> {
     Ok(entries.div_ceil(per_word))
 }
 
-fn section(tx: &mut Tx) -> Res<()> {
+/// Whether a client block state is a bed that the client draws through a block entity.
+fn is_bed(state: i32) -> bool {
+    t::BED_ENTITY >= 0
+        && t::BED_STATES
+            .iter()
+            .any(|(first, count)| (state as u32).wrapping_sub(*first) < *count)
+}
+
+/// One section. `beds` gets the section number and block index of each bed found in it.
+fn section(tx: &mut Tx, number: i32, beds: &mut Vec<(i32, usize)>) -> Res<()> {
     // Block count and fluid count.
     tx.copy(4)?;
     let bits = u32::from(tx.read_u8()?);
@@ -74,10 +114,34 @@ fn section(tx: &mut Tx) -> Res<()> {
         }
         1..=8 => {
             tx.put_u8(bits as u8);
-            tx.copy_list(|tx| tx.map_id(t::BLOCK_STATE).map(drop))?;
-            tx.copy(words(4096, bits)? * 8)?;
+            let mut palette = Vec::new();
+            for _ in 0..tx.copy_len()? {
+                palette.push(tx.map_id(t::BLOCK_STATE)?);
+            }
+            let data = tx.copy(words(4096, bits)? * 8)?;
+            if palette.iter().any(|state| is_bed(*state)) {
+                let per_word = (64 / bits) as usize;
+                for (number_of_word, word) in data.chunks(8).enumerate() {
+                    let word = word
+                        .iter()
+                        .fold(0u64, |word, byte| word << 8 | u64::from(*byte));
+                    for slot in 0..per_word {
+                        let entry = (word >> (slot as u32 * bits)) as usize & ((1 << bits) - 1);
+                        let index = number_of_word * per_word + slot;
+                        if index < 4096 && palette.get(entry).is_some_and(|state| is_bed(*state)) {
+                            beds.push((number, index));
+                        }
+                    }
+                }
+            }
         }
-        _ => direct_states(tx, bits)?,
+        _ => {
+            for (index, state) in direct_states(tx, bits)?.into_iter().enumerate() {
+                if is_bed(state as i32) {
+                    beds.push((number, index));
+                }
+            }
+        }
     }
     // Biomes come from a synchronised registry, so their ids are the same for the client.
     let bits = u32::from(tx.copy_u8()?);
@@ -97,7 +161,7 @@ fn section(tx: &mut Tx) -> Res<()> {
 }
 
 /// A section without a palette. The client packs state ids into fewer bits than the server.
-fn direct_states(tx: &mut Tx, bits: u32) -> Res<()> {
+fn direct_states(tx: &mut Tx, bits: u32) -> Res<Vec<u64>> {
     let (_, client_bits) = t::STATE_BITS;
     let mask = 1u64.checked_shl(bits).ok_or(Malformed)?.wrapping_sub(1);
     let per_word = (64 / bits) as usize;
@@ -120,12 +184,13 @@ fn direct_states(tx: &mut Tx, bits: u32) -> Res<()> {
         });
         tx.put(&word.to_be_bytes());
     }
-    Ok(())
+    Ok(states)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::net::java::multiversion::buf::put_var_int;
 
     fn run(input: &[u8], f: impl FnOnce(&mut Tx) -> Res<()>) -> Res<Vec<u8>> {
         let mut tx = Tx::new(input);
@@ -161,7 +226,10 @@ mod tests {
         let (server_bits, _) = t::STATE_BITS;
         assert_eq!(server_bits, 16);
         let stone = [0, 1, 0, 0, 0, 1, 0, 0];
-        assert_eq!(run(&stone, section), Ok(stone.to_vec()));
+        assert_eq!(
+            run(&stone, |tx| section(tx, 0, &mut Vec::new())),
+            Ok(stone.to_vec())
+        );
     }
 
     #[test]
@@ -172,7 +240,7 @@ mod tests {
             input.extend([0, 1, 0, 1, 0, 1, 0, 1]);
         }
         input.extend([0, 0]);
-        let out = run(&input, section).unwrap_or_default();
+        let out = run(&input, |tx| section(tx, 0, &mut Vec::new())).unwrap_or_default();
         assert_eq!(out.get(..5), Some(&[0, 1, 0, 0, 15][..]));
         // Four states of id 1 in 15 bits each: bits 0, 15, 30 and 45.
         let word = (1u64 | 1 << 15 | 1 << 30 | 1 << 45).to_be_bytes();
@@ -181,7 +249,32 @@ mod tests {
     }
 
     #[test]
+    fn beds_are_found_for_clients_that_need_a_block_entity() {
+        let Some((first, _)) = t::BED_STATES.first() else {
+            assert!(!is_bed(0));
+            return;
+        };
+        // The 26.3 state that the client sees as its first bed state.
+        let bed = (0..1 << t::STATE_BITS.0)
+            .find(|state| lookup(t::BLOCK_STATE, *state) == Some(*first as i32))
+            .unwrap_or(0);
+        // A palette of air and the bed, four bits per block, the bed at block 17.
+        let mut input = vec![0, 1, 0, 0, 4, 2, 0];
+        put_var_int(&mut input, bed);
+        let mut data = [0u8; 2048];
+        data[15] = 0x10;
+        input.extend(data);
+        input.extend([0, 0]);
+        let mut beds = Vec::new();
+        assert!(run(&input, |tx| section(tx, 3, &mut beds)).is_ok());
+        assert_eq!(beds, vec![(3, 17)]);
+    }
+
+    #[test]
     fn truncated_section_is_malformed() {
-        assert_eq!(run(&[0, 1, 0, 0, 4, 1, 0], section), Err(Malformed));
+        assert_eq!(
+            run(&[0, 1, 0, 0, 4, 1, 0], |tx| section(tx, 0, &mut Vec::new())),
+            Err(Malformed)
+        );
     }
 }

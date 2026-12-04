@@ -3,9 +3,9 @@
 use pumpkin_data::data_component::DataComponent;
 use pumpkin_protocol::codec::data_component::deserialize;
 
-use super::super::buf::{Malformed, Res, Tx, lookup, put_var_int};
-use super::super::tables_26_2 as t;
+use super::super::tables as t;
 use super::text;
+use crate::net::java::multiversion::buf::{Malformed, Res, Tx, lookup, put_var_int};
 
 type Runs = &'static [(u32, u32, u32)];
 
@@ -163,6 +163,8 @@ pub const fn holds_ids(kind: DataComponent) -> bool {
             | C::ChargedProjectiles
             | C::PotDecorations
             | C::EntityData
+            | C::BlockEntityData
+            | C::AttributeModifiers
             | C::TooltipDisplay
             | C::Consumable
             | C::DeathProtection
@@ -181,6 +183,7 @@ pub const fn holds_ids(kind: DataComponent) -> bool {
 }
 
 /// Rewrites one component value. `false` drops the component.
+#[expect(clippy::too_many_lines)]
 fn component(kind: DataComponent, tx: &mut Tx) -> Res<bool> {
     use DataComponent as C;
     match kind {
@@ -194,12 +197,29 @@ fn component(kind: DataComponent, tx: &mut Tx) -> Res<bool> {
                 tx.copy_optional(template)?;
             }
         }
-        C::EntityData => {
-            if tx.map_var_int(t::ENTITY_TYPE)?.is_none() {
+        C::EntityData | C::BlockEntityData => {
+            let table = if matches!(kind, C::EntityData) {
+                t::ENTITY_TYPE
+            } else {
+                t::BLOCK_ENTITY_TYPE
+            };
+            if tx.map_var_int(table)?.is_none() {
                 return Ok(false);
             }
             tx.copy_nbt()?;
         }
+        // Attribute, modifier id, amount and operation, slot group, and how the tooltip shows it.
+        C::AttributeModifiers => tx.filter_list(|tx| {
+            let known = tx.map_var_int(t::ATTRIBUTE)?.is_some();
+            tx.copy_string()?;
+            tx.copy(8)?;
+            tx.copy_var_int()?;
+            tx.copy_var_int()?;
+            if tx.copy_var_int()? == 2 {
+                text::nbt(tx)?;
+            }
+            Ok(known)
+        })?,
         C::TooltipDisplay => {
             tx.copy_bool()?;
             tx.filter_list(|tx| Ok(tx.map_var_int(t::DATA_COMPONENT)?.is_some()))?;
@@ -360,7 +380,18 @@ fn effect_details(tx: &mut Tx, depth: u8) -> Res<()> {
 /// A particle id and its options.
 pub fn particle(tx: &mut Tx) -> Res<()> {
     let id = tx.read_var_int()?;
-    tx.put_var_int(lookup(t::PARTICLE, id).ok_or(Malformed)?);
+    let Some(mapped) = lookup(t::PARTICLE, id) else {
+        // No stand-in of the same shape: a plain puff, without the options.
+        tx.sub(|tx| options(id, tx))?;
+        tx.put_var_int(t::PARTICLE_FALLBACK);
+        return Ok(());
+    };
+    tx.put_var_int(mapped);
+    options(id, tx)
+}
+
+/// The options of a particle by its 26.3 id.
+fn options(id: i32, tx: &mut Tx) -> Res<()> {
     match id {
         // block, block_marker, falling_dust, dust_pillar, block_crumble
         1 | 2 | 36 | 121 | 125 => {

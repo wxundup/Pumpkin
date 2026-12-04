@@ -1,8 +1,8 @@
 //! Text components. They are NBT and name items and entities in their hover events. A client
 //! that does not know such a name cannot read the text and leaves the server.
 
-use super::super::buf::{Malformed, Res, Tx};
-use super::super::tables_26_2 as t;
+use super::super::tables as t;
+use crate::net::java::multiversion::buf::{Malformed, Res, Tx};
 
 /// A nameless network NBT tag. Hover events anywhere inside it are made safe for the client.
 pub fn nbt(tx: &mut Tx) -> Res<()> {

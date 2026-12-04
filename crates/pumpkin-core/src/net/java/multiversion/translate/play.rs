@@ -4,18 +4,16 @@ use pumpkin_data::data_component::DataComponent;
 use pumpkin_data::entity::EntityType;
 use pumpkin_data::packet::{PacketId, clientbound as cb, serverbound as sb};
 
-use super::super::buf::{Malformed, Res, Tx, lookup, put_var_int};
-use super::super::tables_26_2 as t;
+use super::super::tables as t;
 use super::item::{exact_components, holds_ids, particle, sound_holder, stack};
 use super::{chunk, map_packet, recipe, tags, text};
+use crate::net::java::multiversion::buf::{Malformed, Res, Tx, lookup, put_var_int};
 
 /// The metadata index of the item an item display shows.
 const ITEM_DISPLAY_ITEM: u8 = 23;
 
-/// The 26.2 id of `swing`, which 26.3 replaced with `punch`.
-const SWING: i32 = 63;
-
 /// Rewrites one clientbound packet. `mapped` is its 26.2 id. `None` drops the packet.
+#[expect(clippy::too_many_lines)]
 pub fn clientbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>> {
     use cb::play as p;
     match PacketId(id) {
@@ -262,6 +260,18 @@ pub fn clientbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>
                 text::nbt(tx)?;
             }
         }
+        p::UPDATE_ATTRIBUTES => {
+            tx.copy_var_int()?;
+            tx.filter_list(|tx| {
+                let known = tx.map_var_int(t::ATTRIBUTE)?.is_some();
+                tx.copy(8)?;
+                tx.copy_list(|tx| {
+                    tx.copy_string()?;
+                    tx.copy(9).map(drop)
+                })?;
+                Ok(known)
+            })?;
+        }
         p::SET_OBJECTIVE => {
             tx.copy_string()?;
             // Create and update carry the title, the render type and a number format.
@@ -280,16 +290,43 @@ pub fn clientbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>
         }
         p::SET_PLAYER_TEAM => {
             tx.copy_string()?;
-            // Create and update carry the display name, three settings, the colour, and the
-            // prefix and suffix.
             if matches!(tx.copy_u8()?, 0 | 2) {
-                text::nbt(tx)?;
-                tx.copy(1)?;
-                for _ in 0..3 {
-                    tx.copy_var_int()?;
+                let mut component = || {
+                    let mut part = Tx::new(tx.input);
+                    text::nbt(&mut part)?;
+                    tx.input = part.input;
+                    Ok::<_, Malformed>(part.out)
+                };
+                let display = component()?;
+                let prefix = component()?;
+                let suffix = component()?;
+                let visibility = tx.read_var_int()?;
+                let collision = tx.read_var_int()?;
+                let color = if tx.read_bool()? {
+                    tx.read_var_int()?
+                } else {
+                    -1
+                };
+                let options = tx.read_u8()?;
+                tx.put(&display);
+                if t::VERSION_NAMES.contains(&"26.2") {
+                    tx.put(&prefix);
+                    tx.put(&suffix);
+                    tx.put_var_int(visibility);
+                    tx.put_var_int(collision);
+                    tx.put_u8(u8::from(color >= 0));
+                    if color >= 0 {
+                        tx.put_var_int(color);
+                    }
+                    tx.put_u8(options);
+                } else {
+                    tx.put_u8(options);
+                    tx.put_var_int(visibility);
+                    tx.put_var_int(collision);
+                    tx.put_var_int(if color < 0 { 21 } else { color });
+                    tx.put(&prefix);
+                    tx.put(&suffix);
                 }
-                text::nbt(tx)?;
-                text::nbt(tx)?;
             }
         }
         p::PLAYER_INFO_UPDATE => player_info(tx)?,
@@ -303,7 +340,10 @@ pub fn clientbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>
         p::SERVER_LINKS => server_links(tx)?,
         p::BLOCK_ENTITY_DATA => {
             tx.copy(8)?;
-            tx.copy_var_int()?;
+            if tx.map_var_int(t::BLOCK_ENTITY_TYPE)?.is_none() {
+                tx.input = &[];
+                return Ok(None);
+            }
             text::nbt(tx)?;
         }
         p::UPDATE_TAGS => tags(tx)?,
@@ -323,7 +363,7 @@ pub fn clientbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>
 /// Rewrites one serverbound packet. `id` is its 26.2 id and `mapped` its 26.3 id.
 pub fn serverbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>> {
     use sb::play as p;
-    if id == SWING {
+    if id == t::SWING {
         // 26.3 takes no hand here. An off-hand swing reaches the server as a main-hand one.
         tx.read_var_int()?;
         return Ok(Some(p::PUNCH.0));
@@ -574,11 +614,8 @@ fn entity_data_value(kind: i32, tx: &mut Tx) -> Res<bool> {
         }
         11 => tx.copy_optional(|tx| tx.copy(8).map(drop))?,
         13 => tx.copy_optional(|tx| tx.copy(16).map(drop))?,
-        14 => {
-            tx.map_id(t::BLOCK_STATE)?;
-        }
-        // An optional block state. Zero is none and also air, so it maps to itself.
-        15 => {
+        // 15 is an optional block state. Zero is none and also air, so it maps to itself.
+        14 | 15 => {
             tx.map_id(t::BLOCK_STATE)?;
         }
         16 => particle(tx)?,
@@ -943,7 +980,7 @@ mod tests {
     #[test]
     fn swing_becomes_punch() {
         assert_eq!(
-            server(SWING, &[1]),
+            server(t::SWING, &[1]),
             Ok(Some((sb::play::PUNCH.0, Vec::new())))
         );
     }
@@ -966,10 +1003,10 @@ mod tests {
         )
         .unwrap_or(0);
         let damage = i32::from(DataComponent::Damage.to_id());
-        let creative = (0..)
-            .find(|id| {
-                map_packet(t::SERVERBOUND_PLAY, *id) == Some(sb::play::SET_CREATIVE_MODE_SLOT.0)
-            })
+        let creative = t::SERVERBOUND_PLAY
+            .iter()
+            .position(|&mapped| i32::from(mapped) == sb::play::SET_CREATIVE_MODE_SLOT.0)
+            .and_then(|id| i32::try_from(id).ok())
             .unwrap_or(0);
         // Slot 36, one stone, two added components: an empty container and damage 7.
         let input = [0, 36, 1, 1, 2, 0, container as u8, 1, 0, damage as u8, 1, 7];

@@ -1,16 +1,16 @@
 //! Recipe displays and advancements.
 
-use super::super::buf::{Malformed, Res, Tx, lookup};
-use super::super::tables_26_2 as t;
+use super::super::tables as t;
 use super::item::{item_set, template};
 use super::text;
+use crate::net::java::multiversion::buf::{Malformed, Res, Tx, lookup};
 
 /// What fills one slot of a shown recipe.
 fn slot(tx: &mut Tx, depth: u8) -> Res<()> {
     if depth > 32 {
         return Err(Malformed);
     }
-    let mut inner = |tx: &mut Tx| slot(tx, depth + 1);
+    let inner = |tx: &mut Tx| slot(tx, depth + 1);
     let kind = tx.read_var_int()?;
     match kind {
         // empty, any_fuel
@@ -22,7 +22,7 @@ fn slot(tx: &mut Tx, depth: u8) -> Res<()> {
         }
         // only_with_component. Without the component the client has nothing to show.
         3 => {
-            let ((), display) = tx.sub(&mut inner)?;
+            let ((), display) = tx.sub(inner)?;
             if let Some(component) = lookup(t::DATA_COMPONENT, tx.read_var_int()?) {
                 tx.put_var_int(kind);
                 tx.put(&display);
