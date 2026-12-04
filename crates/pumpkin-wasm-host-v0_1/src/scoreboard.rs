@@ -751,6 +751,7 @@ fn map_team_settings(
         name,
         display_name,
         options,
+        death_message_visibility: pumpkin_core::world::scoreboard::NameTagVisibility::Always,
         nametag_visibility: match settings.nametag_visibility {
             NametagVisibility::Always => pumpkin_core::world::scoreboard::NameTagVisibility::Always,
             NametagVisibility::Never => pumpkin_core::world::scoreboard::NameTagVisibility::Never,

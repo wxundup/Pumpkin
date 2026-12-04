@@ -16,6 +16,7 @@ use crate::plugin::server::server_broadcast::ServerBroadcastEvent;
 use crate::server::tick_rate_manager::ServerTickRateManager;
 use crate::world::WorldPortal;
 use crate::world::custom_bossbar::CustomBossbars;
+use crate::world::scoreboard::Scoreboard;
 use crate::{
     command::node::dispatcher::CommandDispatcher, entity::player::Player, world::World,
     world::map::MapManager,
@@ -130,6 +131,8 @@ pub struct Server {
     pub mojang_public_keys: ArcSwap<Vec<RsaPublicKey>>,
     /// The server's custom bossbars
     pub bossbars: std::sync::Mutex<CustomBossbars>,
+    /// The scoreboard, one for the whole server as in vanilla. Every world holds this same board.
+    pub scoreboard: Arc<std::sync::Mutex<Scoreboard>>,
     /// Manages all maps on the server
     pub map_manager: MapManager,
     /// The default gamemode when a player joins the server (reset every restart)
@@ -376,6 +379,10 @@ impl Server {
                         CustomBossbars::from_saved(&data)
                     }),
             ),
+            scoreboard: Arc::new(std::sync::Mutex::new(
+                read_saved_data(&world_path, Scoreboard::SAVED_DATA_FILE)
+                    .map_or_else(Scoreboard::new, |data| Scoreboard::from_saved(&data)),
+            )),
             map_manager: MapManager::new(),
             defaultgamemode,
             player_data_storage,
@@ -691,8 +698,9 @@ impl Server {
         });
     }
 
-    /// Vanilla writes the level data with every autosave, not only at a stop or `/save-all`.
-    fn autosave_world_info(&self) {
+    /// Vanilla writes the level data and the server's saved data with every autosave, not only
+    /// at a stop or `/save-all`.
+    fn autosave(&self) {
         let worlds = self.worlds.load();
         let Some(overworld) = worlds
             .iter()
@@ -701,12 +709,17 @@ impl Server {
             return;
         };
         let autosave = overworld.level.autosave_ticks as i64;
-        if autosave > 0
-            && overworld.level.save_enabled.load(Ordering::Relaxed)
-            && overworld.get_world_age() % autosave == 0
-            && let Err(err) = self.save_world_info()
+        if autosave <= 0
+            || !overworld.level.save_enabled.load(Ordering::Relaxed)
+            || overworld.get_world_age() % autosave != 0
         {
+            return;
+        }
+        if let Err(err) = self.save_world_info() {
             error!("Failed to save level.dat: {err}");
+        }
+        if let Err(err) = self.save_server_data() {
+            error!("Failed to save server data: {err}");
         }
     }
 
@@ -717,11 +730,14 @@ impl Server {
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .to_saved();
-        write_saved_data(
-            &self.basic_config.get_world_path(),
-            CustomBossbars::SAVED_DATA_FILE,
-            bossbars,
-        )
+        let scoreboard = self
+            .scoreboard
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .to_saved();
+        let world_path = self.basic_config.get_world_path();
+        write_saved_data(&world_path, CustomBossbars::SAVED_DATA_FILE, bossbars)?;
+        write_saved_data(&world_path, Scoreboard::SAVED_DATA_FILE, scoreboard)
     }
 
     pub fn reload_datapacks(&self, server: &Arc<Self>) {
@@ -1611,7 +1627,7 @@ impl Server {
 
         // Global tasks
         self.player_data_storage.tick(self);
-        self.autosave_world_info();
+        self.autosave();
     }
 
     /// Vanilla `tickChildren` "timeSync": every 20 ticks, also while frozen.
