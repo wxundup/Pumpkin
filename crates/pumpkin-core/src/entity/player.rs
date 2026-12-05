@@ -6124,7 +6124,6 @@ impl Player {
             crate::entity::player::advancement::trigger::AdvancementTrigger::PlayerKilled,
         );
         crate::entity::mob::neutral::tell_neutral_mobs_player_died(self, &self.world());
-        let block_pos = self.position().to_block_pos();
         // Vanilla `ServerPlayer` records the containing (floored) block
         // position on death for the recovery compass.
         *self
@@ -6138,26 +6137,7 @@ impl Player {
         let keep_inventory = { self.world().level_info.load().game_rules.keep_inventory };
 
         if !keep_inventory {
-            let mut main_inv = self
-                .inventory()
-                .main_inventory
-                .write()
-                .unwrap_or_else(std::sync::PoisonError::into_inner);
-            for item in main_inv.iter_mut() {
-                if !item.is_empty() {
-                    let stack = std::mem::replace(item, ItemStack::EMPTY.clone());
-                    self.increment_stat(
-                        statistics::StatisticCategory::Dropped,
-                        stack.item.id as i32,
-                        stack.item_count as i32,
-                    );
-                    self.increment_custom_stat(
-                        statistics::CustomStatistic::Drop,
-                        stack.item_count as i32,
-                    );
-                    self.world().drop_stack(&block_pos, stack);
-                }
-            }
+            self.drop_inventory_on_death();
         }
 
         // Reset air supply & drowning ticks on death
@@ -6506,6 +6486,63 @@ impl Player {
             entity, item_stack, velocity, 40,
         ));
         self.world().spawn_entity(item_entity);
+    }
+
+    /// Vanilla `Player.dropEquipment`: `destroyVanishingCursedItems`, then `Inventory.dropAll`.
+    fn drop_inventory_on_death(&self) {
+        let inventory = self.inventory();
+        let mut stacks: Vec<ItemStack> = inventory
+            .main_inventory
+            .write()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .iter_mut()
+            .map(|item| std::mem::replace(item, ItemStack::EMPTY.clone()))
+            .collect();
+        let mut equipment = inventory
+            .entity_equipment
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        stacks.extend(
+            [
+                EquipmentSlot::MAIN_HAND,
+                EquipmentSlot::OFF_HAND,
+                EquipmentSlot::FEET,
+                EquipmentSlot::LEGS,
+                EquipmentSlot::CHEST,
+                EquipmentSlot::HEAD,
+                EquipmentSlot::BODY,
+                EquipmentSlot::SADDLE,
+            ]
+            .iter()
+            .filter_map(|slot| equipment.equipment.remove(slot)),
+        );
+        drop(equipment);
+        for stack in stacks {
+            if !stack.is_empty() && !crate::entity::living::prevents_equipment_drop(&stack) {
+                self.drop_randomly(stack);
+            }
+        }
+    }
+
+    /// Vanilla `createItemStackToDrop` with `randomly`.
+    fn drop_randomly(&self, item_stack: ItemStack) {
+        let entity = &self.living_entity.entity;
+        let pos = entity.pos.load() + Vector3::new(0.0, entity.get_eye_height() - 0.3, 0.0);
+        let item = Entity::new(self.world(), pos, &EntityType::ITEM);
+        if !self.world().fire_item_spawn_event(&item, &item_stack) {
+            return;
+        }
+        let power = rand::random::<f32>() * 0.5;
+        let dir = rand::random::<f32>() * std::f32::consts::TAU;
+        let velocity = Vector3::new(
+            f64::from(-dir.sin() * power),
+            f64::from(0.2f32),
+            f64::from(dir.cos() * power),
+        );
+        self.world()
+            .spawn_entity(Arc::new(ItemEntity::new_with_velocity(
+                item, item_stack, velocity, 40,
+            )));
     }
 
     pub fn drop_held_item(&self, drop_stack: bool) {
