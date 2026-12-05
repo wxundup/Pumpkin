@@ -1020,11 +1020,6 @@ impl Server {
         );
         self.management_hub.broadcast_player_left(&player_dto);
 
-        player.increment_stat(
-            pumpkin_data::statistic::StatisticCategory::Custom,
-            pumpkin_data::statistic::CustomStatistic::LeaveGame as i32,
-            1,
-        );
         // TODO: Config if we want decrease online
         self.listing
             .lock()
