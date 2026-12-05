@@ -489,6 +489,9 @@ impl BedrockClient {
                                 .item_registry
                                 .use_on_entity(&mut stack, player, event.target);
                         }
+                        if player.take_server_swing() {
+                            player.swing_and_reset_attack_strength(pumpkin_util::Hand::Right);
+                        }
                         if native_interaction.is_none() && !stack.are_equal(&before) {
                             player.increment_stat(
                                 pumpkin_data::statistic::StatisticCategory::Used,

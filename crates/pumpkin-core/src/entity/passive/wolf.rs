@@ -434,6 +434,7 @@ impl Mob for WolfEntity {
             } else {
                 self.spawn_taming_particles(false);
             }
+            player.mark_server_swing();
             return true;
         }
 

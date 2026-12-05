@@ -184,6 +184,7 @@ impl EntityBase for CushionEntity {
         );
         self.entity
             .add_passenger(vehicle, passenger as Arc<dyn EntityBase>);
+        player.mark_server_swing();
         true
     }
 

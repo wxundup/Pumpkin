@@ -39,6 +39,7 @@ fn boost_vehicle(
             }
             player.inventory.set_stack_in_hand(hand, stack);
         }
+        player.swing_and_reset_attack_strength(hand);
         return;
     }
     player.increment_stat(StatisticCategory::Used, i32::from(item.id), 1);

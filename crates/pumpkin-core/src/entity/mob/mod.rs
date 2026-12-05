@@ -1307,6 +1307,7 @@ impl MobEntity {
             }
         }
         if any_leashed {
+            player.mark_server_swing();
             world.emit_game_event(GameEvent::EntityAction.name(), entity.pos.load());
             world.play_sound(
                 Sound::ItemLeadTied,
@@ -1376,6 +1377,7 @@ impl MobEntity {
                     SoundCategory::Neutral,
                     &entity.pos.load(),
                 );
+                player.mark_server_swing();
                 return Some(true);
             }
         }

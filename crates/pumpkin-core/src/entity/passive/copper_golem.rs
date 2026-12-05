@@ -550,6 +550,7 @@ impl CopperGolemEntity {
             if player.gamemode.load() != GameMode::Creative {
                 item_stack.decrement(1);
             }
+            player.mark_server_swing();
             return true;
         }
 
@@ -560,6 +561,7 @@ impl CopperGolemEntity {
                 self.next_weathering_tick
                     .store(UNSET_WEATHERING_TICK, Ordering::Relaxed);
                 let _ = player.damage_held_stack(item_stack, 1, hand);
+                player.mark_server_swing();
                 return true;
             }
 
@@ -571,6 +573,7 @@ impl CopperGolemEntity {
                     .store(UNSET_WEATHERING_TICK, Ordering::Relaxed);
                 self.set_weather_state(weather_state.previous().unwrap_or(weather_state));
                 let _ = player.damage_held_stack(item_stack, 1, hand);
+                player.mark_server_swing();
                 return true;
             }
         }

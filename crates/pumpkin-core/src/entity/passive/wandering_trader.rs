@@ -871,6 +871,7 @@ impl Mob for WanderingTraderEntity {
         if let Some(trader) = trader {
             trader.open_trading_screen(player);
         }
+        player.mark_server_swing();
         true
     }
 

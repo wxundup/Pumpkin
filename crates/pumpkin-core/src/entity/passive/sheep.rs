@@ -367,7 +367,11 @@ impl Mob for SheepEntity {
             if !self.ready_for_shearing() {
                 return true;
             }
-            return shear_by_player(self, player, item_stack);
+            let sheared = shear_by_player(self, player, item_stack);
+            if sheared {
+                player.mark_server_swing();
+            }
+            return sheared;
         }
 
         self.animal_interact(player, item_stack)
