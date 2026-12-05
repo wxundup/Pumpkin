@@ -5396,6 +5396,36 @@ impl Player {
             < d * d
     }
 
+    /// Vanilla `Player.isWithinAttackRange`: the weapon's `ATTACK_RANGE`, or the entity
+    /// interaction range without one.
+    pub fn is_within_attack_range(
+        &self,
+        weapon: &ItemStack,
+        bounding_box: &BoundingBox,
+        buffer: f64,
+    ) -> bool {
+        let creative = self.gamemode.load() == GameMode::Creative;
+        let (min_reach, max_reach, margin) = weapon
+            .get_data_component::<pumpkin_data::data_component_impl::AttackRangeImpl>()
+            .map_or(
+                (0.0, self.entity_interaction_range() as f32, 0.0),
+                |range| {
+                    if creative {
+                        (
+                            range.min_creative_reach,
+                            range.max_creative_reach,
+                            range.hitbox_margin,
+                        )
+                    } else {
+                        (range.min_reach, range.max_reach, range.hitbox_margin)
+                    }
+                },
+            );
+        let distance = bounding_box.squared_magnitude(self.eye_position()).sqrt();
+        distance >= f64::from(min_reach - margin) - buffer
+            && distance <= f64::from(max_reach + margin) + buffer
+    }
+
     pub fn update_bedrock_shield_sneaking(&self) {
         if !matches!(self.client.as_ref(), ClientPlatform::Bedrock(_)) {
             return;
