@@ -397,6 +397,14 @@ impl From<NbtCompound> for NbtTag {
     }
 }
 
+/// Vanilla `SnbtPrinterTagVisitor.SIMPLE_VALUE`, `[A-Za-z0-9._+-]+`.
+fn is_bare_snbt_key(key: &str) -> bool {
+    !key.is_empty()
+        && key
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'.' | b'_' | b'+' | b'-'))
+}
+
 /// SNBT display implementation for `NbtCompound`
 impl Display for NbtCompound {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
@@ -405,7 +413,11 @@ impl Display for NbtCompound {
             if i > 0 {
                 f.write_str(", ")?;
             }
-            write!(f, "{key}: {value}")?;
+            if is_bare_snbt_key(key) {
+                write!(f, "{key}: {value}")?;
+            } else {
+                write!(f, "{}: {value}", NbtTag::String(key.clone()))?;
+            }
         }
         f.write_str("}")
     }
@@ -471,6 +483,18 @@ impl Display for NbtTag {
 mod tests {
     use super::NbtCompound;
     use uuid::Uuid;
+
+    #[test]
+    fn snbt_quotes_keys_that_are_not_bare() {
+        let mut nbt = NbtCompound::new();
+        nbt.put_int("plain_Key.1+-", 1);
+        nbt.put_int("minecraft:key", 2);
+        nbt.put_int("", 3);
+        let snbt = nbt.to_string();
+        assert!(snbt.contains("plain_Key.1+-: 1"));
+        assert!(snbt.contains(r#""minecraft:key": 2"#));
+        assert!(snbt.contains(r#""": 3"#));
+    }
 
     #[test]
     fn uuid_int_array_round_trip() {
