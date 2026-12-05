@@ -4630,7 +4630,8 @@ impl World {
         chunker::update_position(player);
         // Update commands
 
-        player.set_health(20.0);
+        // Vanilla resets lastSentHealth here, so the next tick resends health and food.
+        player.last_sent_health.store(-1, Relaxed);
     }
 
     pub fn explode(
