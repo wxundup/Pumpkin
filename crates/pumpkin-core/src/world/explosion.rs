@@ -179,7 +179,13 @@ impl ExplosionDamageCalculator for SimpleExplosionDamageCalculator {
         self.damages_entities
     }
 
-    fn get_knockback_multiplier(&self, _entity: &dyn EntityBase) -> f32 {
+    fn get_knockback_multiplier(&self, entity: &dyn EntityBase) -> f32 {
+        if entity
+            .get_player()
+            .is_some_and(crate::entity::player::Player::is_flying)
+        {
+            return 0.0;
+        }
         self.knockback_multiplier.unwrap_or(1.0)
     }
 }
