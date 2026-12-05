@@ -2654,6 +2654,23 @@ impl LivingEntity {
         }
     }
 
+    /// Vanilla server `travel` for a player, which has no input.
+    pub(crate) fn player_travel(&self, caller: &dyn EntityBase) {
+        let old_y = self.entity.velocity.load().y;
+        let friction = self.travel(caller);
+        let player = caller.get_player();
+        if let Some(player) = player {
+            player.tick_push_residual(friction);
+        }
+        // Vanilla `Player.travel` while flying keeps 0.6 of the old vertical speed
+        if player.is_some_and(super::player::Player::is_flying) {
+            let velo = self.entity.velocity.load();
+            self.entity
+                .velocity
+                .store(Vector3::new(velo.x, old_y * 0.6, velo.z));
+        }
+    }
+
     pub(crate) fn jump_from_ground(&self, multiplier: f32) {
         let jump = self.get_jump_velocity(f64::from(multiplier));
 
@@ -4791,22 +4808,11 @@ impl EntityBase for LivingEntity {
         } else if is_alive {
             // Vanilla `aiStep`: tiny leftovers stop before travel
             self.entity.check_zero_velo();
-            // Vanilla server `travel` for a player, which has no input. Unsent knockback
-            // goes out undecayed.
-            if !self.entity.sync_velocity.load(Ordering::SeqCst) {
-                let old_y = self.entity.velocity.load().y;
-                let friction = self.travel(caller);
-                let player = caller.get_player();
-                if let Some(player) = player {
-                    player.tick_push_residual(friction);
-                }
-                // Vanilla `Player.travel` while flying keeps 0.6 of the old vertical speed
-                if player.is_some_and(super::player::Player::is_flying) {
-                    let velo = self.entity.velocity.load();
-                    self.entity
-                        .velocity
-                        .store(Vector3::new(velo.x, old_y * 0.6, velo.z));
-                }
+            if caller
+                .get_player()
+                .is_none_or(super::player::Player::should_server_travel)
+            {
+                self.player_travel(caller);
             }
 
             let suffocating = self.entity.tick_block_collisions(caller);

@@ -83,11 +83,26 @@ impl Player {
         }
     }
 
+    /// Whether the player tick runs the server travel. The player tick stands in for
+    /// vanilla's `doTick` of the previous tick, and `sendChanges` runs before `doTick`
+    /// decays knockback from packets.
+    pub(crate) fn should_server_travel(&self) -> bool {
+        let knockback = self.get_entity().sync_velocity.load(Ordering::SeqCst);
+        self.knockback_before_travel
+            .store(knockback, Ordering::Relaxed);
+        !self.skip_server_travel.swap(false, Ordering::Relaxed) && !knockback
+    }
+
     /// Velocity part of vanilla `ServerEntity.sendChanges`. Runs after the entity pass,
     /// so this tick's knockback goes out before the next packets and friction.
     pub fn send_velocity_changes(&self) {
         let entity = self.get_entity();
         if entity.sync_velocity.swap(false, Ordering::SeqCst) {
+            // Knockback from the entity pass gets vanilla's `doTick` travel before it goes out
+            if !self.knockback_before_travel.swap(false, Ordering::Relaxed) {
+                self.living_entity.player_travel(self);
+                self.skip_server_travel.store(true, Ordering::Relaxed);
+            }
             // The server velocity already holds the pushes
             entity.push_impulse.store(Vector3::default());
             entity.velocity_dirty.store(false, Ordering::SeqCst);
