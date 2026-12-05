@@ -461,8 +461,16 @@ impl World {
         // POI regions are loaded from disk when queried.
         let portal_poi = portal::PortalPoiStorage::new(level.level_folder.poi_folder.clone());
         let poi_chunk_receiver = level.chunk_listener.add_global_chunk_listener();
-        let dragon_fight = (dimension.minecraft_name == Dimension::THE_END.minecraft_name)
-            .then(|| std::sync::Mutex::new(dragon_fight::DragonFight::new()));
+        let dragon_fight =
+            (dimension.minecraft_name == Dimension::THE_END.minecraft_name).then(|| {
+                let saved = read_saved_data(
+                    &level.level_folder.dim_folder,
+                    dragon_fight::DragonFight::SAVED_DATA_FILE,
+                );
+                std::sync::Mutex::new(saved.map_or_else(dragon_fight::DragonFight::new, |data| {
+                    dragon_fight::DragonFight::from_saved(&data)
+                }))
+            });
 
         let custom_data_path = level
             .level_folder
@@ -8473,7 +8481,14 @@ impl World {
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .to_saved();
-        let saved = vec![(Worldborder::SAVED_DATA_FILE, world_border)];
+        let mut saved = vec![(Worldborder::SAVED_DATA_FILE, world_border)];
+        if let Some(fight) = &self.dragon_fight {
+            let fight = fight
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .to_saved();
+            saved.push((dragon_fight::DragonFight::SAVED_DATA_FILE, fight));
+        }
         let folder = self.level.level_folder.dim_folder.clone();
         let result = tokio::task::spawn_blocking(move || {
             for (file_name, data) in saved {

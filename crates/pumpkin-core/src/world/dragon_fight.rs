@@ -9,6 +9,7 @@ use tracing::{debug, info};
 use uuid::Uuid;
 
 use pumpkin_data::{Block, entity::EntityType, world::WorldEvent};
+use pumpkin_nbt::{compound::NbtCompound, tag::NbtTag};
 use pumpkin_util::{
     math::{position::BlockPos, vector2::Vector2, vector3::Vector3},
     text::TextComponent,
@@ -49,6 +50,29 @@ pub enum DragonRespawnStage {
     SummoningPillars,
     SummoningDragon,
     End,
+}
+
+impl DragonRespawnStage {
+    const fn serialized_name(self) -> &'static str {
+        match self {
+            Self::Start => "start",
+            Self::PreparingToSummonPillars => "preparing_to_summon_pillars",
+            Self::SummoningPillars => "summoning_pillars",
+            Self::SummoningDragon => "summoning_dragon",
+            Self::End => "end",
+        }
+    }
+
+    fn from_serialized_name(name: &str) -> Option<Self> {
+        Some(match name {
+            "start" => Self::Start,
+            "preparing_to_summon_pillars" => Self::PreparingToSummonPillars,
+            "summoning_pillars" => Self::SummoningPillars,
+            "summoning_dragon" => Self::SummoningDragon,
+            "end" => Self::End,
+            _ => return None,
+        })
+    }
 }
 
 // ── DragonFight ───────────────────────────────────────────────────────────────
@@ -125,6 +149,71 @@ impl DragonFight {
             bossbar_uuid: Uuid::new_v4(),
             bossbar_players: Vec::new(),
         }
+    }
+
+    /// Vanilla `EnderDragonFight.TYPE`, kept in the End's folder.
+    pub const SAVED_DATA_FILE: &str = "ender_dragon_fight.dat";
+
+    /// Vanilla `EnderDragonFight.CODEC`. Without saved gateways the fight keeps a fresh shuffle.
+    #[must_use]
+    pub fn from_saved(data: &NbtCompound) -> Self {
+        let mut fight = Self::new();
+        fight.needs_state_scanning = data.get_bool("needs_state_scanning").unwrap_or(true);
+        fight.dragon_killed = data.get_bool("dragon_killed").unwrap_or(false);
+        fight.previously_killed = data.get_bool("previously_killed").unwrap_or(false);
+        fight.respawn_stage = data
+            .get_string("respawn_stage")
+            .and_then(DragonRespawnStage::from_serialized_name);
+        fight.respawn_time = data.get_int("respawn_time").unwrap_or(0);
+        fight.dragon_uuid = data.get_uuid("dragon_uuid");
+        fight.exit_portal_location = match data.get_int_array("exit_portal_location") {
+            Some(&[x, y, z]) => Some(BlockPos::new(x, y, z)),
+            _ => None,
+        };
+        if let Some(gateways) = data.get_int_array("gateways")
+            && !gateways.is_empty()
+        {
+            fight.gateways = gateways.to_vec();
+        }
+        fight.respawn_crystals = data
+            .get_list("respawn_crystals")
+            .unwrap_or_default()
+            .iter()
+            .filter_map(NbtTag::extract_uuid)
+            .collect();
+        fight
+    }
+
+    #[must_use]
+    pub fn to_saved(&self) -> NbtCompound {
+        let mut data = NbtCompound::new();
+        data.put_bool("needs_state_scanning", self.needs_state_scanning);
+        data.put_bool("dragon_killed", self.dragon_killed);
+        data.put_bool("previously_killed", self.previously_killed);
+        if let Some(stage) = self.respawn_stage {
+            data.put_string("respawn_stage", stage.serialized_name().to_string());
+        }
+        data.put_int("respawn_time", self.respawn_time);
+        if let Some(uuid) = self.dragon_uuid {
+            data.put_uuid("dragon_uuid", uuid);
+        }
+        if let Some(pos) = self.exit_portal_location {
+            data.put(
+                "exit_portal_location",
+                NbtTag::IntArray(vec![pos.0.x, pos.0.y, pos.0.z]),
+            );
+        }
+        data.put("gateways", NbtTag::IntArray(self.gateways.clone()));
+        if !self.respawn_crystals.is_empty() {
+            data.put_list(
+                "respawn_crystals",
+                self.respawn_crystals
+                    .iter()
+                    .map(|&uuid| NbtTag::uuid(uuid))
+                    .collect(),
+            );
+        }
+        data
     }
 
     pub fn init(&mut self, seed: u64, origin: BlockPos) {
