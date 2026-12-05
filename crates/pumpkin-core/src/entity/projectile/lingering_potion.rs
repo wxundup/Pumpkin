@@ -101,6 +101,7 @@ impl EntityBase for LingeringPotionEntity {
         self
     }
 
+    #[expect(clippy::too_many_lines)]
     fn on_hit(&self, hit: crate::entity::projectile::ProjectileHit) {
         let world = self.get_entity().world.load();
         let hit_pos = hit.hit_pos();
@@ -205,8 +206,14 @@ impl EntityBase for LingeringPotionEntity {
             hit_pos,
             &pumpkin_data::entity::EntityType::AREA_EFFECT_CLOUD,
         );
+        let owner = self
+            .thrown
+            .owner
+            .get(&world)
+            .filter(|o| o.get_living_entity().is_some());
         let cloud = crate::entity::area_effect_cloud::AreaEffectCloudEntity::create(
             cloud_entity,
+            owner.as_deref().map(EntityBase::get_entity),
             stack,
             effects,
             600,
