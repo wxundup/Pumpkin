@@ -869,9 +869,18 @@ impl Mob for PandaEntity {
             && self.mob_entity.is_breeding_ready()
             && !self.mob_entity.is_in_love();
         if is_food && !breeds && !self.can_age_up() {
-            return self.sit_and_eat(item_stack, player.gamemode.load());
+            let ate = self.sit_and_eat(item_stack, player.gamemode.load());
+            if ate {
+                player.mark_server_swing();
+            }
+            return ate;
         }
-        self.animal_interact(player, item_stack)
+        let interacted = self.animal_interact(player, item_stack);
+        // Vanilla `Panda.mobInteract` swings on the server for age-ups too
+        if interacted && is_food {
+            player.mark_server_swing();
+        }
+        interacted
     }
 
     /// Vanilla `Panda.hurtServer`: any damage makes the panda stand up first.

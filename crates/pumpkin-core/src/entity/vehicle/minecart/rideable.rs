@@ -30,6 +30,7 @@ impl RideableMinecart {
         };
 
         AbstractMinecart::start_riding(entity, &world, passenger as Arc<dyn EntityBase>);
+        player.mark_server_swing();
         true
     }
 }

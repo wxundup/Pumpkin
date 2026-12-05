@@ -1144,6 +1144,7 @@ impl Mob for SulfurCubeEntity {
             if is_swallowable_item(item_stack) {
                 let equipped = self.equip_item(item_stack);
                 if equipped {
+                    player.mark_server_swing();
                     item_stack.decrement_unless_creative(player.gamemode.load(), 1);
                     self.get_entity().world.load().emit_game_event(
                         GameEvent::EntityInteract.name(),
@@ -1172,6 +1173,7 @@ impl Mob for SulfurCubeEntity {
             item_stack.decrement_unless_creative(player.gamemode.load(), 1);
         }
         player.increment_stat(StatisticCategory::Used, i32::from(item.id), 1);
+        player.mark_server_swing();
         true
     }
 

@@ -501,6 +501,7 @@ pub trait AbstractHorse: Animal + AgeableMob {
         let ate = self.handle_eating(player, stack);
         if ate {
             stack.decrement_unless_creative(player.gamemode.load(), 1);
+            player.mark_server_swing();
         }
         ate
     }

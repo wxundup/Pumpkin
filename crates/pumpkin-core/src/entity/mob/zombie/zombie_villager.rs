@@ -482,6 +482,7 @@ impl Mob for ZombieVillagerEntity {
                         Self::VILLAGER_CONVERSION_WAIT_MIN..=Self::VILLAGER_CONVERSION_WAIT_MAX,
                     ),
                 );
+                player.mark_server_swing();
             }
             return true;
         }

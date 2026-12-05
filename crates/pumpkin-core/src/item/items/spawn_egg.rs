@@ -430,6 +430,7 @@ impl ItemBehaviour for SpawnEggItem {
                 if let (Some(parent), Some(offspring)) = (entity.get_mob(), mob.get_mob()) {
                     parent.on_offspring_spawned_from_egg(player, offspring);
                 }
+                player.mark_server_swing();
                 return true;
             }
         }
