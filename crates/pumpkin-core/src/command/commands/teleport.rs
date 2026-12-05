@@ -1,4 +1,5 @@
 use std::sync::Arc;
+use std::sync::atomic::Ordering;
 
 use pumpkin_data::translation;
 use pumpkin_protocol::PositionFlag;
@@ -67,6 +68,7 @@ fn teleport_to_pos(
 ) {
     let Some(player) = target.get_player() else {
         target.teleport(pos, None, None, world.clone());
+        finish_teleport(target.as_ref());
         return;
     };
     let mut relatives = vec![PositionFlag::YRot, PositionFlag::XRot];
@@ -81,6 +83,23 @@ fn teleport_to_pos(
         }
     }
     player.teleport_relative(pos, None, None, world.clone(), relatives);
+    finish_teleport(target.as_ref());
+}
+
+/// Mirrors the tail of vanilla `TeleportCommand.performTeleport`.
+fn finish_teleport(target: &dyn EntityBase) {
+    let entity = target.get_entity();
+    if !entity.is_fall_flying() {
+        let velocity = entity.velocity.load();
+        entity
+            .velocity
+            .store(Vector3::new(velocity.x, 0.0, velocity.z));
+        entity.on_ground.store(true, Ordering::SeqCst);
+    }
+    // Vanilla stops only `PathfinderMob`s; the other mobs never navigate
+    if let Some(mob) = target.get_mob() {
+        mob.get_mob_entity().steered().navigator().stop();
+    }
 }
 
 struct SelfToPosExecutor;
@@ -133,6 +152,7 @@ impl CommandExecutor for SelfToEntityExecutor {
         }
 
         entity.teleport(pos, Some(yaw), Some(pitch), world);
+        finish_teleport(entity.as_ref());
 
         context.source.send_feedback(
             TextComponent::translate_cross(
@@ -168,6 +188,7 @@ impl CommandExecutor for EntitiesToEntityExecutor {
 
         for target in &targets {
             target.teleport(pos, Some(yaw), Some(pitch), world.clone());
+            finish_teleport(target.as_ref());
         }
 
         let (key, target_arg) = success_key_and_arg(
@@ -246,6 +267,7 @@ impl CommandExecutor for EntitiesToPosWithRotationExecutor {
 
         for target in &targets {
             target.teleport(pos, Some(yaw), Some(pitch), world.clone());
+            finish_teleport(target.as_ref());
         }
 
         let (key, target_arg) = success_key_and_arg(
@@ -294,6 +316,7 @@ impl CommandExecutor for EntitiesToPosFacingPosExecutor {
             let looking_from = Vector3::new(pos.x, pos.y + eye_offset, pos.z);
             let (yaw, pitch) = yaw_pitch_facing_position(&looking_from, &facing_pos);
             target.teleport(pos, Some(yaw), Some(pitch), world.clone());
+            finish_teleport(target.as_ref());
         }
 
         let (key, target_arg) = success_key_and_arg(
@@ -350,6 +373,7 @@ impl CommandExecutor for EntitiesToPosFacingEntityExecutor {
             let looking_from = Vector3::new(pos.x, pos.y + eye_offset, pos.z);
             let (yaw, pitch) = yaw_pitch_facing_position(&looking_from, &facing_pos);
             target.teleport(pos, Some(yaw), Some(pitch), world.clone());
+            finish_teleport(target.as_ref());
         }
 
         let (key, target_arg) = success_key_and_arg(
