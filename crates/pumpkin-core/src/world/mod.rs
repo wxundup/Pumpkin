@@ -489,6 +489,7 @@ impl World {
     }
 
     #[must_use]
+    #[expect(clippy::too_many_lines, reason = "one field per piece of world state")]
     pub fn load(
         level: Arc<Level>,
         level_info: Arc<ArcSwap<LevelData>>,
