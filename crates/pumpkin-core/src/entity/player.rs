@@ -29,6 +29,7 @@ use crossbeam::queue::SegQueue;
 use pumpkin_data::dimension::Dimension;
 use pumpkin_inventory::Inventory;
 use pumpkin_inventory::player::ender_chest_inventory::EnderChestInventory;
+use pumpkin_protocol::PositionFlag;
 use pumpkin_protocol::RawPacket;
 use pumpkin_protocol::bedrock::client::play_status::CPlayStatus;
 use pumpkin_protocol::bedrock::client::set_time::CSetTime;
@@ -5279,6 +5280,51 @@ impl Player {
     /// Rarly used, for example when waking up the player from a bed or their first time spawn. Otherwise, the `teleport` method should be used.
     /// The player should respond with the `SConfirmTeleport` packet.
     pub fn request_teleport(&self, position: Vector3<f64>, yaw: f32, pitch: f32) {
+        self.request_teleport_relative(position, yaw, pitch, Vec::new());
+    }
+
+    /// [`EntityBase::teleport`] with vanilla `Relative` flags for a same-world teleport.
+    pub fn teleport_relative(
+        &self,
+        position: Vector3<f64>,
+        yaw: Option<f32>,
+        pitch: Option<f32>,
+        world: Arc<World>,
+        relatives: Vec<PositionFlag>,
+    ) {
+        if Arc::ptr_eq(&world, &self.world()) {
+            let yaw = yaw.unwrap_or_else(|| self.living_entity.entity.yaw.load());
+            let pitch = pitch.unwrap_or_else(|| self.living_entity.entity.pitch.load());
+            self.request_teleport_relative(position, yaw, pitch, relatives);
+            let entity = self.get_entity();
+            let chunk_pos = entity.chunk_pos.load();
+            entity.world.load().broadcast_to_chunk_except(
+                chunk_pos,
+                &[self.living_entity.entity.entity_uuid],
+                &CEntityPositionSync::new(
+                    self.living_entity.entity.entity_id.into(),
+                    position,
+                    Vector3::new(0.0, 0.0, 0.0),
+                    yaw,
+                    pitch,
+                    entity.on_ground.load(Ordering::SeqCst),
+                ),
+            );
+        } else if let Some(player_arc) = self.world().get_player_by_uuid(self.gameprofile.id) {
+            self.spawn_task(async move {
+                player_arc.teleport_world(world, position, yaw, pitch).await;
+            });
+        }
+    }
+
+    /// Like [`Self::request_teleport`], but Java clients apply the `relatives` fields as offsets to their own current state.
+    pub fn request_teleport_relative(
+        &self,
+        position: Vector3<f64>,
+        yaw: f32,
+        pitch: f32,
+        relatives: Vec<PositionFlag>,
+    ) {
         // This is the ultra special magic code used to create the teleport id
         // This returns the old value
         // This operation wraps around on overflow.
@@ -5301,8 +5347,10 @@ impl Player {
         let i = self.teleport_id_count.fetch_add(1, Ordering::Relaxed);
         self.chunk_send_epoch.fetch_add(1, Ordering::Relaxed);
         let teleport_id = i + 1;
-        self.living_entity.entity.set_pos(position);
         let entity = &self.living_entity.entity;
+        let (old_pos, old_yaw, old_pitch) =
+            (entity.pos.load(), entity.yaw.load(), entity.pitch.load());
+        entity.set_pos(position);
         entity.set_rotation(yaw, pitch);
         // Moves are ignored until the client confirms (teleport confirmation was added in 1.9).
         if !matches!(
@@ -5318,14 +5366,28 @@ impl Player {
         match self.client.as_ref() {
             ClientPlatform::Java(client) => {
                 client.reset_flying_ticks();
+                let offset = |flag, new: f64, old: f64| {
+                    if relatives.contains(&flag) {
+                        new - old
+                    } else {
+                        new
+                    }
+                };
+                let packet_position = Vector3::new(
+                    offset(PositionFlag::X, position.x, old_pos.x),
+                    offset(PositionFlag::Y, position.y, old_pos.y),
+                    offset(PositionFlag::Z, position.z, old_pos.z),
+                );
+                let packet_yaw = offset(PositionFlag::YRot, yaw.into(), old_yaw.into()) as f32;
+                let packet_pitch =
+                    offset(PositionFlag::XRot, pitch.into(), old_pitch.into()) as f32;
                 let packet = CPlayerPosition::new(
                     teleport_id.into(),
-                    position,
+                    packet_position,
                     Vector3::new(0.0, 0.0, 0.0),
-                    yaw,
-                    pitch,
-                    // TODO
-                    Vec::new(),
+                    packet_yaw,
+                    packet_pitch,
+                    relatives,
                 );
                 if let Ok(data) = client.serialize_packet(&packet) {
                     client.try_enqueue_packet(data);
@@ -8507,30 +8569,7 @@ impl EntityBase for Player {
         pitch: Option<f32>,
         world: Arc<World>,
     ) {
-        if Arc::ptr_eq(&world, &self.world()) {
-            // Same world
-            let yaw = yaw.unwrap_or_else(|| self.living_entity.entity.yaw.load());
-            let pitch = pitch.unwrap_or_else(|| self.living_entity.entity.pitch.load());
-            self.request_teleport(position, yaw, pitch);
-            let entity = self.get_entity();
-            let chunk_pos = entity.chunk_pos.load();
-            entity.world.load().broadcast_to_chunk_except(
-                chunk_pos,
-                &[self.living_entity.entity.entity_uuid],
-                &CEntityPositionSync::new(
-                    self.living_entity.entity.entity_id.into(),
-                    position,
-                    Vector3::new(0.0, 0.0, 0.0),
-                    yaw,
-                    pitch,
-                    entity.on_ground.load(Ordering::SeqCst),
-                ),
-            );
-        } else if let Some(player_arc) = self.world().get_player_by_uuid(self.gameprofile.id) {
-            self.spawn_task(async move {
-                player_arc.teleport_world(world, position, yaw, pitch).await;
-            });
-        }
+        self.teleport_relative(position, yaw, pitch, world, Vec::new());
     }
 
     fn get_entity(&self) -> &Entity {

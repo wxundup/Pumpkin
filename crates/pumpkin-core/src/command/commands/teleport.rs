@@ -1,13 +1,15 @@
 use std::sync::Arc;
 
 use pumpkin_data::translation;
+use pumpkin_protocol::PositionFlag;
 use pumpkin_util::PermissionLvl;
 use pumpkin_util::math::position::BlockPos;
-use pumpkin_util::math::vector3::Vector3;
+use pumpkin_util::math::vector3::{Axis, Vector3};
 use pumpkin_util::permission::{Permission, PermissionDefault, PermissionRegistry};
 use pumpkin_util::text::TextComponent;
 
 use crate::command::argument_builder::{ArgumentBuilder, argument, command, literal};
+use crate::command::argument_types::coordinates::Coordinates;
 use crate::command::argument_types::coordinates::rotation::RotationArgumentType;
 use crate::command::argument_types::coordinates::vec3::Vec3ArgumentType;
 use crate::command::argument_types::entity::EntityArgumentType;
@@ -56,21 +58,44 @@ fn success_key_and_arg(
     }
 }
 
+/// Mirrors vanilla `TeleportCommand.teleportToPos` when no rotation is given.
+fn teleport_to_pos(
+    target: &Arc<dyn EntityBase>,
+    pos: Vector3<f64>,
+    location: &Coordinates,
+    world: &Arc<World>,
+) {
+    let Some(player) = target.get_player() else {
+        target.teleport(pos, None, None, world.clone());
+        return;
+    };
+    let mut relatives = vec![PositionFlag::YRot, PositionFlag::XRot];
+    for (axis, position, delta) in [
+        (Axis::X, PositionFlag::X, PositionFlag::DeltaX),
+        (Axis::Y, PositionFlag::Y, PositionFlag::DeltaY),
+        (Axis::Z, PositionFlag::Z, PositionFlag::DeltaZ),
+    ] {
+        if location.is_relative(axis) {
+            relatives.push(position);
+            relatives.push(delta);
+        }
+    }
+    player.teleport_relative(pos, None, None, world.clone(), relatives);
+}
+
 struct SelfToPosExecutor;
 
 impl CommandExecutor for SelfToPosExecutor {
     fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
         let entity = context.source.entity_or_err()?;
 
-        let pos = Vec3ArgumentType::get_coordinates(context, "location")?.resolve(&context.source);
+        let location = Vec3ArgumentType::get_coordinates(context, "location")?;
+        let pos = location.resolve(&context.source);
         if !World::is_valid(BlockPos(pos.floor_to_i32())) {
             return Err(ERROR_INVALID_POSITION.create_without_context());
         }
 
-        let yaw = entity.get_entity().yaw.load();
-        let pitch = entity.get_entity().pitch.load();
-        let world = context.source.world();
-        entity.teleport(pos, Some(yaw), Some(pitch), world.clone());
+        teleport_to_pos(&entity, pos, &location, context.source.world());
 
         context.source.send_feedback(
             TextComponent::translate_cross(
@@ -168,7 +193,8 @@ struct EntitiesToPosExecutor;
 impl CommandExecutor for EntitiesToPosExecutor {
     fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
         let targets = EntityArgumentType::get_entities(context, "targets")?;
-        let pos = Vec3ArgumentType::get_coordinates(context, "location")?.resolve(&context.source);
+        let location = Vec3ArgumentType::get_coordinates(context, "location")?;
+        let pos = location.resolve(&context.source);
 
         if !World::is_valid(BlockPos(pos.floor_to_i32())) {
             return Err(ERROR_INVALID_POSITION.create_without_context());
@@ -176,9 +202,7 @@ impl CommandExecutor for EntitiesToPosExecutor {
 
         let world = context.source.world();
         for target in &targets {
-            let yaw = target.get_entity().yaw.load();
-            let pitch = target.get_entity().pitch.load();
-            target.teleport(pos, Some(yaw), Some(pitch), world.clone());
+            teleport_to_pos(target, pos, &location, world);
         }
 
         let (key, target_arg) = success_key_and_arg(
