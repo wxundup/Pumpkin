@@ -1,6 +1,8 @@
 use crate::entity::player::Player;
 use crate::server::Server;
-use crate::world::bossbar::{Bossbar, BossbarColor, BossbarDivisions};
+use crate::world::bossbar::{Bossbar, BossbarColor, BossbarDivisions, BossbarFlags};
+use pumpkin_data::packet::CURRENT_MC_VERSION;
+use pumpkin_nbt::{compound::NbtCompound, tag::NbtTag};
 use pumpkin_util::text::TextComponent;
 use rustc_hash::FxHashMap;
 use std::sync::Arc;
@@ -15,7 +17,7 @@ pub enum BossbarUpdateError {
     NoChanges(&'static str, Option<&'static str>),
 }
 
-/// Representing the stored custom boss bars from level.dat
+/// A boss bar made with `/bossbar`, kept in `custom_boss_events.dat`.
 #[derive(Clone)]
 pub struct CustomBossbar {
     pub namespace: String,
@@ -51,12 +53,97 @@ impl Default for CustomBossbars {
     }
 }
 
+/// Vanilla `CustomBossEvent.Packed` flag fields.
+const FLAG_NAMES: [(BossbarFlags, &str); 3] = [
+    (BossbarFlags::DARKEN_SKY, "DarkenScreen"),
+    (BossbarFlags::DRAGON_BAR, "PlayBossMusic"),
+    (BossbarFlags::CREATE_FOG, "CreateWorldFog"),
+];
+
 impl CustomBossbars {
+    /// Vanilla `CustomBossEvents.TYPE`.
+    pub const SAVED_DATA_FILE: &str = "custom_boss_events.dat";
+
     #[must_use]
     pub fn new() -> Self {
         Self {
             custom_bossbars: FxHashMap::default(),
         }
+    }
+
+    /// Vanilla `CustomBossEvents.CODEC`, each boss bar loaded by `CustomBossEvent.load`.
+    #[must_use]
+    pub fn from_saved(data: &NbtCompound) -> Self {
+        let mut bossbars = Self::new();
+        for (id, tag) in &data.child_tags {
+            let NbtTag::Compound(saved) = tag else {
+                continue;
+            };
+            let Some(name) = saved.get("Name") else {
+                continue;
+            };
+            let mut bossbar_data = Bossbar::new(TextComponent::from_nbt(name));
+            bossbar_data.color = saved
+                .get_string("Color")
+                .and_then(BossbarColor::from_name)
+                .unwrap_or(BossbarColor::White);
+            bossbar_data.division = saved
+                .get_string("Overlay")
+                .and_then(BossbarDivisions::from_name)
+                .unwrap_or(BossbarDivisions::NoDivision);
+            for (flag, name) in FLAG_NAMES {
+                bossbar_data
+                    .flags
+                    .set(flag, saved.get_bool(name).unwrap_or(false));
+            }
+            let mut bossbar = CustomBossbar::new(id.to_string(), bossbar_data);
+            bossbar.visible = saved.get_bool("Visible").unwrap_or(false);
+            bossbar.value = saved.get_int("Value").unwrap_or(0);
+            bossbar.max = saved.get_int("Max").unwrap_or(100);
+            bossbar.bossbar_data.health =
+                (bossbar.value as f32 / bossbar.max as f32).clamp(0.0, 1.0);
+            bossbar.players = saved
+                .get_list("Players")
+                .unwrap_or_default()
+                .iter()
+                .filter_map(NbtTag::extract_uuid)
+                .collect();
+            bossbars.custom_bossbars.insert(id.to_string(), bossbar);
+        }
+        bossbars
+    }
+
+    #[must_use]
+    pub fn to_saved(&self) -> NbtCompound {
+        let mut data = NbtCompound::new();
+        for (id, bossbar) in &self.custom_bossbars {
+            let mut saved = NbtCompound::new();
+            saved.put(
+                "Name",
+                bossbar
+                    .bossbar_data
+                    .title
+                    .to_nbt_tag_for_version(&CURRENT_MC_VERSION),
+            );
+            saved.put_bool("Visible", bossbar.visible);
+            saved.put_int("Value", bossbar.value);
+            saved.put_int("Max", bossbar.max);
+            saved.put_string("Color", bossbar.bossbar_data.color.name().to_string());
+            saved.put_string("Overlay", bossbar.bossbar_data.division.name().to_string());
+            for (flag, name) in FLAG_NAMES {
+                saved.put_bool(name, bossbar.bossbar_data.flags.contains(flag));
+            }
+            saved.put_list(
+                "Players",
+                bossbar
+                    .players
+                    .iter()
+                    .map(|&uuid| NbtTag::uuid(uuid))
+                    .collect(),
+            );
+            data.put_compound(id, saved);
+        }
+        data
     }
 
     #[must_use]
