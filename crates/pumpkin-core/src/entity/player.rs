@@ -6489,6 +6489,7 @@ impl Player {
 
         let drop_amount = if drop_stack { item_stack.item_count } else { 1 };
         let dropped_stack = item_stack.copy_with_count(drop_amount);
+        item_stack.decrement(drop_amount);
 
         if let Some(server) = self.world().server.upgrade()
             && let Some(player_arc) = self.world().get_player_by_uuid(self.gameprofile.id)
@@ -6501,16 +6502,18 @@ impl Player {
                 );
             event = server.plugin_manager.fire_blocking(&server, event);
             if event.cancelled {
+                self.sync_held_slot(item_stack);
                 return;
             }
         }
 
-        item_stack.decrement(drop_amount);
-        let updated_stack = item_stack.clone();
-        self.inventory().set_held_item(updated_stack.clone());
+        self.inventory().set_held_item(item_stack.clone());
 
         self.drop_item(dropped_stack);
+        self.sync_held_slot(item_stack);
+    }
 
+    fn sync_held_slot(&self, client_stack: ItemStack) {
         let inv: Arc<dyn Inventory> = self.inventory.clone();
         let screen_binding = self
             .current_screen_handler
@@ -6521,7 +6524,7 @@ impl Player {
             .unwrap_or_else(std::sync::PoisonError::into_inner);
         let selected_slot = self.inventory.get_selected_slot();
         if let Some(slot_index) = screen_handler.get_slot_index(&inv, selected_slot as usize) {
-            screen_handler.set_received_stack(slot_index, updated_stack);
+            screen_handler.set_received_stack(slot_index, client_stack);
             screen_handler.send_content_updates();
         }
     }
