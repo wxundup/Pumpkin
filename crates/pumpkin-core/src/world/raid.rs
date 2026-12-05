@@ -8,6 +8,8 @@ use pumpkin_data::entity::EntityType;
 use pumpkin_data::environment_attribute::EnvironmentAttribute;
 use pumpkin_data::potion::Effect;
 use pumpkin_data::sound::Sound;
+use pumpkin_nbt::compound::NbtCompound;
+use pumpkin_nbt::tag::NbtTag;
 use pumpkin_util::difficulty::Difficulty;
 use pumpkin_util::math::position::BlockPos;
 use pumpkin_util::math::vector3::Vector3;
@@ -37,6 +39,17 @@ impl RaidStatus {
             Self::Loss => "loss",
             Self::Stopped => "stopped",
         }
+    }
+
+    #[must_use]
+    pub fn from_serialized_name(name: &str) -> Option<Self> {
+        Some(match name {
+            "ongoing" => Self::Ongoing,
+            "victory" => Self::Victory,
+            "loss" => Self::Loss,
+            "stopped" => Self::Stopped,
+            _ => return None,
+        })
     }
 }
 
@@ -139,6 +152,64 @@ impl Raid {
             players_in_raid: HashSet::new(),
             wave_spawn_pos: None,
         }
+    }
+
+    /// Vanilla `Raids.RaidWithId.CODEC`. Raiders are not saved here; each keeps its `RaidId`.
+    #[must_use]
+    pub fn from_saved(saved: &NbtCompound) -> Option<Self> {
+        let id = saved.get_int("id")?;
+        let Some(&[x, y, z]) = saved.get_int_array("center") else {
+            return None;
+        };
+        let mut raid = Self::new(id, BlockPos::new(x, y, z), Difficulty::Normal);
+        raid.started = saved.get_bool("started").unwrap_or(false);
+        raid.active = saved.get_bool("active").unwrap_or(true);
+        raid.ticks_active = saved.get_long("ticks_active").unwrap_or(0).max(0) as u64;
+        raid.raid_omen_level = saved.get_int("raid_omen_level").unwrap_or(0);
+        raid.groups_spawned = saved.get_int("groups_spawned").unwrap_or(0);
+        raid.raid_cooldown_ticks = saved.get_int("cooldown_ticks").unwrap_or(0);
+        raid.post_raid_ticks = saved.get_int("post_raid_ticks").unwrap_or(0);
+        raid.total_health = saved.get_float("total_health").unwrap_or(0.0);
+        raid.num_groups = saved.get_int("group_count").unwrap_or(raid.num_groups);
+        raid.status = saved
+            .get_string("status")
+            .and_then(RaidStatus::from_serialized_name)
+            .unwrap_or(RaidStatus::Ongoing);
+        raid.heroes_of_the_village = saved
+            .get_list("heroes_of_the_village")
+            .unwrap_or_default()
+            .iter()
+            .filter_map(NbtTag::extract_uuid)
+            .collect();
+        Some(raid)
+    }
+
+    #[must_use]
+    pub fn to_saved(&self) -> NbtCompound {
+        let mut saved = NbtCompound::new();
+        saved.put_int("id", self.id);
+        saved.put_bool("started", self.started);
+        saved.put_bool("active", self.active);
+        saved.put_long("ticks_active", self.ticks_active as i64);
+        saved.put_int("raid_omen_level", self.raid_omen_level);
+        saved.put_int("groups_spawned", self.groups_spawned);
+        saved.put_int("cooldown_ticks", self.raid_cooldown_ticks);
+        saved.put_int("post_raid_ticks", self.post_raid_ticks);
+        saved.put_float("total_health", self.total_health);
+        saved.put_int("group_count", self.num_groups);
+        saved.put_string("status", self.status.get_serialized_name().to_string());
+        saved.put(
+            "center",
+            NbtTag::IntArray(vec![self.center.0.x, self.center.0.y, self.center.0.z]),
+        );
+        saved.put_list(
+            "heroes_of_the_village",
+            self.heroes_of_the_village
+                .iter()
+                .map(|&uuid| NbtTag::uuid(uuid))
+                .collect(),
+        );
+        saved
     }
 
     #[must_use]
@@ -406,6 +477,10 @@ impl Raid {
     pub fn join_raid(&mut self, wave: i32, uuid: Uuid, entity_base: &Arc<dyn EntityBase>) {
         self.group_raider_map.entry(wave).or_default().insert(uuid);
 
+        if let Some(raider) = entity_base.get_mob().and_then(|mob| mob.as_raider()) {
+            raider.get_raider_data().raid_id.store(Some(self.id));
+        }
+
         if let Some(living) = entity_base.get_living_entity() {
             self.total_health += living.health.load();
         }
@@ -492,6 +567,9 @@ impl Raid {
                         let pos = e.get_entity().pos.load();
                         let dist_sq = pos.squared_distance_to_vec(&center_f64);
                         if is_dead || dist_sq >= Self::RAID_REMOVAL_THRESHOLD_SQR {
+                            if let Some(raider) = e.get_mob().and_then(|mob| mob.as_raider()) {
+                                raider.get_raider_data().raid_id.store(None);
+                            }
                             wave_dead.push(raider_uuid);
                         }
                     }
@@ -547,8 +625,12 @@ impl Raid {
         }
 
         if self.status == RaidStatus::Ongoing {
+            self.active = world.is_loaded(&self.center);
             if world.level_info.load().difficulty == Difficulty::Peaceful {
                 self.stop(world);
+                return;
+            }
+            if !self.active {
                 return;
             }
 
@@ -665,9 +747,51 @@ pub struct Raids {
     pub raid_map: HashMap<i32, Raid>,
     pub next_id: i32,
     pub tick_counter: u64,
+    /// Marks the empty stand-in left in the world while the real raids tick, so a save skips it.
+    pub ticking: bool,
 }
 
 impl Raids {
+    /// Vanilla `Raids.TYPE`, kept per dimension.
+    pub const SAVED_DATA_FILE: &str = "raids.dat";
+
+    /// Vanilla `Raids.CODEC`.
+    #[must_use]
+    pub fn from_saved(data: &NbtCompound) -> Self {
+        let raid_map = data
+            .get_list("raids")
+            .unwrap_or_default()
+            .iter()
+            .filter_map(NbtTag::extract_compound)
+            .filter_map(Raid::from_saved)
+            .map(|raid| (raid.id, raid))
+            .collect();
+        Self {
+            raid_map,
+            next_id: data.get_int("next_id").unwrap_or(0),
+            tick_counter: data.get_int("tick").unwrap_or(0) as u32 as u64,
+            ticking: false,
+        }
+    }
+
+    #[must_use]
+    pub fn to_saved(&self) -> NbtCompound {
+        let mut data = NbtCompound::new();
+        if !self.raid_map.is_empty() {
+            data.put_list(
+                "raids",
+                self.raid_map
+                    .values()
+                    .map(|raid| NbtTag::Compound(raid.to_saved()))
+                    .collect(),
+            );
+        }
+        data.put_int("next_id", self.next_id);
+        // Vanilla counts ticks in an int that wraps.
+        data.put_int("tick", self.tick_counter as i32);
+        data
+    }
+
     #[must_use]
     pub fn get(&self, raid_id: i32) -> Option<&Raid> {
         self.raid_map.get(&raid_id)
