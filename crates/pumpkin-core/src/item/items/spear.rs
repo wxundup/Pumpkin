@@ -20,7 +20,7 @@ use pumpkin_data::effect::StatusEffect;
 use pumpkin_data::entity::{EntityStatus, EntityType};
 use pumpkin_data::item::Item;
 use pumpkin_data::item_stack::ItemStack;
-use pumpkin_data::sound::SoundCategory;
+use pumpkin_data::sound::{Sound, SoundCategory};
 use pumpkin_data::tag::Taggable;
 use pumpkin_data::{Enchantment, tag};
 use pumpkin_protocol::bedrock::server::actor_event::ActorEventID;
@@ -118,6 +118,7 @@ impl ItemBehaviour for SpearItem {
             );
         }
         player.last_attacked_ticks.store(0, Ordering::Relaxed);
+        Self::lunge(player, stack);
 
         let position = player.position();
         if hit_something && let Some(sound) = piercing.hit_sound.as_ref() {
@@ -175,6 +176,42 @@ struct StabEffects {
 
 impl SpearItem {
     const USE_DURATION: i32 = 72_000;
+
+    /// Vanilla `lunge.json` `post_piercing_attack`.
+    fn lunge(player: &Player, stack: &ItemStack) {
+        let level = stack.get_enchantment_level(&Enchantment::LUNGE);
+        let entity = player.get_entity();
+        if level <= 0
+            || entity.has_vehicle()
+            || entity.is_fall_flying()
+            || entity.is_in_water()
+            || (!player.is_creative() && player.get_food_level() < 7)
+        {
+            return;
+        }
+        player.damage_held_item(1);
+        player.add_exhaustion(4.0 * level as f32);
+        let look = entity.rotation().to_f64();
+        let horizontal = Vector3::new(look.x, 0.0, look.z) * (0.458 * f64::from(level));
+        entity.add_velocity(horizontal);
+        player.living_entity.apply_post_impulse_grace_time(10);
+        if entity.is_silent() {
+            return;
+        }
+        // `PlaySoundEffect` picks the sound by level, not at random.
+        let sounds = [
+            Sound::ItemSpearLunge1,
+            Sound::ItemSpearLunge2,
+            Sound::ItemSpearLunge3,
+        ];
+        let index = usize::try_from(level - 1)
+            .unwrap_or(0)
+            .min(sounds.len() - 1);
+        let sound = sounds[index];
+        player
+            .world()
+            .play_sound(sound, SoundCategory::Players, &entity.pos.load());
+    }
 
     fn stab_attack(
         player: &Player,
