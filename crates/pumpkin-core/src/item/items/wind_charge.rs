@@ -48,6 +48,10 @@ impl ItemBehaviour for WindChargeItem {
 
         let world = player.world();
         let position = player.eye_position();
+        let entity = Entity::new(world.clone(), position, &EntityType::WIND_CHARGE);
+        let wind_charge = ThrownItemEntity::owned(entity, player.get_entity(), WIND_CHARGE_GRAVITY);
+        wind_charge.shoot_from_rotation(player.get_entity(), pitch, yaw, 0.0, POWER, 1.0);
+        world.spawn_entity(Arc::new(WindChargeEntity::new_normal(wind_charge)));
 
         world.play_sound_fine(
             Sound::EntityWindChargeThrow,
@@ -56,16 +60,7 @@ impl ItemBehaviour for WindChargeItem {
             THROW_SOUND_VOLUME,
             0.4 / (rng().random::<f32>() * 0.4 + 0.8),
         );
-
-        let entity = Entity::new(world.clone(), position, &EntityType::WIND_CHARGE);
-
-        let wind_charge = ThrownItemEntity::new(entity, player.get_entity(), WIND_CHARGE_GRAVITY);
-        wind_charge.entity.pos.store(position);
-        wind_charge.set_velocity_from(pitch, yaw, 0.0, POWER, 1.0);
-
-        world.spawn_entity(Arc::new(WindChargeEntity::new_normal(wind_charge)));
-
-        let item_id = stack.item.id;
+        player.increment_stat(StatisticCategory::Used, i32::from(stack.item.id), 1);
         stack.decrement_unless_creative(player.gamemode.load(), 1);
         match hand {
             pumpkin_util::Hand::Right => player.inventory.set_held_item(stack),
@@ -73,7 +68,6 @@ impl ItemBehaviour for WindChargeItem {
                 .inventory
                 .set_stack_in_hand(pumpkin_util::Hand::Left, stack),
         }
-        player.increment_stat(StatisticCategory::Used, i32::from(item_id), 1);
     }
 
     fn as_any(&self) -> &dyn std::any::Any {
