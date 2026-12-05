@@ -616,6 +616,28 @@ impl LivingEntity {
         self.entity.world.load().get_player_by_uuid(uuid)
     }
 
+    /// Vanilla `resolvePlayerResponsibleForDamage`: a tamed wolf's hit counts for its owner.
+    fn resolve_player_responsible_for_damage(&self, attacker: Option<&dyn EntityBase>) {
+        let Some(attacker) = attacker else {
+            return;
+        };
+        let player = if let Some(player) = attacker.get_player() {
+            Some(player.gameprofile.id)
+        } else if attacker.get_entity().entity_type.id == EntityType::WOLF.id
+            && let Some(wolf) = attacker.get_mob()
+            && wolf.is_tamed()
+        {
+            wolf.get_owner_uuid()
+        } else {
+            return;
+        };
+        self.last_hurt_by_player.store(player);
+        self.last_hurt_by_player_memory_time.store(
+            player.map_or(0, |_| LAST_HURT_BY_PLAYER_MEMORY_TIME),
+            Relaxed,
+        );
+    }
+
     /// Returns the entity that should receive kill credit for this entity's death.
     /// Following vanilla Java logic (`LivingEntity.getKillCredit`):
     /// 1. Prioritize `last_hurt_by_player`, which is forgotten 100 ticks after the hit.
@@ -4434,6 +4456,7 @@ impl LivingEntity {
         {
             self.set_last_hurt_by_mob(Some(attacker));
         }
+        self.resolve_player_responsible_for_damage(cause.or(source));
         let config = &server.advanced_config.pvp;
 
         // Vanilla flashes only for a full hit, not the rest landing within the cooldown
@@ -4598,10 +4621,6 @@ impl LivingEntity {
                     CustomStatistic::DamageDealt as i32,
                     (dmg_to_health * 10.0).round() as i32,
                 );
-                self.last_hurt_by_player
-                    .store(Some(attacker_player.gameprofile.id));
-                self.last_hurt_by_player_memory_time
-                    .store(LAST_HURT_BY_PLAYER_MEMORY_TIME, Relaxed);
             }
         }
 
