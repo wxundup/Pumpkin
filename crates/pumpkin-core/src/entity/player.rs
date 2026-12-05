@@ -3907,6 +3907,7 @@ impl Player {
     }
 
     pub fn jump(&self) {
+        self.living_entity.jump_from_ground(1.0);
         self.stats
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
