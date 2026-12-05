@@ -541,13 +541,25 @@ impl EntityBase for ArrowEntity {
                 ..
             } => (hit_pos, Some(entity.get_entity().entity_id)),
         };
-        let hit_event = crate::plugin::api::events::entity::projectile_hit::ProjectileHitEvent::new(
-            self.entity.entity_id,
-            hit_pos,
-            hit_entity,
-        );
+        let mut hit_event =
+            crate::plugin::api::events::entity::projectile_hit::ProjectileHitEvent::new(
+                self.entity.entity_id,
+                hit_pos,
+                hit_entity,
+            );
         if let Some(server) = self.entity.world.load().server.upgrade() {
-            server.plugin_manager.fire_blocking(&server, hit_event);
+            hit_event = server.plugin_manager.fire_blocking(&server, hit_event);
+            if hit_event.cancelled {
+                // Fly on through the target instead of hitting it again on the next step.
+                if let Some(id) = hit_entity {
+                    self.flight
+                        .pierced
+                        .lock()
+                        .unwrap_or_else(std::sync::PoisonError::into_inner)
+                        .push(id);
+                }
+                return;
+            }
         }
 
         match hit {
