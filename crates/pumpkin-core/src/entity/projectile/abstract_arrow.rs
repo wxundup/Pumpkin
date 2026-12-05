@@ -6,7 +6,6 @@ use crossbeam::atomic::AtomicCell;
 use pumpkin_data::BlockStateId;
 use pumpkin_data::sound::Sound;
 use pumpkin_nbt::compound::NbtCompound;
-use pumpkin_protocol::java::client::play::CEntityVelocity;
 use pumpkin_util::math::boundingbox::BoundingBox;
 use pumpkin_util::math::signum;
 use pumpkin_util::math::vector3::Vector3;
@@ -276,9 +275,6 @@ pub fn tick<A: AbstractArrow + ?Sized>(arrow: &A, caller: &dyn EntityBase, serve
         velocity.y -= GRAVITY;
         entity.velocity.store(velocity);
     }
-
-    let packet = CEntityVelocity::new(entity.entity_id.into(), entity.velocity.load());
-    world.broadcast_to_chunk(entity.chunk_pos.load(), &packet);
 }
 
 /// Moves to the next hit along this tick's path and handles it. A piercing arrow keeps going
