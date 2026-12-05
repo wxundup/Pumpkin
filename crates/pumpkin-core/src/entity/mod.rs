@@ -1988,7 +1988,7 @@ impl Entity {
             first_tick: AtomicBool::new(true),
             synched_data: synched_entity_data::SynchedEntityData::new(),
             movement_multiplier: AtomicCell::new(Vector3::default()),
-            velocity_dirty: AtomicBool::new(true),
+            velocity_dirty: AtomicBool::new(false),
             requires_precise_position: AtomicBool::new(false),
             sync_velocity: AtomicBool::new(false),
             push_impulse: AtomicCell::new(Vector3::default()),
