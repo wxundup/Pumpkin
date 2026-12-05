@@ -20,6 +20,17 @@ impl PendingConnection {
             }
         }
         self.send_packet_now(&CUpdateTags::new(&tags)).await;
+        // Sent to every client: Horizon's tells it apart by channel, others discard it.
+        let lod_distance = server.advanced_config.world.horizon_lod_distance;
+        if lod_distance > 0
+            && let Ok(offer) = crate::net::horizon_lod::offer(lod_distance)
+        {
+            self.send_packet_now(&CPluginMessage::new(
+                crate::net::horizon_lod::CHANNEL,
+                &offer,
+            ))
+            .await;
+        }
         self.send_packet_now(&CFinishConfig).await;
     }
 }

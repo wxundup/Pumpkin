@@ -1267,6 +1267,8 @@ impl JavaClient {
                     if let Ok(brand) = brand_slice.get_str_bounded_borrowed(256) {
                         self.brand.store(Arc::new(Some(brand.to_string())));
                     }
+                } else if channel_str == crate::net::horizon_lod::CHANNEL {
+                    crate::net::horizon_lod::handle_request(server, player, payload.data);
                 }
             }
             id if id == SRecipeBookChangeSettings::to_id(version) => {

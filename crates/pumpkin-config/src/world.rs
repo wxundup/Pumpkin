@@ -18,6 +18,10 @@ pub struct LevelConfig {
     /// Margins for ticking entities in parallel islands.
     #[serde(default)]
     pub entity_islands: EntityIslandsConfig,
+    /// How far, in chunks, Horizon clients may ask for far terrain past the view distance
+    /// (`horizon:lod`, at most 1024). 0 turns it off. Far terrain helps players find the seed.
+    #[serde(default)]
+    pub horizon_lod_distance: u32,
     // TODO: More options
 }
 
@@ -81,6 +85,7 @@ impl Default for LevelConfig {
             lighting: LightingEngineConfig::default(),
             autosave_ticks: default_autosave_ticks(),
             entity_islands: EntityIslandsConfig::default(),
+            horizon_lod_distance: 0,
         }
     }
 }
