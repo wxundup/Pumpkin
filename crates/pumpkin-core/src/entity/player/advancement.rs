@@ -16,10 +16,11 @@ use pumpkin_protocol::java::client::play::{
 };
 use pumpkin_util::identifier::Identifier;
 use pumpkin_util::text::TextComponent;
+use pumpkin_world::world_info::MAXIMUM_SUPPORTED_WORLD_DATA_VERSION;
 use serde::ser::SerializeMap;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use serde_json::to_string_pretty;
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs::read;
 use std::path::PathBuf;
 use std::sync::{Arc, Weak};
@@ -29,6 +30,11 @@ use uuid::Uuid;
 
 #[derive(Clone, Serialize, Deserialize, Debug, Default)]
 pub struct CriterionProgress(pub Option<SystemTime>);
+
+/// `AdvancementProgress.OBTAINED_TIME_FORMAT`, `yyyy-MM-dd HH:mm:ss Z`.
+const OBTAINED_TIME_FORMAT: &[time::format_description::FormatItem<'static>] = time::macros::format_description!(
+    "[year]-[month]-[day] [hour]:[minute]:[second] [offset_hour sign:mandatory][offset_minute]"
+);
 
 impl CriterionProgress {
     pub fn grant(&mut self) {
@@ -135,21 +141,55 @@ impl Serialize for AdvancementProgress {
     where
         S: Serializer,
     {
-        let map: HashMap<&Arc<str>, &CriterionProgress> = self
-            .criteria
-            .iter()
-            .filter(|(_key, criteria)| criteria.is_done())
-            .collect();
-        map.serialize(serializer)
+        let mut criteria = BTreeMap::new();
+        for (name, criterion) in &self.criteria {
+            if let Some(obtained) = criterion.0 {
+                let obtained = time::OffsetDateTime::from(obtained)
+                    .format(OBTAINED_TIME_FORMAT)
+                    .map_err(serde::ser::Error::custom)?;
+                criteria.insert(name.as_ref(), obtained);
+            }
+        }
+        let mut map = serializer.serialize_map(Some(2))?;
+        map.serialize_entry("criteria", &criteria)?;
+        map.serialize_entry("done", &self.is_done())?;
+        map.end()
     }
 }
 
+/// Also reads the layout older Pumpkin versions wrote, criterion name to `SystemTime`.
 impl<'de> Deserialize<'de> for AdvancementProgress {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
     {
-        let criteria = HashMap::<Arc<str>, CriterionProgress>::deserialize(deserializer)?;
+        let value = serde_json::Map::<String, serde_json::Value>::deserialize(deserializer)?;
+        let is_vanilla = value
+            .get("criteria")
+            .is_some_and(serde_json::Value::is_object)
+            || value.get("done").is_some_and(serde_json::Value::is_boolean);
+        let mut criteria = HashMap::new();
+        if is_vanilla {
+            if let Some(serde_json::Value::Object(saved)) = value.get("criteria") {
+                for (name, obtained) in saved {
+                    let obtained = obtained.as_str().ok_or_else(|| {
+                        serde::de::Error::custom(format!("criterion {name} has no date"))
+                    })?;
+                    let obtained = time::OffsetDateTime::parse(obtained, OBTAINED_TIME_FORMAT)
+                        .map_err(serde::de::Error::custom)?;
+                    criteria.insert(
+                        Arc::from(name.as_str()),
+                        CriterionProgress(Some(obtained.into())),
+                    );
+                }
+            }
+        } else {
+            for (name, obtained) in value {
+                let obtained = Option::<SystemTime>::deserialize(obtained)
+                    .map_err(serde::de::Error::custom)?;
+                criteria.insert(Arc::from(name.as_str()), CriterionProgress(obtained));
+            }
+        }
         Ok(Self {
             criteria,
             requirements: AdvancementRequirement::default(),
@@ -272,6 +312,8 @@ impl AdvancementAward {
         }
     }
 }
+
+const DATA_VERSION_KEY: &str = "DataVersion";
 
 /// Errors that can occur when saving or loading advancement data.
 #[derive(Debug, thiserror::Error)]
@@ -447,11 +489,16 @@ impl PlayerAdvancement {
 
         let json = read(&self.path).map_err(AdvancementDataError::Io)?;
 
-        let loaded_data: HashMap<String, AdvancementProgress> =
+        let loaded_data: serde_json::Map<String, serde_json::Value> =
             serde_json::from_slice(&json).map_err(AdvancementDataError::Json)?;
 
         self.progress.clear();
-        for (advancement_id, mut progress) in loaded_data {
+        for (advancement_id, value) in loaded_data {
+            if advancement_id == DATA_VERSION_KEY {
+                continue;
+            }
+            let mut progress =
+                AdvancementProgress::deserialize(value).map_err(AdvancementDataError::Json)?;
             if let Some(advancement_ref) = Advancement::from_minecraft_name(&advancement_id) {
                 progress.update(AdvancementRequirement::from_const(
                     advancement_ref.requirements,
@@ -702,11 +749,12 @@ impl Serialize for PlayerAdvancement {
             .filter(|(_key, value)| value.has_progress())
             .map(|(&key, val)| (key, val))
             .collect();
-        let mut map = serializer.serialize_map(Some(filtered_map.len()))?;
+        let mut map = serializer.serialize_map(Some(filtered_map.len() + 1))?;
 
         for (advancement, progress) in &filtered_map {
-            map.serialize_entry(&advancement.id, &progress.criteria)?;
+            map.serialize_entry(&advancement.id, progress)?;
         }
+        map.serialize_entry(DATA_VERSION_KEY, &MAXIMUM_SUPPORTED_WORLD_DATA_VERSION)?;
         map.end()
     }
 }
@@ -831,7 +879,7 @@ mod tests {
         // Content should be valid JSON
         let content = std::fs::read_to_string(&pa.path).unwrap();
         assert!(!content.is_empty(), "Saved file should not be empty");
-        let _: HashMap<String, AdvancementProgress> =
+        let _: serde_json::Map<String, serde_json::Value> =
             serde_json::from_str(&content).expect("Saved content should be valid JSON");
     }
 
@@ -993,9 +1041,13 @@ mod tests {
 
         // Verify both were saved
         let content = std::fs::read_to_string(&pa.path).unwrap();
-        let saved_data: HashMap<String, AdvancementProgress> =
+        let saved_data: serde_json::Map<String, serde_json::Value> =
             serde_json::from_str(&content).unwrap();
-        assert_eq!(saved_data.len(), 2, "Should have saved both advancements");
+        assert_eq!(
+            saved_data.len(),
+            3,
+            "Should have saved both advancements and DataVersion"
+        );
     }
 
     #[tokio::test]
@@ -1017,6 +1069,96 @@ mod tests {
         assert!(
             pa.progress.is_empty(),
             "The advancement shouldn't have been loaded"
+        );
+    }
+
+    fn obtained(text: &str) -> SystemTime {
+        time::OffsetDateTime::parse(text, OBTAINED_TIME_FORMAT)
+            .unwrap()
+            .into()
+    }
+
+    #[tokio::test]
+    async fn loads_the_vanilla_layout() {
+        let temp_dir = tempdir().unwrap();
+        let manager = Arc::new(AdvancementManager::new(temp_dir.path(), true, true));
+        let mut pa = PlayerAdvancement::new(manager, Uuid::new_v4());
+        std::fs::write(
+            &pa.path,
+            r#"{"minecraft:recipes/decorations/crafting_table":{"criteria":{"unlock_right_away":"2026-12-01 03:51:30 +0000"},"done":true},"minecraft:story/root":{"criteria":{"crafting_table":"2026-11-30 22:52:00 -0500"},"done":true},"minecraft:adventure/adventuring_time":{"criteria":{"minecraft:taiga":"2026-12-01 22:31:55 +0000"},"done":false},"DataVersion":5023}"#,
+        )
+        .unwrap();
+
+        pa.load().unwrap();
+
+        assert_eq!(pa.progress.len(), 3);
+        let root = pa
+            .progress
+            .get_mut_or_start_progress(Advancement::STORY_ROOT);
+        assert!(root.is_done());
+        assert_eq!(
+            root.criteria["crafting_table"].0,
+            Some(obtained("2026-12-01 03:52:00 +0000"))
+        );
+        let travel = pa
+            .progress
+            .get_mut_or_start_progress(Advancement::ADVENTURE_ADVENTURING_TIME);
+        assert!(!travel.is_done());
+        assert!(travel.criteria["minecraft:taiga"].is_done());
+        assert!(!travel.criteria["minecraft:desert"].is_done());
+    }
+
+    #[tokio::test]
+    async fn saves_the_vanilla_layout() {
+        let temp_dir = tempdir().unwrap();
+        let manager = Arc::new(AdvancementManager::new(temp_dir.path(), true, true));
+        let mut pa = PlayerAdvancement::new(manager, Uuid::new_v4());
+        pa.progress
+            .get_mut_or_start_progress(Advancement::STORY_ROOT)
+            .criteria
+            .insert(
+                Arc::from("crafting_table"),
+                CriterionProgress(Some(obtained("2026-12-01 03:52:00 +0000"))),
+            );
+        pa.progress
+            .get_mut_or_start_progress(Advancement::ADVENTURE_ADVENTURING_TIME)
+            .grant_progress("minecraft:taiga");
+        pa.progress
+            .get_mut_or_start_progress(Advancement::NETHER_ROOT);
+
+        pa.save().await.unwrap();
+
+        let saved: serde_json::Value =
+            serde_json::from_str(&std::fs::read_to_string(&pa.path).unwrap()).unwrap();
+        assert_eq!(saved["DataVersion"], MAXIMUM_SUPPORTED_WORLD_DATA_VERSION);
+        assert_eq!(
+            saved["minecraft:story/root"],
+            serde_json::json!({"criteria": {"crafting_table": "2026-12-01 03:52:00 +0000"}, "done": true})
+        );
+        assert_eq!(saved["minecraft:adventure/adventuring_time"]["done"], false);
+        assert!(saved.get("minecraft:nether/root").is_none());
+    }
+
+    #[tokio::test]
+    async fn loads_the_older_pumpkin_layout() {
+        let temp_dir = tempdir().unwrap();
+        let manager = Arc::new(AdvancementManager::new(temp_dir.path(), true, true));
+        let mut pa = PlayerAdvancement::new(manager, Uuid::new_v4());
+        std::fs::write(
+            &pa.path,
+            r#"{"minecraft:story/root":{"crafting_table":{"secs_since_epoch":1764561120,"nanos_since_epoch":0}}}"#,
+        )
+        .unwrap();
+
+        pa.load().unwrap();
+
+        let root = pa
+            .progress
+            .get_mut_or_start_progress(Advancement::STORY_ROOT);
+        assert!(root.is_done());
+        assert_eq!(
+            root.criteria["crafting_table"].0,
+            Some(UNIX_EPOCH + std::time::Duration::from_mins(29_409_352))
         );
     }
 
