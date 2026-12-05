@@ -10,6 +10,7 @@ use pumpkin_data::entity::EntityStatus;
 use pumpkin_data::item::Item;
 use pumpkin_data::item_stack::ItemStack;
 use pumpkin_data::sound::{Sound, SoundCategory};
+use pumpkin_nbt::compound::NbtCompound;
 use pumpkin_protocol::bedrock::server::actor_event::ActorEventID;
 use pumpkin_protocol::codec::item_stack_seralizer::ItemStackSerializer;
 use pumpkin_protocol::codec::optional_int::OptionalInt;
@@ -215,6 +216,50 @@ impl EntityBase for FireworkRocketEntity {
 
     fn get_projectile_owner(&self) -> Option<&ProjectileOwner> {
         Some(&self.entity.owner)
+    }
+
+    fn write_custom_nbt(&self, nbt: &mut NbtCompound) {
+        nbt.put_int("Life", self.life.load(Ordering::Relaxed) as i32);
+        nbt.put_int("LifeTime", self.life_time.load(Ordering::Relaxed) as i32);
+        if let Some(item) = self
+            .item_stack
+            .read()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .to_nbt()
+        {
+            nbt.put_compound("FireworksItem", item);
+        }
+        nbt.put_bool("ShotAtAngle", self.shot_at_angle.load(Ordering::Relaxed));
+    }
+
+    fn read_custom_nbt(&self, nbt: &NbtCompound) {
+        let entity = self.get_entity();
+        self.life.store(
+            u32::try_from(nbt.get_int("Life").unwrap_or(0)).unwrap_or(0),
+            Ordering::Relaxed,
+        );
+        self.life_time.store(
+            u32::try_from(nbt.get_int("LifeTime").unwrap_or(0)).unwrap_or(0),
+            Ordering::Relaxed,
+        );
+        let item = nbt
+            .get_compound("FireworksItem")
+            .and_then(ItemStack::read_item_stack)
+            .unwrap_or_else(|| ItemStack::new(1, &Item::FIREWORK_ROCKET));
+        entity.set_synced_data(
+            pumpkin_data::tracked_data::firework_rocket::ID_FIREWORKS_ITEM,
+            ItemStackSerializer::from(item.clone()),
+        );
+        *self
+            .item_stack
+            .write()
+            .unwrap_or_else(std::sync::PoisonError::into_inner) = item;
+        let shot_at_angle = nbt.get_bool("ShotAtAngle").unwrap_or(false);
+        self.shot_at_angle.store(shot_at_angle, Ordering::Relaxed);
+        entity.set_synced_data(
+            pumpkin_data::tracked_data::firework_rocket::SHOT_AT_ANGLE,
+            shot_at_angle,
+        );
     }
 
     fn init_data_tracker(&self) {
