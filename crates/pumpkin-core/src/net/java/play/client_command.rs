@@ -17,7 +17,8 @@ impl JavaClient {
                     return;
                 };
                 let hardcore = server.basic_config.hardcore;
-                server.spawn_task(async move {
+                // Client tasks finish before removal, so the respawn can't re-add the player.
+                player.spawn_task(async move {
                     player_c
                         .world()
                         .clone()
