@@ -1,5 +1,6 @@
 #[allow(clippy::wildcard_imports)]
 use super::*;
+use crate::entity::player::ClientMove;
 use pumpkin_util::version::JavaMinecraftVersion;
 
 impl JavaClient {
@@ -23,6 +24,18 @@ impl JavaClient {
         self.update_sequence(use_item.sequence.0);
 
         let mut item_in_hand = inventory.get_stack_in_hand(hand);
+
+        // Vanilla `absSnapRotationTo`: the client sends use-item before that tick's move packet
+        if self.version.load() >= JavaMinecraftVersion::V_1_21 && !item_in_hand.is_empty() {
+            player.apply_and_broadcast_look(ClientMove {
+                position: None,
+                yaw: Some(use_item.yaw),
+                pitch: Some(use_item.pitch),
+                head_yaw: Some(use_item.yaw),
+                on_ground: player.get_entity().on_ground.load(Ordering::Relaxed),
+                horizontal_collision: false,
+            });
+        }
 
         let mut consume_event =
             crate::plugin::api::events::player::player_item_consume::PlayerItemConsumeEvent::new(

@@ -382,7 +382,7 @@ impl Player {
     }
 
     /// Look without position: teleport pending, movement locked or riding.
-    pub(super) fn apply_and_broadcast_look(&self, requested: ClientMove) {
+    pub(crate) fn apply_and_broadcast_look(&self, requested: ClientMove) {
         let rot_changed = self.look_changed(requested);
         self.apply_look(requested);
         if rot_changed {
