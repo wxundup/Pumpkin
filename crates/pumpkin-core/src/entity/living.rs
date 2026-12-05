@@ -598,6 +598,18 @@ impl LivingEntity {
             .store(self.entity.tick_count.load(Relaxed), Relaxed);
     }
 
+    /// Vanilla `setLastHurtMob`.
+    pub fn set_last_hurt_mob(&self, target: &dyn EntityBase) {
+        let target_id = if target.get_living_entity().is_some() {
+            target.get_entity().entity_id
+        } else {
+            0
+        };
+        self.last_attacking_id.store(target_id, Relaxed);
+        self.last_attack_time
+            .store(self.entity.tick_count.load(Relaxed), Relaxed);
+    }
+
     fn tick_last_hurt_by_mob(&self) {
         if self.last_hurt_by_mob.load().is_none() {
             return;
