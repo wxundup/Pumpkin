@@ -9,7 +9,6 @@ use pumpkin_data::data_component_impl::IntangibleProjectileImpl;
 use pumpkin_data::entity::EntityType;
 use pumpkin_data::item::Item;
 use pumpkin_data::item_stack::ItemStack;
-use pumpkin_data::particle::Particle;
 use pumpkin_data::sound::Sound;
 use pumpkin_data::statistic::StatisticCategory;
 use pumpkin_data::tracked_data;
@@ -605,28 +604,6 @@ impl EntityBase for TridentEntity {
     fn tick(&self, caller: &dyn EntityBase, server: &Server) {
         if self.tick_loyalty() {
             abstract_arrow::tick(self, caller, server);
-            if !self.entity.is_removed()
-                && !self.flight.is_in_ground()
-                && self.entity.touching_water.load(Ordering::Relaxed)
-            {
-                let pos = self.entity.pos.load();
-                let vel = self.entity.velocity.load();
-                let world = self.entity.world.load();
-                for i in 0..4 {
-                    let factor = 0.25 * f64::from(i);
-                    world.spawn_particle(
-                        Vector3::new(
-                            pos.x - vel.x * factor,
-                            pos.y - vel.y * factor,
-                            pos.z - vel.z * factor,
-                        ),
-                        Vector3::new(vel.x as f32, vel.y as f32, vel.z as f32),
-                        0.0,
-                        1,
-                        Particle::Bubble,
-                    );
-                }
-            }
         }
     }
 
