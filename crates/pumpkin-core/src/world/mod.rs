@@ -2102,6 +2102,7 @@ impl World {
         // Like vanilla `sendChanges`: before the next tick's packets
         for player in players.iter() {
             player.send_velocity_changes();
+            player.tick_health();
         }
         self.entity_tracker.update_all(self);
 
