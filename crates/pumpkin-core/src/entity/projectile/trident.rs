@@ -381,12 +381,13 @@ impl TridentEntity {
             Some(owner.as_deref().unwrap_or(self)),
         );
         if hurt {
-            EnchantmentHelper::on_trident_post_attack(
+            EnchantmentHelper::on_projectile_post_attack(
                 &world,
                 &self.entity,
                 owner.as_deref(),
                 target.as_ref(),
-                &weapon_stack,
+                Some(&weapon_stack),
+                DamageType::TRIDENT,
             );
         }
         if target.projectile_receives_side_effects_on_hit(hurt) {

@@ -452,6 +452,22 @@ impl LivingEntity {
         );
     }
 
+    fn play_secondary_hurt_sound(&self, caller: &dyn EntityBase, damage_type: DamageType) {
+        if damage_type != DamageType::THORNS {
+            return;
+        }
+        let category = if caller.get_player().is_some() {
+            SoundCategory::Players
+        } else {
+            SoundCategory::Hostile
+        };
+        self.entity.world.load().play_sound(
+            Sound::EnchantThornsHit,
+            category,
+            &self.entity.pos.load(),
+        );
+    }
+
     pub(crate) fn get_pitch(&self) -> f32 {
         let mut rng = rand::rng();
         if self.is_baby() {
@@ -4474,6 +4490,7 @@ impl LivingEntity {
                 mob.reset_ambient_sound_time();
             }
             self.make_voice_sound(caller, self.hurt_sound(caller));
+            self.play_secondary_hurt_sound(caller, damage_type);
         }
 
         // Full blocks returned early, so `!blocked || damage > 0` always holds here
@@ -4490,6 +4507,9 @@ impl LivingEntity {
         }
 
         if self.health.load() <= 0.0 && !self.check_totem_death_protection(caller, &damage_type) {
+            if took_full_damage {
+                self.play_secondary_hurt_sound(caller, damage_type);
+            }
             if let Some(player) = caller.get_player() {
                 player.set_health(0.0);
             } else {
