@@ -3027,7 +3027,8 @@ impl LivingEntity {
             }
             self.entity.pose.store(EntityPose::Dying);
 
-            if should_drop_loot {
+            // Vanilla `Mob.dropCustomDeathLoot`; players drop through `Player.dropEquipment`
+            if should_drop_loot && dyn_self.get_mob().is_some() {
                 self.drop_equipment(looting_level);
             }
             if perished && let Some(mob) = dyn_self.get_mob() {
