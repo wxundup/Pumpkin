@@ -4732,18 +4732,23 @@ impl World {
             return;
         }
 
-        let block_count = explosion.explode(self);
+        let (block_count, hit_players) = explosion.explode(self);
         let particle = explosion.particle();
         let sound = IdOr::<SoundEvent>::Id(explosion.sound() as u16);
         for player in self.players.load().iter() {
-            if player.position().squared_distance_to_vec(&position) > 4096.0 {
+            if player.position().squared_distance_to_vec(&position) >= 4096.0 {
                 continue;
             }
+            // Vanilla's client adds this to its own motion
+            let knockback = hit_players
+                .iter()
+                .find(|(id, _)| *id == player.entity_id())
+                .map(|(_, knockback)| *knockback);
             player.try_send_client_packet(&CExplosion::new(
                 position,
                 power,
                 block_count as i32,
-                None,
+                knockback,
                 VarInt(particle as i32),
                 sound.clone(),
             ));

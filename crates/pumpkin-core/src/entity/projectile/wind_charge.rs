@@ -145,6 +145,9 @@ impl EntityBase for WindChargeEntity {
         self.thrown_item_entity.on_deflection(by_attack);
     }
 
+    /// Vanilla `AbstractWindCharge.push` does nothing.
+    fn push_from_explosion(&self, _knockback: Vector3<f64>) {}
+
     fn tick(&self, caller: &dyn EntityBase, server: &Server) {
         let entity = self.get_entity();
         if entity.block_pos.load().0.y > entity.world.load().get_top_y() + MAX_HEIGHT_ABOVE_WORLD {
