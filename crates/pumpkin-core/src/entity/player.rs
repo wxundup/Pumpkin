@@ -684,7 +684,7 @@ pub struct Player {
     last_item_in_main_hand: Mutex<ItemStack>,
     /// The player's last known experience level.
     pub last_sent_xp: AtomicI32,
-    pub last_sent_health: AtomicI32,
+    pub last_sent_health: AtomicCell<f32>,
     pub last_sent_food: AtomicU8,
     pub last_food_saturation: AtomicBool,
     /// The player's permission level.
@@ -1066,7 +1066,7 @@ impl Player {
             held_chunk_tickets: Mutex::new(None),
             chunk_send_epoch: AtomicU32::new(0),
             last_sent_xp: AtomicI32::new(-1),
-            last_sent_health: AtomicI32::new(-1),
+            last_sent_health: AtomicCell::new(-1.0E8),
             last_sent_food: AtomicU8::new(0),
             last_food_saturation: AtomicBool::new(true),
             subscribed_debug_sample: AtomicBool::new(false),
@@ -3768,7 +3768,6 @@ impl Player {
 
         // experience handling
         self.tick_experience();
-        self.tick_health();
         self.tick_raid_omen();
         self.tick_maps(server);
 
@@ -5258,6 +5257,8 @@ impl Player {
 
                 self.on_screen_handler_opened(&self.player_screen_handler);
 
+                // Vanilla `teleport` resends health after a dimension change
+                self.last_sent_health.store(-1.0);
                 self.send_health();
 
                 new_world.send_world_info(&player);
@@ -5790,11 +5791,15 @@ impl Player {
             .damage(self, health + 10.0, DamageType::OUT_OF_WORLD);
     }
 
+    /// Sends health to a Bedrock client now. Java clients get it from [`Self::tick_health`], like vanilla.
     pub fn send_health(&self) {
-        if !self.has_client_loaded() {
+        if matches!(self.client.as_ref(), ClientPlatform::Java(_)) || !self.has_client_loaded() {
             return;
         }
+        self.sync_health();
+    }
 
+    fn sync_health(&self) {
         let max_health = self.living_entity.get_max_health();
         let attribute = |name: &str, current_value, max_value, default_value| BedrockAttribute {
             min_value: 0.0,
@@ -5852,25 +5857,28 @@ impl Player {
         }
     }
 
+    /// Sends changed health and food, like vanilla `ServerPlayer.doTick`.
     pub fn tick_health(&self) {
-        if !self.has_client_loaded() {
+        let java = matches!(self.client.as_ref(), ClientPlatform::Java(_));
+        // Vanilla also syncs a Java player whose client hasn't loaded, so death still sends 0 hp
+        if !java && !self.has_client_loaded() {
             return;
         }
 
-        let health = self.living_entity.health.load() as i32;
+        let health = self.living_entity.health.load();
         let food = self.hunger_manager.level.load();
         let saturation = self.hunger_manager.saturation.load();
 
-        let last_health = self.last_sent_health.load(Ordering::Relaxed);
+        let last_health = self.last_sent_health.load();
         let last_food = self.last_sent_food.load(Ordering::Relaxed);
         let last_saturation = self.last_food_saturation.load(Ordering::Relaxed);
 
         if health != last_health || food != last_food || (saturation == 0.0) != last_saturation {
-            self.last_sent_health.store(health, Ordering::Relaxed);
+            self.last_sent_health.store(health);
             self.last_sent_food.store(food, Ordering::Relaxed);
             self.last_food_saturation
                 .store(saturation == 0.0, Ordering::Relaxed);
-            self.send_health();
+            self.sync_health();
         }
     }
 
