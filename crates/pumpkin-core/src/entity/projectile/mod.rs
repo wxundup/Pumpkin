@@ -105,6 +105,22 @@ impl ThrownItemEntity {
         );
     }
 
+    /// Vanilla `Projectile.shootFromRotation`: aims along `(pitch, yaw)` and adds shooter movement.
+    pub fn shoot_from_rotation(
+        &self,
+        shooter: &Entity,
+        pitch: f32,
+        yaw: f32,
+        roll: f32,
+        speed: f32,
+        divergence: f32,
+    ) {
+        self.set_velocity_from(pitch, yaw, roll, speed, divergence);
+        self.entity
+            .velocity
+            .store(self.entity.velocity.load() + shooter_movement(shooter));
+    }
+
     pub fn set_velocity(&self, x: f64, y: f64, z: f64, power: f64, uncertainty: f64) {
         fn next_triangular(mode: f64, deviation: f64) -> f64 {
             deviation.mul_add(rand::random::<f64>() - rand::random::<f64>(), mode)
@@ -125,6 +141,17 @@ impl ThrownItemEntity {
             velocity.y.atan2(len) as f32 * 57.295_776,
         );
     }
+}
+
+/// Shooter movement added by vanilla `shootFromRotation`, without the vertical part while on the ground.
+pub(crate) fn shooter_movement(shooter: &Entity) -> Vector3<f64> {
+    let movement = shooter.known_movement();
+    let y = if shooter.on_ground.load(Ordering::Relaxed) {
+        0.0
+    } else {
+        movement.y
+    };
+    Vector3::new(movement.x, y, movement.z)
 }
 
 impl ThrownItemEntity {

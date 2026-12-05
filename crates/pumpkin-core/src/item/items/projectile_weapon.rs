@@ -3,6 +3,7 @@ use std::sync::atomic::Ordering;
 
 use crate::enchantment::EnchantmentHelper;
 use crate::entity::projectile::arrow::{ArrowEntity, ArrowPickup};
+use crate::entity::projectile::shooter_movement;
 use crate::entity::{Entity, EntityBase};
 use crate::world::World;
 use pumpkin_data::item::Item;
@@ -135,6 +136,7 @@ impl ProjectileWeaponItem {
         uncertainty: f32,
         is_crit: bool,
         is_creative: bool,
+        adds_shooter_movement: bool,
     ) {
         if projectiles.is_empty() {
             return;
@@ -192,6 +194,14 @@ impl ProjectileWeaponItem {
                     is_creative,
                 );
                 arrow.set_velocity_from_rotation(pitch, yaw + angle, 0.0, power, uncertainty);
+                // Vanilla bows use `shootFromRotation`, crossbows `shoot`
+                if adds_shooter_movement {
+                    let velocity = arrow.get_entity().velocity.load();
+                    arrow
+                        .get_entity()
+                        .velocity
+                        .store(velocity + shooter_movement(shooter));
+                }
                 let arrow_arc: Arc<dyn EntityBase> = Arc::new(arrow);
                 world.spawn_entity(arrow_arc);
             }
