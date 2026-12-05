@@ -170,10 +170,14 @@ impl DragonFight {
             Some(&[x, y, z]) => Some(BlockPos::new(x, y, z)),
             _ => None,
         };
-        if let Some(gateways) = data.get_int_array("gateways")
-            && !gateways.is_empty()
-        {
-            fight.gateways = gateways.to_vec();
+        let gateways: Vec<i32> = data
+            .get_list("gateways")
+            .unwrap_or_default()
+            .iter()
+            .filter_map(NbtTag::extract_int)
+            .collect();
+        if !gateways.is_empty() {
+            fight.gateways = gateways;
         }
         fight.respawn_crystals = data
             .get_list("respawn_crystals")
@@ -203,7 +207,10 @@ impl DragonFight {
                 NbtTag::IntArray(vec![pos.0.x, pos.0.y, pos.0.z]),
             );
         }
-        data.put("gateways", NbtTag::IntArray(self.gateways.clone()));
+        data.put_list(
+            "gateways",
+            self.gateways.iter().copied().map(NbtTag::Int).collect(),
+        );
         if !self.respawn_crystals.is_empty() {
             data.put_list(
                 "respawn_crystals",
