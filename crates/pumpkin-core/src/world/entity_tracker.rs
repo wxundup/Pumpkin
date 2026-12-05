@@ -87,6 +87,7 @@ pub struct TrackedEntity {
     pub last_section_pos: AtomicCell<Vector3<i32>>,
     pos_dirty: AtomicBool,
     tick_count: AtomicU32,
+    entity_ticks_at_creation: i32,
     teleport_delay: AtomicU32,
     was_on_ground: AtomicBool,
     was_riding: AtomicBool,
@@ -120,6 +121,7 @@ impl TrackedEntity {
         base.last_sent_yaw.store(rot[1], Relaxed);
         base.last_sent_head_yaw.store(rot[2], Relaxed);
         let last_section_pos = chunk_section_from_pos(&base.block_pos.load());
+        let entity_ticks_at_creation = base.tick_count.load(Relaxed);
         Self {
             entity,
             entity_id,
@@ -131,6 +133,7 @@ impl TrackedEntity {
             last_section_pos: AtomicCell::new(last_section_pos),
             pos_dirty: AtomicBool::new(false),
             tick_count: AtomicU32::new(0),
+            entity_ticks_at_creation,
             teleport_delay: AtomicU32::new(0),
             was_on_ground: AtomicBool::new(on_ground),
             was_riding: AtomicBool::new(false),
@@ -165,7 +168,13 @@ impl TrackedEntity {
     pub fn send_changes(&self, world: &World) {
         let entity = self.entity.get_entity();
         self.send_bedrock_move(entity, world);
-        let tick = self.tick_count.fetch_add(1, Relaxed);
+        let mut tick = self.tick_count.fetch_add(1, Relaxed);
+        // Vanilla's first `sendChanges` runs before the entity's first tick: flush that send's
+        // metadata, then treat this as the second send.
+        if tick == 0 && entity.tick_count.load(Relaxed) != self.entity_ticks_at_creation {
+            entity.send_dirty_entity_data();
+            tick = self.tick_count.fetch_add(1, Relaxed);
+        }
         let needs_sync = entity.velocity_dirty.swap(false, Ordering::SeqCst);
         // Head yaw stays live every tick, only position/rotation sync is throttled.
         if tick.is_multiple_of(self.update_interval.max(1))
@@ -687,30 +696,6 @@ impl TrackedEntity {
             );
             if let Ok(data) = client.serialize_packet(&head_rot_packet) {
                 client.try_enqueue_packet(data);
-            }
-        }
-
-        let vel = self.entity.get_entity().velocity.load();
-        if vel.length_squared() > 1e-4 {
-            match player.client.as_ref() {
-                ClientPlatform::Java(client) => {
-                    let motion = CEntityVelocity::new(self.entity_id.into(), vel);
-                    if let Ok(data) = client.serialize_packet(&motion) {
-                        client.try_enqueue_packet(data);
-                    }
-                }
-                ClientPlatform::Bedrock(client) => {
-                    let motion =
-                        pumpkin_protocol::bedrock::client::set_actor_motion::CSetActorMotion {
-                            target_runtime_id: (self.entity_id as u64).into(),
-                            motion: vel.to_f32_lossy(),
-                            tick: 0u64.into(),
-                        };
-                    if let Ok(data) = client.serialize_packet(&motion) {
-                        client.try_enqueue_packet(data);
-                    }
-                }
-                ClientPlatform::SimulatedPlayer(_) => {}
             }
         }
 
