@@ -42,6 +42,7 @@ use pumpkin_util::text::TextComponent;
 use pumpkin_world::world_info::anvil::{
     AnvilLevelInfo, LEVEL_DAT_BACKUP_FILE_NAME, LEVEL_DAT_FILE_NAME,
 };
+use pumpkin_world::world_info::data_files::{read_saved_data, write_saved_data};
 use pumpkin_world::world_info::{
     DataPacks, LevelData, WorldInfoError, WorldInfoReader, WorldInfoWriter,
 };
@@ -369,7 +370,12 @@ impl Server {
             bedrock_oidc_keys: Arc::new(OnceCell::new()),
             listing,
             branding: CachedBranding::new(),
-            bossbars: std::sync::Mutex::new(CustomBossbars::new()),
+            bossbars: std::sync::Mutex::new(
+                read_saved_data(&world_path, CustomBossbars::SAVED_DATA_FILE)
+                    .map_or_else(CustomBossbars::new, |data| {
+                        CustomBossbars::from_saved(&data)
+                    }),
+            ),
             map_manager: MapManager::new(),
             defaultgamemode,
             player_data_storage,
@@ -636,6 +642,20 @@ impl Server {
             .write_world_info(&level_data, &self.basic_config.get_world_path())
     }
 
+    /// Writes the saved data vanilla keeps in `MinecraftServer.savedDataStorage`.
+    fn save_server_data(&self) -> Result<(), WorldInfoError> {
+        let bossbars = self
+            .bossbars
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .to_saved();
+        write_saved_data(
+            &self.basic_config.get_world_path(),
+            CustomBossbars::SAVED_DATA_FILE,
+            bossbars,
+        )
+    }
+
     pub fn reload_datapacks(&self, server: &Arc<Self>) {
         let enabled_packs = self.level_info.load().data_packs.enabled.clone();
         let world_path = self.basic_config.get_world_path();
@@ -705,6 +725,11 @@ impl Server {
 
         for world in self.worlds.load().iter() {
             world.save().await;
+        }
+
+        if let Err(err) = self.save_server_data() {
+            error!("Failed to save server data: {err}");
+            return Err(format!("Failed to save server data: {err}"));
         }
 
         self.management_hub.broadcast_server_saved();
@@ -1073,6 +1098,9 @@ impl Server {
             .write_world_info(&level_data, &self.basic_config.get_world_path())
         {
             error!("Failed to save level.dat: {err}");
+        }
+        if let Err(err) = self.save_server_data() {
+            error!("Failed to save server data: {err}");
         }
         info!("Completed worlds");
     }
