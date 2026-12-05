@@ -3,7 +3,7 @@ use super::*;
 
 impl JavaClient {
     pub fn handle_attack(&self, player: &Arc<Player>, attack: &SAttack, server: &Arc<Server>) {
-        if !player.has_client_loaded() {
+        if !player.has_client_loaded() || player.is_spectator() {
             return;
         }
         player.update_last_action_time();
@@ -25,10 +25,21 @@ impl JavaClient {
         let Some(target) = target else {
             return;
         };
-        // TODO: vanilla `handleAttack` ignores spectators, targets outside the world border and
-        // `PIERCING_WEAPON` main hands, and checks `isWithinAttackRange` (the weapon's
-        // `ATTACK_RANGE`) with a 3.0 buffer.
-        if !player.can_interact_with_entity(target.as_ref(), 1.0) {
+        let target_pos = target.get_entity().block_pos.load();
+        if !world
+            .worldborder
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .contains(f64::from(target_pos.0.x), f64::from(target_pos.0.z))
+        {
+            return;
+        }
+        let main_hand = player.inventory().held_item();
+        if !player.is_within_attack_range(&main_hand, &target.get_entity().bounding_box.load(), 3.0)
+            || main_hand
+                .get_data_component::<pumpkin_data::data_component_impl::PiercingWeaponImpl>()
+                .is_some()
+        {
             return;
         }
         if is_invalid_attack_target(player, target.as_ref()) {
