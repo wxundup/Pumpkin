@@ -960,7 +960,15 @@ pub trait EntityBase: Send + Sync + std::any::Any {
     fn send_java_spawn_packet(&self, client: &JavaClient) {
         let entity = self.get_entity();
         let metadata = self.java_spawn_metadata(CURRENT_MC_VERSION);
-        let spawn_packet = entity.create_spawn_packet();
+        let mut spawn_packet = entity.create_spawn_packet();
+        // Vanilla `Projectile.getAddEntityPacket`
+        if let Some(owner) = self.get_projectile_owner() {
+            spawn_packet.data = VarInt(
+                owner
+                    .get(&entity.world.load())
+                    .map_or(0, |owner| owner.get_entity().entity_id),
+            );
+        }
         if let Ok(data) = client.serialize_packet(&spawn_packet) {
             client.try_enqueue_packet(data);
         }
