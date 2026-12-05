@@ -5,7 +5,7 @@ use pumpkin_protocol::{
     java::client::{
         config::{
             CConfigAddResourcePack, CConfigServerLinks, CFeatureFlags, CFinishConfig, CKnownPacks,
-            CRegistryData, CUpdateTags,
+            CPluginMessage, CRegistryData, CUpdateTags,
         },
         login::{CLoginSuccess, CSetCompression},
     },
