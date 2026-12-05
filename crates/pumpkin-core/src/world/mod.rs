@@ -508,6 +508,9 @@ impl World {
             &read_saved_data(&level.level_folder.dim_folder, Worldborder::SAVED_DATA_FILE)
                 .unwrap_or_default(),
         );
+        let raids = read_saved_data(&level.level_folder.dim_folder, raid::Raids::SAVED_DATA_FILE)
+            .map(|data| raid::Raids::from_saved(&data))
+            .unwrap_or_default();
 
         Self {
             uuid: Uuid::new_v4(),
@@ -533,7 +536,7 @@ impl World {
             phantom_spawner: phantom_spawner::PhantomSpawner::default(),
             cat_spawner: cat_spawner::CatSpawner::default(),
             village_siege: village_siege::VillageSiege::default(),
-            raids: std::sync::Mutex::new(raid::Raids::default()),
+            raids: std::sync::Mutex::new(raids),
             dragon_fight,
             spawn_state: ArcSwap::new(Arc::new(SpawnState::empty())),
             natural_spawn_chunk_cache: std::sync::Mutex::new(NaturalSpawnChunkCache::default()),
@@ -1843,7 +1846,13 @@ impl World {
                 .raids
                 .lock()
                 .unwrap_or_else(std::sync::PoisonError::into_inner);
-            std::mem::take(&mut *guard)
+            std::mem::replace(
+                &mut *guard,
+                raid::Raids {
+                    ticking: true,
+                    ..Default::default()
+                },
+            )
         };
         raids.tick(self);
         {
@@ -8407,7 +8416,17 @@ impl World {
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .to_saved();
+        let raids = {
+            let raids = self
+                .raids
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            (!raids.ticking).then(|| raids.to_saved())
+        };
         let mut saved = vec![(Worldborder::SAVED_DATA_FILE, world_border)];
+        if let Some(raids) = raids {
+            saved.push((raid::Raids::SAVED_DATA_FILE, raids));
+        }
         if let Some(fight) = &self.dragon_fight {
             let fight = fight
                 .lock()

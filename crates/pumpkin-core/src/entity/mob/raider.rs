@@ -155,6 +155,23 @@ pub trait Raider: PatrollingMonster {
         }
         if let Some(raid_id) = nbt.get_int("RaidId") {
             data.raid_id.store(Some(raid_id));
+            // Vanilla `Raider.readAdditionalSaveData` puts a loaded raider back into its wave.
+            let entity = self.get_entity();
+            let world = entity.world.load();
+            let mut raids = world
+                .raids
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            if let Some(raid) = raids.get_mut(raid_id) {
+                let wave = data.wave.load(Ordering::Relaxed);
+                raid.group_raider_map
+                    .entry(wave)
+                    .or_default()
+                    .insert(entity.entity_uuid);
+                if self.is_patrol_leader() {
+                    raid.group_to_leader_map.insert(wave, entity.entity_uuid);
+                }
+            }
         }
     }
 }
