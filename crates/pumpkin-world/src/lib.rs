@@ -23,6 +23,7 @@ pub mod dimension;
 pub mod generation;
 pub mod level;
 pub mod lighting;
+pub mod lod;
 pub mod poi;
 pub mod test_instance;
 pub mod tick;
