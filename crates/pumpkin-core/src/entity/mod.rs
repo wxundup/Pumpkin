@@ -688,7 +688,9 @@ pub trait EntityBase: Send + Sync + std::any::Any {
     }
 
     fn can_be_hit_by_projectile(&self) -> bool {
-        self.get_entity().is_alive() && self.can_hit()
+        self.get_living_entity()
+            .map_or_else(|| self.get_entity().is_alive(), LivingEntity::is_alive)
+            && self.can_hit()
     }
 
     /// What a projectile hitting this entity does instead of hitting it.
