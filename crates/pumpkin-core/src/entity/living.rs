@@ -52,7 +52,10 @@ use pumpkin_data::game_rules::{GameRule, GameRuleValue};
 use pumpkin_data::item_stack::{DamageResult, ItemStack};
 use pumpkin_data::sound::SoundCategory;
 use pumpkin_data::{Block, Enchantment};
-use pumpkin_data::{damage::DamageType, sound::Sound};
+use pumpkin_data::{
+    damage::{DamageEffects, DamageType},
+    sound::Sound,
+};
 use pumpkin_inventory::entity_equipment::EntityEquipment;
 use pumpkin_nbt::compound::NbtCompound;
 use pumpkin_nbt::tag::NbtTag;
@@ -437,18 +440,15 @@ impl LivingEntity {
     }
 
     fn make_voice_sound(&self, caller: &dyn EntityBase, sound: Sound) {
-        let custom_sound = caller.get_mob().and_then(|mob| mob.as_custom_sound());
+        let Some(custom_sound) = caller.get_mob().and_then(|mob| mob.as_custom_sound()) else {
+            caller.play_entity_sound(sound, 1.0, self.get_pitch());
+            return;
+        };
         self.make_sound(
             sound,
-            custom_sound.map_or_else(
-                || caller.sound_source(),
-                super::custom_sound::CustomSound::sound_category,
-            ),
-            custom_sound.map_or(1.0, super::custom_sound::CustomSound::sound_volume),
-            custom_sound.map_or_else(
-                || self.get_pitch(),
-                super::custom_sound::CustomSound::voice_pitch,
-            ),
+            custom_sound.sound_category(),
+            custom_sound.sound_volume(),
+            custom_sound.voice_pitch(),
         );
     }
 
@@ -3909,6 +3909,9 @@ impl LivingEntity {
     }
 
     fn death_sound(&self, entity: &dyn EntityBase) -> Sound {
+        if entity.get_player().is_some() {
+            return Sound::EntityPlayerDeath;
+        }
         if let Some(sound_source) = entity.get_mob().and_then(|x| x.as_custom_sound())
             && let Some(audio) = sound_source.death_sound()
         {
@@ -3918,7 +3921,17 @@ impl LivingEntity {
         Self::death_sound_for_entity(self.entity.entity_type)
     }
 
-    fn hurt_sound(&self, entity: &dyn EntityBase) -> Sound {
+    fn hurt_sound(&self, entity: &dyn EntityBase, damage_type: DamageType) -> Sound {
+        if entity.get_player().is_some() {
+            // Vanilla `DamageEffects.sound`
+            return match damage_type.effects.unwrap_or(DamageEffects::Hurt) {
+                DamageEffects::Hurt | DamageEffects::Thorns => Sound::EntityPlayerHurt,
+                DamageEffects::Drowning => Sound::EntityPlayerHurtDrown,
+                DamageEffects::Burning => Sound::EntityPlayerHurtOnFire,
+                DamageEffects::Poking => Sound::EntityPlayerHurtSweetBerryBush,
+                DamageEffects::Freezing => Sound::EntityPlayerHurtFreeze,
+            };
+        }
         if let Some(sound_source) = entity.get_mob().and_then(|x| x.as_custom_sound())
             && let Some(audio) = sound_source.hurt_sound()
         {
@@ -4501,7 +4514,7 @@ impl LivingEntity {
             if let Some(mob) = caller.get_mob() {
                 mob.reset_ambient_sound_time();
             }
-            self.make_voice_sound(caller, self.hurt_sound(caller));
+            self.make_voice_sound(caller, self.hurt_sound(caller, damage_type));
         }
 
         // Full blocks returned early, so `!blocked || damage > 0` always holds here
