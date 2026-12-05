@@ -9,7 +9,6 @@ use pumpkin_data::BlockDirection;
 use pumpkin_data::game_event::GameEvent;
 use pumpkin_data::tag::{self, Taggable};
 use pumpkin_nbt::compound::NbtCompound;
-use pumpkin_protocol::java::client::play::CEntityVelocity;
 use pumpkin_util::GameMode;
 use pumpkin_util::math::boundingbox::BoundingBox;
 use pumpkin_util::math::{position::BlockPos, vector3::Vector3};
@@ -168,9 +167,6 @@ impl ThrownItemEntity {
         entity.set_pos(new_pos);
         update_rotation(entity, false);
         entity.tick_block_collisions(caller);
-
-        let packet = CEntityVelocity::new(entity.entity_id.into(), velocity);
-        world.broadcast_to_chunk(entity.chunk_pos.load(), &packet);
 
         if let Some(hit) = hit
             && entity.is_alive()
@@ -439,9 +435,6 @@ impl HurtingProjectile {
         if should_burn {
             entity.set_on_fire_for(1.0);
         }
-
-        let packet = CEntityVelocity::new(entity.entity_id.into(), velocity);
-        world.broadcast_to_chunk(entity.chunk_pos.load(), &packet);
 
         if let Some(hit) = hit
             && entity.is_alive()
