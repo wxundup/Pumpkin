@@ -230,6 +230,7 @@ impl PluginRuntime {
             binding_language,
             store,
             task_scheduler: Arc::clone(&self.task_scheduler),
+            watched_packets: std::sync::OnceLock::new(),
         });
         let weak_plugin = Arc::downgrade(&wasm_plugin);
         wasm_plugin
@@ -315,6 +316,7 @@ async fn init_native_v0_2_plugin(
         binding_language: Some("native-wit".to_string()),
         store,
         task_scheduler,
+        watched_packets: std::sync::OnceLock::new(),
     });
     let weak_plugin = Arc::downgrade(&wasm_plugin);
     wasm_plugin

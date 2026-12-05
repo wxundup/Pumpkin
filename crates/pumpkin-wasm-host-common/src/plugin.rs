@@ -1,4 +1,7 @@
-use std::{any::Any, sync::Arc};
+use std::{
+    any::Any,
+    sync::{Arc, OnceLock},
+};
 use thiserror::Error;
 
 use crate::{concurrent_store::LegacyStore, scheduler::TaskScheduler};
@@ -228,6 +231,29 @@ pub struct WasmPlugin {
     pub binding_language: Option<String>,
     pub store: LegacyStore,
     pub task_scheduler: Arc<TaskScheduler>,
+    /// The packet ids the plugin's sent and received packet handlers want. Unset, they want all.
+    pub watched_packets: OnceLock<WatchedPackets>,
+}
+
+pub struct WatchedPackets {
+    pub sent: Box<[i32]>,
+    pub received: Box<[i32]>,
+}
+
+impl WasmPlugin {
+    #[must_use]
+    pub fn watches_sent(&self, packet_id: i32) -> bool {
+        self.watched_packets
+            .get()
+            .is_none_or(|w| w.sent.contains(&packet_id))
+    }
+
+    #[must_use]
+    pub fn watches_received(&self, packet_id: i32) -> bool {
+        self.watched_packets
+            .get()
+            .is_none_or(|w| w.received.contains(&packet_id))
+    }
 }
 
 impl WasmPlugin {

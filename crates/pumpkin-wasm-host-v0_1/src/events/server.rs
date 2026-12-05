@@ -20,9 +20,13 @@ use pumpkin_core::plugin::server::{
     server_tick_start::ServerTickStartEvent,
 };
 use pumpkin_protocol::ConnectionState;
-use pumpkin_wasm_host_common::state::PluginHostState;
+use pumpkin_wasm_host_common::{plugin::WasmPlugin, state::PluginHostState};
 
 impl ToFromWasmEvent for PacketReceivedEvent {
+    fn wanted_by(&self, plugin: &WasmPlugin) -> bool {
+        plugin.watches_received(self.packet_id)
+    }
+
     fn to_wasm_event(&self, state: &mut PluginHostState) -> Event {
         let player_res = state
             .add(self.player.clone())
@@ -80,6 +84,10 @@ impl ToFromWasmEvent for PacketReceivedEvent {
 }
 
 impl ToFromWasmEvent for PacketSentEvent {
+    fn wanted_by(&self, plugin: &WasmPlugin) -> bool {
+        plugin.watches_sent(self.packet_id)
+    }
+
     fn to_wasm_event(&self, state: &mut PluginHostState) -> Event {
         let player_res = state
             .add(self.player.clone())

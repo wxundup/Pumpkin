@@ -1513,6 +1513,27 @@ impl pumpkin::plugin::context::HostContext for PluginHostState {
         Ok(())
     }
 
+    fn watch_packets(
+        &mut self,
+        _context: Resource<WitContext>,
+        sent: Vec<i32>,
+        received: Vec<i32>,
+    ) -> wasmtime::Result<()> {
+        let plugin = self
+            .plugin
+            .as_ref()
+            .and_then(std::sync::Weak::upgrade)
+            .ok_or_else(|| wasmtime::Error::msg("Plugin instance not available"))?;
+        let watched = pumpkin_wasm_host_common::plugin::WatchedPackets {
+            sent: sent.into(),
+            received: received.into(),
+        };
+        if plugin.watched_packets.set(watched).is_err() {
+            return Err(wasmtime::Error::msg("Plugin already chose its packets"));
+        }
+        Ok(())
+    }
+
     #[allow(clippy::too_many_lines)]
     fn register_event(
         &mut self,

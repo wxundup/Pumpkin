@@ -44,6 +44,10 @@ interface context {
         /// The handler is called through the `handle-extended-event` export.
         register-extended-event: func(handler-id: u32, event-type: extended-event-type, event-priority: event-priority, blocking: bool);
 
+        /// Limits this plugin's `packet-sent-event` and `packet-received-event` handlers to these packet ids, so
+        /// no other packet waits on the plugin. Every packet reaches them until the first call.
+        watch-packets: func(sent: list<s32>, received: list<s32>);
+
         /// Registers a new command.
         ///
         /// * `command`: The command definition.

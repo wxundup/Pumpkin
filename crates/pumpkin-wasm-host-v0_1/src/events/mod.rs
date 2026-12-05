@@ -58,6 +58,11 @@ pub trait ToFromWasmEvent {
     {
         *self = Self::from_wasm_event(event, state);
     }
+
+    /// False skips the plugin, as for a packet it doesn't watch.
+    fn wanted_by(&self, _plugin: &WasmPlugin) -> bool {
+        true
+    }
 }
 
 pub(super) const fn to_wasm_position(position: Vector3<f64>) -> pumpkin::plugin::common::Position {
@@ -317,7 +322,7 @@ impl WasmPluginEventHandler {
 impl<E: Payload + ToFromWasmEvent + Clone + 'static> EventRoHandler<E> for WasmPluginEventHandler {
     fn handle<'a>(&'a self, server: &'a Arc<Server>, event: &'a E) -> BoxFuture<'a, ()> {
         Box::pin(async {
-            if self.plugin.would_wait_on_itself() {
+            if !event.wanted_by(&self.plugin) || self.plugin.would_wait_on_itself() {
                 return;
             }
             let pending = Box::new(NotifiedEvent(event.clone()));
@@ -331,7 +336,7 @@ impl<E: Payload + ToFromWasmEvent + Clone + 'static> EventRoHandler<E> for WasmP
 impl<E: Payload + ToFromWasmEvent + Clone + 'static> EventRwHandler<E> for WasmPluginEventHandler {
     fn handle<'a>(&'a self, server: &'a Arc<Server>, event: &'a mut E) -> BoxFuture<'a, ()> {
         Box::pin(async {
-            if self.plugin.would_wait_on_itself() {
+            if !event.wanted_by(&self.plugin) || self.plugin.would_wait_on_itself() {
                 return;
             }
             let pending = Box::new(BlockingEvent(event.clone()));
