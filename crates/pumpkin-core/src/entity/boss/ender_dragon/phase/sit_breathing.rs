@@ -52,6 +52,7 @@ impl super::Phase for SitBreathingPhase {
                 Entity::new(world.clone(), cloud_pos, &EntityType::AREA_EFFECT_CLOUD);
             let cloud = AreaEffectCloudEntity::create(
                 cloud_entity,
+                Some(entity),
                 pumpkin_data::item_stack::ItemStack::new(
                     0,
                     &pumpkin_data::item::Item::DRAGON_BREATH,

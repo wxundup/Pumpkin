@@ -3,6 +3,7 @@ use std::sync::{Arc, Mutex};
 
 use crate::{
     entity::{Entity, EntityBase, projectile::owner::EntityReference},
+    plugin::api::events::entity::area_effect_cloud_apply::AreaEffectCloudApplyEvent,
     server::Server,
 };
 use pumpkin_data::effect::StatusEffect;
@@ -89,6 +90,7 @@ impl AreaEffectCloudEntity {
     #[allow(clippy::too_many_arguments)]
     pub fn create(
         entity: Entity,
+        owner: Option<&Entity>,
         item_stack: ItemStack,
         effects_in: Vec<EffectEntry>,
         duration_in: i32,
@@ -114,7 +116,7 @@ impl AreaEffectCloudEntity {
             radius_on_use: Mutex::new(radius_on_use_in),
             duration_on_use: Mutex::new(duration_on_use_in),
             wait_time: Mutex::new(wait_time_in),
-            owner: EntityReference::none(),
+            owner: EntityReference::new(owner),
         };
 
         Arc::new(cloud)
@@ -352,6 +354,12 @@ impl EntityBase for AreaEffectCloudEntity {
             candidates.push(p as Arc<dyn EntityBase>);
         }
 
+        let effs_clone = self
+            .effects
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone();
+        let mut affected = Vec::new();
         for cand in candidates {
             let cand_clone = cand.clone();
 
@@ -396,14 +404,7 @@ impl EntityBase for AreaEffectCloudEntity {
                 continue;
             }
 
-            let scale = 1.0f32 - (dist as f32 / radius_f as f32);
-
             // Decide whether this contact will actually apply an effect
-            let effs_clone = self
-                .effects
-                .lock()
-                .unwrap_or_else(std::sync::PoisonError::into_inner)
-                .clone();
             let mut will_apply = false;
 
             // Only living entities can receive effects
@@ -431,12 +432,50 @@ impl EntityBase for AreaEffectCloudEntity {
                 continue;
             }
 
+            affected.push((cand, dist));
+        }
+        if affected.is_empty() {
+            return;
+        }
+
+        if let Some(server) = world.server.upgrade() {
+            let affected_ids = affected
+                .iter()
+                .map(|(cand, _)| cand.get_entity().entity_id)
+                .collect();
+            let event = server.plugin_manager.fire_blocking(
+                &server,
+                AreaEffectCloudApplyEvent::new(self.entity.entity_id, affected_ids),
+            );
+            if event.cancelled {
+                return;
+            }
+            affected.retain(|(cand, _)| {
+                event
+                    .affected_entities
+                    .contains(&cand.get_entity().entity_id)
+            });
+        }
+
+        let owner = self.owner.get(&world);
+        for (cand, dist) in affected {
+            let ent_id = cand.get_entity().entity_id;
+            // Radius-on-use may have shrunk the cloud below this candidate's distance
+            let radius_f = *self
+                .radius
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                as f64;
+            if dist > radius_f {
+                continue;
+            }
+            let scale = 1.0f32 - (dist as f32 / radius_f as f32);
+
             // Apply scaled effects
-            if let Some(living) = cand_clone.get_living_entity() {
-                let owner = self.owner.get(&world);
+            if let Some(living) = cand.get_living_entity() {
                 crate::item::potion::PotionContents::apply_effects_to(
                     living,
-                    effs_clone,
+                    effs_clone.clone(),
                     scale,
                     crate::item::potion::PotionApplicationSource::AreaEffectCloud,
                     Some(crate::entity::living::EffectSource {
