@@ -680,6 +680,7 @@ pub struct Player {
     pub ping: AtomicU32,
     /// The amount of ticks since the player's last attack.
     pub last_attacked_ticks: AtomicU32,
+    last_item_in_main_hand: Mutex<ItemStack>,
     /// The player's last known experience level.
     pub last_sent_xp: AtomicI32,
     pub last_sent_health: AtomicI32,
@@ -1026,6 +1027,7 @@ impl Player {
             last_action_time: AtomicCell::new(std::time::Instant::now()),
             ping: AtomicU32::new(0),
             last_attacked_ticks: AtomicU32::new(0),
+            last_item_in_main_hand: Mutex::new(ItemStack::EMPTY.clone()),
             client_loaded: AtomicBool::new(initially_loaded),
             bedrock_spawned: AtomicBool::new(false),
             client_loaded_timeout: AtomicU32::new(if initially_loaded { 0 } else { 60 }),
@@ -3711,6 +3713,18 @@ impl Player {
             }
         }
         self.last_attacked_ticks.fetch_add(1, Ordering::Relaxed);
+        let main_hand = self.inventory.held_item();
+        let mut last_item = self
+            .last_item_in_main_hand
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        if !last_item.are_equal(&main_hand) {
+            if !last_item.is_same_item(&main_hand) {
+                self.last_attacked_ticks.store(0, Ordering::Relaxed);
+            }
+            *last_item = main_hand;
+        }
+        drop(last_item);
 
         self.living_entity.tick(self, server);
 
@@ -6482,6 +6496,8 @@ impl Player {
     }
 
     pub fn drop_held_item(&self, drop_stack: bool) {
+        // Vanilla `ServerPlayer.drop` resets the attack strength even with an empty hand
+        self.last_attacked_ticks.store(0, Ordering::Relaxed);
         let mut item_stack = self.inventory().held_item();
 
         if item_stack.is_empty() {
@@ -7847,6 +7863,12 @@ impl Player {
         !self.is_creative()
             && !self.is_spectator()
             && self.world().level_info.load().difficulty != Difficulty::Peaceful
+    }
+
+    /// Mirrors vanilla `ServerPlayer.swingAndResetAttackStrength`.
+    pub fn swing_and_reset_attack_strength(&self, hand: Hand) {
+        self.swing_hand(hand, true);
+        self.last_attacked_ticks.store(0, Ordering::Relaxed);
     }
 
     /// Swing the hand of the player

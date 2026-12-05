@@ -25,6 +25,8 @@ impl JavaClient {
         if anim_event.cancelled {
             return;
         }
+        // Vanilla `handlePunch` resets the attack strength
+        player.last_attacked_ticks.store(0, Ordering::Relaxed);
 
         let (yaw, pitch) = player.rotation();
         let hit = player.world().clip(&pumpkin_world::clip::ClipContext::new(

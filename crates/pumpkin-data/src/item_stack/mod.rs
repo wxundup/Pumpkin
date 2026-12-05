@@ -862,6 +862,15 @@ impl ItemStack {
         true
     }
 
+    /// Vanilla `ItemStack.isSameItem`: an empty stack reads as air.
+    #[must_use]
+    pub fn is_same_item(&self, other: &Self) -> bool {
+        if self.is_empty() || other.is_empty() {
+            return self.is_empty() && other.is_empty();
+        }
+        self.item == other.item
+    }
+
     #[must_use]
     pub fn are_equal(&self, other: &Self) -> bool {
         self.item_count == other.item_count && self.are_items_and_components_equal(other)
