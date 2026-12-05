@@ -412,6 +412,29 @@ impl EnchantmentHelper {
         damage
     }
 
+    /// Vanilla `doPostAttackEffects` for a projectile's damage: the weapon is the owner's.
+    pub fn on_projectile_post_attack(
+        world: &Arc<World>,
+        projectile: &dyn EntityBase,
+        owner: Option<&dyn EntityBase>,
+        victim: &dyn EntityBase,
+        damage_type: DamageType,
+    ) {
+        let weapon = owner.and_then(|owner| {
+            owner
+                .get_living_entity()
+                .map(|living| living.held_item(owner))
+        });
+        Self::apply_post_attack_effects(
+            world,
+            victim,
+            weapon.as_ref(),
+            owner,
+            Some(projectile),
+            damage_type,
+        );
+    }
+
     /// Applies post-attack enchantment effects for a thrown trident hitting `victim`.
     pub fn on_trident_post_attack(
         world: &Arc<World>,

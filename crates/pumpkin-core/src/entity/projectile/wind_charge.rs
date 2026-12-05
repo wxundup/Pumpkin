@@ -13,6 +13,7 @@ use std::{
 };
 
 use crate::{
+    enchantment::EnchantmentHelper,
     entity::{
         Entity, EntityBase,
         living::LivingEntity,
@@ -186,20 +187,34 @@ impl EntityBase for WindChargeEntity {
                 hit_pos,
                 ..
             } => {
-                let world = self.get_entity().world.load();
+                let world = self.get_entity().world.load_full();
                 let owner = self
                     .thrown_item_entity
                     .owner
                     .get(&world)
                     .filter(|owner| owner.get_living_entity().is_some());
-                entity.damage_with_context(
+                if let Some(owner) = &owner
+                    && let Some(living) = owner.get_living_entity()
+                {
+                    living.set_last_hurt_mob(entity.as_ref());
+                }
+                if entity.damage_with_context(
                     entity.as_ref(),
                     1.0,
                     DamageType::WIND_CHARGE,
                     Some(hit_pos),
                     Some(self),
                     owner.as_deref(),
-                );
+                ) && entity.get_living_entity().is_some()
+                {
+                    EnchantmentHelper::on_projectile_post_attack(
+                        &world,
+                        self,
+                        owner.as_deref(),
+                        entity.as_ref(),
+                        DamageType::WIND_CHARGE,
+                    );
+                }
                 self.create_explosion(self.get_entity().pos.load());
             }
             ProjectileHit::Block { face, hit_pos, .. } => {
