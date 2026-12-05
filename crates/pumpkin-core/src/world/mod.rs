@@ -160,6 +160,7 @@ use pumpkin_util::{
     random::{RandomImpl, get_seed, xoroshiro128::Xoroshiro},
 };
 use pumpkin_world::world::{GetBlockError, WorldPortalExt};
+use pumpkin_world::world_info::data_files::{read_saved_data, write_saved_data};
 use pumpkin_world::{
     CURRENT_BEDROCK_MC_VERSION, biome,
     chunk::{io::Dirtiable, palette::bedrock_water_state},
@@ -495,6 +496,11 @@ impl World {
         chunk_loading.send_change();
         drop(chunk_loading);
 
+        let worldborder = Worldborder::from_saved(
+            &read_saved_data(&level.level_folder.dim_folder, Worldborder::SAVED_DATA_FILE)
+                .unwrap_or_default(),
+        );
+
         Self {
             uuid: Uuid::new_v4(),
             level,
@@ -504,14 +510,7 @@ impl World {
             entity_index: Arc::default(),
             island_schedule: std::sync::Mutex::default(),
             scoreboard: std::sync::Mutex::new(Scoreboard::default()),
-            worldborder: std::sync::Mutex::new(Worldborder::new(
-                0.0,
-                0.0,
-                5.999_996_8E7,
-                0,
-                5,
-                300,
-            )),
+            worldborder: std::sync::Mutex::new(worldborder),
             level_time: std::sync::Mutex::new(LevelTime::new()),
             dimension,
             weather: std::sync::Mutex::new(Weather::new()),
@@ -805,6 +804,7 @@ impl World {
 
     pub async fn shutdown(&self) {
         self.save_forced_chunks().await;
+        self.save_level_data().await;
         let entities = self.entities.load_full();
         self.save_entities_by_chunk(&entities, self.level.live_entity_chunk_positions(), false)
             .await;
@@ -8392,8 +8392,31 @@ impl World {
         }
     }
 
+    /// Vanilla `ServerLevel.saveLevelData`.
+    async fn save_level_data(&self) {
+        let world_border = self
+            .worldborder
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .to_saved();
+        let saved = vec![(Worldborder::SAVED_DATA_FILE, world_border)];
+        let folder = self.level.level_folder.dim_folder.clone();
+        let result = tokio::task::spawn_blocking(move || {
+            for (file_name, data) in saved {
+                if let Err(error) = write_saved_data(&folder, file_name, data) {
+                    warn!("Failed to save {file_name}: {error}");
+                }
+            }
+        })
+        .await;
+        if let Err(error) = result {
+            warn!("Failed to save level data: {error}");
+        }
+    }
+
     pub async fn save(&self) {
         self.save_forced_chunks().await;
+        self.save_level_data().await;
         let entities = self.entities.load_full();
         self.save_entities_by_chunk(&entities, self.level.live_entity_chunk_positions(), false)
             .await;

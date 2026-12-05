@@ -156,6 +156,62 @@ pub fn ensure_minecraft_data_dir(level_folder: &Path) -> Result<PathBuf, WorldIn
     Ok(dir)
 }
 
+/// Reads the `data` compound of a saved data file in `<folder>/data/minecraft/`.
+///
+/// Like vanilla `SavedDataStorage`, `folder` is the world for server data and a dimension
+/// folder for that dimension's data.
+#[must_use]
+pub fn read_saved_data(folder: &Path, file_name: &str) -> Option<NbtCompound> {
+    let path = minecraft_data_dir(folder).join(file_name);
+    let file = match File::open(&path) {
+        Ok(file) => file,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return None,
+        Err(error) => {
+            warn!("Failed to open {}: {error}", path.display());
+            return None;
+        }
+    };
+    match read_gzip_compound_tag(file) {
+        Ok(mut root) => {
+            if let Some(NbtTag::Compound(data)) = root.child_tags.remove("data") {
+                Some(data)
+            } else {
+                warn!("{} has no data compound", path.display());
+                None
+            }
+        }
+        Err(error) => {
+            warn!("Failed to read {}: {error}", path.display());
+            None
+        }
+    }
+}
+
+/// Writes `data` as the `data` compound of a saved data file in `<folder>/data/minecraft/`.
+pub fn write_saved_data(
+    folder: &Path,
+    file_name: &str,
+    data: NbtCompound,
+) -> Result<(), WorldInfoError> {
+    let mut root = NbtCompound::new();
+    root.put_int("DataVersion", MAXIMUM_SUPPORTED_WORLD_DATA_VERSION);
+    root.put_compound("data", data);
+    write_data_file(&ensure_minecraft_data_dir(folder)?, file_name, root)
+}
+
+fn write_data_file(dir: &Path, file_name: &str, root: NbtCompound) -> Result<(), WorldInfoError> {
+    let temporary = dir.join(format!("{file_name}.tmp"));
+    let file = File::create(&temporary)?;
+    let mut writer = BufWriter::new(file);
+    pumpkin_nbt::nbt_compress::write_gzip_compound_tag(root, &mut writer)
+        .map_err(|e| WorldInfoError::SerializationError(e.to_string()))?;
+    writer.flush()?;
+    writer.get_ref().sync_all()?;
+    drop(writer);
+    fs::rename(temporary, dir.join(file_name))?;
+    Ok(())
+}
+
 /// Reads weather from the root data directory, falling back to Paper's overworld directory.
 ///
 /// Returns defaults if neither file exists or the selected file cannot be opened or decoded.
@@ -327,7 +383,6 @@ pub fn write_forced_chunks(
 ) -> Result<(), WorldInfoError> {
     let directory = ensure_minecraft_data_dir(dimension_folder)?;
     let path = directory.join(CHUNK_TICKETS_FILE);
-    let temporary = directory.join("chunk_tickets.dat.tmp");
     let existing = read_ticket_storage(&path)?;
     let is_new = existing.is_none();
     let mut root = existing.unwrap_or_else(|| {
@@ -359,16 +414,7 @@ pub fn write_forced_chunks(
     }
     data.put_list("tickets", tickets);
     root.put_compound("data", data);
-
-    let file = File::create(&temporary)?;
-    let mut writer = BufWriter::new(file);
-    pumpkin_nbt::nbt_compress::write_gzip_compound_tag(root, &mut writer)
-        .map_err(|e| WorldInfoError::SerializationError(e.to_string()))?;
-    writer.flush()?;
-    writer.get_ref().sync_all()?;
-    drop(writer);
-    fs::rename(temporary, path)?;
-    Ok(())
+    write_data_file(&directory, CHUNK_TICKETS_FILE, root)
 }
 
 #[must_use]

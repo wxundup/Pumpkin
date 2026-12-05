@@ -1,3 +1,4 @@
+use pumpkin_nbt::compound::NbtCompound;
 use pumpkin_protocol::java::client::play::{
     CInitializeWorldBorder, CSetBorderCenter, CSetBorderLerpSize, CSetBorderSize,
     CSetBorderWarningDelay, CSetBorderWarningDistance,
@@ -9,6 +10,9 @@ use crate::entity::Entity;
 use crate::net::java::JavaClient;
 
 use super::World;
+
+/// Vanilla `WorldBorder.MAX_SIZE`.
+const MAX_SIZE: f64 = 5.999_997E7f32 as f64;
 
 pub struct Worldborder {
     pub center_x: f64,
@@ -45,6 +49,46 @@ impl Worldborder {
             damage_per_block: 0.0,
             buffer: 0.0,
         }
+    }
+
+    /// Vanilla `WorldBorder.TYPE`, kept per dimension.
+    pub const SAVED_DATA_FILE: &str = "world_border.dat";
+
+    /// Vanilla `WorldBorder.Settings`; a missing field takes its `Settings.DEFAULT` value.
+    #[must_use]
+    pub fn from_saved(data: &NbtCompound) -> Self {
+        let size = data.get_double("size").unwrap_or(MAX_SIZE);
+        // The server applies a resize at once, so a resize saved mid-way has already finished.
+        let diameter = match data.get_long("lerp_time") {
+            Some(lerp_time) if lerp_time > 0 => data.get_double("lerp_target").unwrap_or(size),
+            _ => size,
+        };
+        let mut border = Self::new(
+            data.get_double("center_x").unwrap_or(0.0),
+            data.get_double("center_z").unwrap_or(0.0),
+            diameter,
+            0,
+            data.get_int("warning_blocks").unwrap_or(5),
+            data.get_int("warning_time").unwrap_or(300),
+        );
+        border.damage_per_block = data.get_double("damage_per_block").unwrap_or(0.2) as f32;
+        border.buffer = data.get_double("safe_zone").unwrap_or(5.0) as f32;
+        border
+    }
+
+    #[must_use]
+    pub fn to_saved(&self) -> NbtCompound {
+        let mut data = NbtCompound::new();
+        data.put_double("center_x", self.center_x);
+        data.put_double("center_z", self.center_z);
+        data.put_double("damage_per_block", f64::from(self.damage_per_block));
+        data.put_double("safe_zone", f64::from(self.buffer));
+        data.put_int("warning_blocks", self.warning_blocks);
+        data.put_int("warning_time", self.warning_time);
+        data.put_double("size", self.new_diameter);
+        data.put_long("lerp_time", 0);
+        data.put_double("lerp_target", self.new_diameter);
+        data
     }
 
     pub fn init_client(&self, client: &JavaClient) {
