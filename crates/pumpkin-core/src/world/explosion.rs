@@ -690,10 +690,17 @@ impl<'a> Explosion<'a> {
         }
     }
 
-    fn damage_entities(&self, world: &Arc<World>, blocks: &ExplosionChunks<'_>) {
+    /// Vanilla `ServerExplosion.hurtEntities`. Returns the knockback for each hit player's
+    /// explode packet, by entity id.
+    fn damage_entities(
+        &self,
+        world: &Arc<World>,
+        blocks: &ExplosionChunks<'_>,
+    ) -> Vec<(i32, Vector3<f64>)> {
+        let mut hit_players = Vec::new();
         // Explosion is too small
         if self.power < 1.0e-5 {
-            return;
+            return hit_players;
         }
 
         let radius = self.power as f64 * 2.0;
@@ -787,27 +794,23 @@ impl<'a> Explosion<'a> {
             });
             let knockback_power =
                 (1.0 - distance) * exposure * knockback_multiplier * (1.0 - knockback_resistance);
-            let knockback = direction * knockback_power;
-            // Vanilla `ServerExplosion.hurtEntities`: creative flyers get no knockback packet.
-            if !entity_base
-                .get_player()
-                .is_some_and(|player| player.is_creative() && player.is_flying())
+            let mut knockback = direction * knockback_power;
+            // Paper: a cancelled knockback event pushes by zero
+            if entity_base.get_living_entity().is_some() {
+                knockback = entity
+                    .fire_knockback_events(knockback_power, knockback, None)
+                    .unwrap_or_default();
+            }
+            entity_base.push_from_explosion(knockback);
+            if let Some(player) = entity_base.get_player()
+                && !(player.is_creative() && player.is_flying())
             {
-                // A living entity's goes through `EntityKnockbackEvent`
-                let knockback = if entity_base.get_living_entity().is_some() {
-                    entity.fire_knockback_events(knockback_power, knockback, None)
-                } else {
-                    Some(knockback)
-                };
-                if let Some(knockback) = knockback {
-                    // TODO vanilla sends a player's knockback in `ClientboundExplodePacket`, added to the client's
-                    // motion. Setting the motion here starts from the server's stale copy of a player's velocity.
-                    entity.add_velocity(knockback);
-                }
+                hit_players.push((entity.entity_id, knockback));
             }
 
             self.on_explosion_hit(entity_base.as_ref());
         }
+        hit_players
     }
 
     /// A pushed redirectable projectile now belongs to whoever caused the explosion, and a player remembers the
@@ -893,8 +896,9 @@ impl<'a> Explosion<'a> {
         visible_points as f32 / total_points as f32
     }
 
-    /// Vanilla `ServerExplosion.explode`: returns the count of affected positions, also for `Keep`.
-    pub fn explode(&self, world: &Arc<World>) -> u32 {
+    /// Vanilla `ServerExplosion.explode`: returns the count of affected positions, also for `Keep`,
+    /// and the knockback of each hit player.
+    pub fn explode(&self, world: &Arc<World>) -> (u32, Vec<(i32, Vector3<f64>)>) {
         // TODO vanilla passes the source entity with the event. `Explosion` has no source yet.
         world.emit_game_event(
             pumpkin_data::game_event::GameEvent::Explode.name(),
@@ -905,13 +909,16 @@ impl<'a> Explosion<'a> {
         // Covers the rays (at most 1.74 × power long) and the entity search box (2 × power + 1).
         let chunks = ExplosionChunks::around(world, self.pos, f64::from(self.power) * 2.0 + 2.0);
         let blocks = self.get_blocks_to_destroy(world, &chunks);
-        self.damage_entities(world, &chunks);
+        let hit_players = self.damage_entities(world, &chunks);
         drop(chunks);
+        (self.interact_with_blocks(world, &blocks), hit_players)
+    }
 
+    fn interact_with_blocks(&self, world: &Arc<World>, blocks: &[BlockPos]) -> u32 {
         match self.block_interaction {
             BlockInteraction::Keep => blocks.len() as u32,
             BlockInteraction::TriggerBlock => {
-                for pos in &blocks {
+                for pos in blocks {
                     // Vanilla `interactWithBlocks` reads the live state.
                     let block = world.get_block(pos);
                     if let Some(pumpkin_block) = world.block_registry.get_pumpkin_block(block.id) {
@@ -952,7 +959,7 @@ impl<'a> Explosion<'a> {
                 };
                 let mut drops: Vec<(BlockPos, ItemStack)> = Vec::new();
 
-                for pos in &blocks {
+                for pos in blocks {
                     // Vanilla reads the live state: updates from earlier blocks may have broken or replaced this one.
                     let (block, state) = world.get_block_and_state(pos);
                     if state.is_air() {

@@ -424,6 +424,11 @@ pub trait EntityBase: Send + Sync + std::any::Any {
         false
     }
 
+    /// Vanilla `Entity.pushFromExplosion`.
+    fn push_from_explosion(&self, knockback: Vector3<f64>) {
+        self.get_entity().push_by(knockback);
+    }
+
     fn get_gravity(&self) -> f64 {
         0.0
     }
