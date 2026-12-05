@@ -14,6 +14,13 @@ impl JavaClient {
             packet.is_open,
             packet.is_filtering,
         );
-        server.plugin_manager.fire_blocking(server, event);
+        let event = server.plugin_manager.fire_blocking(server, event);
+        if !event.cancelled {
+            player
+                .recipe_book
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .set(packet.book_type.0, event.is_open, event.is_filtering);
+        }
     }
 }
