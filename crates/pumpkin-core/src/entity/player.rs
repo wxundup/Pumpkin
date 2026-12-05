@@ -1,6 +1,7 @@
 pub mod advancement;
 pub mod client_move;
 pub mod client_push;
+pub mod recipe_book;
 mod shoulders;
 pub mod simulated_player;
 pub mod statistics;
@@ -714,6 +715,7 @@ pub struct Player {
     pub held_chunk_tickets: Mutex<Option<HeldChunkTickets>>,
     pub chunk_send_epoch: AtomicU32,
     pub has_played_before: AtomicBool,
+    pub recipe_book: std::sync::Mutex<recipe_book::RecipeBook>,
     root_vehicle_uuid: AtomicCell<Option<Uuid>>,
     pub chat_session: Arc<Mutex<ChatSession>>,
     pub signature_cache: Mutex<MessageCache>,
@@ -1062,6 +1064,7 @@ impl Player {
             last_food_saturation: AtomicBool::new(true),
             subscribed_debug_sample: AtomicBool::new(false),
             has_played_before: AtomicBool::new(false),
+            recipe_book: std::sync::Mutex::new(recipe_book::RecipeBook::default()),
             root_vehicle_uuid: AtomicCell::new(None),
             chat_session: Arc::new(Mutex::new(ChatSession::default())), // Placeholder value until the player actually sets their session id
             signature_cache: Mutex::new(MessageCache::default()),
@@ -8613,6 +8616,13 @@ impl EntityBase for Player {
             "HasPlayedBefore",
             self.has_played_before.load(Ordering::Relaxed),
         );
+        nbt.put_compound(
+            "recipeBook",
+            self.recipe_book
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .to_nbt(),
+        );
 
         // Store food level, saturation, exhaustion, and tick timer
         self.hunger_manager.write_nbt(nbt);
@@ -8799,6 +8809,13 @@ impl EntityBase for Player {
             nbt.get_bool("HasPlayedBefore").unwrap_or(false),
             Ordering::Relaxed,
         );
+        if let Some(book) = nbt.get_compound("recipeBook") {
+            *self
+                .recipe_book
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner) =
+                recipe_book::RecipeBook::from_nbt(book);
+        }
 
         self.hunger_manager.read_nbt_non_mut(nbt);
 
