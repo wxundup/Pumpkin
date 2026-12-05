@@ -412,22 +412,23 @@ impl EnchantmentHelper {
         damage
     }
 
-    /// Applies post-attack enchantment effects for a thrown trident hitting `victim`.
-    pub fn on_trident_post_attack(
+    /// Applies post-attack enchantment effects for a projectile hitting `victim`.
+    pub fn on_projectile_post_attack(
         world: &Arc<World>,
-        trident: &Entity,
+        projectile: &Entity,
         owner: Option<&dyn EntityBase>,
         victim: &dyn EntityBase,
-        weapon: &ItemStack,
+        weapon: Option<&ItemStack>,
+        damage_type: DamageType,
     ) {
-        let attacker = owner.unwrap_or(trident);
+        let attacker = owner.unwrap_or(projectile);
         Self::apply_post_attack_effects(
             world,
             victim,
-            Some(weapon),
+            weapon,
             Some(attacker),
-            Some(trident),
-            DamageType::TRIDENT,
+            Some(projectile),
+            damage_type,
         );
     }
 

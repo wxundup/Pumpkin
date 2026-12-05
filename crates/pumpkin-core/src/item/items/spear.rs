@@ -3,6 +3,7 @@ use std::any::Any;
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
 
+use crate::enchantment::EnchantmentHelper;
 use crate::entity::combat;
 use crate::entity::player::Player;
 use crate::entity::{Entity, EntityBase};
@@ -255,7 +256,13 @@ impl SpearItem {
             Ordering::Relaxed,
         );
         if was_hurt {
-            Self::apply_post_damage_effects(stack, target_entity);
+            // Vanilla `stabAttack` takes the weapon effects from `getWeaponItem()`, the main hand.
+            EnchantmentHelper::on_post_attack(
+                player,
+                target.as_ref(),
+                &player.inventory.held_item(),
+                DamageType::SPEAR,
+            );
         }
         if target.get_living_entity().is_some()
             && let Some(weapon) = stack.get_data_component::<WeaponImpl>()
@@ -415,7 +422,12 @@ impl SpearItem {
                 .remove_passenger(target_entity.entity_id);
         }
         if dealt_damage {
-            Self::apply_post_damage_effects(stack, target_entity);
+            EnchantmentHelper::on_post_attack(
+                user,
+                target.as_ref(),
+                &living.held_item(user),
+                DamageType::SPEAR,
+            );
         }
         if !affected {
             return false;
@@ -555,17 +567,6 @@ impl SpearItem {
                     .map(|(_, level)| u32::try_from(*level).unwrap_or(0))
             })
             .unwrap_or(0)
-    }
-
-    fn apply_post_damage_effects(stack: &ItemStack, target: &Entity) {
-        let Some(enchantments) = stack.get_data_component::<EnchantmentsImpl>() else {
-            return;
-        };
-        for (enchantment, level) in enchantments.enchantment.iter() {
-            if **enchantment == Enchantment::FIRE_ASPECT {
-                target.set_on_fire_for_ticks(u32::try_from(*level).unwrap_or(0) * 80);
-            }
-        }
     }
 
     fn targets_in_range(

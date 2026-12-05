@@ -1,4 +1,5 @@
 use crate::block::blocks::bubble_column;
+use crate::enchantment::EnchantmentHelper;
 use crate::entity::projectile::owner::ProjectileOwner;
 use std::sync::Arc;
 use std::sync::RwLock;
@@ -700,6 +701,14 @@ impl ArrowEntity {
                     living.set_arrow_count(living.get_arrow_count() + 1);
                 }
                 self.do_knockback(living);
+                EnchantmentHelper::on_projectile_post_attack(
+                    &world,
+                    entity,
+                    owner.as_deref(),
+                    target.as_ref(),
+                    self.get_weapon_item().as_ref(),
+                    DamageType::ARROW,
+                );
                 self.do_post_hurt_effects(living);
                 if let Some(hit_player) = target.get_player()
                     && let Some(shooter) = self.owner.get_player(&world)

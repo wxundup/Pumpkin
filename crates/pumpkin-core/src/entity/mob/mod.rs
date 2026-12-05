@@ -1231,6 +1231,12 @@ impl MobEntity {
                     attack_damage,
                 );
             }
+            crate::enchantment::EnchantmentHelper::on_post_attack(
+                caller,
+                target,
+                &weapon,
+                DamageType::MOB_ATTACK,
+            );
 
             self.living_entity
                 .last_attacking_id
