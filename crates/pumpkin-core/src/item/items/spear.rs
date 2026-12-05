@@ -193,7 +193,9 @@ impl SpearItem {
         player.add_exhaustion(4.0 * level as f32);
         let look = entity.rotation().to_f64();
         let horizontal = Vector3::new(look.x, 0.0, look.z) * (0.458 * f64::from(level));
-        entity.add_velocity(horizontal);
+        // Vanilla's server never runs travel for a player, so the motion it sends has no fall speed
+        let velocity = entity.velocity.load();
+        entity.set_velocity(Vector3::new(velocity.x, velocity.y.max(0.0), velocity.z) + horizontal);
         player.living_entity.apply_post_impulse_grace_time(10);
         if entity.is_silent() {
             return;
