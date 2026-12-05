@@ -1400,6 +1400,25 @@ impl LivingEntity {
         inst.mark_dirty();
     }
 
+    fn clear_attribute_modifiers(&self) {
+        let cleared: Vec<Attributes> = self
+            .attributes
+            .write()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .iter_mut()
+            .filter(|(_, instance)| !instance.modifiers.is_empty())
+            .filter_map(|(id, instance)| {
+                instance.modifiers.clear();
+                instance.permanent_modifiers.clear();
+                instance.mark_dirty();
+                attributes_by_id(*id).cloned()
+            })
+            .collect();
+        if !cleared.is_empty() {
+            crate::entity::attributes::send_attribute_updates_for_living(self, cleared);
+        }
+    }
+
     /// Vanilla `refreshDirtyAttributes`: reports every attribute modified since the last refresh.
     fn refresh_dirty_attributes(&self, caller: &dyn EntityBase) {
         let updated: Vec<u8> = self
@@ -3861,6 +3880,13 @@ impl LivingEntity {
 
     pub fn reset_state(&self) {
         self.entity.reset_state();
+
+        // A respawned vanilla player is a new entity: base attribute values only, no attacker
+        self.clear_attribute_modifiers();
+        self.entity.set_sprinting(false);
+        self.last_hurt_by_player.store(None);
+        self.last_hurt_by_player_memory_time.store(0, Relaxed);
+        self.set_last_hurt_by_mob(None);
 
         // Restore to maximum health for this entity type
         let max_health = self.get_max_health();

@@ -5052,6 +5052,17 @@ impl World {
         // Restore health last so pickups only resume at the respawn position.
         player.living_entity.reset_state();
 
+        // Vanilla equips the new player on its first tick
+        player
+            .synced_mining_efficiency_level
+            .store(-1, Ordering::Relaxed);
+        player
+            .living_entity
+            .send_current_equipment_attribute_modifiers();
+        player
+            .living_entity
+            .send_equipment_changes(&[(EquipmentSlot::MAIN_HAND, player.inventory.held_item())]);
+
         player.send_permission_lvl_update();
 
         player.hunger_manager.restart();
