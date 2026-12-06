@@ -1858,6 +1858,7 @@ impl World {
             player.process_inbound_packets();
         });
         let packet_elapsed = t_packets.elapsed();
+        self.level.light_engine.run_light_updates(&self.level);
         // Vanilla counts openers while handling the packet, so lid events go out this tick
         if self.container_viewers_changed.swap(false, Relaxed) {
             let block_entities: Vec<_> = self
@@ -6362,9 +6363,7 @@ impl World {
         if pumpkin_world::lighting::LightEngine::has_different_light_properties(
             old_state, new_state,
         ) {
-            self.level
-                .light_engine
-                .update_lighting_at(&self.level, *position);
+            self.level.light_engine.check_block(*position);
         }
 
         replaced_block_state_id
@@ -9718,6 +9717,78 @@ mod tests {
         world.level.shutdown().await;
         assert!(empty);
         assert!(no_entities);
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn batched_light_updates_match_per_block_propagation()
+    -> Result<(), Box<dyn std::error::Error>> {
+        use crate::entity::ai::test_support;
+        use pumpkin_world::chunk::{ChunkLight, format::LightContainer};
+        use pumpkin_world::world::BlockFlags;
+
+        let changes = |world: &std::sync::Arc<super::World>, flush_each: bool| {
+            let mut edits = vec![(BlockPos::new(4, 70, 4), Block::GLOWSTONE)];
+            for x in 2..=6 {
+                for z in 2..=6 {
+                    edits.push((BlockPos::new(x, 80, z), Block::STONE));
+                }
+            }
+            edits.push((BlockPos::new(4, 80, 4), Block::AIR));
+            edits.push((BlockPos::new(4, 70, 4), Block::AIR));
+            for (pos, block) in edits {
+                world.set_block_state(&pos, block.default_state.id, BlockFlags::NOTIFY_ALL);
+                if flush_each {
+                    world.level.light_engine.run_light_updates(&world.level);
+                }
+            }
+            world.level.light_engine.run_light_updates(&world.level);
+        };
+
+        let folder_a = tempfile::tempdir()?;
+        let folder_b = tempfile::tempdir()?;
+        let per_block = test_support::world(&folder_a);
+        let batched = test_support::world(&folder_b);
+        for world in [&per_block, &batched] {
+            force_test_chunk(world);
+            if let Some(chunk) = world.level.loaded_chunks.get(&Vector2::new(0, 0)) {
+                *chunk
+                    .light_engine
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner) = ChunkLight {
+                    sky_light: (0..26).map(|_| LightContainer::new_filled(15)).collect(),
+                    block_light: (0..26).map(|_| LightContainer::new_filled(0)).collect(),
+                };
+            }
+        }
+        changes(&per_block, true);
+        changes(&batched, false);
+
+        for (pos, sky) in [((2, 60, 2), 14), ((3, 79, 3), 13), ((4, 60, 4), 15)] {
+            let pos = BlockPos::new(pos.0, pos.1, pos.2);
+            assert_eq!(
+                batched.get_sky_light_level(&pos),
+                sky,
+                "sky light at {pos:?}"
+            );
+        }
+        for x in 0..16 {
+            for y in 60..90 {
+                for z in 0..16 {
+                    let pos = BlockPos::new(x, y, z);
+                    assert_eq!(
+                        per_block.get_sky_light_level(&pos),
+                        batched.get_sky_light_level(&pos),
+                        "sky light at {pos:?}"
+                    );
+                    assert_eq!(
+                        per_block.get_block_light_level(&pos),
+                        batched.get_block_light_level(&pos),
+                        "block light at {pos:?}"
+                    );
+                }
+            }
+        }
         Ok(())
     }
 

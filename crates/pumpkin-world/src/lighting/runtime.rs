@@ -23,6 +23,7 @@ pub struct DynamicLightEngine {
     block_increase: SegQueue<(BlockPos, u8)>,
     sky_decrease: SegQueue<(BlockPos, u8)>,
     sky_increase: SegQueue<(BlockPos, u8)>,
+    pending_checks: SegQueue<BlockPos>,
 }
 
 impl DynamicLightEngine {
@@ -35,6 +36,7 @@ impl DynamicLightEngine {
             block_increase: SegQueue::new(),
             sky_decrease: SegQueue::new(),
             sky_increase: SegQueue::new(),
+            pending_checks: SegQueue::new(),
         }
     }
 }
@@ -58,15 +60,18 @@ impl DynamicLightEngine {
         true
     }
 
-    /// Handles all lighting updates triggered by a block change (placement/break).
-    /// This updates Block Light, Sky Light, and ensures the source block is valid.
-    pub fn update_lighting_at(&self, level: &Arc<Level>, pos: BlockPos) {
-        // Block Light
-        self.check_block_light_updates(level, pos);
-        self.perform_block_light_updates(level);
+    /// Queues `pos` for [`Self::run_light_updates`], like vanilla `LevelLightEngine.checkBlock`.
+    pub fn check_block(&self, pos: BlockPos) {
+        self.pending_checks.push(pos);
+    }
 
-        // Sky Light
-        self.check_sky_light_updates(level, pos);
+    /// Checks and propagates queued positions, like vanilla `LevelLightEngine.runLightUpdates`.
+    pub fn run_light_updates(&self, level: &Arc<Level>) {
+        while let Some(pos) = self.pending_checks.pop() {
+            self.check_block_light_updates(level, pos);
+            self.check_sky_light_updates(level, pos);
+        }
+        self.perform_block_light_updates(level);
         self.perform_sky_light_updates(level);
     }
 
@@ -121,6 +126,10 @@ impl DynamicLightEngine {
         let mut updates = 0;
 
         while let Some((pos, expected_light)) = self.block_increase.pop() {
+            // Vanilla `propagateIncreases` skips an entry whose stored level changed since it was queued.
+            if self.get_block_light_level(level, &pos).unwrap_or(0) != expected_light {
+                continue;
+            }
             self.propagate_block_light_increase(level, &pos, expected_light);
             updates += 1;
         }
@@ -292,6 +301,9 @@ impl DynamicLightEngine {
     fn perform_sky_light_increase_updates(&self, level: &Arc<Level>) -> i32 {
         let mut updates = 0;
         while let Some((pos, expected_light)) = self.sky_increase.pop() {
+            if self.get_sky_light_level(level, &pos) != expected_light {
+                continue;
+            }
             self.propagate_sky_light_increase(level, &pos, expected_light);
             updates += 1;
         }
@@ -363,9 +375,8 @@ impl DynamicLightEngine {
                 // This neighbor was lit by us, darken it
                 self.set_sky_light_level(level, &neighbor_pos, 0).ok();
                 self.queue_sky_light_decrease(neighbor_pos, neighbor_light);
-            } else if neighbor_light > removed_light {
-                // Neighbor has brighter light from another source
-                // Re-propagate from it to fill in the gap we left
+            } else {
+                // Lit by another source, so re-propagate from it to fill the gap
                 self.queue_sky_light_increase(neighbor_pos, neighbor_light);
             }
         }
