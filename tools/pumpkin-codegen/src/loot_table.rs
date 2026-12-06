@@ -256,6 +256,10 @@ impl Generator {
                         });
                         quote! { LootFunctionKind::SetStewEffect(std::borrow::Cow::Borrowed(&[#(#effects),*])) }
                     }
+                    LootFunctionKind::Modifier(ref modifier) => {
+                        let modifier = modifier.as_ref();
+                        quote! { LootFunctionKind::Modifier(std::borrow::Cow::Borrowed(#modifier)) }
+                    }
                 };
                 let condition = self.condition(&function.condition);
                 let enchantment = function.enchantment.as_ref().map_or_else(|| quote! {None}, |name| quote! {Some(#name)});

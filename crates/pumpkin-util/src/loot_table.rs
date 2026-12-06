@@ -117,6 +117,8 @@ pub enum LootFunctionKind {
     ApplyBonus(LootBonusFormula),
     FurnaceSmelt,
     SetStewEffect(Cow<'static, [LootStewEffect]>),
+    /// An item modifier kept as its JSON and applied by the server.
+    Modifier(Cow<'static, str>),
 }
 
 #[derive(Clone, Debug)]

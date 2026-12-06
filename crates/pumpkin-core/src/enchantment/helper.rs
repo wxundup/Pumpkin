@@ -8,7 +8,7 @@ use crate::entity::{Entity, EntityBase};
 use crate::world::World;
 use crate::world::loot::LootContextParameters;
 use pumpkin_data::damage::DamageType;
-use pumpkin_data::data_component_impl::{EnchantmentsImpl, EquipmentSlot};
+use pumpkin_data::data_component_impl::{EnchantableImpl, EnchantmentsImpl, EquipmentSlot};
 use pumpkin_data::enchantment::{Enchantment, EnchantmentEntityEffect, EnchantmentTarget};
 use pumpkin_data::entity::EntityType;
 use pumpkin_data::item::Item;
@@ -18,12 +18,107 @@ use pumpkin_inventory::Inventory;
 use pumpkin_util::loot_table::LootCondition;
 use pumpkin_util::math::position::BlockPos;
 use pumpkin_util::math::vector3::Vector3;
-use pumpkin_util::random::{RandomGenerator, get_seed, xoroshiro128::Xoroshiro};
+use pumpkin_util::random::{RandomGenerator, RandomImpl, get_seed, xoroshiro128::Xoroshiro};
 
 /// Data-driven helper for enchantment effects matching vanilla `EnchantmentHelper`.
 pub struct EnchantmentHelper;
 
 impl EnchantmentHelper {
+    /// Vanilla `EnchantmentHelper.enchantItem`.
+    pub fn enchant_item(
+        random: &mut impl RandomImpl,
+        stack: &mut ItemStack,
+        cost: i32,
+        source: impl IntoIterator<Item = &'static Enchantment>,
+    ) {
+        let enchantments = Self::select_enchantment(random, stack, cost, source);
+        if stack.item == &Item::BOOK {
+            *stack = ItemStack::new(1, &Item::ENCHANTED_BOOK);
+        }
+        for (enchantment, level) in enchantments {
+            stack.enchant(enchantment, level);
+        }
+    }
+
+    /// Vanilla `EnchantmentHelper.selectEnchantment`.
+    pub fn select_enchantment(
+        random: &mut impl RandomImpl,
+        stack: &ItemStack,
+        mut cost: i32,
+        source: impl IntoIterator<Item = &'static Enchantment>,
+    ) -> Vec<(&'static Enchantment, i32)> {
+        let mut results = Vec::new();
+        let Some(enchantable) = stack.get_data_component::<EnchantableImpl>() else {
+            return results;
+        };
+        cost += 1
+            + random.next_bounded_i32(enchantable.value / 4 + 1)
+            + random.next_bounded_i32(enchantable.value / 4 + 1);
+        let random_span = (random.next_f32() + random.next_f32() - 1.0) * 0.15;
+        // Java `Math.round(float)` rounds half up.
+        cost = ((cost as f32 + cost as f32 * random_span + 0.5).floor() as i32).max(1);
+        let mut enchantments = Self::get_available_enchantment_results(cost, stack, source);
+        if !enchantments.is_empty() {
+            results.extend(Self::weighted_enchantment(random, &enchantments));
+            while random.next_bounded_i32(50) <= cost {
+                if let Some(&(last, _)) = results.last() {
+                    enchantments.retain(|&(enchantment, _)| last.are_compatible(enchantment));
+                }
+                if enchantments.is_empty() {
+                    break;
+                }
+                results.extend(Self::weighted_enchantment(random, &enchantments));
+                cost /= 2;
+            }
+        }
+        results
+    }
+
+    /// Vanilla `EnchantmentHelper.getAvailableEnchantmentResults`.
+    fn get_available_enchantment_results(
+        cost: i32,
+        stack: &ItemStack,
+        source: impl IntoIterator<Item = &'static Enchantment>,
+    ) -> Vec<(&'static Enchantment, i32)> {
+        let is_book = stack.item == &Item::BOOK;
+        source
+            .into_iter()
+            .filter(|enchantment| {
+                is_book
+                    || (enchantment.can_enchant(stack.item)
+                        && enchantment.is_primary_item(stack.item))
+            })
+            .filter_map(|enchantment| {
+                (1..=enchantment.max_level)
+                    .rev()
+                    .find(|&level| {
+                        cost >= enchantment.min_cost.calculate(level)
+                            && cost <= enchantment.max_cost.calculate(level)
+                    })
+                    .map(|level| (enchantment, level))
+            })
+            .collect()
+    }
+
+    /// Vanilla `WeightedRandom.getRandomItem` weighted by `Enchantment.getWeight`.
+    fn weighted_enchantment(
+        random: &mut impl RandomImpl,
+        enchantments: &[(&'static Enchantment, i32)],
+    ) -> Option<(&'static Enchantment, i32)> {
+        let total: i32 = enchantments
+            .iter()
+            .map(|(enchantment, _)| enchantment.weight)
+            .sum();
+        if total <= 0 {
+            return None;
+        }
+        let mut selection = random.next_bounded_i32(total);
+        enchantments.iter().copied().find(|(enchantment, _)| {
+            selection -= enchantment.weight;
+            selection < 0
+        })
+    }
+
     /// Returns the highest level on equipment slots allowed by the enchantment.
     #[must_use]
     pub fn get_enchantment_level(

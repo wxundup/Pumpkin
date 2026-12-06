@@ -7,8 +7,9 @@ use crate::data_component_impl::{
 use crate::data_component_impl::{
     BlocksAttacksImpl, ConsumableImpl, CustomDataImpl, DamageImpl, DamageResistantImpl,
     DataComponentImpl, EnchantmentGlintOverrideImpl, EnchantmentsImpl, IDSet,
-    MAX_ENCHANTMENT_LEVEL, MaxDamageImpl, MaxStackSizeImpl, Rarity, RarityImpl, SwingAnimationImpl,
-    ToolImpl, UnbreakableImpl, UseCooldownImpl, get, get_mut, read_data,
+    MAX_ENCHANTMENT_LEVEL, MaxDamageImpl, MaxStackSizeImpl, Rarity, RarityImpl,
+    StoredEnchantmentsImpl, SwingAnimationImpl, ToolImpl, UnbreakableImpl, UseCooldownImpl, get,
+    get_mut, read_data,
 };
 use pumpkin_util::text::TextComponent;
 use pumpkin_util::text::color::NamedColor;
@@ -917,18 +918,37 @@ impl ItemStack {
             return;
         }
         let level = min(level, MAX_ENCHANTMENT_LEVEL);
-        if let Some(data) = self.get_data_component_mut::<EnchantmentsImpl>() {
-            for (enc, old_level) in data.enchantment.to_mut() {
-                if *enc == enchantment {
-                    *old_level = max(*old_level, level);
-                    return;
-                }
+        self.update_enchantments(|enchantments| {
+            if let Some((_, old_level)) =
+                enchantments.iter_mut().find(|(enc, _)| *enc == enchantment)
+            {
+                *old_level = max(*old_level, level);
+            } else {
+                enchantments.push((enchantment, level));
             }
-            data.enchantment.to_mut().push((enchantment, level));
+        });
+    }
+
+    /// Vanilla `EnchantmentHelper.updateEnchantments`.
+    pub fn update_enchantments(
+        &mut self,
+        update: impl FnOnce(&mut Vec<(&'static Enchantment, i32)>),
+    ) {
+        let stored = self.item == &Item::ENCHANTED_BOOK;
+        let current = if stored {
+            self.get_data_component::<StoredEnchantmentsImpl>()
+                .map(|data| &data.enchantment)
         } else {
-            self.set_data_component(EnchantmentsImpl {
-                enchantment: Cow::Owned(vec![(enchantment, level)]),
-            });
+            self.get_data_component::<EnchantmentsImpl>()
+                .map(|data| &data.enchantment)
+        };
+        let mut enchantments = current.map_or_else(Vec::new, |current| current.to_vec());
+        update(&mut enchantments);
+        let enchantment = Cow::Owned(enchantments);
+        if stored {
+            self.set_data_component(StoredEnchantmentsImpl { enchantment });
+        } else {
+            self.set_data_component(EnchantmentsImpl { enchantment });
         }
     }
 

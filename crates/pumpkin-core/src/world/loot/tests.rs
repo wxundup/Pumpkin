@@ -1037,3 +1037,36 @@ fn unpack_loot_into_slots_preserves_concurrent_inserts() {
             .all(|stack| stack.item.id != Item::GOLD_INGOT.id)
     );
 }
+
+#[test]
+fn trial_chamber_rewards_enchant_items_and_books() {
+    use pumpkin_data::Enchantment;
+    use pumpkin_data::data_component_impl::StoredEnchantmentsImpl;
+
+    let table = get_loot_table("chests/trial_chambers/reward_ominous_rare").unwrap();
+    let mut wind_burst_books = 0;
+    for seed in 0..256 {
+        for stack in table.generate_loot(seed) {
+            assert_ne!(stack.item, &Item::BOOK, "seed {seed}");
+            if stack.item == &Item::ENCHANTED_BOOK {
+                let stored = stack
+                    .get_data_component::<StoredEnchantmentsImpl>()
+                    .unwrap();
+                assert_eq!(stored.enchantment.len(), 1, "seed {seed}");
+                assert!(!stack.has_enchantments(), "seed {seed}");
+                if stored.enchantment[0] == (&Enchantment::WIND_BURST, 1) {
+                    wind_burst_books += 1;
+                }
+            } else if [
+                &Item::CROSSBOW,
+                &Item::DIAMOND_AXE,
+                &Item::DIAMOND_CHESTPLATE,
+            ]
+            .contains(&stack.item)
+            {
+                assert!(stack.has_enchantments(), "seed {seed}");
+            }
+        }
+    }
+    assert!(wind_burst_books > 0);
+}

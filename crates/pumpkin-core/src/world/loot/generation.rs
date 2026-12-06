@@ -11,6 +11,8 @@ use pumpkin_data::data_component::DataComponent;
 use pumpkin_data::data_component_impl::DataComponentImpl;
 use pumpkin_data::effect::StatusEffect;
 
+mod modifiers;
+
 #[derive(Clone, Copy)]
 pub(super) enum Table<'a> {
     Static(&'a LootTable),
@@ -546,96 +548,105 @@ impl Generator<'_, '_> {
     fn emit(&mut self, mut stack: Stack, functions: &[Functions<'_>], output: &mut Vec<Stack>) {
         for functions in functions {
             for (kind, condition, enchantment) in functions.iter() {
-                if !self.test(condition) {
-                    continue;
+                self.apply(kind, condition, enchantment, &mut stack);
+            }
+        }
+        if stack.item != &Item::AIR {
+            output.push(stack);
+        }
+    }
+    fn apply(
+        &mut self,
+        kind: &LootFunctionKind,
+        condition: Condition<'_>,
+        enchantment: Option<&str>,
+        stack: &mut Stack,
+    ) {
+        if stack.item == &Item::AIR || !self.test(condition) {
+            return;
+        }
+        match kind.clone() {
+            LootFunctionKind::SetCount { count, add } => {
+                let count = self.number_int(count);
+                stack.count = if add {
+                    stack.count.max(0).saturating_add(count)
+                } else {
+                    count
+                };
+            }
+            LootFunctionKind::ApplyBonus(formula) => {
+                if self.params.tool.is_none() {
+                    return;
                 }
-                match kind.clone() {
-                    LootFunctionKind::SetCount { count, add } => {
-                        let count = self.number_int(count);
-                        stack.count = if add {
-                            stack.count.max(0).saturating_add(count)
-                        } else {
-                            count
-                        };
-                    }
-                    LootFunctionKind::ApplyBonus(formula) => {
-                        if self.params.tool.is_none() {
-                            continue;
-                        }
-                        stack.count = apply_bonus_formula(
-                            stack.count.max(0),
-                            formula,
-                            enchantment
-                                .map_or(0, |name| super::tool_enchantment_level(self.params, name)),
-                            &mut self.rng,
-                        );
-                    }
-                    LootFunctionKind::EnchantedCountIncrease { count, limit } => {
-                        let level = enchantment.map_or(0, |name| {
-                            super::attacker_enchantment_level(self.params, name)
-                        });
-                        if level > 0 {
-                            let addition = (f64::from(level as f32 * self.number_float(count))
-                                + 0.5)
-                                .floor() as i32;
-                            stack.count = stack.count.max(0).saturating_add(addition);
-                            if limit > 0 {
-                                stack.count = stack.count.min(limit);
-                            }
-                        }
-                    }
-                    LootFunctionKind::LimitCount { min, max } => {
-                        let count = stack.count.max(0);
-                        let min = min.map(|value| self.number_int(value));
-                        let max = max.map(|value| self.number_int(value));
-                        stack.count = match (min, max) {
-                            (Some(min), Some(max)) => {
-                                if count < min {
-                                    min
-                                } else {
-                                    count.min(max)
-                                }
-                            }
-                            (Some(min), None) => count.max(min),
-                            (None, Some(max)) => count.min(max),
-                            (None, None) => count,
-                        };
-                    }
-                    LootFunctionKind::ExplosionDecay => {
-                        if let Some(radius) = self.params.explosion_radius
-                            && radius > 1.0
-                        {
-                            stack.count = (0..stack.count.max(0))
-                                .filter(|_| self.rng.next_f32() <= 1.0 / radius)
-                                .count() as i32;
-                        }
-                    }
-                    LootFunctionKind::FurnaceSmelt => {
-                        if stack.count <= 0 {
-                            continue;
-                        }
-                        let (item, count) = smelt(stack.item, stack.count);
-                        stack.item = item;
-                        stack.count = count;
-                    }
-                    LootFunctionKind::SetStewEffect(effects) => {
-                        if stack.item != &Item::SUSPICIOUS_STEW || effects.is_empty() {
-                            continue;
-                        }
-                        let entry =
-                            &effects[self.rng.next_bounded_i32(effects.len() as i32) as usize];
-                        let duration = self.number_int(entry.duration);
-                        let Some(effect) = StatusEffect::from_minecraft_name(&entry.effect) else {
-                            continue;
-                        };
-                        let mut template = ItemStack::new(1, stack.item);
-                        template.patch = std::mem::take(&mut stack.patch);
-                        add_stew_effect(&mut template, effect, duration);
-                        stack.patch = template.patch;
+                stack.count = apply_bonus_formula(
+                    stack.count.max(0),
+                    formula,
+                    enchantment.map_or(0, |name| super::tool_enchantment_level(self.params, name)),
+                    &mut self.rng,
+                );
+            }
+            LootFunctionKind::EnchantedCountIncrease { count, limit } => {
+                let level = enchantment.map_or(0, |name| {
+                    super::attacker_enchantment_level(self.params, name)
+                });
+                if level > 0 {
+                    let addition =
+                        (f64::from(level as f32 * self.number_float(count)) + 0.5).floor() as i32;
+                    stack.count = stack.count.max(0).saturating_add(addition);
+                    if limit > 0 {
+                        stack.count = stack.count.min(limit);
                     }
                 }
             }
+            LootFunctionKind::LimitCount { min, max } => {
+                let count = stack.count.max(0);
+                let min = min.map(|value| self.number_int(value));
+                let max = max.map(|value| self.number_int(value));
+                stack.count = match (min, max) {
+                    (Some(min), Some(max)) => {
+                        if count < min {
+                            min
+                        } else {
+                            count.min(max)
+                        }
+                    }
+                    (Some(min), None) => count.max(min),
+                    (None, Some(max)) => count.min(max),
+                    (None, None) => count,
+                };
+            }
+            LootFunctionKind::ExplosionDecay => {
+                if let Some(radius) = self.params.explosion_radius
+                    && radius > 1.0
+                {
+                    stack.count = (0..stack.count.max(0))
+                        .filter(|_| self.rng.next_f32() <= 1.0 / radius)
+                        .count() as i32;
+                }
+            }
+            LootFunctionKind::FurnaceSmelt => {
+                if stack.count <= 0 {
+                    return;
+                }
+                let (item, count) = smelt(stack.item, stack.count);
+                stack.item = item;
+                stack.count = count;
+            }
+            LootFunctionKind::SetStewEffect(effects) => {
+                if stack.item != &Item::SUSPICIOUS_STEW || effects.is_empty() {
+                    return;
+                }
+                let entry = &effects[self.rng.next_bounded_i32(effects.len() as i32) as usize];
+                let duration = self.number_int(entry.duration);
+                let Some(effect) = StatusEffect::from_minecraft_name(&entry.effect) else {
+                    return;
+                };
+                let mut template = ItemStack::new(1, stack.item);
+                template.patch = std::mem::take(&mut stack.patch);
+                add_stew_effect(&mut template, effect, duration);
+                stack.patch = template.patch;
+            }
+            LootFunctionKind::Modifier(modifier) => self.modifier(&modifier, stack),
         }
-        output.push(stack);
     }
 }
