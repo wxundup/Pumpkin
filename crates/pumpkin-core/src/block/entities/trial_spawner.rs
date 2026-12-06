@@ -134,7 +134,17 @@ impl SpawnData {
 
     #[must_use]
     pub fn from_nbt(nbt: &NbtCompound) -> Self {
-        let entity_compound = nbt.get_compound("entity").cloned();
+        let mut entity_compound = nbt.get_compound("entity").cloned();
+        if let Some(entity) = &mut entity_compound
+            && let Some(id) = entity.get_string("id")
+        {
+            match pumpkin_util::identifier::Identifier::try_from(id) {
+                Ok(id) => entity.put_string("id", id.to_string()),
+                Err(_) => {
+                    entity.child_tags.remove("id");
+                }
+            }
+        }
         let entity_type = entity_compound
             .as_ref()
             .and_then(|e| e.get_string("id"))
@@ -149,12 +159,26 @@ impl SpawnData {
         }
     }
 
-    pub fn write_nbt(&self, nbt: &mut NbtCompound) {
+    /// Vanilla `SpawnData.getEntityToSpawn`.
+    #[must_use]
+    pub fn entity_to_spawn(&self) -> NbtCompound {
         let mut entity_compound = self.raw_entity_nbt.clone().unwrap_or_default();
         if let Some(entity_type) = self.entity_type {
             entity_compound.put_string("id", format!("minecraft:{}", entity_type.resource_name));
         }
-        nbt.put_compound("entity", entity_compound);
+        entity_compound
+    }
+
+    /// Vanilla `BaseSpawner.setEntityId`.
+    pub fn set_entity_id(&mut self, entity_type: &'static EntityType) {
+        self.entity_type = Some(entity_type);
+        if let Some(entity) = &mut self.raw_entity_nbt {
+            entity.put_string("id", format!("minecraft:{}", entity_type.resource_name));
+        }
+    }
+
+    pub fn write_nbt(&self, nbt: &mut NbtCompound) {
+        nbt.put_compound("entity", self.entity_to_spawn());
         if let Some(rules) = &self.custom_spawn_rules {
             nbt.put_compound("custom_spawn_rules", rules.clone());
         }
@@ -168,6 +192,56 @@ impl SpawnData {
 pub struct WeightedSpawnData {
     pub data: SpawnData,
     pub weight: i32,
+}
+
+impl WeightedSpawnData {
+    /// Vanilla `SpawnData.LIST_CODEC`.
+    #[must_use]
+    pub fn read_list(list: &[NbtTag]) -> Vec<Self> {
+        list.iter()
+            .filter_map(|tag| {
+                let compound = tag.extract_compound()?;
+                let data = compound.get_compound("data")?;
+                data.get_compound("entity")?;
+                Some(Self {
+                    data: SpawnData::from_nbt(data),
+                    weight: compound
+                        .get_numeric_int("weight")
+                        .filter(|weight| *weight >= 0)?,
+                })
+            })
+            .collect()
+    }
+
+    #[must_use]
+    pub fn write_list(list: &[Self]) -> NbtTag {
+        NbtTag::List(
+            list.iter()
+                .map(|entry| {
+                    let mut data = NbtCompound::new();
+                    entry.data.write_nbt(&mut data);
+                    let mut compound = NbtCompound::new();
+                    compound.put_compound("data", data);
+                    compound.put_int("weight", entry.weight);
+                    NbtTag::Compound(compound)
+                })
+                .collect(),
+        )
+    }
+
+    /// Vanilla `WeightedList.getRandom`.
+    #[must_use]
+    pub fn get_random(list: &[Self]) -> Option<&SpawnData> {
+        let total: i32 = list.iter().map(|entry| entry.weight).sum();
+        if total <= 0 {
+            return None;
+        }
+        let mut roll = rand::rng().random_range(0..total);
+        list.iter().find_map(|entry| {
+            roll -= entry.weight;
+            (roll < 0).then_some(&entry.data)
+        })
+    }
 }
 
 #[derive(Clone, Debug)]

@@ -678,6 +678,72 @@ impl MobEntity {
             .insert(slot.clone(), Self::GUARANTEED_DROP_CHANCE);
     }
 
+    /// Vanilla `Mob.equip(EquipmentTable)`.
+    pub fn equip_from_table(&self, mob: &dyn EntityBase, table: &NbtCompound) {
+        let entity = &self.living_entity.entity;
+        let world = entity.world.load();
+        let Some(handle) = table
+            .get_string("loot_table")
+            .and_then(|key| world.get_loot_table(key))
+        else {
+            return;
+        };
+        let params = crate::world::loot::LootContextParameters {
+            world: Some(&world),
+            position: Some(entity.pos.load()),
+            this_entity: Some(mob),
+            ..Default::default()
+        };
+        let drop_chance = |slot: &EquipmentSlot| match table.get("slot_drop_chances") {
+            Some(pumpkin_nbt::tag::NbtTag::Compound(chances)) => chances
+                .child_tags
+                .iter()
+                .find(|(name, _)| EquipmentSlot::get_from_name(name) == Some(slot))
+                .and_then(|(_, chance)| chance.as_numeric_float()),
+            Some(chance) => chance.as_numeric_float(),
+            None => None,
+        };
+        let mut inserted: Vec<EquipmentSlot> = Vec::new();
+        for stack in crate::world::loot::generate_loot_from_handle(&handle, rand::random(), &params)
+        {
+            if stack.is_empty() {
+                continue;
+            }
+            let slot = stack
+                .get_data_component::<pumpkin_data::data_component_impl::EquippableImpl>()
+                .map_or(EquipmentSlot::MAIN_HAND, |equippable| {
+                    equippable.slot.clone()
+                });
+            if inserted.contains(&slot) {
+                continue;
+            }
+            let limit = match &slot {
+                EquipmentSlot::MainHand(data)
+                | EquipmentSlot::OffHand(data)
+                | EquipmentSlot::Feet(data)
+                | EquipmentSlot::Legs(data)
+                | EquipmentSlot::Chest(data)
+                | EquipmentSlot::Head(data)
+                | EquipmentSlot::Body(data)
+                | EquipmentSlot::Saddle(data) => data.max_count,
+            };
+            let equipped = if limit > 0 {
+                stack.copy_with_count(stack.item_count.min(limit as u8))
+            } else {
+                stack
+            };
+            self.set_item_slot(&slot, equipped);
+            if let Some(chance) = drop_chance(&slot) {
+                self.living_entity
+                    .equipment_drop_chances
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner)
+                    .insert(slot.clone(), chance);
+            }
+            inserted.push(slot);
+        }
+    }
+
     pub fn drop_preserved_equipment(&self) {
         let preserved_slots: Vec<EquipmentSlot> = self
             .living_entity
