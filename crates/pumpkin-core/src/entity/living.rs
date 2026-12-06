@@ -4648,20 +4648,22 @@ impl LivingEntity {
             let new_abs = (current_abs - absorbed_damage).max(0.0);
             self.set_absorption(new_abs);
 
-            if let Some(player) = caller.get_player() {
-                player.increment_stat(
-                    StatisticCategory::Custom,
-                    CustomStatistic::DamageAbsorbed as i32,
-                    (absorbed_damage * 10.0).round() as i32,
-                );
-            }
-
-            if let Some(attacker_player) = cause.or(source).and_then(|c| c.get_player()) {
-                attacker_player.increment_stat(
-                    StatisticCategory::Custom,
-                    CustomStatistic::DamageDealtAbsorbed as i32,
-                    (absorbed_damage * 10.0).round() as i32,
-                );
+            // Vanilla `Player.actuallyHurt` replaces the `DAMAGE_DEALT_ABSORBED` award with its own.
+            if absorbed_damage < f32::MAX / 10.0 {
+                if let Some(player) = caller.get_player() {
+                    player.increment_stat(
+                        StatisticCategory::Custom,
+                        CustomStatistic::DamageAbsorbed as i32,
+                        (absorbed_damage * 10.0).round() as i32,
+                    );
+                } else if let Some(attacker_player) = cause.or(source).and_then(|c| c.get_player())
+                {
+                    attacker_player.increment_stat(
+                        StatisticCategory::Custom,
+                        CustomStatistic::DamageDealtAbsorbed as i32,
+                        (absorbed_damage * 10.0).round() as i32,
+                    );
+                }
             }
         }
 
@@ -4673,11 +4675,13 @@ impl LivingEntity {
                 if damage_type.exhaustion > 0.0 {
                     player.add_exhaustion(damage_type.exhaustion);
                 }
-                player.increment_stat(
-                    StatisticCategory::Custom,
-                    CustomStatistic::DamageTaken as i32,
-                    (dmg_to_health * 10.0).round() as i32,
-                );
+                if dmg_to_health < f32::MAX / 10.0 {
+                    player.increment_stat(
+                        StatisticCategory::Custom,
+                        CustomStatistic::DamageTaken as i32,
+                        (dmg_to_health * 10.0).round() as i32,
+                    );
+                }
             }
 
             if new_health > 0.0 {
@@ -4689,11 +4693,6 @@ impl LivingEntity {
             }
 
             if let Some(attacker_player) = cause.or(source).and_then(|c| c.get_player()) {
-                attacker_player.increment_stat(
-                    StatisticCategory::Custom,
-                    CustomStatistic::DamageDealt as i32,
-                    (dmg_to_health * 10.0).round() as i32,
-                );
                 self.last_hurt_by_player
                     .store(Some(attacker_player.gameprofile.id));
                 self.last_hurt_by_player_memory_time

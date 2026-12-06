@@ -1795,6 +1795,9 @@ impl Player {
         }
 
         let old_movement = victim_entity.velocity.load();
+        let old_victim_health = victim
+            .get_living_entity()
+            .map(|living| living.health.load());
         let damage_type = if is_mace_smash {
             DamageType::MACE_SMASH
         } else {
@@ -1958,6 +1961,9 @@ impl Player {
                 1,
             );
         }
+        if let (Some(living), Some(old_health)) = (victim.get_living_entity(), old_victim_health) {
+            self.damage_stats_and_hearts(&world, &living.entity, old_health - living.health.load());
+        }
         let durability_cost = Self::combat_weapon_durability_cost(&item_stack);
         if let Some(slot) = spin_slot {
             if self
@@ -1977,6 +1983,24 @@ impl Player {
         self.add_exhaustion(0.1);
 
         if config.swing {}
+    }
+
+    /// Mirrors vanilla `Player.damageStatsAndHearts`.
+    fn damage_stats_and_hearts(&self, world: &World, victim: &Entity, actual_damage: f32) {
+        self.increment_custom_stat(
+            statistics::CustomStatistic::DamageDealt,
+            (actual_damage * 10.0).round() as i32,
+        );
+        if actual_damage > 2.0 {
+            let pos = victim.pos.load();
+            world.spawn_particle(
+                Vector3::new(pos.x, f64::from(victim.height()).mul_add(0.5, pos.y), pos.z),
+                Vector3::new(0.1, 0.0, 0.1),
+                0.2,
+                (actual_damage * 0.5) as i32,
+                Particle::DamageIndicator,
+            );
+        }
     }
 
     /// Returns the durability cost for using the held item as a weapon in combat.
@@ -4113,25 +4137,51 @@ impl Player {
         );
     }
 
+    /// Mirrors vanilla `ServerPlayer.checkMovementStatistics`.
     pub fn progress_motion(&self, delta_pos: Vector3<f64>) {
-        // TODO: gliding...
+        use statistics::CustomStatistic;
         let entity = &self.living_entity.entity;
-        let (rate, distance) = if self.is_swimming() || entity.is_submerged_in_water() {
-            (0.01, delta_pos.length())
+        if entity.has_vehicle() || delta_pos == Vector3::new(0.0, 0.0, 0.0) {
+            return;
+        }
+        let to_cm = |distance: f64| (distance as f32 * 100.0).round() as i32;
+        let full = to_cm(delta_pos.length());
+        let horizontal = to_cm(delta_pos.horizontal_length());
+        let (stat, cm, rate) = if self.is_swimming() {
+            (CustomStatistic::SwimOneCm, full, 0.01)
+        } else if entity.is_submerged_in_water() {
+            (CustomStatistic::WalkUnderWaterOneCm, full, 0.01)
         } else if entity.is_in_water() {
-            (0.01, delta_pos.horizontal_length())
+            (CustomStatistic::WalkOnWaterOneCm, horizontal, 0.01)
         } else if self.living_entity.climbing.load(Ordering::Relaxed) {
+            if delta_pos.y > 0.0 {
+                self.increment_custom_stat(
+                    CustomStatistic::ClimbOneCm,
+                    (delta_pos.y * 100.0).round() as i32,
+                );
+            }
             return;
         } else if entity.on_ground.load(Ordering::Relaxed) {
-            let rate = if entity.is_sprinting() { 0.1 } else { 0.0 };
-            (rate, delta_pos.horizontal_length())
+            if entity.is_sprinting() {
+                (CustomStatistic::SprintOneCm, horizontal, 0.1)
+            } else if entity.pose.load() == EntityPose::Crouching {
+                (CustomStatistic::CrouchOneCm, horizontal, 0.0)
+            } else {
+                (CustomStatistic::WalkOneCm, horizontal, 0.0)
+            }
+        } else if entity.is_fall_flying() {
+            self.increment_custom_stat(CustomStatistic::AviateOneCm, full);
+            return;
         } else {
+            if horizontal > 25 {
+                self.increment_custom_stat(CustomStatistic::FlyOneCm, horizontal);
+            }
             return;
         };
 
-        let delta = (distance * 100.0).round() as f32;
-        if delta > 0.0 {
-            self.add_exhaustion(rate * delta * 0.01);
+        if cm > 0 {
+            self.increment_custom_stat(stat, cm);
+            self.add_exhaustion(rate * cm as f32 * 0.01);
         }
     }
 
