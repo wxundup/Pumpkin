@@ -15,7 +15,7 @@ use pumpkin_protocol::{
         RenderType, TeamMethod, TeamParameters,
     },
 };
-use pumpkin_util::text::{TextComponent, color::NamedColor};
+use pumpkin_util::text::{TextComponent, color::NamedColor, hover::HoverEvent};
 use tracing::warn;
 
 use super::World;
@@ -705,6 +705,7 @@ pub struct ScoreboardObjective {
     pub render_type: RenderType,
     pub number_format: Option<NumberFormat>,
     pub criterion: String,
+    pub display_auto_update: bool,
 }
 
 impl ScoreboardObjective {
@@ -722,7 +723,19 @@ impl ScoreboardObjective {
             render_type,
             number_format,
             criterion: criterion.into(),
+            display_auto_update: false,
         }
+    }
+
+    /// Vanilla `Objective.getFormattedDisplayName`.
+    #[must_use]
+    pub fn formatted_display_name(&self) -> TextComponent {
+        self.display_name
+            .clone()
+            .hover_event(HoverEvent::show_text(TextComponent::text(
+                self.name.clone(),
+            )))
+            .wrap_in_square_brackets()
     }
 }
 

@@ -330,10 +330,13 @@ impl NumberFormat {
     pub fn write(&self, write: &mut impl ser::NetworkWriteExt) -> Result<(), ser::WritingError> {
         match self {
             Self::Blank => write.write_var_int(&0.into()),
-            Self::Styled(_style) => {
+            Self::Styled(style) => {
                 write.write_var_int(&1.into())?;
-                // TODO: Style write
-                Ok(())
+                let mut component = TextComponent::empty();
+                *component.0.style = style.clone();
+                let mut compound = component.0.to_nbt_compound();
+                compound.child_tags.remove("text");
+                write.write_nbt(pumpkin_nbt::tag::NbtTag::Compound(compound))
             }
             Self::Fixed(text) => {
                 write.write_var_int(&2.into())?;
