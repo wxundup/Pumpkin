@@ -829,6 +829,7 @@ impl LivingEntity {
                 let instance = attributes
                     .entry(attribute.id)
                     .or_insert_with(|| AttributeInstance::new(attribute.default_value));
+                instance.instantiated = true;
                 if instance.modifiers == modifiers {
                     continue;
                 }
@@ -1380,6 +1381,7 @@ impl LivingEntity {
         });
 
         f(inst);
+        inst.instantiated = true;
         inst.mark_dirty();
     }
 
@@ -1528,14 +1530,12 @@ impl LivingEntity {
             .attributes
             .write()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
-        if let Some(inst) = map.get_mut(&attribute.id) {
-            inst.base_value = new_base;
-            inst.mark_dirty();
-        } else {
-            let ai = AttributeInstance::new(new_base);
-            ai.mark_dirty();
-            map.insert(attribute.id, ai);
-        }
+        let inst = map
+            .entry(attribute.id)
+            .or_insert_with(|| AttributeInstance::new(new_base));
+        inst.base_value = new_base;
+        inst.instantiated = true;
+        inst.mark_dirty();
     }
 
     pub fn reset_effects_and_attributes(&self) {

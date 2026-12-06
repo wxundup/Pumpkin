@@ -52,6 +52,8 @@ pub struct AttributeInstance {
     pub dirty: AtomicBool,
     /// Vanilla `AttributeMap.attributesToUpdate` membership, drained by the owner's tick.
     pub updated: AtomicBool,
+    /// Whether vanilla's `AttributeMap.getInstance` has created this instance; only those are saved.
+    pub instantiated: bool,
 }
 
 impl AttributeInstance {
@@ -64,6 +66,7 @@ impl AttributeInstance {
             cached_value: AtomicU64::new(base_value.to_bits()),
             dirty: AtomicBool::new(true),
             updated: AtomicBool::new(false),
+            instantiated: false,
         }
     }
 
@@ -201,6 +204,7 @@ pub fn pack_attributes(living: &LivingEntity) -> Vec<NbtTag> {
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let mut packed: Vec<(u8, NbtCompound)> = attributes
         .iter()
+        .filter(|(_, instance)| instance.instantiated)
         .filter_map(|(id, instance)| {
             attributes_by_id(*id).map(|attribute| (*id, instance.pack(attribute)))
         })
@@ -230,6 +234,7 @@ pub fn apply_attributes(living: &LivingEntity, packed: &[NbtTag]) {
             continue;
         };
         if let Some(instance) = attributes.get_mut(&attribute.id) {
+            instance.instantiated = true;
             instance.apply(packed);
         }
     }
@@ -351,6 +356,7 @@ impl Clone for AttributeInstance {
             cached_value: AtomicU64::new(self.cached_value.load(Ordering::Relaxed)),
             dirty: AtomicBool::new(self.dirty.load(Ordering::Relaxed)),
             updated: AtomicBool::new(self.updated.load(Ordering::Relaxed)),
+            instantiated: self.instantiated,
         }
     }
 }

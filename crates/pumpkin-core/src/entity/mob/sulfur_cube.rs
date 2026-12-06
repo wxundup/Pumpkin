@@ -308,10 +308,12 @@ impl SulfurCubeEntity {
                 .unwrap_or_else(std::sync::PoisonError::into_inner);
             if let Some(health) = attributes.get_mut(&Attributes::MAX_HEALTH.id) {
                 health.base_value = (4 * actual_size) as f64;
+                health.instantiated = true;
                 health.dirty.store(true, Ordering::Relaxed);
             }
             if let Some(speed) = attributes.get_mut(&Attributes::MOVEMENT_SPEED.id) {
                 speed.base_value = (0.2 + 0.1 * actual_size as f32) as f64;
+                speed.instantiated = true;
                 speed.dirty.store(true, Ordering::Relaxed);
             }
         }
