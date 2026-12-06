@@ -75,9 +75,8 @@ fn set_size(source: &CommandSource, distance: f64, ticks: i64) -> Result<i32, Co
             return Err(ERROR_TOO_SMALL.create_without_context());
         }
         if distance > MAX_SIZE {
-            return Err(ERROR_TOO_BIG.create_without_context(TextComponent::text(
-                java_number_to_string(MAX_SIZE as f32),
-            )));
+            return Err(ERROR_TOO_BIG
+                .create_without_context(TextComponent::text(java_number_to_string(MAX_SIZE))));
         }
 
         if ticks > 0 {
