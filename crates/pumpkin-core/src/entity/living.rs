@@ -4090,8 +4090,8 @@ impl LivingEntity {
                 .lock()
                 .unwrap_or_else(std::sync::PoisonError::into_inner);
             let mut compound = NbtCompound::new();
-            for (slot, stack) in &guard.equipment {
-                if let Some(item_nbt) = stack.to_nbt() {
+            for slot in &EquipmentSlot::VALUES {
+                if let Some(item_nbt) = guard.equipment.get(slot).and_then(ItemStack::to_nbt) {
                     compound.put(slot.to_name(), NbtTag::Compound(item_nbt));
                 }
             }

@@ -542,6 +542,18 @@ impl EquipmentSlot {
         name: Cow::Borrowed("saddle"),
     });
 
+    /// Vanilla `EquipmentSlot.values()` order.
+    pub const VALUES: [Self; 8] = [
+        Self::MAIN_HAND,
+        Self::OFF_HAND,
+        Self::FEET,
+        Self::LEGS,
+        Self::CHEST,
+        Self::HEAD,
+        Self::BODY,
+        Self::SADDLE,
+    ];
+
     #[must_use]
     pub const fn get_entity_slot_id(&self) -> i32 {
         match self {
