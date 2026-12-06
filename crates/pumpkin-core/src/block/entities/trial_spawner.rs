@@ -108,10 +108,11 @@ pub struct SpawnData {
     pub raw_entity_nbt: Option<NbtCompound>,
 }
 
+/// Vanilla `new SpawnData()`: an empty entity tag that spawns nothing.
 impl Default for SpawnData {
     fn default() -> Self {
         Self {
-            entity_type: Some(&EntityType::ZOMBIE),
+            entity_type: None,
             custom_spawn_rules: None,
             equipment: None,
             raw_entity_nbt: None,
@@ -148,11 +149,11 @@ impl SpawnData {
     }
 
     pub fn write_nbt(&self, nbt: &mut NbtCompound) {
+        let mut entity_compound = self.raw_entity_nbt.clone().unwrap_or_default();
         if let Some(entity_type) = self.entity_type {
-            let mut entity_compound = self.raw_entity_nbt.clone().unwrap_or_default();
             entity_compound.put_string("id", format!("minecraft:{}", entity_type.resource_name));
-            nbt.put_compound("entity", entity_compound);
         }
+        nbt.put_compound("entity", entity_compound);
         if let Some(rules) = &self.custom_spawn_rules {
             nbt.put_compound("custom_spawn_rules", rules.clone());
         }
@@ -186,6 +187,8 @@ pub struct TrialSpawnerConfig {
     pub spawn_potentials: Vec<WeightedSpawnData>,
     pub loot_tables_to_eject: Vec<WeightedLootTable>,
     pub items_to_drop_when_ominous: Option<String>,
+    /// The `trial_spawner` registry id this config came from, if any.
+    pub key: Option<String>,
 }
 
 impl Default for TrialSpawnerConfig {
@@ -197,12 +200,16 @@ impl Default for TrialSpawnerConfig {
             total_mobs_added_per_player: 2.0,
             simultaneous_mobs_added_per_player: 1.0,
             ticks_between_spawn: 40,
-            spawn_potentials: vec![WeightedSpawnData {
-                data: SpawnData::default(),
-                weight: 1,
-            }],
-            loot_tables_to_eject: Vec::new(),
+            spawn_potentials: Vec::new(),
+            loot_tables_to_eject: Self::DEFAULT_LOOT_TABLES_TO_EJECT
+                .iter()
+                .map(|loot_table| WeightedLootTable {
+                    data: (*loot_table).to_string(),
+                    weight: 1,
+                })
+                .collect(),
             items_to_drop_when_ominous: None,
+            key: None,
         }
     }
 }
@@ -257,6 +264,7 @@ impl From<&pumpkin_data::trial_spawner::TrialSpawnerConfigData> for TrialSpawner
             spawn_potentials,
             loot_tables_to_eject,
             items_to_drop_when_ominous: data.items_to_drop_when_ominous.map(ToString::to_string),
+            key: None,
         }
     }
 }
@@ -264,36 +272,24 @@ impl From<&pumpkin_data::trial_spawner::TrialSpawnerConfigData> for TrialSpawner
 impl TrialSpawnerConfig {
     pub const DEFAULT_ITEMS_TO_DROP_WHEN_OMINOUS: &'static str =
         "minecraft:spawners/trial_chamber/items_to_drop_when_ominous";
+    pub const DEFAULT_LOOT_TABLES_TO_EJECT: [&'static str; 2] = [
+        "minecraft:spawners/trial_chamber/consumables",
+        "minecraft:spawners/trial_chamber/key",
+    ];
     pub const TICKS_BETWEEN_ITEM_SPAWNERS: i64 = 160;
 
+    /// Looks up a `trial_spawner` registry entry by id.
     #[must_use]
     pub fn from_key(key: &str) -> Option<Self> {
-        if let Some(cfg) = pumpkin_data::trial_spawner::get_trial_spawner_config(key) {
-            return Some(Self::from(cfg));
-        }
-        if let Some(trial_key) = TrialSpawnerKey::from_name(key) {
-            return Some(Self::from(trial_key.normal_config()));
-        }
-        let with_normal = format!("{key}/normal");
-        if let Some(cfg) = pumpkin_data::trial_spawner::get_trial_spawner_config(&with_normal) {
-            return Some(Self::from(cfg));
-        }
-        None
-    }
-
-    #[must_use]
-    pub fn from_ominous_key(key: &str) -> Option<Self> {
-        if let Some(cfg) = pumpkin_data::trial_spawner::get_trial_spawner_config(key) {
-            return Some(Self::from(cfg));
-        }
-        if let Some(trial_key) = TrialSpawnerKey::from_name(key) {
-            return Some(Self::from(trial_key.ominous_config()));
-        }
-        let with_ominous = format!("{key}/ominous");
-        if let Some(cfg) = pumpkin_data::trial_spawner::get_trial_spawner_config(&with_ominous) {
-            return Some(Self::from(cfg));
-        }
-        None
+        let config = pumpkin_data::trial_spawner::get_trial_spawner_config(key)?;
+        Some(Self {
+            key: Some(if key.contains(':') {
+                key.to_owned()
+            } else {
+                format!("minecraft:{key}")
+            }),
+            ..Self::from(config)
+        })
     }
 
     #[must_use]
@@ -312,6 +308,7 @@ impl TrialSpawnerConfig {
     #[must_use]
     pub fn with_spawning(&self, entity_type: &'static EntityType) -> Self {
         let mut clone = self.clone();
+        clone.key = None;
         clone.spawn_potentials = vec![WeightedSpawnData {
             data: SpawnData::from_entity_type(entity_type),
             weight: 1,
@@ -448,19 +445,41 @@ impl TrialSpawnerConfig {
         cfg
     }
 
+    /// Vanilla `TrialSpawnerConfig.DIRECT_CODEC`.
     pub fn write_nbt(&self, nbt: &mut NbtCompound) {
-        nbt.put_int("spawn_range", self.spawn_range);
-        nbt.put_float("total_mobs", self.total_mobs);
-        nbt.put_float("simultaneous_mobs", self.simultaneous_mobs);
-        nbt.put_float(
-            "total_mobs_added_per_player",
-            self.total_mobs_added_per_player,
-        );
-        nbt.put_float(
-            "simultaneous_mobs_added_per_player",
-            self.simultaneous_mobs_added_per_player,
-        );
-        nbt.put_int("ticks_between_spawn", self.ticks_between_spawn);
+        let default = Self::default();
+        if self.spawn_range != default.spawn_range {
+            nbt.put_int("spawn_range", self.spawn_range);
+        }
+        for (key, value, default) in [
+            ("total_mobs", self.total_mobs, default.total_mobs),
+            (
+                "simultaneous_mobs",
+                self.simultaneous_mobs,
+                default.simultaneous_mobs,
+            ),
+            (
+                "total_mobs_added_per_player",
+                self.total_mobs_added_per_player,
+                default.total_mobs_added_per_player,
+            ),
+            (
+                "simultaneous_mobs_added_per_player",
+                self.simultaneous_mobs_added_per_player,
+                default.simultaneous_mobs_added_per_player,
+            ),
+        ] {
+            if value.to_bits() != default.to_bits() {
+                nbt.put_float(key, value);
+            }
+        }
+        if self.ticks_between_spawn != default.ticks_between_spawn {
+            nbt.put_int("ticks_between_spawn", self.ticks_between_spawn);
+        }
+        if self.spawn_potentials.is_empty() {
+            self.write_loot_nbt(nbt, &default);
+            return;
+        }
 
         let mut potentials_list = Vec::new();
         for pot in &self.spawn_potentials {
@@ -472,8 +491,19 @@ impl TrialSpawnerConfig {
             potentials_list.push(NbtTag::Compound(pot_cmp));
         }
         nbt.put("spawn_potentials", NbtTag::List(potentials_list));
+        self.write_loot_nbt(nbt, &default);
+    }
 
-        if !self.loot_tables_to_eject.is_empty() {
+    fn write_loot_nbt(&self, nbt: &mut NbtCompound, default: &Self) {
+        let is_default_loot = self
+            .loot_tables_to_eject
+            .iter()
+            .map(|loot| (&loot.data, loot.weight))
+            .eq(default
+                .loot_tables_to_eject
+                .iter()
+                .map(|loot| (&loot.data, loot.weight)));
+        if !is_default_loot {
             let mut loot_list = Vec::new();
             for loot in &self.loot_tables_to_eject {
                 let mut loot_cmp = NbtCompound::new();
@@ -484,7 +514,9 @@ impl TrialSpawnerConfig {
             nbt.put("loot_tables_to_eject", NbtTag::List(loot_list));
         }
 
-        if let Some(drop) = &self.items_to_drop_when_ominous {
+        if let Some(drop) = &self.items_to_drop_when_ominous
+            && drop != Self::DEFAULT_ITEMS_TO_DROP_WHEN_OMINOUS
+        {
             nbt.put_string("items_to_drop_when_ominous", drop.clone());
         }
     }
@@ -514,8 +546,14 @@ impl TrialSpawnerFullConfig {
     #[must_use]
     pub fn from_key(key: &pumpkin_data::trial_spawner::TrialSpawnerKey) -> Self {
         Self {
-            normal: TrialSpawnerConfig::from(key.normal_config()),
-            ominous: TrialSpawnerConfig::from(key.ominous_config()),
+            normal: TrialSpawnerConfig {
+                key: Some(format!("minecraft:{}/normal", key.name())),
+                ..TrialSpawnerConfig::from(key.normal_config())
+            },
+            ominous: TrialSpawnerConfig {
+                key: Some(format!("minecraft:{}/ominous", key.name())),
+                ..TrialSpawnerConfig::from(key.ominous_config())
+            },
             target_cooldown_length: 36000,
             required_player_range: 14,
         }
@@ -552,7 +590,7 @@ impl TrialSpawnerFullConfig {
             .map(TrialSpawnerConfig::from_nbt)
             .or_else(|| {
                 nbt.get_string("ominous_config")
-                    .and_then(TrialSpawnerConfig::from_ominous_key)
+                    .and_then(TrialSpawnerConfig::from_key)
             })
             .unwrap_or_default();
 
@@ -571,17 +609,28 @@ impl TrialSpawnerFullConfig {
         }
     }
 
+    /// Vanilla `TrialSpawner.FullConfig.MAP_CODEC`.
     pub fn write_nbt(&self, nbt: &mut NbtCompound) {
-        let mut normal_cmp = NbtCompound::new();
-        self.normal.write_nbt(&mut normal_cmp);
-        nbt.put_compound("normal_config", normal_cmp);
-
-        let mut ominous_cmp = NbtCompound::new();
-        self.ominous.write_nbt(&mut ominous_cmp);
-        nbt.put_compound("ominous_config", ominous_cmp);
-
-        nbt.put_long("target_cooldown_length", self.target_cooldown_length);
-        nbt.put_int("required_player_range", self.required_player_range);
+        for (key, config) in [
+            ("normal_config", &self.normal),
+            ("ominous_config", &self.ominous),
+        ] {
+            if let Some(id) = &config.key {
+                nbt.put_string(key, id.clone());
+                continue;
+            }
+            let mut config_nbt = NbtCompound::new();
+            config.write_nbt(&mut config_nbt);
+            if !config_nbt.child_tags.is_empty() {
+                nbt.put_compound(key, config_nbt);
+            }
+        }
+        if self.target_cooldown_length != TrialSpawner::DEFAULT_TARGET_COOLDOWN_LENGTH {
+            nbt.put_int("target_cooldown_length", self.target_cooldown_length as i32);
+        }
+        if self.required_player_range != TrialSpawner::DEFAULT_PLAYER_SCAN_RANGE {
+            nbt.put_int("required_player_range", self.required_player_range);
+        }
     }
 }
 
@@ -668,17 +717,12 @@ impl TrialSpawnerStateData {
         self.dispensing.0.as_deref().unwrap_or(&[])
     }
 
-    #[must_use]
-    pub fn has_mob_to_spawn(&self, config: &TrialSpawnerConfig) -> bool {
-        if self
-            .next_spawn_data
-            .as_ref()
+    /// Vanilla `hasMobToSpawn`, which also picks the next spawn data.
+    pub fn has_mob_to_spawn(&mut self, config: &TrialSpawnerConfig) -> bool {
+        self.get_or_create_next_spawn_data(config)
             .and_then(|d| d.entity_type)
             .is_some()
-        {
-            return true;
-        }
-        !config.spawn_potentials.is_empty()
+            || !config.spawn_potentials.is_empty()
     }
 
     pub fn get_or_create_next_spawn_data(
@@ -783,17 +827,27 @@ impl TrialSpawnerStateData {
                 .collect()
         };
 
-        nbt.put(
-            "registered_players",
-            NbtTag::List(write_uuid_list(&self.registered_players)),
-        );
-        nbt.put(
-            "current_mobs",
-            NbtTag::List(write_uuid_list(&self.current_mobs)),
-        );
-        nbt.put_long("cooldown_ends_at", self.cooldown_ends_at);
-        nbt.put_long("next_mob_spawns_at", self.next_mob_spawns_at);
-        nbt.put_int("total_mobs_spawned", self.total_mobs_spawned);
+        if !self.registered_players.is_empty() {
+            nbt.put(
+                "registered_players",
+                NbtTag::List(write_uuid_list(&self.registered_players)),
+            );
+        }
+        if !self.current_mobs.is_empty() {
+            nbt.put(
+                "current_mobs",
+                NbtTag::List(write_uuid_list(&self.current_mobs)),
+            );
+        }
+        if self.cooldown_ends_at != 0 {
+            nbt.put_long("cooldown_ends_at", self.cooldown_ends_at);
+        }
+        if self.next_mob_spawns_at != 0 {
+            nbt.put_long("next_mob_spawns_at", self.next_mob_spawns_at);
+        }
+        if self.total_mobs_spawned != 0 {
+            nbt.put_int("total_mobs_spawned", self.total_mobs_spawned);
+        }
 
         if let Some(spawn_data) = &self.next_spawn_data {
             let mut spawn_cmp = NbtCompound::new();
@@ -865,8 +919,8 @@ impl TrialSpawner {
     }
 
     pub fn store(&self, nbt: &mut NbtCompound) {
-        self.config.write_nbt(nbt);
         self.data.write_nbt(nbt);
+        self.config.write_nbt(nbt);
     }
 
     pub fn apply_ominous(&mut self, world: &Arc<World>, spawner_pos: BlockPos) {
@@ -1420,7 +1474,12 @@ impl TrialSpawner {
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .query_gametime();
         let can_spawn = self.can_spawn_in_level(world);
-        let has_mob = self.data.has_mob_to_spawn(self.active_config());
+        let active_config = if self.is_ominous {
+            &self.config.ominous
+        } else {
+            &self.config.normal
+        };
+        let has_mob = self.data.has_mob_to_spawn(active_config);
 
         match current_state {
             TrialSpawnerState::Inactive => {
