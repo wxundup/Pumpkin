@@ -645,8 +645,12 @@ impl PotionContentsImpl {
 impl DataComponentImpl for PotionContentsImpl {
     fn write_data(&self) -> NbtTag {
         let mut compound = NbtCompound::new();
-        if let Some(potion_id) = self.potion_id {
-            compound.put_int("potion", potion_id);
+        if let Some(potion) = self
+            .potion_id
+            .and_then(|id| u8::try_from(id).ok())
+            .and_then(crate::potion::Potion::from_id)
+        {
+            compound.put_string("potion", format!("minecraft:{}", potion.name));
         }
         if let Some(color) = self.custom_color {
             compound.put_int("custom_color", color);
@@ -721,8 +725,27 @@ impl Hash for PotionDurationScaleImpl {
 
 #[cfg(test)]
 mod tests {
-    use super::{DataComponentImpl, PotionDurationScaleImpl};
+    use super::{DataComponentImpl, PotionContentsImpl, PotionDurationScaleImpl};
     use crate::item::Item;
+
+    #[test]
+    fn potion_contents_writes_the_potion_as_a_resource_id() {
+        let contents = PotionContentsImpl {
+            potion_id: Some(i32::from(crate::potion::Potion::WATER_BREATHING.id)),
+            custom_color: None,
+            custom_effects: Vec::new(),
+            custom_name: None,
+        };
+        let tag = contents.write_data();
+        let compound = tag
+            .extract_compound()
+            .expect("potion contents is a compound");
+        assert_eq!(
+            compound.get_string("potion"),
+            Some("minecraft:water_breathing")
+        );
+        assert_eq!(PotionContentsImpl::read_data(&tag), Some(contents));
+    }
 
     #[test]
     fn potion_duration_scale_round_trips_as_a_float() {
