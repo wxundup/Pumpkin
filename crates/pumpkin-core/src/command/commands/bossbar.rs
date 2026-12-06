@@ -15,6 +15,7 @@ use crate::command::argument_types::core::bool::BoolArgumentType;
 use crate::command::argument_types::core::integer::IntegerArgumentType;
 use crate::command::argument_types::entity::EntityArgumentType;
 use crate::command::argument_types::identifier::IdentifierArgumentType;
+use crate::command::component_utils;
 use crate::command::context::command_context::CommandContext;
 use crate::command::errors::command_syntax_error::CommandSyntaxError;
 use crate::command::errors::error_types::CommandErrorType;
@@ -152,7 +153,7 @@ struct AddExecutor;
 impl CommandExecutor for AddExecutor {
     fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
         let namespace = IdentifierArgumentType::get(context, "id")?.to_string();
-        let text_component = ComponentArgumentType::get(context, "name")?;
+        let text_component = component_utils::get_resolved_component(context, "name")?;
         let server = context.source.server();
 
         if server.bossbars.lock().unwrap().has_bossbar(&namespace) {
@@ -435,7 +436,7 @@ impl CommandExecutor for SetExecutor {
                 Ok(max_value)
             }
             CommandValueSet::Name => {
-                let name = ComponentArgumentType::get(context, "name")?;
+                let name = component_utils::get_resolved_component(context, "name")?;
                 server
                     .bossbars
                     .lock()

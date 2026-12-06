@@ -12,6 +12,7 @@ use crate::command::argument_types::scoreboard_slot::{
     ScoreboardSlotArgumentType, display_slot_name,
 };
 use crate::command::argument_types::style::StyleArgumentType;
+use crate::command::component_utils;
 use crate::command::context::command_context::CommandContext;
 use crate::command::errors::command_syntax_error::CommandSyntaxError;
 use crate::command::errors::error_types::CommandErrorType;
@@ -88,7 +89,7 @@ impl CommandExecutor for ObjectivesAddExecutor {
         let criterion = StringArgumentType::get(context, ARG_CRITERION)?;
 
         let display_name = if self.has_display_name {
-            ComponentArgumentType::get(context, ARG_DISPLAY_NAME)?
+            component_utils::get_resolved_component(context, ARG_DISPLAY_NAME)?
         } else {
             TextComponent::text(objective_name.to_string())
         };
@@ -699,10 +700,9 @@ impl NumberFormatKind {
         Ok(match self {
             Self::Clear => None,
             Self::Blank => Some(NumberFormat::Blank),
-            Self::Fixed => Some(NumberFormat::Fixed(ComponentArgumentType::get(
-                context,
-                ARG_CONTENTS,
-            )?)),
+            Self::Fixed => Some(NumberFormat::Fixed(
+                component_utils::get_resolved_component(context, ARG_CONTENTS)?,
+            )),
             Self::Styled => Some(NumberFormat::Styled(StyleArgumentType::get(
                 context, ARG_STYLE,
             )?)),
@@ -752,7 +752,8 @@ impl CommandExecutor for ObjectivesModifyExecutor {
 
         let feedback = match self.0 {
             ObjectiveModification::DisplayName => {
-                let display_name = ComponentArgumentType::get(context, ARG_DISPLAY_NAME)?;
+                let display_name =
+                    component_utils::get_resolved_component(context, ARG_DISPLAY_NAME)?;
                 (objective.display_name != display_name).then(|| {
                     objective.display_name = display_name;
                     TextComponent::translate_cross(
@@ -972,7 +973,7 @@ impl CommandExecutor for PlayersDisplayExecutor {
         let (display, number_format) = match self.0 {
             ScoreDisplay::Name { has_name } => (
                 if has_name {
-                    Some(ComponentArgumentType::get(context, ARG_NAME)?)
+                    Some(component_utils::get_resolved_component(context, ARG_NAME)?)
                 } else {
                     None
                 },

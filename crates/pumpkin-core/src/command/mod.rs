@@ -29,6 +29,7 @@ pub mod argument_builder;
 pub mod argument_types;
 pub mod client_suggestions;
 pub mod commands;
+pub mod component_utils;
 pub mod context;
 pub mod node;
 

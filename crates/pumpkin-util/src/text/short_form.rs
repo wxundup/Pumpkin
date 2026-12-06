@@ -105,6 +105,12 @@ impl<'de> Deserialize<'de> for Component {
     }
 }
 
+pub(super) fn separator<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> Result<Option<Box<TextComponentBase>>, D::Error> {
+    Component::deserialize(deserializer).map(|Component(component)| Some(Box::new(component)))
+}
+
 /// A translation argument: a component, or a plain number or boolean.
 struct Argument(TextComponentBase);
 

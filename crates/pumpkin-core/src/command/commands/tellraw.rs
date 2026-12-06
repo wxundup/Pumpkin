@@ -1,12 +1,16 @@
+use std::sync::Arc;
+
 use pumpkin_util::PermissionLvl;
 use pumpkin_util::permission::{Permission, PermissionDefault, PermissionRegistry};
 
 use crate::command::argument_builder::{ArgumentBuilder, argument, command};
 use crate::command::argument_types::component::ComponentArgumentType;
 use crate::command::argument_types::entity::EntityArgumentType;
+use crate::command::component_utils;
 use crate::command::context::command_context::CommandContext;
 use crate::command::node::dispatcher::CommandDispatcher;
 use crate::command::node::{CommandExecutor, CommandExecutorResult};
+use crate::entity::EntityBase;
 
 const DESCRIPTION: &str = "Send raw message to players.";
 const PERMISSION: &str = "minecraft:command.tellraw";
@@ -19,6 +23,11 @@ impl CommandExecutor for TellRawExecutor {
         let text = ComponentArgumentType::get(context, "message")?;
 
         for target in &targets {
+            let text = component_utils::resolve_for_entity(
+                &context.source,
+                &text,
+                Some(target.clone() as Arc<dyn EntityBase>),
+            )?;
             target.send_system_message(&text);
         }
 

@@ -105,6 +105,32 @@ impl TextComponentBase {
             TextContent::Keybind { keybind } => {
                 compound.put_string("keybind", keybind.to_string());
             }
+            TextContent::Score { score } => {
+                let mut inner = pumpkin_nbt::NbtCompound::new();
+                inner.put_string("name", score.name.to_string());
+                inner.put_string("objective", score.objective.to_string());
+                compound.put_compound("score", inner);
+            }
+            TextContent::Nbt {
+                nbt,
+                interpret,
+                plain,
+                separator,
+                source,
+            } => {
+                compound.put_string("nbt", nbt.to_string());
+                if *interpret {
+                    compound.put_bool("interpret", true);
+                }
+                if *plain {
+                    compound.put_bool("plain", true);
+                }
+                if let Some(separator) = separator {
+                    compound.put("separator", separator.to_nbt_tag_for_version(version));
+                }
+                let (key, value) = source.key_and_value();
+                compound.put_string(key, value.to_string());
+            }
             TextContent::Custom { key, with, .. } => {
                 compound.put_string("translate", key.to_string());
                 if !with.is_empty() {
@@ -468,6 +494,41 @@ impl TextComponentBase {
                 map.insert(
                     "keybind".to_string(),
                     serde_json::Value::String(keybind.to_string()),
+                );
+            }
+            TextContent::Score { score } => {
+                map.insert(
+                    "score".to_string(),
+                    serde_json::json!({"name": score.name, "objective": score.objective}),
+                );
+            }
+            TextContent::Nbt {
+                nbt,
+                interpret,
+                plain,
+                separator,
+                source,
+            } => {
+                map.insert(
+                    "nbt".to_string(),
+                    serde_json::Value::String(nbt.to_string()),
+                );
+                if *interpret {
+                    map.insert("interpret".to_string(), serde_json::Value::Bool(true));
+                }
+                if *plain {
+                    map.insert("plain".to_string(), serde_json::Value::Bool(true));
+                }
+                if let Some(separator) = separator {
+                    map.insert(
+                        "separator".to_string(),
+                        separator.to_json_value_for_version(version),
+                    );
+                }
+                let (key, value) = source.key_and_value();
+                map.insert(
+                    key.to_string(),
+                    serde_json::Value::String(value.to_string()),
                 );
             }
             TextContent::Custom { key, with, .. } => {
@@ -1002,6 +1063,7 @@ impl TextComponentBase {
                 separator: _,
             } => selector.into_owned(),
             TextContent::Keybind { keybind } => keybind.into_owned(),
+            TextContent::Score { .. } | TextContent::Nbt { .. } => String::new(),
             TextContent::Custom { key, with, .. } => translation_to_pretty(key, Locale::EnUs, with),
             TextContent::PlayerSprite { ref profile, .. } => profile
                 .0
@@ -1056,6 +1118,7 @@ impl TextComponentBase {
             }
             TextContent::EntityNames { selector, .. } => text.push_str(selector),
             TextContent::Keybind { keybind } => text.push_str(keybind),
+            TextContent::Score { .. } | TextContent::Nbt { .. } => {}
             TextContent::Custom { key, .. } => {
                 let _ = write!(text, "%{key}");
             }
@@ -1143,6 +1206,7 @@ impl TextComponentBase {
             }
             TextContent::EntityNames { selector, .. } => text.push_str(selector),
             TextContent::Keybind { keybind } => text.push_str(keybind),
+            TextContent::Score { .. } | TextContent::Nbt { .. } => {}
             TextContent::Custom { key, with, .. } => {
                 text.push_str(&get_translation_text(key.clone(), locale, with.clone()));
             }
@@ -1188,6 +1252,7 @@ impl TextComponentBase {
                 separator: _,
             } => selector.into_owned(),
             TextContent::Keybind { keybind } => keybind.into_owned(),
+            TextContent::Score { .. } | TextContent::Nbt { .. } => String::new(),
             TextContent::Custom { key, with, .. } => get_translation_text(key, locale, with),
             TextContent::PlayerSprite { profile, .. } => profile
                 .0
@@ -2167,6 +2232,15 @@ pub enum TextContent {
         )]
         with: Vec<TextComponentBase>,
     },
+    /// A keybind identifier for a configurable control.
+    ///
+    /// See <https://minecraft.wiki/w/Controls#Configurable_controls> for available keybinds.
+    Keybind {
+        /// The keybind identifier (e.g., "key.forward").
+        keybind: Cow<'static, str>,
+    },
+    /// A score holder's score, vanilla `ScoreContents`.
+    Score { score: ScoreContent },
     /// Displays the name of one or more entities found by a selector.
     EntityNames {
         /// The entity selector string (e.g., "@e[type=pig]").
@@ -2175,12 +2249,29 @@ pub enum TextContent {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         separator: Option<Cow<'static, str>>,
     },
-    /// A keybind identifier for a configurable control.
-    ///
-    /// See <https://minecraft.wiki/w/Controls#Configurable_controls> for available keybinds.
-    Keybind {
-        /// The keybind identifier (e.g., "key.forward").
-        keybind: Cow<'static, str>,
+    /// NBT values read from a block, entity or storage, vanilla `NbtContents`.
+    Nbt {
+        nbt: Cow<'static, str>,
+        #[serde(
+            default,
+            deserialize_with = "bool_or_byte",
+            skip_serializing_if = "std::ops::Not::not"
+        )]
+        interpret: bool,
+        #[serde(
+            default,
+            deserialize_with = "bool_or_byte",
+            skip_serializing_if = "std::ops::Not::not"
+        )]
+        plain: bool,
+        #[serde(
+            default,
+            deserialize_with = "short_form::separator",
+            skip_serializing_if = "Option::is_none"
+        )]
+        separator: Option<Box<TextComponentBase>>,
+        #[serde(flatten)]
+        source: NbtSource,
     },
     /// A custom translation key for modded content.
     ///
@@ -2204,6 +2295,33 @@ pub enum TextContent {
         #[serde(default = "default_hat", deserialize_with = "bool_or_byte")]
         hat: bool,
     },
+}
+
+/// The `score` field of a score component.
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq, Hash)]
+pub struct ScoreContent {
+    /// A score holder name, an entity selector, or `*` for the resolving entity.
+    pub name: Cow<'static, str>,
+    pub objective: Cow<'static, str>,
+}
+
+/// Where an NBT component reads from, vanilla `DataSources`.
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq, Hash)]
+#[serde(untagged)]
+pub enum NbtSource {
+    Entity { entity: Cow<'static, str> },
+    Block { block: Cow<'static, str> },
+    Storage { storage: Cow<'static, str> },
+}
+
+impl NbtSource {
+    const fn key_and_value(&self) -> (&'static str, &Cow<'static, str>) {
+        match self {
+            Self::Entity { entity } => ("entity", entity),
+            Self::Block { block } => ("block", block),
+            Self::Storage { storage } => ("storage", storage),
+        }
+    }
 }
 
 /// Vanilla draws the hat layer unless `hat` turns it off.
