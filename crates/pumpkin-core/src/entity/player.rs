@@ -6931,89 +6931,95 @@ impl Player {
     }
 
     pub fn tick_maps(&self, server: &Server) {
-        use pumpkin_data::data_component_impl::MapIdImpl;
+        use pumpkin_data::data_component_impl::{EquipmentType, MapIdImpl};
 
         self.tick_inventory_item_components(server);
 
-        for hand in Hand::all() {
-            let stack = self.inventory().get_stack_in_hand(hand);
-
-            if crate::item::items::map::is_map_item(stack.item)
-                && let Some(map_id_comp) = stack.get_data_component::<MapIdImpl>()
-            {
-                let map_id = map_id_comp.id;
-                if let Some(map_data_arc) = server.map_manager.get_map(map_id)
-                    && let Ok(mut map_data) = map_data_arc.try_lock()
-                {
-                    if !map_data.locked {
-                        map_data.update(self);
-                    }
-
-                    let tick_count = self.tick_counter.load(Ordering::Relaxed);
-                    if map_data.dirty || tick_count % 10 == 0 {
-                        let scale = 1 << map_data.scale;
-                        let pos = self.position();
-                        let dx = pos.x - map_data.center_x as f64;
-                        let dz = pos.z - map_data.center_z as f64;
-
-                        let raw_x = dx / scale as f64 * 2.0;
-                        let raw_z = dz / scale as f64 * 2.0;
-                        let is_off_map = !(-127.0..=127.0).contains(&raw_x)
-                            || !(-127.0..=127.0).contains(&raw_z);
-
-                        let icon_x = raw_x.clamp(-128.0, 127.0) as i8;
-                        let icon_z = raw_z.clamp(-128.0, 127.0) as i8;
-
-                        let yaw = self.living_entity.entity.yaw.load();
-                        let icon_direction =
-                            ((((yaw * 16.0 / 360.0).round() as i32 + 8) % 16 + 16) % 16) as i8;
-
-                        let decoration_type = if is_off_map {
-                            &pumpkin_data::map_decoration::MapDecorationType::PLAYER_OFF_MAP
-                        } else {
-                            &pumpkin_data::map_decoration::MapDecorationType::PLAYER
-                        };
-
-                        let mut icons = vec![MapIcon {
-                            icon_type: VarInt(decoration_type.id as i32),
-                            x: icon_x,
-                            z: icon_z,
-                            direction: icon_direction,
-                            display_name: None,
-                        }];
-                        icons.extend(map_data.decorations.iter().map(|decoration| {
-                            MapIcon {
-                                icon_type: VarInt(decoration.icon_type),
-                                x: decoration.x,
-                                z: decoration.z,
-                                direction: decoration.direction,
-                                display_name: decoration
-                                    .display_name
-                                    .as_ref()
-                                    .map(|name| TextComponent::text(name.clone())),
-                            }
-                        }));
-
-                        let data = map_data.dirty.then(|| MapPatch {
-                            columns: 128,
-                            rows: 128,
-                            x: 0,
-                            z: 0,
-                            data: &*map_data.colors,
-                        });
-
-                        self.try_send_client_packet(&CMapItemData {
-                            map_id: VarInt(map_id),
-                            scale: map_data.scale,
-                            tracking_position: true,
-                            locked: map_data.locked,
-                            icons: Some(&icons),
-                            data,
-                        });
-                        map_data.dirty = false;
-                    }
+        let map_id = |stack: &ItemStack| {
+            if crate::item::items::map::is_map_item(stack.item) {
+                stack.get_data_component::<MapIdImpl>().map(|id| id.id)
+            } else {
+                None
+            }
+        };
+        // Vanilla `Inventory.tick` then `EntityEquipment.tick`.
+        let mut maps = Vec::new();
+        {
+            let selected = self.inventory.get_selected_slot() as usize;
+            let main = self
+                .inventory
+                .main_inventory
+                .read()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            for (slot, stack) in main.iter().enumerate() {
+                if let Some(id) = map_id(stack) {
+                    maps.push((id, stack.clone(), slot == selected));
                 }
             }
+        }
+        {
+            let equipment = self
+                .inventory
+                .entity_equipment
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            for slot in self.inventory.equipment_slots.values() {
+                let stack = equipment.get(slot);
+                if let Some(id) = map_id(&stack) {
+                    maps.push((id, stack, slot.slot_type() == EquipmentType::Hand));
+                }
+            }
+        }
+
+        // Vanilla `MapItem.inventoryTick`.
+        for (id, stack, in_hand) in &maps {
+            if let Some(map) = server.map_manager.get_map(*id)
+                && let Ok(mut map) = map.try_lock()
+            {
+                map.tick_carried_by(self, stack, server);
+                if !map.locked && *in_hand {
+                    map.update(self);
+                }
+            }
+        }
+
+        // Vanilla `ServerPlayer.synchronizeSpecialItemUpdates`.
+        for (id, _, _) in &maps {
+            let Some(map) = server.map_manager.get_map(*id) else {
+                continue;
+            };
+            let Ok(mut map) = map.try_lock() else {
+                continue;
+            };
+            let Some(update) = map.get_update_packet(self.gameprofile.id) else {
+                continue;
+            };
+            let icons: Option<Vec<MapIcon>> = update.decorations.map(|decorations| {
+                decorations
+                    .into_iter()
+                    .map(|decoration| MapIcon {
+                        icon_type: VarInt(decoration.icon_type),
+                        x: decoration.x,
+                        z: decoration.z,
+                        direction: decoration.direction,
+                        display_name: decoration.display_name.map(TextComponent::text),
+                    })
+                    .collect()
+            });
+            self.try_send_client_packet(&CMapItemData {
+                map_id: VarInt(*id),
+                scale: map.scale,
+                tracking_position: map.tracking_position,
+                locked: map.locked,
+                icons: icons.as_deref(),
+                data: update.patch.as_ref().map(|patch| MapPatch {
+                    columns: patch.width,
+                    rows: patch.height,
+                    x: patch.start_x as i8,
+                    z: patch.start_y as i8,
+                    data: &patch.map_colors,
+                }),
+            });
         }
     }
 

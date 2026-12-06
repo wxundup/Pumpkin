@@ -76,13 +76,14 @@ impl ItemBehaviour for MapItem {
             &pos,
         );
 
-        let map_id = server.next_map_id();
-        let _ = server.map_manager.create_map(
-            map_id,
-            player.world().dimension.clone(),
+        let map_id = crate::world::map::create_new_saved_data(
+            &server,
             pos.x.floor() as i32,
             pos.z.floor() as i32,
-            0, // Default scale
+            0,
+            true,
+            false,
+            player.world().dimension.clone(),
         );
 
         let mut filled_map = ItemStack::new(1, &Item::FILLED_MAP);
