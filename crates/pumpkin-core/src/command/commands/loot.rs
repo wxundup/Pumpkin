@@ -66,8 +66,8 @@ static ERROR_NO_HELD_ITEMS: CommandErrorType<1> = CommandErrorType::new(
 );
 
 static ERROR_NO_ENTITY_LOOT_TABLE: CommandErrorType<1> = CommandErrorType::new(
-    translation::java::COMMANDS_DROP_NO_LOOT_TABLE,
-    translation::java::COMMANDS_DROP_NO_LOOT_TABLE,
+    translation::java::COMMANDS_DROP_NO_LOOT_TABLE_ENTITY,
+    translation::java::COMMANDS_DROP_NO_LOOT_TABLE_ENTITY,
 );
 
 static ERROR_NO_BLOCK_LOOT_TABLE: CommandErrorType<1> = CommandErrorType::new(

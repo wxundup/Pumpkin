@@ -15,6 +15,7 @@ use std::{
 use crate::text::{TextComponentBase, TextContent, style::Style};
 
 static VANILLA_EN_US_JSON: &str = include_str!("../../../assets/en_us_java.json");
+static VANILLA_DEPRECATED_JSON: &str = include_str!("../../../assets/deprecated_lang_java.json");
 static PUMPKIN_EN_US_JSON: &str = include_str!("../../../assets/translations/en_us.json");
 static PUMPKIN_BRB_JSON: &str = include_str!("../../../assets/translations/brb.json");
 static PUMPKIN_DE_DE_JSON: &str = include_str!("../../../assets/translations/de_de.json");
@@ -41,6 +42,27 @@ static PUMPKIN_VI_VN_JSON: &str = include_str!("../../../assets/translations/vi_
 static PUMPKIN_PT_BR_JSON: &str = include_str!("../../../assets/translations/pt_br.json");
 static PUMPKIN_PL_PL_JSON: &str = include_str!("../../../assets/translations/pl_pl.json");
 static BEDROCK_EN_US_LANG: &str = include_str!("../../../assets/en_us_bedrock.lang");
+
+#[derive(serde::Deserialize, Default)]
+struct DeprecatedTranslations {
+    removed: Vec<String>,
+    renamed: HashMap<String, String>,
+}
+
+/// Vanilla `DeprecatedTranslationsInfo.applyToMap`.
+fn apply_deprecated(translations: &mut HashMap<String, String>) {
+    let info: DeprecatedTranslations =
+        serde_json::from_str(VANILLA_DEPRECATED_JSON).unwrap_or_default();
+    for key in &info.removed {
+        translations.remove(key);
+    }
+    for (from, to) in info.renamed {
+        match translations.remove(&from) {
+            Some(value) => translations.insert(to, value),
+            None => translations.remove(&to),
+        };
+    }
+}
 
 /// A character range representing a substitution placeholder within a translation string.
 ///
@@ -324,7 +346,8 @@ pub static TRANSLATIONS: LazyLock<Mutex<[HashMap<String, String>; Locale::COUNT]
         let parse_json = |json: &str| -> HashMap<String, String> {
             serde_json::from_str(json).unwrap_or_default()
         };
-        let vanilla_en_us = parse_json(VANILLA_EN_US_JSON);
+        let mut vanilla_en_us = parse_json(VANILLA_EN_US_JSON);
+        apply_deprecated(&mut vanilla_en_us);
         let pumpkin_en_us = parse_json(PUMPKIN_EN_US_JSON);
         let pumpkin_brb = parse_json(PUMPKIN_BRB_JSON);
         let pumpkin_de_de = parse_json(PUMPKIN_DE_DE_JSON);

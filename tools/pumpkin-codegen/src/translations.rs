@@ -3,10 +3,20 @@ use quote::{format_ident, quote};
 use std::{collections::BTreeMap, fs};
 
 pub fn build() -> TokenStream {
-    let java_json: BTreeMap<String, String> = serde_json::from_str(
+    let mut java_json: BTreeMap<String, String> = serde_json::from_str(
         &fs::read_to_string("../../assets/en_us_java.json").expect("en_us_java is missing"),
     )
     .unwrap();
+    let deprecated: serde_json::Value = serde_json::from_str(
+        &fs::read_to_string("../../assets/deprecated_lang_java.json")
+            .expect("deprecated_lang_java is missing"),
+    )
+    .unwrap();
+    for (from, to) in deprecated["renamed"].as_object().unwrap() {
+        if let (Some(value), Some(to)) = (java_json.get(from).cloned(), to.as_str()) {
+            java_json.insert(to.to_string(), value);
+        }
+    }
 
     let mut java_constants = TokenStream::new();
     for (name, value) in &java_json {

@@ -1241,6 +1241,8 @@ pub mod java {
     #[doc = "Speed"]
     pub const ATTRIBUTE_NAME_MOVEMENT_SPEED: &str = "attribute.name.movement_speed";
     #[doc = "Name Tag Distance"]
+    pub const ATTRIBUTE_NAME_NAME_TAG_DISTANCE: &str = "attribute.name.name_tag_distance";
+    #[doc = "Name Tag Distance"]
     pub const ATTRIBUTE_NAME_NAMEPLATE_DISTANCE: &str = "attribute.name.nameplate_distance";
     #[doc = "Oxygen Bonus"]
     pub const ATTRIBUTE_NAME_OXYGEN_BONUS: &str = "attribute.name.oxygen_bonus";
@@ -6645,6 +6647,8 @@ pub mod java {
     pub const COMMANDS_DROP_NO_LOOT_TABLE: &str = "commands.drop.no_loot_table";
     #[doc = "Block %s has no loot table"]
     pub const COMMANDS_DROP_NO_LOOT_TABLE_BLOCK: &str = "commands.drop.no_loot_table.block";
+    #[doc = "Entity %s has no loot table"]
+    pub const COMMANDS_DROP_NO_LOOT_TABLE_ENTITY: &str = "commands.drop.no_loot_table.entity";
     #[doc = "Dropped %s items"]
     pub const COMMANDS_DROP_SUCCESS_MULTIPLE: &str = "commands.drop.success.multiple";
     #[doc = "Dropped %s items from loot table %s"]
@@ -7297,16 +7301,16 @@ pub mod java {
     #[doc = "Can only set the world spawn for the Overworld"]
     pub const COMMANDS_SETWORLDSPAWN_FAILURE_NOT_OVERWORLD: &str =
         "commands.setworldspawn.failure.not_overworld";
-    #[doc = "Set the world spawn point to %s, %s, %s [%s]"]
+    #[doc = "Set the world spawn point to %s, %s, %s [%s, %s] in %s"]
     pub const COMMANDS_SETWORLDSPAWN_SUCCESS: &str = "commands.setworldspawn.success";
     #[doc = "Set the world spawn point to %s, %s, %s [%s, %s] in %s"]
     pub const COMMANDS_SETWORLDSPAWN_SUCCESS_NEW: &str = "commands.setworldspawn.success.new";
-    #[doc = "Set spawn point to %s, %s, %s [%s] in %s for %s players"]
+    #[doc = "Set spawn point to %s, %s, %s [%s, %s] in %s for %s players"]
     pub const COMMANDS_SPAWNPOINT_SUCCESS_MULTIPLE: &str = "commands.spawnpoint.success.multiple";
     #[doc = "Set spawn point to %s, %s, %s [%s, %s] in %s for %s players"]
     pub const COMMANDS_SPAWNPOINT_SUCCESS_MULTIPLE_NEW: &str =
         "commands.spawnpoint.success.multiple.new";
-    #[doc = "Set spawn point to %s, %s, %s [%s] in %s for %s"]
+    #[doc = "Set spawn point to %s, %s, %s [%s, %s] in %s for %s"]
     pub const COMMANDS_SPAWNPOINT_SUCCESS_SINGLE: &str = "commands.spawnpoint.success.single";
     #[doc = "Set spawn point to %s, %s, %s [%s, %s] in %s for %s"]
     pub const COMMANDS_SPAWNPOINT_SUCCESS_SINGLE_NEW: &str =
@@ -8264,7 +8268,7 @@ pub mod java {
     pub const DEBUG_COPY_LOCATION_HELP: &str = "debug.copy_location.help";
     #[doc = "Copied location to clipboard"]
     pub const DEBUG_COPY_LOCATION_MESSAGE: &str = "debug.copy_location.message";
-    #[doc = "F3 + C is held down. This will crash the game unless released."]
+    #[doc = "%s + %s is held down. This will crash the game unless released."]
     pub const DEBUG_CRASH_MESSAGE: &str = "debug.crash.message";
     #[doc = "%s + %s is held down. This will crash the game unless released."]
     pub const DEBUG_CRASH_MESSAGE_REBINDABLE: &str = "debug.crash.message.rebindable";
@@ -8348,7 +8352,7 @@ pub mod java {
     pub const DEBUG_PREFIX: &str = "debug.prefix";
     #[doc = "F3 + L = Start/stop profiling"]
     pub const DEBUG_PROFILING_HELP: &str = "debug.profiling.help";
-    #[doc = "Profiling started for %s seconds. Use F3 + L to stop early"]
+    #[doc = "Profiling started for %s seconds. Use %s + %s to stop early"]
     pub const DEBUG_PROFILING_START: &str = "debug.profiling.start";
     #[doc = "Profiling started for %s seconds. Use %s + %s to stop early"]
     pub const DEBUG_PROFILING_START_REBINDABLE: &str = "debug.profiling.start.rebindable";
@@ -9291,6 +9295,20 @@ pub mod java {
     pub const GAMERULE_CATEGORY_CHAT: &str = "gamerule.category.chat";
     #[doc = "Drops"]
     pub const GAMERULE_CATEGORY_DROPS: &str = "gamerule.category.drops";
+    #[doc = "Chat"]
+    pub const GAMERULE_CATEGORY_MINECRAFT_CHAT: &str = "gamerule.category.minecraft.chat";
+    #[doc = "Drops"]
+    pub const GAMERULE_CATEGORY_MINECRAFT_DROPS: &str = "gamerule.category.minecraft.drops";
+    #[doc = "Miscellaneous"]
+    pub const GAMERULE_CATEGORY_MINECRAFT_MISC: &str = "gamerule.category.minecraft.misc";
+    #[doc = "Mobs"]
+    pub const GAMERULE_CATEGORY_MINECRAFT_MOBS: &str = "gamerule.category.minecraft.mobs";
+    #[doc = "Player"]
+    pub const GAMERULE_CATEGORY_MINECRAFT_PLAYER: &str = "gamerule.category.minecraft.player";
+    #[doc = "Spawning"]
+    pub const GAMERULE_CATEGORY_MINECRAFT_SPAWNING: &str = "gamerule.category.minecraft.spawning";
+    #[doc = "World Updates"]
+    pub const GAMERULE_CATEGORY_MINECRAFT_UPDATES: &str = "gamerule.category.minecraft.updates";
     #[doc = "Miscellaneous"]
     pub const GAMERULE_CATEGORY_MISC: &str = "gamerule.category.misc";
     #[doc = "Mobs"]
@@ -9418,23 +9436,248 @@ pub mod java {
     pub const GAMERULE_MINECARTMAXSPEED: &str = "gamerule.minecartMaxSpeed";
     #[doc = "Maximum default speed of a moving Minecart on land."]
     pub const GAMERULE_MINECARTMAXSPEED_DESCRIPTION: &str = "gamerule.minecartMaxSpeed.description";
+    #[doc = "Advance time of day"]
+    pub const GAMERULE_MINECRAFT_ADVANCE_TIME: &str = "gamerule.minecraft.advance_time";
+    #[doc = "Update weather"]
+    pub const GAMERULE_MINECRAFT_ADVANCE_WEATHER: &str = "gamerule.minecraft.advance_weather";
+    #[doc = "Allow Nether"]
+    pub const GAMERULE_MINECRAFT_ALLOW_ENTERING_NETHER_USING_PORTALS: &str =
+        "gamerule.minecraft.allow_entering_nether_using_portals";
+    #[doc = "Controls whether players are allowed to enter the Nether."]
+    pub const GAMERULE_MINECRAFT_ALLOW_ENTERING_NETHER_USING_PORTALS_DESCRIPTION: &str =
+        "gamerule.minecraft.allow_entering_nether_using_portals.description";
+    #[doc = "Drop blocks"]
+    pub const GAMERULE_MINECRAFT_BLOCK_DROPS: &str = "gamerule.minecraft.block_drops";
+    #[doc = "Controls resource drops from blocks, including experience orbs."]
+    pub const GAMERULE_MINECRAFT_BLOCK_DROPS_DESCRIPTION: &str =
+        "gamerule.minecraft.block_drops.description";
+    #[doc = "In block interaction explosions, some blocks won't drop their loot"]
+    pub const GAMERULE_MINECRAFT_BLOCK_EXPLOSION_DROP_DECAY: &str =
+        "gamerule.minecraft.block_explosion_drop_decay";
+    #[doc = "Some of the drops from blocks destroyed by explosions caused by block interactions are lost in the explosion."]
+    pub const GAMERULE_MINECRAFT_BLOCK_EXPLOSION_DROP_DECAY_DESCRIPTION: &str =
+        "gamerule.minecraft.block_explosion_drop_decay.description";
+    #[doc = "Broadcast command block output"]
+    pub const GAMERULE_MINECRAFT_COMMAND_BLOCK_OUTPUT: &str =
+        "gamerule.minecraft.command_block_output";
+    #[doc = "Enable Command Blocks"]
+    pub const GAMERULE_MINECRAFT_COMMAND_BLOCKS_WORK: &str =
+        "gamerule.minecraft.command_blocks_work";
+    #[doc = "Deal drowning damage"]
+    pub const GAMERULE_MINECRAFT_DROWNING_DAMAGE: &str = "gamerule.minecraft.drowning_damage";
     #[doc = "Do elytra movement check"]
     pub const GAMERULE_MINECRAFT_ELYTRA_MOVEMENT_CHECK: &str =
         "gamerule.minecraft.elytra_movement_check";
+    #[doc = "Thrown Ender Pearls vanish on death"]
+    pub const GAMERULE_MINECRAFT_ENDER_PEARLS_VANISH_ON_DEATH: &str =
+        "gamerule.minecraft.ender_pearls_vanish_on_death";
+    #[doc = "Whether Ender Pearls thrown by a player vanish when that player dies."]
+    pub const GAMERULE_MINECRAFT_ENDER_PEARLS_VANISH_ON_DEATH_DESCRIPTION: &str =
+        "gamerule.minecraft.ender_pearls_vanish_on_death.description";
+    #[doc = "Drop entity equipment"]
+    pub const GAMERULE_MINECRAFT_ENTITY_DROPS: &str = "gamerule.minecraft.entity_drops";
+    #[doc = "Controls drops from Minecarts (including inventories), Item Frames, Boats, etc."]
+    pub const GAMERULE_MINECRAFT_ENTITY_DROPS_DESCRIPTION: &str =
+        "gamerule.minecraft.entity_drops.description";
+    #[doc = "Deal fall damage"]
+    pub const GAMERULE_MINECRAFT_FALL_DAMAGE: &str = "gamerule.minecraft.fall_damage";
+    #[doc = "Deal fire damage"]
+    pub const GAMERULE_MINECRAFT_FIRE_DAMAGE: &str = "gamerule.minecraft.fire_damage";
     #[doc = "Fire spread radius"]
     pub const GAMERULE_MINECRAFT_FIRE_SPREAD_RADIUS_AROUND_PLAYER: &str =
         "gamerule.minecraft.fire_spread_radius_around_player";
     #[doc = "The radius in blocks around a player in which fire can spread."]
     pub const GAMERULE_MINECRAFT_FIRE_SPREAD_RADIUS_AROUND_PLAYER_DESCRIPTION: &str =
         "gamerule.minecraft.fire_spread_radius_around_player.description";
+    #[doc = "Forgive dead players"]
+    pub const GAMERULE_MINECRAFT_FORGIVE_DEAD_PLAYERS: &str =
+        "gamerule.minecraft.forgive_dead_players";
+    #[doc = "Angered neutral mobs stop being angry when the targeted player dies nearby."]
+    pub const GAMERULE_MINECRAFT_FORGIVE_DEAD_PLAYERS_DESCRIPTION: &str =
+        "gamerule.minecraft.forgive_dead_players.description";
+    #[doc = "Deal freeze damage"]
+    pub const GAMERULE_MINECRAFT_FREEZE_DAMAGE: &str = "gamerule.minecraft.freeze_damage";
+    #[doc = "Global sound events"]
+    pub const GAMERULE_MINECRAFT_GLOBAL_SOUND_EVENTS: &str =
+        "gamerule.minecraft.global_sound_events";
+    #[doc = "When certain game events happen, like a boss spawning, the sound is heard everywhere."]
+    pub const GAMERULE_MINECRAFT_GLOBAL_SOUND_EVENTS_DESCRIPTION: &str =
+        "gamerule.minecraft.global_sound_events.description";
+    #[doc = "Respawn immediately"]
+    pub const GAMERULE_MINECRAFT_IMMEDIATE_RESPAWN: &str = "gamerule.minecraft.immediate_respawn";
+    #[doc = "Keep inventory after death"]
+    pub const GAMERULE_MINECRAFT_KEEP_INVENTORY: &str = "gamerule.minecraft.keep_inventory";
+    #[doc = "Lava converts to source"]
+    pub const GAMERULE_MINECRAFT_LAVA_SOURCE_CONVERSION: &str =
+        "gamerule.minecraft.lava_source_conversion";
+    #[doc = "When flowing lava is surrounded on two sides by lava sources, it converts into a source."]
+    pub const GAMERULE_MINECRAFT_LAVA_SOURCE_CONVERSION_DESCRIPTION: &str =
+        "gamerule.minecraft.lava_source_conversion.description";
+    #[doc = "Require recipe for crafting"]
+    pub const GAMERULE_MINECRAFT_LIMITED_CRAFTING: &str = "gamerule.minecraft.limited_crafting";
+    #[doc = "If enabled, players will be able to craft only unlocked recipes."]
+    pub const GAMERULE_MINECRAFT_LIMITED_CRAFTING_DESCRIPTION: &str =
+        "gamerule.minecraft.limited_crafting.description";
+    #[doc = "Enable player Locator Bar"]
+    pub const GAMERULE_MINECRAFT_LOCATOR_BAR: &str = "gamerule.minecraft.locator_bar";
+    #[doc = "When enabled, a bar is shown on the screen to indicate the direction of players."]
+    pub const GAMERULE_MINECRAFT_LOCATOR_BAR_DESCRIPTION: &str =
+        "gamerule.minecraft.locator_bar.description";
+    #[doc = "Broadcast admin commands"]
+    pub const GAMERULE_MINECRAFT_LOG_ADMIN_COMMANDS: &str = "gamerule.minecraft.log_admin_commands";
+    #[doc = "Command modification block limit"]
+    pub const GAMERULE_MINECRAFT_MAX_BLOCK_MODIFICATIONS: &str =
+        "gamerule.minecraft.max_block_modifications";
+    #[doc = "The number of blocks that can be changed at once by one command, such as fill or clone."]
+    pub const GAMERULE_MINECRAFT_MAX_BLOCK_MODIFICATIONS_DESCRIPTION: &str =
+        "gamerule.minecraft.max_block_modifications.description";
+    #[doc = "Command context limit"]
+    pub const GAMERULE_MINECRAFT_MAX_COMMAND_FORKS: &str = "gamerule.minecraft.max_command_forks";
+    #[doc = "Maximum number of contexts that can be used by commands like 'execute as'."]
+    pub const GAMERULE_MINECRAFT_MAX_COMMAND_FORKS_DESCRIPTION: &str =
+        "gamerule.minecraft.max_command_forks.description";
+    #[doc = "Command chain size limit"]
+    pub const GAMERULE_MINECRAFT_MAX_COMMAND_SEQUENCE_LENGTH: &str =
+        "gamerule.minecraft.max_command_sequence_length";
+    #[doc = "Applies to command block chains and functions."]
+    pub const GAMERULE_MINECRAFT_MAX_COMMAND_SEQUENCE_LENGTH_DESCRIPTION: &str =
+        "gamerule.minecraft.max_command_sequence_length.description";
+    #[doc = "Entity cramming threshold"]
+    pub const GAMERULE_MINECRAFT_MAX_ENTITY_CRAMMING: &str =
+        "gamerule.minecraft.max_entity_cramming";
+    #[doc = "Minecart max speed"]
+    pub const GAMERULE_MINECRAFT_MAX_MINECART_SPEED: &str = "gamerule.minecraft.max_minecart_speed";
+    #[doc = "Maximum default speed of a moving Minecart on land."]
+    pub const GAMERULE_MINECRAFT_MAX_MINECART_SPEED_DESCRIPTION: &str =
+        "gamerule.minecraft.max_minecart_speed.description";
+    #[doc = "Snow accumulation height"]
+    pub const GAMERULE_MINECRAFT_MAX_SNOW_ACCUMULATION_HEIGHT: &str =
+        "gamerule.minecraft.max_snow_accumulation_height";
+    #[doc = "When it snows, layers of snow form on the ground up to at most this number of layers."]
+    pub const GAMERULE_MINECRAFT_MAX_SNOW_ACCUMULATION_HEIGHT_DESCRIPTION: &str =
+        "gamerule.minecraft.max_snow_accumulation_height.description";
+    #[doc = "Drop mob loot"]
+    pub const GAMERULE_MINECRAFT_MOB_DROPS: &str = "gamerule.minecraft.mob_drops";
+    #[doc = "Controls resource drops from mobs, including experience orbs."]
+    pub const GAMERULE_MINECRAFT_MOB_DROPS_DESCRIPTION: &str =
+        "gamerule.minecraft.mob_drops.description";
+    #[doc = "In mob explosions, some blocks won't drop their loot"]
+    pub const GAMERULE_MINECRAFT_MOB_EXPLOSION_DROP_DECAY: &str =
+        "gamerule.minecraft.mob_explosion_drop_decay";
+    #[doc = "Some of the drops from blocks destroyed by explosions caused by mobs are lost in the explosion."]
+    pub const GAMERULE_MINECRAFT_MOB_EXPLOSION_DROP_DECAY_DESCRIPTION: &str =
+        "gamerule.minecraft.mob_explosion_drop_decay.description";
+    #[doc = "Allow destructive mob actions"]
+    pub const GAMERULE_MINECRAFT_MOB_GRIEFING: &str = "gamerule.minecraft.mob_griefing";
+    #[doc = "Regenerate health"]
+    pub const GAMERULE_MINECRAFT_NATURAL_HEALTH_REGENERATION: &str =
+        "gamerule.minecraft.natural_health_regeneration";
     #[doc = "Do player movement check"]
     pub const GAMERULE_MINECRAFT_PLAYER_MOVEMENT_CHECK: &str =
         "gamerule.minecraft.player_movement_check";
+    #[doc = "Player's Nether Portal delay in creative mode"]
+    pub const GAMERULE_MINECRAFT_PLAYERS_NETHER_PORTAL_CREATIVE_DELAY: &str =
+        "gamerule.minecraft.players_nether_portal_creative_delay";
+    #[doc = "Time (in ticks) that a creative mode player needs to stand in a Nether Portal before changing dimensions."]
+    pub const GAMERULE_MINECRAFT_PLAYERS_NETHER_PORTAL_CREATIVE_DELAY_DESCRIPTION: &str =
+        "gamerule.minecraft.players_nether_portal_creative_delay.description";
+    #[doc = "Player's Nether Portal delay in non-creative mode"]
+    pub const GAMERULE_MINECRAFT_PLAYERS_NETHER_PORTAL_DEFAULT_DELAY: &str =
+        "gamerule.minecraft.players_nether_portal_default_delay";
+    #[doc = "Time (in ticks) that a non-creative mode player needs to stand in a Nether Portal before changing dimensions."]
+    pub const GAMERULE_MINECRAFT_PLAYERS_NETHER_PORTAL_DEFAULT_DELAY_DESCRIPTION: &str =
+        "gamerule.minecraft.players_nether_portal_default_delay.description";
+    #[doc = "Sleep percentage"]
+    pub const GAMERULE_MINECRAFT_PLAYERS_SLEEPING_PERCENTAGE: &str =
+        "gamerule.minecraft.players_sleeping_percentage";
+    #[doc = "The percentage of players who must be sleeping to skip the night."]
+    pub const GAMERULE_MINECRAFT_PLAYERS_SLEEPING_PERCENTAGE_DESCRIPTION: &str =
+        "gamerule.minecraft.players_sleeping_percentage.description";
+    #[doc = "Projectiles can break blocks"]
+    pub const GAMERULE_MINECRAFT_PROJECTILES_CAN_BREAK_BLOCKS: &str =
+        "gamerule.minecraft.projectiles_can_break_blocks";
+    #[doc = "Controls whether impact projectiles will destroy blocks that are destructible by them."]
+    pub const GAMERULE_MINECRAFT_PROJECTILES_CAN_BREAK_BLOCKS_DESCRIPTION: &str =
+        "gamerule.minecraft.projectiles_can_break_blocks.description";
+    #[doc = "Enable pvp"]
+    pub const GAMERULE_MINECRAFT_PVP: &str = "gamerule.minecraft.pvp";
+    #[doc = "Controls whether players are allowed to damage other players."]
+    pub const GAMERULE_MINECRAFT_PVP_DESCRIPTION: &str = "gamerule.minecraft.pvp.description";
     #[doc = "Do raids"]
     pub const GAMERULE_MINECRAFT_RAIDS: &str = "gamerule.minecraft.raids";
+    #[doc = "Random tick speed rate"]
+    pub const GAMERULE_MINECRAFT_RANDOM_TICK_SPEED: &str = "gamerule.minecraft.random_tick_speed";
+    #[doc = "Reduce debug info"]
+    pub const GAMERULE_MINECRAFT_REDUCED_DEBUG_INFO: &str = "gamerule.minecraft.reduced_debug_info";
+    #[doc = "Limits contents of debug screen."]
+    pub const GAMERULE_MINECRAFT_REDUCED_DEBUG_INFO_DESCRIPTION: &str =
+        "gamerule.minecraft.reduced_debug_info.description";
+    #[doc = "Respawn location radius"]
+    pub const GAMERULE_MINECRAFT_RESPAWN_RADIUS: &str = "gamerule.minecraft.respawn_radius";
+    #[doc = "Controls the size of the area around the spawn point that players can spawn in."]
+    pub const GAMERULE_MINECRAFT_RESPAWN_RADIUS_DESCRIPTION: &str =
+        "gamerule.minecraft.respawn_radius.description";
+    #[doc = "Send command feedback"]
+    pub const GAMERULE_MINECRAFT_SEND_COMMAND_FEEDBACK: &str =
+        "gamerule.minecraft.send_command_feedback";
+    #[doc = "Announce advancements"]
+    pub const GAMERULE_MINECRAFT_SHOW_ADVANCEMENT_MESSAGES: &str =
+        "gamerule.minecraft.show_advancement_messages";
+    #[doc = "Show death messages"]
+    pub const GAMERULE_MINECRAFT_SHOW_DEATH_MESSAGES: &str =
+        "gamerule.minecraft.show_death_messages";
+    #[doc = "Spawn mobs"]
+    pub const GAMERULE_MINECRAFT_SPAWN_MOBS: &str = "gamerule.minecraft.spawn_mobs";
+    #[doc = "Some entities might have separate rules."]
+    pub const GAMERULE_MINECRAFT_SPAWN_MOBS_DESCRIPTION: &str =
+        "gamerule.minecraft.spawn_mobs.description";
+    #[doc = "Spawn Monsters"]
+    pub const GAMERULE_MINECRAFT_SPAWN_MONSTERS: &str = "gamerule.minecraft.spawn_monsters";
+    #[doc = "Controls whether monsters naturally spawn."]
+    pub const GAMERULE_MINECRAFT_SPAWN_MONSTERS_DESCRIPTION: &str =
+        "gamerule.minecraft.spawn_monsters.description";
+    #[doc = "Spawn pillager patrols"]
+    pub const GAMERULE_MINECRAFT_SPAWN_PATROLS: &str = "gamerule.minecraft.spawn_patrols";
+    #[doc = "Spawn phantoms"]
+    pub const GAMERULE_MINECRAFT_SPAWN_PHANTOMS: &str = "gamerule.minecraft.spawn_phantoms";
+    #[doc = "Spawn Wandering Traders"]
+    pub const GAMERULE_MINECRAFT_SPAWN_WANDERING_TRADERS: &str =
+        "gamerule.minecraft.spawn_wandering_traders";
+    #[doc = "Spawn Wardens"]
+    pub const GAMERULE_MINECRAFT_SPAWN_WARDENS: &str = "gamerule.minecraft.spawn_wardens";
+    #[doc = "Enable Spawner Blocks"]
+    pub const GAMERULE_MINECRAFT_SPAWNER_BLOCKS_WORK: &str =
+        "gamerule.minecraft.spawner_blocks_work";
+    #[doc = "Allow spectators to generate terrain"]
+    pub const GAMERULE_MINECRAFT_SPECTATORS_GENERATE_CHUNKS: &str =
+        "gamerule.minecraft.spectators_generate_chunks";
+    #[doc = "Controls whether fire and lava should be able to tick further than 8 chunks away from any player."]
+    pub const GAMERULE_MINECRAFT_SPREAD_FIRE_FAR_FROM_PLAYER_DESCRIPTION: &str =
+        "gamerule.minecraft.spread_fire_far_from_player.description";
+    #[doc = "Vines spread"]
+    pub const GAMERULE_MINECRAFT_SPREAD_VINES: &str = "gamerule.minecraft.spread_vines";
+    #[doc = "Controls whether the Vines block spreads randomly to adjacent blocks. Does not affect other types of vine blocks such as Weeping Vines, Twisting Vines, etc."]
+    pub const GAMERULE_MINECRAFT_SPREAD_VINES_DESCRIPTION: &str =
+        "gamerule.minecraft.spread_vines.description";
+    #[doc = "Allow TNT to be activated and to explode"]
+    pub const GAMERULE_MINECRAFT_TNT_EXPLODES: &str = "gamerule.minecraft.tnt_explodes";
+    #[doc = "In TNT explosions, some blocks won't drop their loot"]
+    pub const GAMERULE_MINECRAFT_TNT_EXPLOSION_DROP_DECAY: &str =
+        "gamerule.minecraft.tnt_explosion_drop_decay";
+    #[doc = "Some of the drops from blocks destroyed by explosions caused by TNT are lost in the explosion."]
+    pub const GAMERULE_MINECRAFT_TNT_EXPLOSION_DROP_DECAY_DESCRIPTION: &str =
+        "gamerule.minecraft.tnt_explosion_drop_decay.description";
+    #[doc = "Universal anger"]
+    pub const GAMERULE_MINECRAFT_UNIVERSAL_ANGER: &str = "gamerule.minecraft.universal_anger";
     #[doc = "Angered neutral mobs attack any nearby player, not just the player that angered them. Works best if forgive_dead_players is disabled."]
     pub const GAMERULE_MINECRAFT_UNIVERSAL_ANGER_DESCRIPTION: &str =
         "gamerule.minecraft.universal_anger.description";
+    #[doc = "Water converts to source"]
+    pub const GAMERULE_MINECRAFT_WATER_SOURCE_CONVERSION: &str =
+        "gamerule.minecraft.water_source_conversion";
+    #[doc = "When flowing water is surrounded on two sides by water sources, it converts into a source."]
+    pub const GAMERULE_MINECRAFT_WATER_SOURCE_CONVERSION_DESCRIPTION: &str =
+        "gamerule.minecraft.water_source_conversion.description";
     #[doc = "In mob explosions, some blocks won't drop their loot"]
     pub const GAMERULE_MOBEXPLOSIONDROPDECAY: &str = "gamerule.mobExplosionDropDecay";
     #[doc = "Some of the drops from blocks destroyed by explosions caused by mobs are lost in the explosion."]
@@ -9631,6 +9874,12 @@ pub mod java {
     #[doc = "Someone is attacking you or another player based on characteristics of their identity, like religion, race, or sexuality."]
     pub const GUI_ABUSEREPORT_REASON_HATE_SPEECH_DESCRIPTION: &str =
         "gui.abuseReport.reason.hate_speech.description";
+    #[doc = "I want to report them"]
+    pub const GUI_ABUSEREPORT_REASON_I_WANT_TO_REPORT_THEM: &str =
+        "gui.abuseReport.reason.i_want_to_report_them";
+    #[doc = "I'm annoyed with them / they have done something I do not like."]
+    pub const GUI_ABUSEREPORT_REASON_I_WANT_TO_REPORT_THEM_DESCRIPTION: &str =
+        "gui.abuseReport.reason.i_want_to_report_them.description";
     #[doc = "Threat of harm to others"]
     pub const GUI_ABUSEREPORT_REASON_IMMINENT_HARM: &str = "gui.abuseReport.reason.imminent_harm";
     #[doc = "Someone is threatening to harm you or someone else in real life."]
@@ -10233,6 +10482,12 @@ pub mod java {
     pub const ITEM_COLOR: &str = "item.color";
     #[doc = "%s component(s)"]
     pub const ITEM_COMPONENTS: &str = "item.components";
+    #[doc = "%s x %s"]
+    pub const ITEM_CONTAINER_ITEM_COUNT: &str = "item.container.item_count";
+    #[doc = "???????"]
+    pub const ITEM_CONTAINER_LOOT_TABLE_UNKNOWN: &str = "item.container.loot_table.unknown";
+    #[doc = "and %s more..."]
+    pub const ITEM_CONTAINER_MORE_ITEMS: &str = "item.container.more_items";
     #[doc = "Disabled item"]
     pub const ITEM_DISABLED: &str = "item.disabled";
     #[doc = "Durability: %s / %s"]
@@ -10333,7 +10588,7 @@ pub mod java {
     pub const ITEM_MINECRAFT_BLUE_HARNESS: &str = "item.minecraft.blue_harness";
     #[doc = "Bogged Spawn Egg"]
     pub const ITEM_MINECRAFT_BOGGED_SPAWN_EGG: &str = "item.minecraft.bogged_spawn_egg";
-    #[doc = "Smithing Template"]
+    #[doc = "Bolt Armor Trim"]
     pub const ITEM_MINECRAFT_BOLT_ARMOR_TRIM_SMITHING_TEMPLATE: &str =
         "item.minecraft.bolt_armor_trim_smithing_template";
     #[doc = "Bolt Armor Trim"]
@@ -10447,7 +10702,7 @@ pub mod java {
     pub const ITEM_MINECRAFT_CLOCK: &str = "item.minecraft.clock";
     #[doc = "Coal"]
     pub const ITEM_MINECRAFT_COAL: &str = "item.minecraft.coal";
-    #[doc = "Smithing Template"]
+    #[doc = "Coast Armor Trim"]
     pub const ITEM_MINECRAFT_COAST_ARMOR_TRIM_SMITHING_TEMPLATE: &str =
         "item.minecraft.coast_armor_trim_smithing_template";
     #[doc = "Coast Armor Trim"]
@@ -10515,7 +10770,7 @@ pub mod java {
     pub const ITEM_MINECRAFT_COW_SPAWN_EGG: &str = "item.minecraft.cow_spawn_egg";
     #[doc = "Creaking Spawn Egg"]
     pub const ITEM_MINECRAFT_CREAKING_SPAWN_EGG: &str = "item.minecraft.creaking_spawn_egg";
-    #[doc = "Banner Pattern"]
+    #[doc = "Creeper Charge Banner Pattern"]
     pub const ITEM_MINECRAFT_CREEPER_BANNER_PATTERN: &str = "item.minecraft.creeper_banner_pattern";
     #[doc = "Creeper Charge"]
     pub const ITEM_MINECRAFT_CREEPER_BANNER_PATTERN_DESC: &str =
@@ -10603,7 +10858,7 @@ pub mod java {
     pub const ITEM_MINECRAFT_DRIED_KELP: &str = "item.minecraft.dried_kelp";
     #[doc = "Drowned Spawn Egg"]
     pub const ITEM_MINECRAFT_DROWNED_SPAWN_EGG: &str = "item.minecraft.drowned_spawn_egg";
-    #[doc = "Smithing Template"]
+    #[doc = "Dune Armor Trim"]
     pub const ITEM_MINECRAFT_DUNE_ARMOR_TRIM_SMITHING_TEMPLATE: &str =
         "item.minecraft.dune_armor_trim_smithing_template";
     #[doc = "Dune Armor Trim"]
@@ -10644,7 +10899,7 @@ pub mod java {
     pub const ITEM_MINECRAFT_EXPLORER_POTTERY_SHARD: &str = "item.minecraft.explorer_pottery_shard";
     #[doc = "Explorer Pottery Sherd"]
     pub const ITEM_MINECRAFT_EXPLORER_POTTERY_SHERD: &str = "item.minecraft.explorer_pottery_sherd";
-    #[doc = "Smithing Template"]
+    #[doc = "Eye Armor Trim"]
     pub const ITEM_MINECRAFT_EYE_ARMOR_TRIM_SMITHING_TEMPLATE: &str =
         "item.minecraft.eye_armor_trim_smithing_template";
     #[doc = "Eye Armor Trim"]
@@ -10742,13 +10997,13 @@ pub mod java {
     pub const ITEM_MINECRAFT_FLINT: &str = "item.minecraft.flint";
     #[doc = "Flint and Steel"]
     pub const ITEM_MINECRAFT_FLINT_AND_STEEL: &str = "item.minecraft.flint_and_steel";
-    #[doc = "Smithing Template"]
+    #[doc = "Flow Armor Trim"]
     pub const ITEM_MINECRAFT_FLOW_ARMOR_TRIM_SMITHING_TEMPLATE: &str =
         "item.minecraft.flow_armor_trim_smithing_template";
     #[doc = "Flow Armor Trim"]
     pub const ITEM_MINECRAFT_FLOW_ARMOR_TRIM_SMITHING_TEMPLATE_NEW: &str =
         "item.minecraft.flow_armor_trim_smithing_template.new";
-    #[doc = "Banner Pattern"]
+    #[doc = "Flow Banner Pattern"]
     pub const ITEM_MINECRAFT_FLOW_BANNER_PATTERN: &str = "item.minecraft.flow_banner_pattern";
     #[doc = "Flow"]
     pub const ITEM_MINECRAFT_FLOW_BANNER_PATTERN_DESC: &str =
@@ -10758,7 +11013,7 @@ pub mod java {
         "item.minecraft.flow_banner_pattern.new";
     #[doc = "Flow Pottery Sherd"]
     pub const ITEM_MINECRAFT_FLOW_POTTERY_SHERD: &str = "item.minecraft.flow_pottery_sherd";
-    #[doc = "Banner Pattern"]
+    #[doc = "Flower Charge Banner Pattern"]
     pub const ITEM_MINECRAFT_FLOWER_BANNER_PATTERN: &str = "item.minecraft.flower_banner_pattern";
     #[doc = "Flower Charge"]
     pub const ITEM_MINECRAFT_FLOWER_BANNER_PATTERN_DESC: &str =
@@ -10786,7 +11041,7 @@ pub mod java {
     pub const ITEM_MINECRAFT_GLASS_BOTTLE: &str = "item.minecraft.glass_bottle";
     #[doc = "Glistering Melon Slice"]
     pub const ITEM_MINECRAFT_GLISTERING_MELON_SLICE: &str = "item.minecraft.glistering_melon_slice";
-    #[doc = "Banner Pattern"]
+    #[doc = "Globe Banner Pattern"]
     pub const ITEM_MINECRAFT_GLOBE_BANNER_PATTERN: &str = "item.minecraft.globe_banner_pattern";
     #[doc = "Globe"]
     pub const ITEM_MINECRAFT_GLOBE_BANNER_PATTERN_DESC: &str =
@@ -10860,7 +11115,7 @@ pub mod java {
     pub const ITEM_MINECRAFT_GUARDIAN_SPAWN_EGG: &str = "item.minecraft.guardian_spawn_egg";
     #[doc = "Gunpowder"]
     pub const ITEM_MINECRAFT_GUNPOWDER: &str = "item.minecraft.gunpowder";
-    #[doc = "Banner Pattern"]
+    #[doc = "Guster Banner Pattern"]
     pub const ITEM_MINECRAFT_GUSTER_BANNER_PATTERN: &str = "item.minecraft.guster_banner_pattern";
     #[doc = "Guster"]
     pub const ITEM_MINECRAFT_GUSTER_BANNER_PATTERN_DESC: &str =
@@ -10896,7 +11151,7 @@ pub mod java {
     pub const ITEM_MINECRAFT_HOPPER_MINECART: &str = "item.minecraft.hopper_minecart";
     #[doc = "Horse Spawn Egg"]
     pub const ITEM_MINECRAFT_HORSE_SPAWN_EGG: &str = "item.minecraft.horse_spawn_egg";
-    #[doc = "Smithing Template"]
+    #[doc = "Host Armor Trim"]
     pub const ITEM_MINECRAFT_HOST_ARMOR_TRIM_SMITHING_TEMPLATE: &str =
         "item.minecraft.host_armor_trim_smithing_template";
     #[doc = "Host Armor Trim"]
@@ -11112,7 +11367,7 @@ pub mod java {
     pub const ITEM_MINECRAFT_MINER_POTTERY_SHERD: &str = "item.minecraft.miner_pottery_sherd";
     #[doc = "Mineshaft Map"]
     pub const ITEM_MINECRAFT_MINESHAFT_MAP: &str = "item.minecraft.mineshaft_map";
-    #[doc = "Banner Pattern"]
+    #[doc = "Thing Banner Pattern"]
     pub const ITEM_MINECRAFT_MOJANG_BANNER_PATTERN: &str = "item.minecraft.mojang_banner_pattern";
     #[doc = "Thing"]
     pub const ITEM_MINECRAFT_MOJANG_BANNER_PATTERN_DESC: &str =
@@ -11270,7 +11525,7 @@ pub mod java {
     pub const ITEM_MINECRAFT_NETHERITE_SPEAR: &str = "item.minecraft.netherite_spear";
     #[doc = "Netherite Sword"]
     pub const ITEM_MINECRAFT_NETHERITE_SWORD: &str = "item.minecraft.netherite_sword";
-    #[doc = "Smithing Template"]
+    #[doc = "Netherite Upgrade"]
     pub const ITEM_MINECRAFT_NETHERITE_UPGRADE_SMITHING_TEMPLATE: &str =
         "item.minecraft.netherite_upgrade_smithing_template";
     #[doc = "Netherite Upgrade"]
@@ -11318,7 +11573,7 @@ pub mod java {
     pub const ITEM_MINECRAFT_PHANTOM_SPAWN_EGG: &str = "item.minecraft.phantom_spawn_egg";
     #[doc = "Pig Spawn Egg"]
     pub const ITEM_MINECRAFT_PIG_SPAWN_EGG: &str = "item.minecraft.pig_spawn_egg";
-    #[doc = "Banner Pattern"]
+    #[doc = "Snout Banner Pattern"]
     pub const ITEM_MINECRAFT_PIGLIN_BANNER_PATTERN: &str = "item.minecraft.piglin_banner_pattern";
     #[doc = "Snout"]
     pub const ITEM_MINECRAFT_PIGLIN_BANNER_PATTERN_DESC: &str =
@@ -11476,7 +11731,7 @@ pub mod java {
     pub const ITEM_MINECRAFT_RABBIT_SPAWN_EGG: &str = "item.minecraft.rabbit_spawn_egg";
     #[doc = "Rabbit Stew"]
     pub const ITEM_MINECRAFT_RABBIT_STEW: &str = "item.minecraft.rabbit_stew";
-    #[doc = "Smithing Template"]
+    #[doc = "Raiser Armor Trim"]
     pub const ITEM_MINECRAFT_RAISER_ARMOR_TRIM_SMITHING_TEMPLATE: &str =
         "item.minecraft.raiser_armor_trim_smithing_template";
     #[doc = "Raiser Armor Trim"]
@@ -11506,7 +11761,7 @@ pub mod java {
     pub const ITEM_MINECRAFT_RESIN_BRICK: &str = "item.minecraft.resin_brick";
     #[doc = "Resin Clump"]
     pub const ITEM_MINECRAFT_RESIN_CLUMP: &str = "item.minecraft.resin_clump";
-    #[doc = "Smithing Template"]
+    #[doc = "Rib Armor Trim"]
     pub const ITEM_MINECRAFT_RIB_ARMOR_TRIM_SMITHING_TEMPLATE: &str =
         "item.minecraft.rib_armor_trim_smithing_template";
     #[doc = "Rib Armor Trim"]
@@ -11528,13 +11783,13 @@ pub mod java {
     pub const ITEM_MINECRAFT_SCRAPE_POTTERY_SHERD: &str = "item.minecraft.scrape_pottery_sherd";
     #[doc = "Scute"]
     pub const ITEM_MINECRAFT_SCUTE: &str = "item.minecraft.scute";
-    #[doc = "Smithing Template"]
+    #[doc = "Sentry Armor Trim"]
     pub const ITEM_MINECRAFT_SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE: &str =
         "item.minecraft.sentry_armor_trim_smithing_template";
     #[doc = "Sentry Armor Trim"]
     pub const ITEM_MINECRAFT_SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE_NEW: &str =
         "item.minecraft.sentry_armor_trim_smithing_template.new";
-    #[doc = "Smithing Template"]
+    #[doc = "Shaper Armor Trim"]
     pub const ITEM_MINECRAFT_SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE: &str =
         "item.minecraft.shaper_armor_trim_smithing_template";
     #[doc = "Shaper Armor Trim"]
@@ -11592,7 +11847,7 @@ pub mod java {
     pub const ITEM_MINECRAFT_SHULKER_SPAWN_EGG: &str = "item.minecraft.shulker_spawn_egg";
     #[doc = "Sign"]
     pub const ITEM_MINECRAFT_SIGN: &str = "item.minecraft.sign";
-    #[doc = "Smithing Template"]
+    #[doc = "Silence Armor Trim"]
     pub const ITEM_MINECRAFT_SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE: &str =
         "item.minecraft.silence_armor_trim_smithing_template";
     #[doc = "Silence Armor Trim"]
@@ -11605,7 +11860,7 @@ pub mod java {
         "item.minecraft.skeleton_horse_spawn_egg";
     #[doc = "Skeleton Spawn Egg"]
     pub const ITEM_MINECRAFT_SKELETON_SPAWN_EGG: &str = "item.minecraft.skeleton_spawn_egg";
-    #[doc = "Banner Pattern"]
+    #[doc = "Skull Charge Banner Pattern"]
     pub const ITEM_MINECRAFT_SKULL_BANNER_PATTERN: &str = "item.minecraft.skull_banner_pattern";
     #[doc = "Skull Charge"]
     pub const ITEM_MINECRAFT_SKULL_BANNER_PATTERN_DESC: &str =
@@ -11662,7 +11917,7 @@ pub mod java {
     pub const ITEM_MINECRAFT_SNORT_POTTERY_SHARD: &str = "item.minecraft.snort_pottery_shard";
     #[doc = "Snort Pottery Sherd"]
     pub const ITEM_MINECRAFT_SNORT_POTTERY_SHERD: &str = "item.minecraft.snort_pottery_sherd";
-    #[doc = "Smithing Template"]
+    #[doc = "Snout Armor Trim"]
     pub const ITEM_MINECRAFT_SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE: &str =
         "item.minecraft.snout_armor_trim_smithing_template";
     #[doc = "Snout Armor Trim"]
@@ -11680,7 +11935,7 @@ pub mod java {
     pub const ITEM_MINECRAFT_SPIDER_EYE: &str = "item.minecraft.spider_eye";
     #[doc = "Spider Spawn Egg"]
     pub const ITEM_MINECRAFT_SPIDER_SPAWN_EGG: &str = "item.minecraft.spider_spawn_egg";
-    #[doc = "Smithing Template"]
+    #[doc = "Spire Armor Trim"]
     pub const ITEM_MINECRAFT_SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE: &str =
         "item.minecraft.spire_armor_trim_smithing_template";
     #[doc = "Spire Armor Trim"]
@@ -11816,7 +12071,7 @@ pub mod java {
     pub const ITEM_MINECRAFT_TADPOLE_SPAWN_EGG: &str = "item.minecraft.tadpole_spawn_egg";
     #[doc = "Taiga Village Map"]
     pub const ITEM_MINECRAFT_TAIGA_VILLAGE_MAP: &str = "item.minecraft.taiga_village_map";
-    #[doc = "Smithing Template"]
+    #[doc = "Tide Armor Trim"]
     pub const ITEM_MINECRAFT_TIDE_ARMOR_TRIM_SMITHING_TEMPLATE: &str =
         "item.minecraft.tide_armor_trim_smithing_template";
     #[doc = "Tide Armor Trim"]
@@ -11929,7 +12184,7 @@ pub mod java {
     pub const ITEM_MINECRAFT_TURTLE_SCUTE: &str = "item.minecraft.turtle_scute";
     #[doc = "Turtle Spawn Egg"]
     pub const ITEM_MINECRAFT_TURTLE_SPAWN_EGG: &str = "item.minecraft.turtle_spawn_egg";
-    #[doc = "Smithing Template"]
+    #[doc = "Vex Armor Trim"]
     pub const ITEM_MINECRAFT_VEX_ARMOR_TRIM_SMITHING_TEMPLATE: &str =
         "item.minecraft.vex_armor_trim_smithing_template";
     #[doc = "Vex Armor Trim"]
@@ -11944,7 +12199,7 @@ pub mod java {
     #[doc = "Wandering Trader Spawn Egg"]
     pub const ITEM_MINECRAFT_WANDERING_TRADER_SPAWN_EGG: &str =
         "item.minecraft.wandering_trader_spawn_egg";
-    #[doc = "Smithing Template"]
+    #[doc = "Ward Armor Trim"]
     pub const ITEM_MINECRAFT_WARD_ARMOR_TRIM_SMITHING_TEMPLATE: &str =
         "item.minecraft.ward_armor_trim_smithing_template";
     #[doc = "Ward Armor Trim"]
@@ -11959,7 +12214,7 @@ pub mod java {
         "item.minecraft.warped_fungus_on_a_stick";
     #[doc = "Water Bucket"]
     pub const ITEM_MINECRAFT_WATER_BUCKET: &str = "item.minecraft.water_bucket";
-    #[doc = "Smithing Template"]
+    #[doc = "Wayfinder Armor Trim"]
     pub const ITEM_MINECRAFT_WAYFINDER_ARMOR_TRIM_SMITHING_TEMPLATE: &str =
         "item.minecraft.wayfinder_armor_trim_smithing_template";
     #[doc = "Wayfinder Armor Trim"]
@@ -11977,7 +12232,7 @@ pub mod java {
     pub const ITEM_MINECRAFT_WHITE_DYE: &str = "item.minecraft.white_dye";
     #[doc = "White Harness"]
     pub const ITEM_MINECRAFT_WHITE_HARNESS: &str = "item.minecraft.white_harness";
-    #[doc = "Smithing Template"]
+    #[doc = "Wild Armor Trim"]
     pub const ITEM_MINECRAFT_WILD_ARMOR_TRIM_SMITHING_TEMPLATE: &str =
         "item.minecraft.wild_armor_trim_smithing_template";
     #[doc = "Wild Armor Trim"]
@@ -12069,6 +12324,12 @@ pub mod java {
     pub const ITEM_OP_BLOCK_WARNING_LINE2: &str = "item.op_block_warning.line2";
     #[doc = "Do not use unless you know the exact contents!"]
     pub const ITEM_OP_BLOCK_WARNING_LINE3: &str = "item.op_block_warning.line3";
+    #[doc = "Warning:"]
+    pub const ITEM_OP_WARNING_LINE1: &str = "item.op_warning.line1";
+    #[doc = "Use of this item might lead to command execution."]
+    pub const ITEM_OP_WARNING_LINE2: &str = "item.op_warning.line2";
+    #[doc = "Do not use unless you know the exact contents!"]
+    pub const ITEM_OP_WARNING_LINE3: &str = "item.op_warning.line3";
     #[doc = "Disabled in Peaceful"]
     pub const ITEM_SPAWN_EGG_PEACEFUL: &str = "item.spawn_egg.peaceful";
     #[doc = "Unbreakable"]
@@ -12312,7 +12573,7 @@ pub mod java {
     pub const KEY_KEYBOARD_AC_FORWARD: &str = "key.keyboard.ac.forward";
     #[doc = "AC Home"]
     pub const KEY_KEYBOARD_AC_HOME: &str = "key.keyboard.ac.home";
-    #[doc = "AC New"]
+    #[doc = "New"]
     pub const KEY_KEYBOARD_AC_NEW: &str = "key.keyboard.ac.new";
     #[doc = "AC Open"]
     pub const KEY_KEYBOARD_AC_OPEN: &str = "key.keyboard.ac.open";
@@ -12322,7 +12583,7 @@ pub mod java {
     pub const KEY_KEYBOARD_AC_PROPERTIES: &str = "key.keyboard.ac.properties";
     #[doc = "AC Refresh"]
     pub const KEY_KEYBOARD_AC_REFRESH: &str = "key.keyboard.ac.refresh";
-    #[doc = "AC Save"]
+    #[doc = "Save"]
     pub const KEY_KEYBOARD_AC_SAVE: &str = "key.keyboard.ac.save";
     #[doc = "AC Search"]
     pub const KEY_KEYBOARD_AC_SEARCH: &str = "key.keyboard.ac.search";
@@ -12816,11 +13077,11 @@ pub mod java {
     pub const LANSERVER_OTHERPLAYERS: &str = "lanServer.otherPlayers";
     #[doc = "Port Number"]
     pub const LANSERVER_PORT: &str = "lanServer.port";
-    #[doc = "Not a valid port.\nLeave the edit box empty or enter a number between 1024 and 65535."]
+    #[doc = "Not a valid port.\nLeave the edit box empty or enter a number between %s and %s."]
     pub const LANSERVER_PORT_INVALID: &str = "lanServer.port.invalid";
     #[doc = "Not a valid port.\nLeave the edit box empty or enter a number between %s and %s."]
     pub const LANSERVER_PORT_INVALID_NEW: &str = "lanServer.port.invalid.new";
-    #[doc = "Port not available.\nLeave the edit box empty or enter a different number between 1024 and 65535."]
+    #[doc = "Port not available.\nLeave the edit box empty or enter a different number between %s and %s."]
     pub const LANSERVER_PORT_UNAVAILABLE: &str = "lanServer.port.unavailable";
     #[doc = "Port not available.\nLeave the edit box empty or enter a different number between %s and %s."]
     pub const LANSERVER_PORT_UNAVAILABLE_NEW: &str = "lanServer.port.unavailable.new";
@@ -15717,7 +15978,7 @@ pub mod java {
     pub const SELECTSERVER_SELECT: &str = "selectServer.select";
     #[doc = "Failed to access world"]
     pub const SELECTWORLD_ACCESS_FAILURE: &str = "selectWorld.access_failure";
-    #[doc = "Allow Cheats"]
+    #[doc = "Allow Commands"]
     pub const SELECTWORLD_ALLOWCOMMANDS: &str = "selectWorld.allowCommands";
     #[doc = "Commands like /gamemode, /experience"]
     pub const SELECTWORLD_ALLOWCOMMANDS_INFO: &str = "selectWorld.allowCommands.info";
@@ -15741,6 +16002,8 @@ pub mod java {
         "selectWorld.backupQuestion.file_fixing_required";
     #[doc = "Do you really want to load this world?"]
     pub const SELECTWORLD_BACKUPQUESTION_SNAPSHOT: &str = "selectWorld.backupQuestion.snapshot";
+    #[doc = "Loading the world requires taking a backup first"]
+    pub const SELECTWORLD_BACKUPREQUIREDTOOLTIP: &str = "selectWorld.backupRequiredTooltip";
     #[doc = "Unfortunately, we do not support customized worlds in this version of Minecraft. We can still load this world and keep everything the way it was, but any newly generated terrain will no longer be customized. We're sorry for the inconvenience!"]
     pub const SELECTWORLD_BACKUPWARNING_CUSTOMIZED: &str = "selectWorld.backupWarning.customized";
     #[doc = "This world was last played in version %s; you are on version %s. Downgrading a world could cause corruption - we cannot guarantee that it will load or work. If you still want to continue, please make a backup."]
@@ -16060,6 +16323,8 @@ pub mod java {
     pub const SNBT_PARSER_NO_SUCH_OPERATION: &str = "snbt.parser.no_such_operation";
     #[doc = "Failed to parse number: %s"]
     pub const SNBT_PARSER_NUMBER_PARSE_FAILURE: &str = "snbt.parser.number_parse_failure";
+    #[doc = "Underscore characters are not allowed at the start or end of a number"]
+    pub const SNBT_PARSER_UNDERSCORE_NOT_ALLOWED: &str = "snbt.parser.underscore_not_allowed";
     #[doc = "Underscore characters are not allowed at the start or end of a number"]
     pub const SNBT_PARSER_UNDESCORE_NOT_ALLOWED: &str = "snbt.parser.undescore_not_allowed";
     #[doc = "Ambient/Environment"]
@@ -16862,6 +17127,8 @@ pub mod java {
     pub const SUBTITLES_ENTITY_BABY_CHICKEN_AMBIENT: &str = "subtitles.entity.baby_chicken.ambient";
     #[doc = "Chick dies"]
     pub const SUBTITLES_ENTITY_BABY_CHICKEN_DEATH: &str = "subtitles.entity.baby_chicken.death";
+    #[doc = "Chick hurts"]
+    pub const SUBTITLES_ENTITY_BABY_CHICKEN_HURT: &str = "subtitles.entity.baby_chicken.hurt";
     #[doc = "Chick hurts"]
     pub const SUBTITLES_ENTITY_BABY_CHICKEN_HURTS: &str = "subtitles.entity.baby_chicken.hurts";
     #[doc = "Foal neighs"]

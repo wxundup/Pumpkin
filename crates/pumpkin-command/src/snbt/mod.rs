@@ -22,8 +22,8 @@ pub const NUMBER_PARSE_FAILURE: CommandErrorType<1> = CommandErrorType::new(
 );
 
 pub const UNDERSCORE_NOT_ALLOWED: CommandErrorType<0> = CommandErrorType::new(
-    translation::java::SNBT_PARSER_UNDESCORE_NOT_ALLOWED,
-    translation::java::SNBT_PARSER_UNDESCORE_NOT_ALLOWED,
+    translation::java::SNBT_PARSER_UNDERSCORE_NOT_ALLOWED,
+    translation::java::SNBT_PARSER_UNDERSCORE_NOT_ALLOWED,
 );
 
 pub const EXPECTED_HEX_ESCAPE: CommandErrorType<1> = CommandErrorType::new(
