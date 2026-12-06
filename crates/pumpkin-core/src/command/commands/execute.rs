@@ -27,6 +27,7 @@ use crate::command::argument_types::core::double::DoubleArgumentType;
 use crate::command::argument_types::core::string::StringArgumentType;
 use crate::command::argument_types::entity::EntityArgumentType;
 use crate::command::argument_types::entity_anchor::{EntityAnchorArgumentType, EntityAnchorExt};
+use crate::command::argument_types::function::FunctionArgumentType;
 use crate::command::argument_types::identifier::IdentifierArgumentType;
 use crate::command::argument_types::item_predicate::ItemPredicateArgumentType;
 use crate::command::argument_types::nbt_path::{NbtPath, NbtPathArgumentType};
@@ -43,6 +44,7 @@ use crate::command::commands::data::{
     BlockDataAccessor, DataAccessor, EntityDataAccessor, StorageDataAccessor, TargetKind,
     make_target_arg,
 };
+use crate::command::commands::function::{ERROR_UNKNOWN_FUNCTION, FunctionSuggestionProvider};
 use crate::command::commands::item;
 use crate::command::context::command_context::CommandContext;
 use crate::command::context::command_source::{
@@ -56,6 +58,7 @@ use crate::command::node::tree::Tree;
 use crate::command::node::{
     CommandExecutor, CommandExecutorResult, RedirectModifier, RedirectModifierResult, Redirection,
 };
+use crate::data::datapack::function_loader;
 use crate::entity::EntityBase;
 use crate::entity::r#type::from_type;
 use crate::world::scoreboard::Scoreboard;
@@ -565,6 +568,55 @@ fn item_conditional(expected: bool, with_predicate: bool) -> LiteralArgumentBuil
         node = node.then(item::wrap(kind, "source", child));
     }
     node
+}
+
+/// Vanilla `ExecuteIfFunctionCustomModifier`: the first function that returns decides, and
+/// falling through counts as a failure. An empty tag passes neither `if` nor `unless`.
+fn function_conditional(expected: bool) -> RequiredArgumentBuilder {
+    argument("name", FunctionArgumentType)
+        .suggests(FunctionSuggestionProvider)
+        .fork(
+            Redirection::Root,
+            RedirectModifier::Custom(Arc::new(move |context: &CommandContext| {
+                let name = FunctionArgumentType::get(context, "name")?;
+                let server = context.server();
+                let manager = &server.datapack_manager;
+                let functions = manager.resolve_functions(name).map_err(|_| {
+                    ERROR_UNKNOWN_FUNCTION
+                        .create_without_context(TextComponent::text(name.to_string()))
+                })?;
+                if functions.is_empty() {
+                    return Ok(vec![]);
+                }
+                let source = Box::new(
+                    context
+                        .source
+                        .as_ref()
+                        .clone()
+                        .with_silent()
+                        .with_command_result_taker(ResultValueTaker::new()),
+                );
+                let mut returned = None;
+                for (id, lines) in &functions {
+                    let Ok(lines) = function_loader::instantiate(id, lines, None) else {
+                        break;
+                    };
+                    returned = manager
+                        .call_function(server, &source, &lines, &mut 0)
+                        .ok()
+                        .flatten();
+                    if returned.is_some() {
+                        break;
+                    }
+                }
+                let passed = matches!(returned, Some(ReturnValue::Success(result)) if result != 0);
+                Ok(if passed == expected {
+                    vec![context.source.clone()]
+                } else {
+                    vec![]
+                })
+            })),
+        )
 }
 
 fn add_conditional(
@@ -1721,6 +1773,7 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
                 )
                 .then(item_conditional(true, true))
                 .then(item_conditional(true, false))
+                .then(literal("function").then(function_conditional(true)))
                 .then(
                     literal("stopwatch").then(
                         argument("id", IdentifierArgumentType).then(
@@ -1943,6 +1996,7 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
                 )
                 .then(item_conditional(false, true))
                 .then(item_conditional(false, false))
+                .then(literal("function").then(function_conditional(false)))
                 .then(
                     literal("stopwatch").then(
                         argument("id", IdentifierArgumentType).then(

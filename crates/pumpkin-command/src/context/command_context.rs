@@ -1,6 +1,7 @@
 use crate::context::string_range::StringRange;
 use crate::errors::command_syntax_error::CommandSyntaxError;
 use crate::errors::error_types::DISPATCHER_PARSE_EXCEPTION;
+use crate::frame;
 use crate::node::attached::NodeId;
 use crate::node::dispatcher::{CommandDispatcher, ResultConsumer};
 use crate::node::tree::Tree;
@@ -265,13 +266,17 @@ impl<'a, S: CommandSource> ContextChain<'a, S> {
     ) -> Result<i32, CommandSyntaxError> {
         let context_to_use = executable.with_source(source.clone());
 
-        let mut result = executable.command.as_ref().map_or_else(
-            || panic!("Expected `executable` to be executable"),
-            |command| command.execute(&context_to_use),
-        );
+        let command = executable
+            .command
+            .as_ref()
+            .unwrap_or_else(|| panic!("Expected `executable` to be executable"));
+        let mut result = command.execute(&context_to_use);
 
         if let Ok(result) = result {
-            result_consumer.on_command_completion(&context_to_use, ReturnValue::Success(result));
+            if !command.reports_own_result() {
+                result_consumer
+                    .on_command_completion(&context_to_use, ReturnValue::Success(result));
+            }
             Ok(if forked_mode { 1 } else { result })
         } else {
             result_consumer.on_command_completion(&context_to_use, ReturnValue::Failure);
@@ -310,6 +315,8 @@ impl<'a, S: CommandSource> ContextChain<'a, S> {
             current_sources = next_sources;
         }
 
+        // `return run` discarded the frame: vanilla runs the command for the first source only.
+        let returning = frame::is_discarded();
         let mut result = 0;
         for execution_source in current_sources {
             result += Self::run_executable(
@@ -318,6 +325,9 @@ impl<'a, S: CommandSource> ContextChain<'a, S> {
                 result_consumer,
                 forked_mode,
             )?;
+            if returning {
+                break;
+            }
         }
 
         Ok(result)

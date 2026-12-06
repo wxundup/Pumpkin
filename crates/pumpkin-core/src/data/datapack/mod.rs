@@ -37,6 +37,8 @@ use pumpkin_protocol::codec::recipe::DynamicRecipe;
 use pumpkin_util::loot_table::DynamicLootTable;
 
 use crate::command::context::command_source::CommandSource;
+use crate::command::frame;
+use crate::command::source::{ResultValueTaker, ReturnValue};
 use crate::server::Server;
 use crate::server::recipe::RecipeManager;
 use crate::world::loot::LootTableHandle;
@@ -133,6 +135,9 @@ thread_local! {
     static FUNCTION_CHAIN_HIT_COMMAND_LIMIT: Cell<bool> = const { Cell::new(false) };
 }
 
+/// A function id with its lines, as stored.
+pub type ResolvedFunction = (String, Arc<[String]>);
+
 /// Why a function could not be executed.
 #[derive(Debug, PartialEq, Eq)]
 pub enum FunctionRunError {
@@ -204,12 +209,6 @@ impl Drop for FunctionChainGuard {
             FUNCTION_CHAIN_HIT_COMMAND_LIMIT.with(|hit| hit.set(false));
         }
     }
-}
-
-/// True while inside a nested function call; nested calls must not report their own result.
-#[must_use]
-pub fn is_nested_function_call() -> bool {
-    FUNCTION_CHAIN_DEPTH.with(Cell::get) > 0
 }
 
 impl Default for DatapackManager {
@@ -1350,18 +1349,76 @@ impl DatapackManager {
         names
     }
 
-    /// Runs every line of a function or function tag; also the single place chains are bounded.
+    /// Runs a function or function tag from the game loop, ignoring what the functions return,
+    /// and counts the commands run.
     pub fn execute_function(
         &self,
         server: &Arc<Server>,
         source: &CommandSource,
         name: &str,
     ) -> Result<usize, FunctionRunError> {
+        let source = source
+            .clone()
+            .with_silent()
+            .with_command_result_taker(ResultValueTaker::new());
+        let mut executed = 0;
+        for (id, lines) in self.resolve_functions(name)? {
+            if let Ok(lines) = function_loader::instantiate(&id, &lines, None) {
+                self.call_function(server, &source, &lines, &mut executed)?;
+            }
+        }
+        Ok(executed)
+    }
+
+    /// Vanilla `FunctionArgument.getFunctionCollection`: a missing tag resolves to no functions.
+    pub fn resolve_functions(&self, name: &str) -> Result<Vec<ResolvedFunction>, FunctionRunError> {
+        let functions_to_run = if let Some(tag_name) = name.strip_prefix('#') {
+            let tags = self
+                .function_tags
+                .read()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            tags.get(tag_name).cloned().unwrap_or_default()
+        } else {
+            let all_fns = self
+                .functions
+                .read()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            let Some(lines) = all_fns.get(name) else {
+                return Err(FunctionRunError::Unknown(format!(
+                    "Unknown function: {name}"
+                )));
+            };
+            return Ok(vec![(name.to_string(), Arc::clone(lines))]);
+        };
+
+        let all_fns = self
+            .functions
+            .read()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        Ok(functions_to_run
+            .into_iter()
+            .filter_map(|id| {
+                let lines = Arc::clone(all_fns.get(&id)?);
+                Some((id, lines))
+            })
+            .collect())
+    }
+
+    /// Vanilla `CallFunction`: runs the lines in a new frame as `source`, which must already be
+    /// silent and have no result callbacks, counts them into `executed` and returns what the
+    /// function returned.
+    pub fn call_function(
+        &self,
+        server: &Arc<Server>,
+        source: &CommandSource,
+        lines: &[String],
+        executed: &mut usize,
+    ) -> Result<Option<ReturnValue>, FunctionRunError> {
         let Ok(_guard) = FunctionChainGuard::enter() else {
             return Err(FunctionRunError::ChainLimitExceeded);
         };
-
-        self.visit_function_lines(name, |line| {
+        Self::call_lines(lines, |line| {
+            *executed += 1;
             server
                 .command_dispatcher
                 .load()
@@ -1369,67 +1426,27 @@ impl DatapackManager {
         })
     }
 
-    fn visit_function_lines(
-        &self,
-        name: &str,
+    fn call_lines(
+        lines: &[String],
         mut visit: impl FnMut(&str),
-    ) -> Result<usize, FunctionRunError> {
-        let (functions_to_run, is_tag) = if let Some(tag_name) = name.strip_prefix('#') {
-            let tags = self
-                .function_tags
-                .read()
-                .unwrap_or_else(std::sync::PoisonError::into_inner);
-            let Some(fns) = tags.get(tag_name) else {
-                return Err(FunctionRunError::Unknown(format!(
-                    "Unknown function tag: #{tag_name}"
-                )));
-            };
-            (fns.clone(), true)
-        } else {
-            (vec![name.to_string()], false)
-        };
-
-        let functions = {
-            let all_fns = self
-                .functions
-                .read()
-                .unwrap_or_else(std::sync::PoisonError::into_inner);
-            let mut functions = Vec::with_capacity(functions_to_run.len());
-            for fn_id in functions_to_run {
-                let Some(lines) = all_fns.get(&fn_id) else {
-                    if !is_tag {
-                        return Err(FunctionRunError::Unknown(format!(
-                            "Unknown function: {fn_id}"
-                        )));
-                    }
-                    continue;
-                };
-                functions.push(Arc::clone(lines));
+    ) -> Result<Option<ReturnValue>, FunctionRunError> {
+        let frame = frame::enter();
+        for line in lines {
+            if let Some(limit) = Self::boundary_limit() {
+                return Err(limit);
             }
-            functions
-        };
-
-        let mut total_executed = 0;
-        for lines in functions {
-            if let Some(error) = Self::boundary_limit() {
-                return Err(error);
+            if !FunctionChainGuard::count_command() {
+                return Err(FunctionRunError::CommandChainLimitExceeded);
             }
-            for line in lines.iter() {
-                if let Some(error) = Self::boundary_limit() {
-                    return Err(error);
-                }
-                if !FunctionChainGuard::count_command() {
-                    return Err(FunctionRunError::CommandChainLimitExceeded);
-                }
-                visit(line);
-                total_executed += 1;
-                if let Some(error) = Self::boundary_limit() {
-                    return Err(error);
-                }
+            visit(line);
+            if let Some(limit) = Self::boundary_limit() {
+                return Err(limit);
+            }
+            if frame::is_discarded() {
+                break;
             }
         }
-
-        Ok(total_executed)
+        Ok(frame.returned())
     }
 
     fn boundary_limit() -> Option<FunctionRunError> {
@@ -2843,8 +2860,7 @@ mod tests {
         {
             let _guard = FunctionChainGuard::enter().expect("chain must start");
             let mut visited = 0;
-            let error = manager
-                .visit_function_lines("test:wide", |_| visited += 1)
+            let error = visit_function_lines(&manager, "test:wide", |_| visited += 1)
                 .expect_err("the budget must stop the chain with an error, not ok");
             assert_eq!(error, FunctionRunError::CommandChainLimitExceeded);
             assert_eq!(visited, MAX_FUNCTION_CHAIN_COMMANDS);
@@ -2853,8 +2869,7 @@ mod tests {
         {
             let _guard = FunctionChainGuard::enter().expect("next chain must start");
             let mut visited = 0;
-            let error = manager
-                .visit_function_lines("test:wide", |_| visited += 1)
+            let error = visit_function_lines(&manager, "test:wide", |_| visited += 1)
                 .expect_err("the budget must stop the chain with an error, not ok");
             assert_eq!(error, FunctionRunError::CommandChainLimitExceeded);
             assert_eq!(visited, MAX_FUNCTION_CHAIN_COMMANDS);
@@ -2895,18 +2910,16 @@ mod tests {
             );
 
         let mut visited = Vec::new();
-        let executed = manager
-            .visit_function_lines("test:reentrant", |line| {
-                let functions = manager
-                    .functions
-                    .try_write()
-                    .expect("function dispatch must not hold the functions read lock");
-                drop(functions);
-                visited.push(line.to_string());
-            })
-            .expect("execute function lines");
+        visit_function_lines(&manager, "test:reentrant", |line| {
+            let functions = manager
+                .functions
+                .try_write()
+                .expect("function dispatch must not hold the functions read lock");
+            drop(functions);
+            visited.push(line.to_string());
+        })
+        .expect("execute function lines");
 
-        assert_eq!(executed, 2);
         assert_eq!(visited, ["first command", "second command"]);
     }
 
@@ -2931,24 +2944,35 @@ mod tests {
             );
 
         let mut visited = Vec::new();
-        let executed = manager
-            .visit_function_lines("#test:mixed", |line| visited.push(line.to_string()))
-            .expect("execute function tag");
-        assert_eq!(executed, 1);
+        visit_function_lines(&manager, "#test:mixed", |line| {
+            visited.push(line.to_string());
+        })
+        .expect("execute function tag");
         assert_eq!(visited, ["known command"]);
 
         assert_eq!(
             manager
-                .visit_function_lines("test:missing", |_| {})
+                .resolve_functions("test:missing")
                 .expect_err("unknown function must fail"),
             FunctionRunError::Unknown("Unknown function: test:missing".to_string())
         );
-        assert_eq!(
+        assert!(
             manager
-                .visit_function_lines("#test:missing", |_| {})
-                .expect_err("unknown function tag must fail"),
-            FunctionRunError::Unknown("Unknown function tag: #test:missing".to_string())
+                .resolve_functions("#test:missing")
+                .expect("a missing tag has no functions")
+                .is_empty()
         );
+    }
+
+    fn visit_function_lines(
+        manager: &DatapackManager,
+        name: &str,
+        mut visit: impl FnMut(&str),
+    ) -> Result<(), FunctionRunError> {
+        for (_, lines) in manager.resolve_functions(name)? {
+            DatapackManager::call_lines(&lines, &mut visit)?;
+        }
+        Ok(())
     }
 
     async fn test_server(world_dir: &std::path::Path) -> std::sync::Arc<crate::server::Server> {
