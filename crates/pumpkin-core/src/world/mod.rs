@@ -782,13 +782,24 @@ impl World {
 
     #[must_use]
     pub fn is_in_spawn_protection(&self, player: &Player, position: &BlockPos) -> bool {
-        if player.permission_lvl.load() == pumpkin_util::permission::PermissionLvl::Four {
+        if self.dimension.minecraft_name != Dimension::OVERWORLD.minecraft_name {
             return false;
         }
 
         let Some(server) = self.server.upgrade() else {
             return false;
         };
+
+        {
+            let ops = server
+                .data
+                .operator_config
+                .read()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            if ops.ops.is_empty() || ops.get_entry(&player.gameprofile.id).is_some() {
+                return false;
+            }
+        }
 
         let radius = server.basic_config.spawn_protection;
         if radius == 0 {
