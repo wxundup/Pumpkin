@@ -150,18 +150,24 @@ impl CommandSender {
             Self::Console => println!("{}", text.to_pretty_console()),
             Self::Player(c) => c.send_system_message(&text),
             Self::CommandBlock(block_entity, _) => {
-                let mut last_output = block_entity
-                    .last_output
-                    .lock()
-                    .unwrap_or_else(std::sync::PoisonError::into_inner);
-
-                let now = time::OffsetDateTime::now_utc();
+                if !block_entity
+                    .track_output
+                    .load(std::sync::atomic::Ordering::Relaxed)
+                {
+                    return;
+                }
+                let now = time::OffsetDateTime::now_local()
+                    .unwrap_or_else(|_| time::OffsetDateTime::now_utc());
                 let format = time::macros::format_description!("[hour]:[minute]:[second]");
                 let timestamp = now
                     .format(&format)
                     .unwrap_or_else(|_| "00:00:00".to_string());
 
-                *last_output = format!("[{}] {}", timestamp, text.get_text());
+                *block_entity
+                    .last_output
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner) =
+                    Some(TextComponent::text(format!("[{timestamp}] ")).add_child(text));
             }
             Self::Dummy => {}
         }
@@ -373,8 +379,7 @@ impl CommandSender {
                     Facing::Up | Facing::Down | Facing::East => 270.0,
                 };
 
-                // TODO: when command blocks get custom names, add a check for it
-                let name = TextComponent::text("@");
+                let name = command_entity.get_name();
 
                 CommandSource::new(
                     Self::CommandBlock(command_entity, world.clone()),

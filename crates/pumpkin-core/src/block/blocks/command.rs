@@ -18,7 +18,7 @@ use pumpkin_data::{Block, BlockId, BlockState, BlockStateId, FacingExt, Rotation
 
 use pumpkin_protocol::codec::var_int::VarInt;
 use pumpkin_protocol::java::client::play::CBlockEntityData;
-use pumpkin_util::{GameMode, PermissionLvl, math::position::BlockPos};
+use pumpkin_util::{GameMode, PermissionLvl, math::position::BlockPos, text::TextComponent};
 use pumpkin_world::tick::TickPriority;
 use tracing::warn;
 
@@ -137,31 +137,59 @@ impl CommandBlock {
         world.schedule_block_tick(block, *pos, 1, TickPriority::Normal);
     }
 
+    /// Vanilla `BaseCommandBlock.performCommand`.
     fn execute(
         server: &Arc<Server>,
         world: Arc<World>,
         block_entity: Arc<dyn BlockEntity>,
         command: &str,
     ) {
-        let command_blocks_work = { world.level_info.load().game_rules.command_blocks_work };
-        if !command_blocks_work {
-            return;
-        }
-
         let Ok(command_entity) = Arc::downcast::<CommandBlockEntity>(block_entity) else {
             warn!("Failed to downcast block entity to CommandBlockEntity");
             return;
         };
 
+        if command.is_empty() {
+            command_entity.success_count.store(0, Ordering::Release);
+            return;
+        }
+        let game_time = world.get_world_age();
+        if game_time == command_entity.last_execution.load(Ordering::Relaxed) {
+            return;
+        }
+        if command.eq_ignore_ascii_case("Searge") {
+            *command_entity
+                .last_output
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner) =
+                Some(TextComponent::text("#itzlipofutzli"));
+            command_entity.success_count.store(1, Ordering::Release);
+            return;
+        }
+
         command_entity.success_count.store(0, Ordering::Release);
-        if !command.is_empty() {
-            let source = CommandSender::CommandBlock(command_entity, world).into_source(server);
+        if world.level_info.load().game_rules.command_blocks_work {
+            *command_entity
+                .last_output
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner) = None;
+            let source =
+                CommandSender::CommandBlock(command_entity.clone(), world).into_source(server);
 
             server
                 .command_dispatcher
                 .load()
                 .handle_command(&source, command);
         }
+
+        command_entity.last_execution.store(
+            if command_entity.update_last_execution.load(Ordering::Relaxed) {
+                game_time
+            } else {
+                CommandBlockEntity::NO_LAST_EXECUTION
+            },
+            Ordering::Relaxed,
+        );
     }
 
     fn chain_execute(server: &Arc<Server>, world: &Arc<World>, start: BlockPos) {
