@@ -16,6 +16,8 @@ use crate::{
 use pumpkin_data::block_properties::{CommandBlockLikeProperties, Facing};
 use pumpkin_data::{Block, BlockId, BlockState, BlockStateId, FacingExt, Rotation};
 
+use pumpkin_protocol::codec::var_int::VarInt;
+use pumpkin_protocol::java::client::play::CBlockEntityData;
 use pumpkin_util::{GameMode, PermissionLvl, math::position::BlockPos};
 use pumpkin_world::tick::TickPriority;
 use tracing::warn;
@@ -248,7 +250,14 @@ impl BlockBehaviour for CommandBlock {
             let Some(block_entity) = args.world.get_block_entity(args.position) else {
                 return BlockActionResult::Pass;
             };
-            args.world.update_block_entity(&block_entity);
+            // Vanilla `ServerPlayer.openCommandBlock` sends the data to the user only
+            if let Some(nbt) = block_entity.chunk_data_nbt() {
+                args.player.try_send_client_packet(&CBlockEntityData::new(
+                    *args.position,
+                    VarInt(block_entity.get_id() as i32),
+                    pumpkin_nbt::Nbt::from(nbt).write_unnamed().as_ref().into(),
+                ));
+            }
             BlockActionResult::SuccessServer
         }
     }

@@ -352,6 +352,36 @@ pub fn block_entity_from_generic<T: BlockEntity>(nbt: &NbtCompound) -> T {
     T::from_nbt(nbt, BlockPos::new(x, y, z))
 }
 
+/// Block entities whose vanilla class overrides `getUpdateTag`. Clients get an empty tag for
+/// every other type, and no `ClientboundBlockEntityDataPacket`.
+// ponytail: vanilla's copper golem statue also sends an update packet, but its tag is empty
+const UPDATE_TAG_BLOCK_ENTITIES: &[&str] = &[
+    "banner",
+    "beacon",
+    "brushable_block",
+    "campfire",
+    "conduit",
+    "creaking_heart",
+    "decorated_pot",
+    "end_gateway",
+    "hanging_sign",
+    "jigsaw",
+    "mob_spawner",
+    "shelf",
+    "sign",
+    "skull",
+    "structure_block",
+    "test_block",
+    "test_instance_block",
+    "trial_spawner",
+    "vault",
+];
+
+#[must_use]
+pub fn has_update_tag(id: &str) -> bool {
+    UPDATE_TAG_BLOCK_ENTITIES.contains(&id.strip_prefix("minecraft:").unwrap_or(id))
+}
+
 #[must_use]
 #[allow(clippy::too_many_lines)]
 pub fn block_entity_from_nbt(nbt: &NbtCompound) -> Option<Arc<dyn BlockEntity>> {
