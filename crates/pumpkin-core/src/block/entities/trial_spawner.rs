@@ -51,33 +51,34 @@ impl TrialSpawnerFlameParticle {
 pub enum PlayerDetector {
     #[default]
     NoCreativePlayers,
+    IncludingCreativePlayers,
     Sheep,
 }
 
 impl PlayerDetector {
     #[must_use]
-    pub fn detect(&self, world: &World, spawner_pos: BlockPos, range: i32) -> Vec<Uuid> {
+    pub fn detect(&self, world: &World, spawner_pos: BlockPos, range: f64) -> Vec<Uuid> {
         let center = spawner_pos.to_centered_f64();
-        let max_dist_sq = f64::from(range * range);
+        let max_dist_sq = range * range;
 
         match self {
-            Self::NoCreativePlayers => {
+            Self::NoCreativePlayers | Self::IncludingCreativePlayers => {
                 let players = world.players.load();
                 players
                     .iter()
                     .filter_map(|player| {
                         let mode = player.gamemode.load();
-                        if mode == pumpkin_util::GameMode::Creative
-                            || mode == pumpkin_util::GameMode::Spectator
+                        if mode == pumpkin_util::GameMode::Spectator
+                            || (mode == pumpkin_util::GameMode::Creative
+                                && *self == Self::NoCreativePlayers)
                         {
                             return None;
                         }
-                        let ent = player.get_entity();
-                        if !ent.is_alive() {
-                            return None;
-                        }
-                        let pos = ent.pos.load();
-                        (pos.squared_distance_to_vec(&center) <= max_dist_sq)
+                        // Vanilla `Vec3i.closerThan` between block positions.
+                        let pos = player.get_entity().block_pos.load().0;
+                        (pos.to_f64()
+                            .squared_distance_to_vec(&spawner_pos.0.to_f64())
+                            < max_dist_sq)
                             .then_some(player.gameprofile.id)
                     })
                     .collect()
@@ -742,7 +743,7 @@ impl TrialSpawnerStateData {
         range: i32,
         detector: &PlayerDetector,
     ) -> bool {
-        let detected = detector.detect(world, spawner_pos, range);
+        let detected = detector.detect(world, spawner_pos, f64::from(range));
         let mut newly_detected = false;
         for uuid in detected {
             if self.registered_players.insert(uuid) {
@@ -957,9 +958,11 @@ impl TrialSpawner {
     }
 
     pub fn try_detect_players(&mut self, world: &Arc<World>, spawner_pos: BlockPos) -> bool {
-        let detected =
-            self.player_detector
-                .detect(world, spawner_pos, self.config.required_player_range);
+        let detected = self.player_detector.detect(
+            world,
+            spawner_pos,
+            f64::from(self.config.required_player_range),
+        );
 
         if !self.is_ominous {
             let mut ominous_player = None;
