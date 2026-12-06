@@ -1844,7 +1844,6 @@ impl World {
     pub fn tick(self: &Arc<Self>, server: &Arc<Server>) {
         let start = std::time::Instant::now();
 
-        self.flush_block_updates();
         // Scan newly loaded chunks for POIs before the packets, so `/locate poi` finds them.
         self.process_poi_chunks();
         // Vanilla `processPacketsAndTick` handles every player's queued packets before the level
@@ -1890,6 +1889,8 @@ impl World {
         let t_chunks = std::time::Instant::now();
         self.tick_chunks();
         let chunk_elapsed = t_chunks.elapsed();
+        // Vanilla broadcasts block changes in `chunkSource.tick`, so later changes wait a tick
+        self.flush_block_updates();
         // Vanilla `runBlockEvents` follows the chunk tick, so events from this tick's packets go out now
         self.flush_synced_block_events();
 

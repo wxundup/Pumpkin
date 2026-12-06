@@ -1471,8 +1471,8 @@ impl Server {
             } else {
                 self.sync_game_time();
                 self.tick_players_and_network();
+                self.flush_pending_block_updates();
             }
-            self.flush_pending_block_updates();
             for player in &suspended {
                 player.flush_block_change_ack();
             }
