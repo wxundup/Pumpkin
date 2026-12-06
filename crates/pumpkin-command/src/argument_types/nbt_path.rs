@@ -612,27 +612,43 @@ impl NbtPath {
             if let Some(target_tag) = target_tags {
                 match target_tag {
                     NbtTag::List(list) => {
-                        let mut modified = false;
-                        let size = list.len() as i32;
-                        let mut actual_index = if index < 0 { size + index + 1 } else { index };
-                        for source_tag in to_insert {
-                            if actual_index < 0 || (actual_index as usize) > list.len() {
-                                return Err(ERROR_INVALID_INDEX.create_without_context(
-                                    TextComponent::text(actual_index.to_string()),
-                                ));
-                            }
-                            list.insert(actual_index as usize, source_tag.clone());
-                            actual_index += 1;
-                            modified = true;
-                        }
-                        if modified {
-                            modified_count += 1;
-                        }
+                        modified_count += i32::from(insert_into_collection(
+                            list,
+                            index,
+                            to_insert,
+                            |tag| Some(tag.clone()),
+                        )?);
+                    }
+                    NbtTag::ByteArray(array) => {
+                        let mut bytes = std::mem::take(array).into_vec();
+                        let modified = insert_into_collection(
+                            &mut bytes,
+                            index,
+                            to_insert,
+                            NbtTag::as_numeric_byte,
+                        );
+                        *array = bytes.into_boxed_slice();
+                        modified_count += i32::from(modified?);
+                    }
+                    NbtTag::IntArray(array) => {
+                        modified_count += i32::from(insert_into_collection(
+                            array,
+                            index,
+                            to_insert,
+                            NbtTag::as_numeric_int,
+                        )?);
+                    }
+                    NbtTag::LongArray(array) => {
+                        modified_count += i32::from(insert_into_collection(
+                            array,
+                            index,
+                            to_insert,
+                            NbtTag::as_numeric_long,
+                        )?);
                     }
                     _ => {
-                        return Err(ERROR_EXPECTED_LIST.create_without_context(
-                            TextComponent::text(format!("{target_tag:?}")),
-                        ));
+                        return Err(ERROR_EXPECTED_LIST
+                            .create_without_context(TextComponent::text(target_tag.to_string())));
                     }
                 }
             }
@@ -803,3 +819,31 @@ fn parse_compound_pattern(reader: &mut StringReader) -> Result<NbtCompound, Comm
         _ => Err(ERROR_INVALID_NODE.create(reader)),
     }
 }
+
+/// Vanilla `CollectionTag.addTag` per source; arrays silently skip non-numeric tags.
+fn insert_into_collection<T>(
+    collection: &mut Vec<T>,
+    index: i32,
+    to_insert: &[NbtTag],
+    convert: impl Fn(&NbtTag) -> Option<T>,
+) -> Result<bool, CommandSyntaxError> {
+    let mut actual_index = if index < 0 {
+        collection.len() as i32 + index + 1
+    } else {
+        index
+    };
+    let mut modified = false;
+    for source_tag in to_insert {
+        if actual_index < 0 || actual_index as usize > collection.len() {
+            return Err(ERROR_INVALID_INDEX
+                .create_without_context(TextComponent::text(actual_index.to_string())));
+        }
+        if let Some(value) = convert(source_tag) {
+            collection.insert(actual_index as usize, value);
+            actual_index += 1;
+            modified = true;
+        }
+    }
+    Ok(modified)
+}
+
