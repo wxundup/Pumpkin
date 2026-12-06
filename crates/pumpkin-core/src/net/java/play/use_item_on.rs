@@ -18,9 +18,6 @@ impl JavaClient {
         self.update_sequence(use_item_on.sequence.0);
 
         let position = use_item_on.position;
-        let cursor_pos = use_item_on.cursor_pos;
-
-        let mut should_try_decrement = false;
 
         if !player.can_interact_with_block_at(&position, 1.0) {
             // TODO: maybe log?
@@ -34,6 +31,30 @@ impl JavaClient {
         let Ok(hand) = Hand::from_packet_id(use_item_on.hand.0) else {
             return Err(BlockPlacingError::InvalidHand);
         };
+
+        let result = Self::use_item_on_in_reach(player, use_item_on, server, position, face, hand);
+        // Vanilla resends both blocks after every attempt in reach, whatever the outcome
+        let world = player.world();
+        for pos in [position, position.offset(face.to_offset())] {
+            player.try_send_client_packet(&CBlockUpdate::new(
+                pos,
+                VarInt(i32::from(world.get_block_state_id(&pos).as_u16())),
+            ));
+        }
+        result
+    }
+
+    #[allow(clippy::too_many_lines)]
+    fn use_item_on_in_reach(
+        player: &Arc<Player>,
+        use_item_on: &SUseItemOn,
+        server: &Arc<Server>,
+        position: BlockPos,
+        face: BlockDirection,
+        hand: Hand,
+    ) -> Result<(), BlockPlacingError> {
+        let cursor_pos = use_item_on.cursor_pos;
+        let mut should_try_decrement = false;
 
         if player.gamemode.load() == GameMode::Spectator {
             let entity = &player.get_entity();
@@ -51,11 +72,6 @@ impl JavaClient {
                 server;
                 event;
                 'cancelled: {
-                    let state_id = world.get_block_state_id(&position);
-                    player.try_send_client_packet(&CBlockUpdate::new(
-                        position,
-                        VarInt(i32::from(state_id.as_u16())),
-                    ));
                     return Ok(());
                 }
             }}
@@ -93,11 +109,6 @@ impl JavaClient {
             server;
             event;
             'cancelled: {
-                let state_id = world.get_block_state_id(&position);
-                player.try_send_client_packet(&CBlockUpdate::new(
-                    position,
-                    VarInt(i32::from(state_id.as_u16())),
-                ));
                 return Ok(());
             }
         }}
@@ -252,13 +263,7 @@ impl JavaClient {
             .block_registry
             .place_block(player, block, server, use_item_on, location, face)
         {
-            Ok(Some((final_block_pos, new_state))) => {
-                player.try_send_client_packet(&CBlockUpdate::new(
-                    final_block_pos,
-                    VarInt(i32::from(new_state.as_u16())),
-                ));
-                Ok(true)
-            }
+            Ok(Some(_)) => Ok(true),
             Ok(None) => Ok(false),
             Err(crate::block::registry::BlockPlacingError::InvalidGamemode) => {
                 Err(BlockPlacingError::InvalidGamemode)
@@ -338,9 +343,12 @@ fn swing_for_result(player: &Player, hand: Hand, result: &BlockActionResult, ite
         BlockActionResult::SuccessServer => true,
         _ => return,
     };
-    player.swing_and_reset_attack_strength(
-        hand,
-        crate::entity::player::interact_swing_duration(item),
-        send_to_self,
-    );
+    // Vanilla swings in two separate branches after the use, so a success swings twice
+    for _ in 0..2 {
+        player.swing_and_reset_attack_strength(
+            hand,
+            crate::entity::player::interact_swing_duration(item),
+            send_to_self,
+        );
+    }
 }
