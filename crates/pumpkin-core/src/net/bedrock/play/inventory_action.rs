@@ -505,26 +505,20 @@ impl BedrockClient {
                             pumpkin_util::Hand::Right,
                             crate::entity::player::interact_swing_duration(&before),
                         );
-                        if native_interaction.is_none() && !stack.are_equal(&before) {
+                        if native_interaction.is_none()
+                            && before.is_damageable()
+                            && stack.is_empty()
+                        {
                             player.increment_stat(
-                                pumpkin_data::statistic::StatisticCategory::Used,
+                                pumpkin_data::statistic::StatisticCategory::Broken,
                                 item_id as i32,
                                 1,
                             );
-                            if before.is_damageable() && stack.is_empty() {
-                                player.increment_stat(
-                                    pumpkin_data::statistic::StatisticCategory::Broken,
-                                    item_id as i32,
-                                    1,
-                                );
-                                player.world().send_entity_status(
-                                    player.get_entity(),
-                                    crate::entity::equipment_break_status(
-                                        &EquipmentSlot::MAIN_HAND,
-                                    ),
-                                    ActorEventID::None,
-                                );
-                            }
+                            player.world().send_entity_status(
+                                player.get_entity(),
+                                crate::entity::equipment_break_status(&EquipmentSlot::MAIN_HAND),
+                                ActorEventID::None,
+                            );
                         }
                         player.inventory().set_held_item(stack);
                     }
