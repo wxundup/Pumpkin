@@ -34,9 +34,6 @@ impl JavaClient {
             return;
         }
 
-        let (item_id, _item) = (item_in_hand.item.id, item_in_hand.item);
-        player.increment_stat(StatisticCategory::Used, item_id as i32, 1);
-
         let hit = player.world().clip(&pumpkin_world::clip::ClipContext::new(
             player.eye_position(),
             player.eye_position().add(
@@ -148,6 +145,7 @@ impl JavaClient {
                 return;
             }
 
+            player.increment_stat(StatisticCategory::Used, i32::from(held.item.id), 1);
             let equipped = if held.item_count <= 1 {
                 let swapped_to_eq = if gamemode == GameMode::Creative {
                     held.clone()

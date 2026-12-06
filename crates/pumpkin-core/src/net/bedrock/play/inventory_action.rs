@@ -323,14 +323,6 @@ impl BedrockClient {
                         held = client_stack;
                         player.inventory().set_stack_in_hand(hand, held.clone());
                     }
-                    if !held.is_empty() {
-                        player.increment_stat(
-                            pumpkin_data::statistic::StatisticCategory::Used,
-                            held.item.id as i32,
-                            1,
-                        );
-                    }
-
                     let event = PlayerInteractEvent::new(
                         player,
                         InteractAction::RightClickAir,
@@ -395,6 +387,11 @@ impl BedrockClient {
                                     !current_equipped.are_items_and_components_equal(&held)
                                 };
                                 if should_change {
+                                    player.increment_stat(
+                                        pumpkin_data::statistic::StatisticCategory::Used,
+                                        i32::from(held.item.id),
+                                        1,
+                                    );
                                     player.mark_predicted_swing();
                                     player.enqueue_equipment_change(equippable.slot, &held);
 

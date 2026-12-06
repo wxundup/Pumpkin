@@ -5173,6 +5173,11 @@ impl LivingEntity {
     }
 
     pub(crate) fn consume_food_and_effects(&self, caller: &dyn EntityBase, item: &ItemStack) {
+        if let Some(player) = caller.get_player()
+            && item.get_data_component::<ConsumableImpl>().is_some()
+        {
+            player.increment_stat(StatisticCategory::Used, i32::from(item.item.id), 1);
+        }
         self.on_consume_food(caller, item);
 
         if caller.get_player().is_none() && item.get_data_component::<ConsumableImpl>().is_some() {
