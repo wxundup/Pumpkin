@@ -105,6 +105,10 @@ impl Player {
     /// Velocity part of vanilla `ServerEntity.sendChanges`, run after the entity pass.
     pub fn send_velocity_changes(&self) {
         let entity = self.get_entity();
+        // Vanilla `doTick` moves the player before the next packets, and rising leaves the ground
+        if entity.velocity.load().y > 0.0 {
+            entity.on_ground.store(false, Ordering::Relaxed);
+        }
         if entity.sync_velocity.swap(false, Ordering::SeqCst) {
             // Knockback from the entity pass gets vanilla's `doTick` travel before it goes out
             let from_entity_pass = !self.knockback_before_travel.swap(false, Ordering::Relaxed);
