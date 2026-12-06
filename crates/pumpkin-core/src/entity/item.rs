@@ -4,7 +4,7 @@ use crate::server::Server;
 use crate::world::World;
 use core::f32;
 use pumpkin_data::damage::DamageType;
-use pumpkin_data::data_component_impl::{BundleContentsImpl, ContainerImpl};
+use pumpkin_data::data_component_impl::{BundleContentsImpl, ContainerImpl, ItemNameImpl};
 use pumpkin_data::entity::EntityType;
 use pumpkin_data::game_event::GameEvent;
 use pumpkin_data::item_stack::ItemStack;
@@ -21,6 +21,7 @@ use pumpkin_protocol::java::client::play::{CSetEntityMetadata, Metadata};
 use pumpkin_util::math::atomic_f32::AtomicF32;
 use pumpkin_util::math::position::BlockPos;
 use pumpkin_util::math::vector3::Vector3;
+use pumpkin_util::text::TextComponent;
 use std::sync::atomic::Ordering::{AcqRel, Relaxed};
 
 use std::sync::{
@@ -606,6 +607,20 @@ impl ItemEntity {
 }
 
 impl EntityBase for ItemEntity {
+    fn get_name(&self) -> TextComponent {
+        if let Some(name) = self.entity.custom_name.load().as_ref().clone() {
+            return name;
+        }
+        let stack = self
+            .item_stack
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        stack.get_data_component::<ItemNameImpl>().map_or_else(
+            || stack.item.translated_name(),
+            |item_name| TextComponent::translate(item_name.name.to_string(), []),
+        )
+    }
+
     fn dampens_vibrations(&self) -> bool {
         self.item_stack
             .lock()
