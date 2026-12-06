@@ -116,8 +116,6 @@ impl ItemBehaviour for SpearItem {
                 },
             );
         }
-        player.last_attacked_ticks.store(0, Ordering::Relaxed);
-
         let position = player.position();
         if hit_something && let Some(sound) = piercing.hit_sound.as_ref() {
             world.play_sound_event(sound, SoundCategory::Players, &position);
@@ -125,7 +123,11 @@ impl ItemBehaviour for SpearItem {
         if let Some(sound) = piercing.sound.as_ref() {
             world.play_sound_event_expect(player, sound, SoundCategory::Players, &position);
         }
-        player.swing_hand(Hand::Right, false);
+        player.swing_and_reset_attack_strength(
+            Hand::Right,
+            crate::entity::player::attack_swing_duration(stack),
+            false,
+        );
     }
 
     fn on_use_tick(&self, stack: &ItemStack, user: &dyn EntityBase, remaining_use_ticks: i32) {

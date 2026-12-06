@@ -252,6 +252,7 @@ use pumpkin_data::data_component_impl::{AttributeModifiersImpl, EnchantmentsImpl
 use pumpkin_data::data_component_impl::{
     EquipmentSlot, EquippableImpl, GliderImpl, ToolImpl, WeaponImpl,
 };
+use pumpkin_data::data_component_impl::{InteractAnimationImpl, SwingAnimationImpl};
 use pumpkin_data::effect::StatusEffect;
 use pumpkin_data::entity::{EntityPose, EntityStatus, EntityType, MovementEmission};
 use pumpkin_data::item_stack::{DamageResult, ItemStack};
@@ -8011,13 +8012,17 @@ impl Player {
     }
 
     /// Mirrors vanilla `ServerPlayer.swingAndResetAttackStrength`.
-    pub fn swing_and_reset_attack_strength(&self, hand: Hand) {
-        self.swing_hand(hand, true);
-        self.last_attacked_ticks.store(0, Ordering::Relaxed);
+    pub fn swing_and_reset_attack_strength(&self, hand: Hand, duration: i32, send_to_self: bool) {
+        if self.swing_hand(hand, duration, send_to_self) {
+            self.last_attacked_ticks.store(0, Ordering::Relaxed);
+        }
     }
 
-    /// Swing the hand of the player
-    pub fn swing_hand(&self, hand: Hand, all: bool) {
+    /// Mirrors vanilla `LivingEntity.swing`.
+    pub fn swing_hand(&self, hand: Hand, duration: i32, all: bool) -> bool {
+        if !self.living_entity.start_swing(duration) {
+            return false;
+        }
         let world = self.world();
         let entity_id = self.entity_id();
 
@@ -8039,6 +8044,7 @@ impl Player {
         } else {
             world.broadcast_packet_except_editioned(&[self.gameprofile.id], &je_packet, &be_packet);
         }
+        true
     }
 
     /// Start using an item (e.g. drawing a bow)
@@ -8286,6 +8292,26 @@ impl PartialEq for Player {
     fn eq(&self, other: &Self) -> bool {
         self.gameprofile.id == other.gameprofile.id
     }
+}
+
+/// The duration of vanilla `ItemStack.getAttackAnimation`.
+#[must_use]
+pub fn attack_swing_duration(stack: &ItemStack) -> i32 {
+    stack
+        .get_data_component::<SwingAnimationImpl>()
+        .map_or(SwingAnimationImpl::DEFAULT.duration, |animation| {
+            animation.duration
+        })
+}
+
+/// The duration of vanilla `ItemStack.getInteractAnimation`.
+#[must_use]
+pub fn interact_swing_duration(stack: &ItemStack) -> i32 {
+    stack
+        .get_data_component::<InteractAnimationImpl>()
+        .map_or(InteractAnimationImpl::DEFAULT.duration, |animation| {
+            animation.duration
+        })
 }
 
 impl NBTStorage for PlayerInventory {

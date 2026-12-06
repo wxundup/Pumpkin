@@ -677,7 +677,10 @@ impl HostLivingEntityWithStore<PluginHostState> for HasSelf<PluginHostState> {
                     crate::pumpkin::plugin::common::Hand::Left => pumpkin_util::Hand::Left,
                     crate::pumpkin::plugin::common::Hand::Right => pumpkin_util::Hand::Right,
                 };
-                player.swing_hand(internal_hand, true);
+                let duration = pumpkin_core::entity::player::attack_swing_duration(
+                    &player.inventory().get_stack_in_hand(internal_hand),
+                );
+                player.swing_hand(internal_hand, duration, true);
             } else if let Some(living) = entity.get_living_entity() {
                 match hand {
                     crate::pumpkin::plugin::common::Hand::Left => living.swing_off_hand(),

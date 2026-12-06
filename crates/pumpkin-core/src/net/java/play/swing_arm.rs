@@ -27,6 +27,7 @@ impl JavaClient {
         }
         // Vanilla `handlePunch` resets the attack strength
         player.last_attacked_ticks.store(0, Ordering::Relaxed);
+        let duration = crate::entity::player::attack_swing_duration(&player.inventory.held_item());
 
         let (yaw, pitch) = player.rotation();
         let hit = player.world().clip(&pumpkin_world::clip::ClipContext::new(
@@ -45,11 +46,11 @@ impl JavaClient {
                 &server;
                 event;
                 'after: {
-                    player.swing_hand(hand, false);
+                    player.swing_hand(hand, duration, false);
                 }
             }}
         } else {
-            player.swing_hand(hand, false);
+            player.swing_hand(hand, duration, false);
         }
     }
 }

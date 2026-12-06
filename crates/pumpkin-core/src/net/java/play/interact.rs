@@ -137,7 +137,11 @@ impl JavaClient {
                                 );
                             }
                             if player.take_server_swing() {
-                                player.swing_and_reset_attack_strength(hand);
+                                player.swing_and_reset_attack_strength(
+                                    hand,
+                                    crate::entity::player::interact_swing_duration(&before),
+                                    true,
+                                );
                             }
                             if native_interaction.is_none() && !stack.are_equal(&before) {
                                 player.increment_stat(StatisticCategory::Used, item_id as i32, 1);

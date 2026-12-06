@@ -3365,7 +3365,10 @@ impl pumpkin::plugin::player::HostPlayerWithStore<PluginHostState> for HasSelf<P
         let player = accessor.get_res(&player)?;
         let internal_hand = from_wasm_hand(hand);
         run_blocking(accessor, move || {
-            player.swing_hand(internal_hand, true);
+            let duration = pumpkin_core::entity::player::attack_swing_duration(
+                &player.inventory().get_stack_in_hand(internal_hand),
+            );
+            player.swing_hand(internal_hand, duration, true);
         })
         .await
     }

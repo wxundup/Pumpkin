@@ -490,7 +490,11 @@ impl BedrockClient {
                                 .use_on_entity(&mut stack, player, event.target);
                         }
                         if player.take_server_swing() {
-                            player.swing_and_reset_attack_strength(pumpkin_util::Hand::Right);
+                            player.swing_and_reset_attack_strength(
+                                pumpkin_util::Hand::Right,
+                                crate::entity::player::interact_swing_duration(&before),
+                                true,
+                            );
                         }
                         if native_interaction.is_none() && !stack.are_equal(&before) {
                             player.increment_stat(

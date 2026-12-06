@@ -78,6 +78,13 @@ struct LastHurtByMob {
     entity_id: i32,
 }
 
+/// The part of vanilla `LivingEntity.SwingState` the server reads.
+#[derive(Clone, Copy)]
+struct Swing {
+    duration: i32,
+    ticks: i32,
+}
+
 /// Represents a living entity within the game world.
 ///
 /// This struct encapsulates the core properties and behaviors of living entities, including players, mobs, and other creatures.
@@ -92,6 +99,7 @@ pub struct LivingEntity {
     remove_arrow_time: AtomicI32,
     stinger_count: AtomicI32,
     remove_stinger_time: AtomicI32,
+    swing: std::sync::Mutex<Option<Swing>>,
     /// Stores the amount of damage the entity last received.
     pub last_damage_taken: AtomicCell<f32>,
     /// The current health level of the entity.
@@ -491,6 +499,7 @@ impl LivingEntity {
             remove_arrow_time: AtomicI32::new(0),
             stinger_count: AtomicI32::new(0),
             remove_stinger_time: AtomicI32::new(0),
+            swing: std::sync::Mutex::new(None),
             last_damage_taken: AtomicCell::new(0.0),
             absorption: AtomicCell::new(0.0),
             death_time: AtomicU8::new(0),
@@ -2021,6 +2030,51 @@ impl LivingEntity {
             final_gravity.min(0.01)
         } else {
             final_gravity
+        }
+    }
+
+    /// Mirrors vanilla `SwingState.startIfAble`.
+    pub fn start_swing(&self, duration: i32) -> bool {
+        let duration = self.modified_swing_duration(duration);
+        let mut swing = self
+            .swing
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        if swing.is_some_and(|swing| swing.ticks > 0 && swing.ticks <= swing.duration / 2) {
+            return false;
+        }
+        *swing = Some(Swing { duration, ticks: 0 });
+        true
+    }
+
+    /// Vanilla `LivingEntity.getModifiedSwingDuration`.
+    fn modified_swing_duration(&self, duration: i32) -> i32 {
+        let haste = self
+            .get_effect(&StatusEffect::HASTE)
+            .map(|effect| effect.amplifier);
+        let conduit = self
+            .get_effect(&StatusEffect::CONDUIT_POWER)
+            .map(|effect| effect.amplifier);
+        if let Some(amplifier) = haste.max(conduit) {
+            return duration - (1 + i32::from(amplifier));
+        }
+        self.get_effect(&StatusEffect::MINING_FATIGUE)
+            .map_or(duration, |fatigue| {
+                duration + (1 + i32::from(fatigue.amplifier)) * 2
+            })
+    }
+
+    fn tick_swing(&self) {
+        let mut swing = self
+            .swing
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        if let Some(current) = swing.as_mut() {
+            let ticks = current.ticks;
+            current.ticks += 1;
+            if ticks > current.duration {
+                *swing = None;
+            }
         }
     }
 
@@ -4778,6 +4832,7 @@ impl EntityBase for LivingEntity {
         }
 
         let pre_tick_pos = self.entity.last_pos.load();
+        self.tick_swing();
         self.entity.tick(caller, server);
         self.tick_last_hurt_by_mob();
         if let Some(mob) = caller.get_mob() {

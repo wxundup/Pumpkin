@@ -133,11 +133,8 @@ impl JavaClient {
             );
             if result.consumes_action() {
                 trigger_item_used_on_block_advancement(player, &world, &position, block, &before);
+                swing_for_result(player, hand, &result, &item);
                 sync_used_hand_item(player, hand, slot_index, &before, item);
-
-                if matches!(result, BlockActionResult::SuccessServer) {
-                    player.swing_and_reset_attack_strength(hand);
-                }
                 return Ok(());
             }
         }
@@ -173,9 +170,13 @@ impl JavaClient {
             trigger_item_used_on_block_advancement(player, &world, &position, block, &before);
         }
 
-        if matches!(item_result, BlockActionResult::SuccessServer) {
-            player.swing_and_reset_attack_strength(hand);
-        }
+        // A placed block is vanilla `BlockItem.useOn` returning `SUCCESS`
+        let result = if should_try_decrement {
+            BlockActionResult::Success
+        } else {
+            item_result
+        };
+        swing_for_result(player, hand, &result, &item);
 
         sync_used_hand_item(player, hand, slot_index, &before, item);
 
@@ -324,4 +325,18 @@ fn sync_used_hand_item(
 
     player.inventory().set_stack_in_hand(hand, after.clone());
     player.sync_hand_slot(slot_index, after);
+}
+
+/// Vanilla `handleUseItemOn` swings for every success, the predicted ones only for other players.
+fn swing_for_result(player: &Player, hand: Hand, result: &BlockActionResult, item: &ItemStack) {
+    let send_to_self = match result {
+        BlockActionResult::Success => false,
+        BlockActionResult::SuccessServer => true,
+        _ => return,
+    };
+    player.swing_and_reset_attack_strength(
+        hand,
+        crate::entity::player::interact_swing_duration(item),
+        send_to_self,
+    );
 }
