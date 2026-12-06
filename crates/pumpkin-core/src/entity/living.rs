@@ -60,7 +60,7 @@ use pumpkin_inventory::entity_equipment::EntityEquipment;
 use pumpkin_nbt::compound::NbtCompound;
 use pumpkin_nbt::tag::NbtTag;
 use pumpkin_protocol::codec::var_int::VarInt;
-use pumpkin_protocol::java::client::play::{CHurtAnimation, CSwingArm, CTakeItemEntity};
+use pumpkin_protocol::java::client::play::{CSwingArm, CTakeItemEntity};
 use pumpkin_protocol::{
     codec::item_stack_seralizer::ItemStackSerializer,
     java::client::play::{CSetEquipment, MetadataSerializer},
@@ -4528,26 +4528,15 @@ impl LivingEntity {
         }
         let config = &server.advanced_config.pvp;
 
-        // Vanilla flashes only for a full hit, not the rest landing within the cooldown
+        // Java clients flash from the damage event; Bedrock needs its own hurt event
         if config.hurt_animation && took_full_damage {
-            let entity_id = self.entity.entity_id;
-            let hurt_yaw = source.map_or(0.0, |source| {
-                let src = source.get_entity().pos.load();
-                let tgt = self.entity.pos.load();
-                (src.z - tgt.z).atan2(src.x - tgt.x).to_degrees() as f32 - self.entity.yaw.load()
-            });
             let hurt_event = SActorEvent {
-                target_runtime_id: VarULong(entity_id as u64),
+                target_runtime_id: VarULong(self.entity.entity_id as u64),
                 event_id: ActorEventID::Hurt,
                 data: VarInt(0),
                 fire_at_position: None,
             };
-            let hurt_animation = CHurtAnimation::new(entity_id.into(), hurt_yaw);
-            world.send_to_tracking_players_and_self_editioned(
-                &self.entity,
-                &hurt_animation,
-                &hurt_event,
-            );
+            world.send_to_tracking_players_bedrock(&self.entity, &hurt_event);
         }
 
         if took_full_damage {
@@ -4577,7 +4566,14 @@ impl LivingEntity {
             let knockback_allowed =
                 config.knockback || cause.or(source).and_then(EntityBase::get_player).is_none();
             if knockback_allowed && !damage_type.has_tag(&tag::DamageType::MINECRAFT_NO_KNOCKBACK) {
-                self.deal_default_knockback(caller, position, source, cause, amount);
+                self.deal_default_knockback(
+                    caller,
+                    position,
+                    source,
+                    cause,
+                    amount,
+                    was_blocked || !config.hurt_animation,
+                );
             }
         }
 
@@ -4766,6 +4762,7 @@ impl LivingEntity {
         source: Option<&dyn EntityBase>,
         cause: Option<&dyn EntityBase>,
         damage: f32,
+        blocked: bool,
     ) {
         let target_pos = self.entity.pos.load();
         let (dx, dz) = if let Some((x, z)) =
@@ -4781,6 +4778,12 @@ impl LivingEntity {
                 })
         };
         self.knockback(caller, 0.4, dx, dz, source, cause, damage);
+        if !blocked && let Some(player) = caller.get_player() {
+            // Vanilla `ServerPlayer.indicateDamage`: only the hurt player gets the tilt
+            player.send_hurt_animation(
+                (dz.atan2(dx).to_degrees() - f64::from(self.entity.yaw.load())) as f32,
+            );
+        }
     }
 }
 

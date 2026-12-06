@@ -976,7 +976,7 @@ impl Mob for SulfurCubeEntity {
         if !damage_type.has_tag(&pumpkin_data::tag::DamageType::MINECRAFT_NO_KNOCKBACK) {
             self.mob_entity
                 .living_entity
-                .deal_default_knockback(self, position, source, cause, amount);
+                .deal_default_knockback(self, position, source, cause, amount, true);
         }
         Some(true)
     }
