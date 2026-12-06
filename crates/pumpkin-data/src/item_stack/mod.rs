@@ -965,7 +965,9 @@ impl ItemStack {
                 tag.put(name.as_str(), NbtCompound::new());
             }
         }
-        compound.put_compound("components", tag);
+        if !tag.child_tags.is_empty() {
+            compound.put_compound("components", tag);
+        }
         Some(compound)
     }
 

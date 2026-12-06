@@ -106,6 +106,8 @@ pub trait BlockEntity: Any + Send + Sync {
         nbt.put_int("x", position.0.x);
         nbt.put_int("y", position.0.y);
         nbt.put_int("z", position.0.z);
+        // Vanilla `BlockEntity.saveWithoutMetadata` always stores the component map
+        nbt.put_compound("components", NbtCompound::new());
         self.write_nbt(nbt);
     }
     fn get_id(&self) -> u32 {
