@@ -19,9 +19,9 @@ use pumpkin_util::text::{
 const DESCRIPTION: &str = "Controls or queries the game's ticking state.";
 const PERMISSION: &str = "minecraft:command.tick";
 
-// Helper function to format nanoseconds to milliseconds with 2 decimal places
+/// Vanilla `TickCommand.nanosToMilisString`.
 fn nanos_to_millis_string(nanos: i64) -> String {
-    format!("{:.2}", nanos as f64 / 1_000_000.0)
+    format!("{:.1}", nanos as f32 / 1_000_000.0)
 }
 
 enum SubCommand {
