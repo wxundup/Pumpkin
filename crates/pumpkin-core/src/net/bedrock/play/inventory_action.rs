@@ -395,6 +395,7 @@ impl BedrockClient {
                                     !current_equipped.are_items_and_components_equal(&held)
                                 };
                                 if should_change {
+                                    player.mark_predicted_swing();
                                     player.enqueue_equipment_change(equippable.slot, &held);
 
                                     let inventory = player.inventory();
@@ -428,6 +429,10 @@ impl BedrockClient {
                             server.item_registry.on_use(&stack_for_use, player, hand);
                         }
                     }}
+                    player.swing_for_interaction(
+                        hand,
+                        crate::entity::player::interact_swing_duration(&stack_for_use),
+                    );
                 }
             }
             TransactionData::UseItemOnEntity(data) => {
@@ -489,13 +494,10 @@ impl BedrockClient {
                                 .item_registry
                                 .use_on_entity(&mut stack, player, event.target);
                         }
-                        if player.take_server_swing() {
-                            player.swing_and_reset_attack_strength(
-                                pumpkin_util::Hand::Right,
-                                crate::entity::player::interact_swing_duration(&before),
-                                true,
-                            );
-                        }
+                        player.swing_for_interaction(
+                            pumpkin_util::Hand::Right,
+                            crate::entity::player::interact_swing_duration(&before),
+                        );
                         if native_interaction.is_none() && !stack.are_equal(&before) {
                             player.increment_stat(
                                 pumpkin_data::statistic::StatisticCategory::Used,

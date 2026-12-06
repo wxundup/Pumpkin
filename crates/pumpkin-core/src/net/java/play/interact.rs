@@ -136,13 +136,10 @@ impl JavaClient {
                                     },
                                 );
                             }
-                            if player.take_server_swing() {
-                                player.swing_and_reset_attack_strength(
-                                    hand,
-                                    crate::entity::player::interact_swing_duration(&before),
-                                    true,
-                                );
-                            }
+                            player.swing_for_interaction(
+                                hand,
+                                crate::entity::player::interact_swing_duration(&before),
+                            );
                             if native_interaction.is_none() && !stack.are_equal(&before) {
                                 player.increment_stat(StatisticCategory::Used, item_id as i32, 1);
                                 if before.is_damageable() && stack.is_empty() {

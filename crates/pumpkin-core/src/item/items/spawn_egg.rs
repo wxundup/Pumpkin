@@ -305,6 +305,7 @@ impl ItemBehaviour for SpawnEggItem {
             player.sync_hand_slot(slot_index, stack);
             world.emit_game_event(GameEvent::EntityPlace.name(), pos);
             player.increment_stat(StatisticCategory::Used, i32::from(item.id), 1);
+            player.mark_predicted_swing();
         }
     }
 

@@ -696,7 +696,7 @@ pub struct Player {
     pub bedrock_spawned: AtomicBool,
     /// Whether the player is frozen in place (movement locked for dialogues/cutscenes).
     pub is_movement_locked: AtomicBool,
-    server_swing: AtomicBool,
+    pending_swing_to_self: AtomicCell<Option<bool>>,
     /// Knockback was waiting at this tick's travel, so it goes out undecayed.
     knockback_before_travel: AtomicBool,
     /// The send pass already ran the travel the next player tick would run.
@@ -1017,7 +1017,7 @@ impl Player {
             previous_gamemode: AtomicCell::new(None),
             camera_target_id: AtomicCell::new(None),
             is_movement_locked: AtomicBool::new(false),
-            server_swing: AtomicBool::new(false),
+            pending_swing_to_self: AtomicCell::new(None),
             knockback_before_travel: AtomicBool::new(false),
             skip_server_travel: AtomicBool::new(false),
             // TODO: Send the CPlayerSpawnPosition packet when the client connects with proper values
@@ -8002,13 +8002,20 @@ impl Player {
             && self.world().level_info.load().difficulty != Difficulty::Peaceful
     }
 
-    /// Marks the current entity interaction as vanilla `InteractionResult.SUCCESS_SERVER`, so the server swings the hand.
+    /// Marks the current interaction as vanilla `InteractionResult.SUCCESS_SERVER`, which only the server swings for.
     pub fn mark_server_swing(&self) {
-        self.server_swing.store(true, Ordering::Relaxed);
+        self.pending_swing_to_self.store(Some(true));
     }
 
-    pub(crate) fn take_server_swing(&self) -> bool {
-        self.server_swing.swap(false, Ordering::Relaxed)
+    /// Marks the current interaction as vanilla `InteractionResult.SUCCESS`, which the client already swung for.
+    pub fn mark_predicted_swing(&self) {
+        self.pending_swing_to_self.store(Some(false));
+    }
+
+    pub(crate) fn swing_for_interaction(&self, hand: Hand, duration: i32) {
+        if let Some(send_to_self) = self.pending_swing_to_self.take() {
+            self.swing_and_reset_attack_strength(hand, duration, send_to_self);
+        }
     }
 
     /// Mirrors vanilla `ServerPlayer.swingAndResetAttackStrength`.

@@ -140,6 +140,7 @@ impl ItemBehaviour for GlassBottleItem {
                     &player.position(),
                 );
                 world.emit_game_event(GameEvent::FluidPickup.name(), player.position());
+                player.mark_predicted_swing();
                 Self::turn_bottle_into_item(
                     player,
                     hand,
@@ -168,6 +169,7 @@ impl ItemBehaviour for GlassBottleItem {
                     &hit_pos.to_f64(),
                 );
                 world.emit_game_event(GameEvent::FluidPickup.name(), hit_pos.to_f64());
+                player.mark_predicted_swing();
                 Self::turn_bottle_into_item(player, hand, held, water_bottle());
             }
         }

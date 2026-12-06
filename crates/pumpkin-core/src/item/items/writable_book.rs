@@ -36,6 +36,7 @@ impl ItemBehaviour for WritableBookItem {
             player.open_book(hand);
         }
         player.increment_stat(StatisticCategory::Used, i32::from(item.id), 1);
+        player.mark_predicted_swing();
     }
 
     fn as_any(&self) -> &dyn Any {

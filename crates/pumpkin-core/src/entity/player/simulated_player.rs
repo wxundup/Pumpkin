@@ -206,6 +206,7 @@ impl SimulatedPlayer {
             .ok_or_else(|| "Server stopped".to_string())?;
         let inventory = self.player.inventory();
         let mut stack = inventory.get_stack_in_hand(hand);
+        let swing_duration = crate::entity::player::interact_swing_duration(&stack);
         let handled = target.interact_with_hand(&self.player, &mut stack, hand);
         let interacted = handled.unwrap_or_else(|| target.interact(&self.player, &mut stack));
         if !interacted {
@@ -214,6 +215,7 @@ impl SimulatedPlayer {
                 .use_on_entity(&mut stack, &self.player, target);
         }
         inventory.set_stack_in_hand(hand, stack);
+        self.player.swing_for_interaction(hand, swing_duration);
         Ok(())
     }
 

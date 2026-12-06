@@ -59,6 +59,7 @@ impl ItemBehaviour for SnowBallItem {
             .thrown
             .shoot_from_rotation(player.get_entity(), pitch, yaw, 0.0, POWER, 1.0);
         world.spawn_entity(Arc::new(snowball));
+        player.mark_predicted_swing();
 
         let item_id = stack.item.id;
         stack.decrement_unless_creative(player.gamemode.load(), 1);

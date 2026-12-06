@@ -193,6 +193,7 @@ impl ItemBehaviour for BoatItem {
             player.sync_hand_slot(slot_index, stack);
         }
         player.increment_stat(StatisticCategory::Used, i32::from(item.id), 1);
+        player.mark_predicted_swing();
     }
 
     fn as_any(&self) -> &dyn std::any::Any {

@@ -63,6 +63,7 @@ impl ItemBehaviour for EnderPearlItem {
             .thrown
             .shoot_from_rotation(player.get_entity(), pitch, yaw, ROLL, POWER, DIVERGENCE);
         world.spawn_entity(Arc::new(pearl));
+        player.mark_predicted_swing();
 
         let item_id = stack.item.id;
         stack.decrement_unless_creative(player.gamemode.load(), 1);

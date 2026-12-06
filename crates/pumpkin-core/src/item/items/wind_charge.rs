@@ -52,6 +52,7 @@ impl ItemBehaviour for WindChargeItem {
         let wind_charge = ThrownItemEntity::owned(entity, player.get_entity(), WIND_CHARGE_GRAVITY);
         wind_charge.shoot_from_rotation(player.get_entity(), pitch, yaw, 0.0, POWER, 1.0);
         world.spawn_entity(Arc::new(WindChargeEntity::new_normal(wind_charge)));
+        player.mark_predicted_swing();
 
         world.play_sound_fine(
             Sound::EntityWindChargeThrow,

@@ -604,6 +604,7 @@ impl ItemBehaviour for EmptyBucketItem {
         );
         world.emit_game_event(GameEvent::FluidPickup.name(), block_pos.to_f64());
         player.increment_stat(StatisticCategory::Used, i32::from(item.id), 1);
+        player.mark_predicted_swing();
 
         give_player_bucket_item(player, hand, filled_item);
     }
@@ -683,6 +684,7 @@ impl ItemBehaviour for FilledBucketItem {
         finish_empty_filled_bucket(&world, &bucket_stack, place_pos, Some(player));
 
         player.increment_stat(StatisticCategory::Used, i32::from(item.id), 1);
+        player.mark_predicted_swing();
 
         if player.gamemode.load() != GameMode::Creative {
             let mut updated_stack = bucket_stack;

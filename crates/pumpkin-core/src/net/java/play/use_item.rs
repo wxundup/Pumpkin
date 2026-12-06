@@ -67,6 +67,10 @@ impl JavaClient {
         Self::prepare_hand_item_for_use(player, hand, &mut item_in_hand);
 
         if !Self::should_continue_use_after_fish_event(server, player, hand, item_for_use) {
+            player.swing_for_interaction(
+                hand,
+                crate::entity::player::interact_swing_duration(&stack_for_use),
+            );
             return;
         }
 
@@ -79,6 +83,10 @@ impl JavaClient {
                     .on_use_with_rotation(&stack_for_use, player, use_yaw, use_pitch, hand);
             }
         }}
+        player.swing_for_interaction(
+            hand,
+            crate::entity::player::interact_swing_duration(&stack_for_use),
+        );
     }
 
     fn prepare_hand_item_for_use(player: &Arc<Player>, hand: Hand, held: &mut ItemStack) {
@@ -159,6 +167,7 @@ impl JavaClient {
                 swapped_to_eq
             };
 
+            player.mark_predicted_swing();
             player.enqueue_equipment_change(&slot, &equipped);
             inventory
                 .entity_equipment

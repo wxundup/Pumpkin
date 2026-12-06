@@ -182,6 +182,7 @@ impl ItemBehaviour for SplashPotionItem {
             .shoot_from_rotation(player.get_entity(), pitch, yaw, ROLL, POWER, DIVERGENCE);
 
         world.spawn_entity(Arc::new(splash));
+        player.mark_predicted_swing();
 
         let item_id = stack.item.id;
         stack.decrement_unless_creative(player.gamemode.load(), 1);
@@ -251,6 +252,7 @@ impl ItemBehaviour for LingeringPotionItem {
             .shoot_from_rotation(player.get_entity(), pitch, yaw, ROLL, POWER, DIVERGENCE);
 
         world.spawn_entity(Arc::new(ling));
+        player.mark_predicted_swing();
 
         let item_id = stack.item.id;
         stack.decrement_unless_creative(player.gamemode.load(), 1);

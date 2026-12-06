@@ -42,6 +42,7 @@ impl ItemBehaviour for BundleItem {
         player
             .living_entity
             .set_active_hand(hand, stack, Self::USE_DURATION);
+        player.mark_predicted_swing();
     }
 
     fn on_use_tick(

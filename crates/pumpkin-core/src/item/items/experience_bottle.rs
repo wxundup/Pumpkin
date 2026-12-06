@@ -51,6 +51,7 @@ impl ItemBehaviour for ExperienceBottleItem {
             .thrown
             .shoot_from_rotation(player.get_entity(), pitch, yaw, ROLL, POWER, DIVERGENCE);
         world.spawn_entity(Arc::new(bottle));
+        player.mark_predicted_swing();
 
         stack.decrement_unless_creative(player.gamemode.load(), 1);
         inventory.set_stack_in_hand(hand, stack);

@@ -33,14 +33,13 @@ fn boost_vehicle(
         && steerable.boost()
     {
         let mut stack = player.inventory.get_stack_in_hand(hand);
-        let duration = crate::entity::player::interact_swing_duration(&stack);
         if !stack.is_empty() {
             if player.damage_held_stack(&mut stack, damage, hand) == DamageResult::Broken {
                 stack = ItemStack::new(1, &Item::FISHING_ROD);
             }
             player.inventory.set_stack_in_hand(hand, stack);
         }
-        player.swing_and_reset_attack_strength(hand, duration, true);
+        player.mark_server_swing();
         return;
     }
     player.increment_stat(StatisticCategory::Used, i32::from(item.id), 1);
