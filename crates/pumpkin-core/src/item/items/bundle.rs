@@ -85,7 +85,7 @@ impl ItemBehaviour for BundleItem {
             );
             let updated_bundle = held.clone();
 
-            player.drop_item(extracted_stack);
+            player.drop_item(extracted_stack, true, true);
             player
                 .inventory
                 .set_stack_in_hand(hand, updated_bundle.clone());

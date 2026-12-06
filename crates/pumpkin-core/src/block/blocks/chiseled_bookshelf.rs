@@ -174,7 +174,7 @@ impl ChiseledBookshelfBlock {
             player.sync_inventory_to_client();
         }
         if !stack.is_empty() {
-            player.drop_item(stack);
+            player.drop_item(stack, false, false);
         }
         entity.update_state(properties, world, slot);
 

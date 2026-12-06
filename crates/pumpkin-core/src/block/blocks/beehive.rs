@@ -151,10 +151,10 @@ impl BeehiveBlock {
             {
                 inserted_into_inventory = true;
                 if !harvested.is_empty() {
-                    args.player.drop_item(harvested);
+                    args.player.drop_item(harvested, false, true);
                 }
             } else {
-                args.player.drop_item(harvested);
+                args.player.drop_item(harvested, false, true);
             }
         }
         if inserted_into_inventory {
