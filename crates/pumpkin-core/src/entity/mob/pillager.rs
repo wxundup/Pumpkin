@@ -1,4 +1,5 @@
 use pumpkin_data::tag::Taggable;
+use pumpkin_util::math::position::BlockPos;
 use std::sync::{
     Arc, Mutex, Weak,
     atomic::{AtomicBool, Ordering},
@@ -154,6 +155,10 @@ impl Mob for PillagerEntity {
 
     fn get_mob_entity(&self) -> &MobEntity {
         &self.mob_entity
+    }
+
+    fn get_walk_target_value(&self, _pos: &BlockPos) -> f32 {
+        0.0
     }
 
     fn as_patrolling_monster(&self) -> Option<&dyn PatrollingMonster> {

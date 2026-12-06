@@ -416,6 +416,10 @@ impl NeutralMob for EndermanEntity {
 }
 
 impl Mob for EndermanEntity {
+    fn get_walk_target_value(&self, _pos: &BlockPos) -> f32 {
+        0.0
+    }
+
     fn is_sensitive_to_water(&self) -> bool {
         true
     }

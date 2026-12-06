@@ -313,8 +313,7 @@ impl BaseSpawner {
 
             base.set_rotation(rng.random::<f32>() * 360.0, 0.0);
             if let Some(mob) = entity.get_mob() {
-                if (spawn_data.custom_spawn_rules.is_none()
-                    && mob.get_walk_target_value(&base.block_pos.load()) < 0.0)
+                if (spawn_data.custom_spawn_rules.is_none() && !mob.check_spawn_rules())
                     || !mob.check_spawn_obstruction(world)
                 {
                     continue;

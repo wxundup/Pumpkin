@@ -105,6 +105,17 @@ pub mod zombified_piglin;
 
 pub use metadata::MobMetadata;
 
+/// Monster category, but derived from `Mob` or `AbstractGolem` instead of `Monster`.
+const NOT_MONSTER_CLASS: &[&EntityType] = &[
+    &EntityType::ENDER_DRAGON,
+    &EntityType::GHAST,
+    &EntityType::MAGMA_CUBE,
+    &EntityType::PHANTOM,
+    &EntityType::SHULKER,
+    &EntityType::SLIME,
+    &EntityType::SULFUR_CUBE,
+];
+
 /// Vanilla `Monster.getWalkTargetValue`: darker spots score higher.
 pub fn monster_walk_target_value<M: Mob + ?Sized>(mob: &M, pos: &BlockPos) -> f32 {
     -mob.get_entity()
@@ -2693,8 +2704,21 @@ pub trait Mob: EntityBase + Send + Sync {
     }
 
     fn get_walk_target_value(&self, pos: &BlockPos) -> f32 {
-        self.as_animal()
-            .map_or(0.0, |animal| animal.animal_walk_target_value(pos))
+        self.as_animal().map_or_else(
+            || {
+                if self.is_monster_class() {
+                    monster_walk_target_value(self, pos)
+                } else {
+                    0.0
+                }
+            },
+            |animal| animal.animal_walk_target_value(pos),
+        )
+    }
+
+    /// Vanilla `PathfinderMob.checkSpawnRules`.
+    fn check_spawn_rules(&self) -> bool {
+        self.get_walk_target_value(&self.get_entity().block_pos.load()) >= 0.0
     }
 
     fn as_tamable(&self) -> Option<&dyn crate::entity::passive::tamable::TamableAnimal> {
@@ -3180,8 +3204,10 @@ pub trait Mob: EntityBase + Send + Sync {
     /// Vanilla `instanceof Monster`. No ageable mob is one, which keeps zombie horses
     /// and camel husks out despite their category.
     fn is_monster_class(&self) -> bool {
+        let entity_type = self.get_entity().entity_type;
         self.as_ageable().is_none()
-            && self.get_entity().entity_type.category == &pumpkin_data::entity::MobCategory::MONSTER
+            && entity_type.category == &pumpkin_data::entity::MobCategory::MONSTER
+            && !NOT_MONSTER_CLASS.contains(&entity_type)
     }
 
     /// Vanilla `shouldDropLoot`: monsters ignore the baby check.

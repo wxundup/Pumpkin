@@ -1,3 +1,4 @@
+use pumpkin_util::math::position::BlockPos;
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, Weak};
 
@@ -94,9 +95,23 @@ impl CustomSound for GuardianEntity {
     }
 }
 
+/// Vanilla `Guardian.getWalkTargetValue`.
+pub fn guardian_walk_target_value<M: Mob + ?Sized>(mob: &M, pos: &BlockPos) -> f32 {
+    let world = mob.get_entity().world.load();
+    if world.fluid_state_has_tag(pos, &pumpkin_data::tag::Fluid::MINECRAFT_WATER) {
+        10.0 + world.get_pathfinding_cost_from_light_levels(pos)
+    } else {
+        super::monster_walk_target_value(mob, pos)
+    }
+}
+
 impl Mob for GuardianEntity {
     fn get_mob_entity(&self) -> &MobEntity {
         &self.mob_entity
+    }
+
+    fn get_walk_target_value(&self, pos: &BlockPos) -> f32 {
+        guardian_walk_target_value(self, pos)
     }
 
     fn check_spawn_obstruction(&self, world: &World) -> bool {

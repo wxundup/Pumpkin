@@ -123,7 +123,7 @@ pub fn try_spawn_mob<T: Mob + 'static>(
             position,
             entity_type,
         ));
-        if !mob.check_spawn_obstruction(world) {
+        if !mob.check_spawn_rules() || !mob.check_spawn_obstruction(world) {
             continue;
         }
         world.spawn_entity(mob.clone() as Arc<dyn EntityBase>);

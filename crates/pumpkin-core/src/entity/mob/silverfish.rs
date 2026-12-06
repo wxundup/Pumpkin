@@ -1,3 +1,4 @@
+use crate::block::blocks::infested::InfestedBlock;
 use std::sync::atomic::{AtomicI32, Ordering};
 use std::sync::{Arc, Weak};
 
@@ -67,6 +68,15 @@ impl Mob for SilverfishEntity {
 
     fn get_mob_entity(&self) -> &MobEntity {
         &self.entity
+    }
+
+    fn get_walk_target_value(&self, pos: &BlockPos) -> f32 {
+        let below = self.get_entity().world.load().get_block(&pos.down());
+        if InfestedBlock::is_compatible_host_block(below) {
+            10.0
+        } else {
+            super::monster_walk_target_value(self, pos)
+        }
     }
 
     fn mob_tick(&self, _caller: &dyn EntityBase) {
