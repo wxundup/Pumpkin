@@ -346,6 +346,21 @@ impl Animal for StriderEntity {
 }
 
 impl Mob for StriderEntity {
+    fn get_walk_target_value(&self, pos: &BlockPos) -> f32 {
+        let entity = self.get_entity();
+        if entity
+            .world
+            .load()
+            .fluid_state_has_tag(pos, &pumpkin_data::tag::Fluid::MINECRAFT_LAVA)
+        {
+            10.0
+        } else if entity.touching_lava.load(Ordering::Relaxed) {
+            f32::NEG_INFINITY
+        } else {
+            0.0
+        }
+    }
+
     fn can_dispenser_equip_into_slot(&self, slot: &EquipmentSlot) -> bool {
         *slot == EquipmentSlot::SADDLE || self.mob_entity.can_pick_up_loot()
     }

@@ -194,6 +194,16 @@ impl Mob for HoglinEntity {
         &self.mob_entity
     }
 
+    // ponytail: vanilla returns -1 near the NEAREST_REPELLENT memory first; hoglins have no brain sensors yet.
+    fn get_walk_target_value(&self, pos: &BlockPos) -> f32 {
+        let world = self.mob_entity.living_entity.entity.world.load();
+        if world.get_block(&pos.down()) == &pumpkin_data::Block::CRIMSON_NYLIUM {
+            10.0
+        } else {
+            0.0
+        }
+    }
+
     fn as_ageable(&self) -> Option<&dyn AgeableMob> {
         Some(self)
     }
