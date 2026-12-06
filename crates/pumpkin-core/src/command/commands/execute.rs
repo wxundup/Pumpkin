@@ -14,7 +14,7 @@
 )]
 
 use crate::command::argument_builder::{
-    ArgumentBuilder, RequiredArgumentBuilder, argument, command, literal,
+    ArgumentBuilder, LiteralArgumentBuilder, RequiredArgumentBuilder, argument, command, literal,
 };
 use crate::command::argument_types::argument_type::JavaClientArgumentType;
 use crate::command::argument_types::block_predicate::BlockPredicateArgumentType;
@@ -23,6 +23,7 @@ use crate::command::argument_types::coordinates::block_pos::BlockPosArgumentType
 use crate::command::argument_types::coordinates::rotation::RotationArgumentType;
 use crate::command::argument_types::coordinates::swizzle::SwizzleArgumentType;
 use crate::command::argument_types::coordinates::vec3::Vec3ArgumentType;
+use crate::command::argument_types::core::double::DoubleArgumentType;
 use crate::command::argument_types::core::string::StringArgumentType;
 use crate::command::argument_types::entity::EntityArgumentType;
 use crate::command::argument_types::entity_anchor::{EntityAnchorArgumentType, EntityAnchorExt};
@@ -36,10 +37,15 @@ use crate::command::argument_types::resource_key::{
 };
 use crate::command::argument_types::resource_or_tag::{ResourceOrTag, ResourceOrTagArgument};
 use crate::command::argument_types::score_holder::ScoreHolderArgumentType;
+use crate::command::commands::bossbar::{BossbarIdArgumentType, ERROR_UNKNOWN_BOSSBAR};
 use crate::command::commands::data::{
-    BlockDataAccessor, DataAccessor, EntityDataAccessor, StorageDataAccessor,
+    BlockDataAccessor, DataAccessor, EntityDataAccessor, StorageDataAccessor, TargetKind,
+    make_target_arg,
 };
 use crate::command::context::command_context::CommandContext;
+use crate::command::context::command_source::{
+    ResultValueTaker, ReturnValue, ReturnValueCallable, ReturnValueCallback,
+};
 use crate::command::errors::command_syntax_error::CommandSyntaxError;
 use crate::command::errors::error_types::CommandErrorType;
 use crate::command::node::attached::{CommandNodeId, NodeId};
@@ -1107,6 +1113,193 @@ fn execute_on_passengers_modifier(
     Ok(sources)
 }
 
+struct StoreCallback {
+    store_result: bool,
+    apply: Box<dyn Fn(i32) + Send + Sync>,
+}
+
+impl ReturnValueCallable for StoreCallback {
+    fn call(&self, value: ReturnValue) {
+        (self.apply)(if self.store_result {
+            value.result_value()
+        } else {
+            i32::from(value.success_value())
+        });
+    }
+}
+
+/// Vanilla `CommandSourceStack.withCallback(callback, CommandResultCallback::chain)`.
+fn with_store_callback(
+    context: &CommandContext,
+    store_result: bool,
+    apply: impl Fn(i32) + Send + Sync + 'static,
+) -> RedirectModifierResult {
+    let callback: ReturnValueCallback = Arc::new(StoreCallback {
+        store_result,
+        apply: Box::new(apply),
+    });
+    let source = context
+        .source
+        .as_ref()
+        .clone()
+        .merge_command_result_taker(&ResultValueTaker(vec![callback]));
+    Ok(vec![Arc::new(source)])
+}
+
+/// Vanilla `ExecuteCommand.storeValue` for scores.
+fn execute_store_score_modifier(
+    context: &CommandContext,
+    store_result: bool,
+) -> RedirectModifierResult {
+    let holders = ScoreHolderArgumentType::get_score_holders(context, "targets")?;
+    let objective = ObjectiveArgumentType::get(context, "objective")?.to_string();
+    let world = context.world().clone();
+    ObjectiveArgumentType::objective_or_error(
+        &world
+            .scoreboard
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner),
+        &objective,
+    )?;
+    with_store_callback(context, store_result, move |value| {
+        let mut scoreboard = world
+            .scoreboard
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        for holder in &holders {
+            scoreboard.set_score_value(&world, holder.name.clone(), objective.clone(), value);
+        }
+    })
+}
+
+/// Vanilla `ExecuteCommand.storeValue` for boss bars.
+fn execute_store_bossbar_modifier(
+    context: &CommandContext,
+    store_into_value: bool,
+    store_result: bool,
+) -> RedirectModifierResult {
+    let id = BossbarIdArgumentType::get(context, "id")?;
+    let server = context.server().clone();
+    if !server
+        .bossbars
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .has_bossbar(&id)
+    {
+        return Err(ERROR_UNKNOWN_BOSSBAR.create_without_context(TextComponent::text(id)));
+    }
+    with_store_callback(context, store_result, move |value| {
+        let mut bossbars = server
+            .bossbars
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let _ = if store_into_value {
+            bossbars.update_value(&server, id.clone(), value)
+        } else {
+            bossbars.update_max(&server, id.clone(), value)
+        };
+    })
+}
+
+type StoreTag = fn(i32, f64) -> NbtTag;
+
+/// The `execute store ... <path> <type> <scale>` types in vanilla's order. Java narrows
+/// `double` to `short` and `byte` through `int`.
+const STORE_TYPES: [(&str, StoreTag); 6] = [
+    ("int", |value, scale| {
+        NbtTag::Int((f64::from(value) * scale) as i32)
+    }),
+    ("float", |value, scale| {
+        NbtTag::Float((f64::from(value) * scale) as f32)
+    }),
+    ("short", |value, scale| {
+        NbtTag::Short((f64::from(value) * scale) as i32 as i16)
+    }),
+    ("long", |value, scale| {
+        NbtTag::Long((f64::from(value) * scale) as i64)
+    }),
+    ("double", |value, scale| {
+        NbtTag::Double(f64::from(value) * scale)
+    }),
+    ("byte", |value, scale| {
+        NbtTag::Byte((f64::from(value) * scale) as i32 as i8)
+    }),
+];
+
+/// Vanilla `ExecuteCommand.storeData`.
+fn execute_store_data_modifier(
+    context: &CommandContext,
+    kind: TargetKind,
+    tag: StoreTag,
+    store_result: bool,
+) -> RedirectModifierResult {
+    let accessor = kind.access(context, "target")?;
+    let path = NbtPathArgumentType::get(context, "path")?.clone();
+    let scale = DoubleArgumentType::get(context, "scale")?;
+    with_store_callback(context, store_result, move |value| {
+        let Ok(data) = accessor.get_data() else {
+            return;
+        };
+        let mut root = NbtTag::Compound(data);
+        if path.set(&mut root, tag(value, scale)).is_ok()
+            && let NbtTag::Compound(data) = root
+        {
+            let _ = accessor.set_data(&data);
+        }
+    })
+}
+
+/// Vanilla `ExecuteCommand.wrapStores`.
+fn store_branch(name: &'static str, store_result: bool) -> LiteralArgumentBuilder {
+    let mut branch = literal(name)
+        .then(
+            literal("score").then(argument("targets", ScoreHolderArgumentType::Multiple).then(
+                argument("objective", ObjectiveArgumentType).redirect_with_modifier(
+                    Redirection::Root,
+                    RedirectModifier::Custom(Arc::new(move |context| {
+                        execute_store_score_modifier(context, store_result)
+                    })),
+                ),
+            )),
+        )
+        .then(
+            literal("bossbar").then(
+                argument("id", BossbarIdArgumentType)
+                    .then(literal("value").redirect_with_modifier(
+                        Redirection::Root,
+                        RedirectModifier::Custom(Arc::new(move |context| {
+                            execute_store_bossbar_modifier(context, true, store_result)
+                        })),
+                    ))
+                    .then(literal("max").redirect_with_modifier(
+                        Redirection::Root,
+                        RedirectModifier::Custom(Arc::new(move |context| {
+                            execute_store_bossbar_modifier(context, false, store_result)
+                        })),
+                    )),
+            ),
+        );
+    for (kind, kind_name) in [
+        (TargetKind::Entity, "entity"),
+        (TargetKind::Block, "block"),
+        (TargetKind::Storage, "storage"),
+    ] {
+        let mut path = argument("path", NbtPathArgumentType);
+        for (type_name, tag) in STORE_TYPES {
+            path = path.then(literal(type_name).then(
+                argument("scale", DoubleArgumentType::any()).redirect_with_modifier(
+                    Redirection::Root,
+                    RedirectModifier::Custom(Arc::new(move |context| {
+                        execute_store_data_modifier(context, kind, tag, store_result)
+                    })),
+                ),
+            ));
+        }
+        branch = branch.then(literal(kind_name).then(make_target_arg(kind, "target").then(path)));
+    }
+    branch
+}
+
 #[allow(clippy::too_many_lines)]
 pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistry) {
     registry.register_permission_or_panic(Permission::new(
@@ -1209,6 +1402,11 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
                         RedirectModifier::Custom(Arc::new(execute_facing_modifier)),
                     ),
                 ),
+        )
+        .then(
+            literal("store")
+                .then(store_branch("result", true))
+                .then(store_branch("success", false)),
         )
         .then(literal("summon").then(
             argument("entity", ENTITY_TYPE_ARGUMENT.clone()).redirect_with_modifier(
@@ -1766,6 +1964,29 @@ mod tests {
                     assert_eq!(result.reader.remaining_length(), 0, "{input}");
                     assert!(result.context.build(&input).command.is_some(), "{input}");
                 }
+            }
+        }
+    }
+
+    #[test]
+    fn store_branches_redirect_back_into_execute() {
+        let mut dispatcher = CommandDispatcher::new();
+        register(&mut dispatcher, &PermissionRegistry::default());
+        let source = Arc::new(CommandSource::dummy());
+        for mode in ["result", "success"] {
+            for target in [
+                "score @s test",
+                "score * test",
+                "bossbar foo:bar value",
+                "bossbar foo:bar max",
+                "block 1 2 3 Items[0].count byte 1",
+                "entity @s Health float 0.5",
+                "storage foo:bar a.b double -2",
+            ] {
+                let input = format!("execute store {mode} {target} if entity @s");
+                let result = dispatcher.parse_input(&input, &source);
+                assert!(result.errors.is_empty(), "{input}: {:?}", result.errors);
+                assert_eq!(result.reader.remaining_length(), 0, "{input}");
             }
         }
     }
