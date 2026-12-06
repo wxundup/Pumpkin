@@ -296,7 +296,7 @@ impl VaultSharedData {
         limit: f64,
     ) {
         let mut current: Vec<Uuid> = PlayerDetector::IncludingCreativePlayers
-            .detect(world, pos, limit)
+            .detect(world, pos, limit, false)
             .into_iter()
             .filter(|uuid| !server_data.rewarded_players.contains(uuid))
             .collect();
