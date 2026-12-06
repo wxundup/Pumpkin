@@ -12,6 +12,32 @@ use pumpkin_inventory::player::player_inventory::PlayerInventory;
 use pumpkin_util::{GameMode, Hand};
 use std::any::Any;
 
+/// Vanilla `instanceof MapItem`: every item `Items` registers with `MapItem::new`.
+#[must_use]
+pub fn is_map_item(item: &Item) -> bool {
+    [
+        &Item::FILLED_MAP,
+        &Item::OCEAN_MONUMENT_MAP,
+        &Item::WOODLAND_MANSION_MAP,
+        &Item::BURIED_TRIAL_CHAMBERS_MAP,
+        &Item::JUNGLE_PYRAMID_MAP,
+        &Item::SWAMP_HUT_MAP,
+        &Item::DESERT_VILLAGE_MAP,
+        &Item::PLAINS_VILLAGE_MAP,
+        &Item::SAVANNA_VILLAGE_MAP,
+        &Item::SNOWY_VILLAGE_MAP,
+        &Item::TAIGA_VILLAGE_MAP,
+        &Item::BURIED_TREASURE_MAP,
+        &Item::BURIED_ANCIENT_CITY_MAP,
+        &Item::BURIED_MINESHAFT_MAP,
+        &Item::DESERT_PYRAMID_MAP,
+        &Item::ABANDONED_CAMP_MAP,
+        &Item::WARM_OCEAN_RUINS_MAP,
+    ]
+    .iter()
+    .any(|map| map.id == item.id)
+}
+
 pub struct MapItem;
 
 impl ItemMetadata for MapItem {
