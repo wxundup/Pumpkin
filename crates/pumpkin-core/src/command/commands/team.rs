@@ -806,7 +806,7 @@ impl CommandExecutor for TeamModifyNametagVisibilityExecutor {
                 translation::java::COMMANDS_TEAM_OPTION_NAMETAGVISIBILITY_SUCCESS,
                 [
                     team_display_name,
-                    TextComponent::text(value.to_str().to_string()),
+                    TextComponent::translate(format!("team.visibility.{}", value.to_str()), []),
                 ],
             ),
             true,
@@ -914,7 +914,7 @@ impl CommandExecutor for TeamModifyCollisionRuleExecutor {
                 translation::java::COMMANDS_TEAM_OPTION_COLLISIONRULE_SUCCESS,
                 [
                     team_display_name,
-                    TextComponent::text(value.to_str().to_string()),
+                    TextComponent::translate(format!("team.collision.{}", value.to_str()), []),
                 ],
             ),
             true,
