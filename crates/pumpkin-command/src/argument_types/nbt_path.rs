@@ -461,92 +461,118 @@ impl NbtPath {
     ) -> Result<Vec<*mut NbtTag>, CommandSyntaxError> {
         let mut current: Vec<*mut NbtTag> = vec![tag as *mut NbtTag];
         for i in 0..self.nodes.len().saturating_sub(1) {
-            let node = &self.nodes[i];
             let next_node = &self.nodes[i + 1];
-            let mut next = Vec::new();
-            for &parent_ptr in &current {
-                // SAFETY: We traverse disjoint paths in the NBT tree.
-                let parent = unsafe { &mut *parent_ptr };
-                match node {
-                    NbtPathNode::CompoundChild(name) => {
-                        if let NbtTag::Compound(compound) = parent {
-                            if !compound.child_tags.contains_key(name.as_str()) {
-                                compound.child_tags.insert(
-                                    name.clone().into(),
-                                    next_node.create_preferred_parent_tag(),
-                                );
-                            }
-                            if let Some(child) = compound.child_tags.get_mut(name.as_str()) {
-                                next.push(child as *mut NbtTag);
-                            }
+            current = Self::get_or_create_step(&self.nodes[i], &current, &|| {
+                next_node.create_preferred_parent_tag()
+            });
+            if current.is_empty() {
+                return Err(self.create_not_found_exception(i));
+            }
+        }
+        Ok(current)
+    }
+
+    /// Mirrors vanilla `Node.getOrCreate`.
+    fn get_or_create_step(
+        node: &NbtPathNode,
+        parents: &[*mut NbtTag],
+        create: &dyn Fn() -> NbtTag,
+    ) -> Vec<*mut NbtTag> {
+        let mut next = Vec::new();
+        for &parent_ptr in parents {
+            // SAFETY: We traverse disjoint paths in the NBT tree.
+            let parent = unsafe { &mut *parent_ptr };
+            match node {
+                NbtPathNode::CompoundChild(name) => {
+                    if let NbtTag::Compound(compound) = parent {
+                        if !compound.child_tags.contains_key(name.as_str()) {
+                            compound.child_tags.insert(name.clone().into(), create());
                         }
-                    }
-                    NbtPathNode::AllElements => {
-                        if let NbtTag::List(list) = parent {
-                            if list.is_empty() {
-                                list.push(next_node.create_preferred_parent_tag());
-                            }
-                            for elem in list.iter_mut() {
-                                next.push(elem as *mut NbtTag);
-                            }
-                        }
-                    }
-                    NbtPathNode::IndexedElement(index) => {
-                        if let NbtTag::List(list) = parent {
-                            let size = list.len() as i32;
-                            let actual_index = if *index < 0 { size + index } else { *index };
-                            if actual_index >= 0 && (actual_index as usize) < list.len() {
-                                next.push(&mut list[actual_index as usize] as *mut NbtTag);
-                            }
-                        }
-                    }
-                    NbtPathNode::MatchElement(pattern) => {
-                        if let NbtTag::List(list) = parent {
-                            let pattern_tag = NbtTag::Compound(pattern.clone());
-                            let mut found = false;
-                            for elem in list.iter_mut() {
-                                if compare_nbt(&pattern_tag, elem) {
-                                    next.push(elem as *mut NbtTag);
-                                    found = true;
-                                }
-                            }
-                            if !found {
-                                list.push(pattern_tag);
-                                if let Some(last) = list.last_mut() {
-                                    next.push(last as *mut NbtTag);
-                                }
-                            }
-                        }
-                    }
-                    NbtPathNode::MatchObject(name, pattern) => {
-                        if let NbtTag::Compound(compound) = parent {
-                            let pattern_tag = NbtTag::Compound(pattern.clone());
-                            if !compound.child_tags.contains_key(name.as_str()) {
-                                compound
-                                    .child_tags
-                                    .insert(name.clone().into(), pattern_tag.clone());
-                            }
-                            if let Some(child) = compound.child_tags.get_mut(name.as_str()) {
-                                if compare_nbt(&pattern_tag, child) {
-                                    next.push(child as *mut NbtTag);
-                                }
-                            }
-                        }
-                    }
-                    NbtPathNode::MatchRootObject(pattern) => {
-                        let pattern_tag = NbtTag::Compound(pattern.clone());
-                        if compare_nbt(&pattern_tag, parent) {
-                            next.push(parent as *mut NbtTag);
+                        if let Some(child) = compound.child_tags.get_mut(name.as_str()) {
+                            next.push(child as *mut NbtTag);
                         }
                     }
                 }
+                NbtPathNode::AllElements => {
+                    if let NbtTag::List(list) = parent {
+                        if list.is_empty() {
+                            list.push(create());
+                        }
+                        for elem in list.iter_mut() {
+                            next.push(elem as *mut NbtTag);
+                        }
+                    }
+                }
+                NbtPathNode::IndexedElement(index) => {
+                    if let NbtTag::List(list) = parent {
+                        let size = list.len() as i32;
+                        let actual_index = if *index < 0 { size + index } else { *index };
+                        if actual_index >= 0 && (actual_index as usize) < list.len() {
+                            next.push(&mut list[actual_index as usize] as *mut NbtTag);
+                        }
+                    }
+                }
+                NbtPathNode::MatchElement(pattern) => {
+                    if let NbtTag::List(list) = parent {
+                        let pattern_tag = NbtTag::Compound(pattern.clone());
+                        let mut found = false;
+                        for elem in list.iter_mut() {
+                            if compare_nbt(&pattern_tag, elem) {
+                                next.push(elem as *mut NbtTag);
+                                found = true;
+                            }
+                        }
+                        if !found {
+                            list.push(pattern_tag);
+                            if let Some(last) = list.last_mut() {
+                                next.push(last as *mut NbtTag);
+                            }
+                        }
+                    }
+                }
+                NbtPathNode::MatchObject(name, pattern) => {
+                    if let NbtTag::Compound(compound) = parent {
+                        let pattern_tag = NbtTag::Compound(pattern.clone());
+                        if !compound.child_tags.contains_key(name.as_str()) {
+                            compound
+                                .child_tags
+                                .insert(name.clone().into(), pattern_tag.clone());
+                        }
+                        if let Some(child) = compound.child_tags.get_mut(name.as_str())
+                            && compare_nbt(&pattern_tag, child)
+                        {
+                            next.push(child as *mut NbtTag);
+                        }
+                    }
+                }
+                NbtPathNode::MatchRootObject(pattern) => {
+                    let pattern_tag = NbtTag::Compound(pattern.clone());
+                    if compare_nbt(&pattern_tag, parent) {
+                        next.push(parent as *mut NbtTag);
+                    }
+                }
             }
-            if next.is_empty() {
-                return Err(self.create_not_found_exception(i));
-            }
-            current = next;
         }
-        Ok(current)
+        next
+    }
+
+    /// Mirrors vanilla `NbtPath.getOrCreate`, summing `visit` over every matched or created tag.
+    pub fn for_each_or_create(
+        &self,
+        tag: &mut NbtTag,
+        create: impl Fn() -> NbtTag,
+        mut visit: impl FnMut(&mut NbtTag) -> Result<i32, CommandSyntaxError>,
+    ) -> Result<i32, CommandSyntaxError> {
+        let parents = self.get_or_create_parents(tag)?;
+        let Some(last_node) = self.nodes.last() else {
+            return Ok(0);
+        };
+        let mut count = 0;
+        for target in Self::get_or_create_step(last_node, &parents, &create) {
+            // SAFETY: The targets are disjoint tags inside `tag`.
+            count += visit(unsafe { &mut *target })?;
+        }
+        Ok(count)
     }
 
     /// Sets the value at this path on the given root tag.

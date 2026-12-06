@@ -457,16 +457,13 @@ pub fn get_single_tag(
 fn get_as_text(tag: &NbtTag) -> Result<String, CommandSyntaxError> {
     match tag {
         NbtTag::String(s) => Ok(s.to_string()),
-        NbtTag::Byte(b) => Ok(b.to_string()),
-        NbtTag::Short(s) => Ok(s.to_string()),
-        NbtTag::Int(i) => Ok(i.to_string()),
-        NbtTag::Long(l) => Ok(l.to_string()),
-        NbtTag::Float(f) => Ok(f.to_string()),
-        NbtTag::Double(d) => Ok(d.to_string()),
-        _ => {
-            Err(ERROR_EXPECTED_VALUE
-                .create_without_context(TextComponent::text(format!("{tag:?}"))))
-        }
+        NbtTag::Byte(_)
+        | NbtTag::Short(_)
+        | NbtTag::Int(_)
+        | NbtTag::Long(_)
+        | NbtTag::Float(_)
+        | NbtTag::Double(_) => Ok(tag.to_string()),
+        _ => Err(ERROR_EXPECTED_VALUE.create_without_context(TextComponent::text(tag.to_string()))),
     }
 }
 
@@ -747,16 +744,26 @@ fn execute_modify(
                     return Err(ERROR_DATA_TOO_DEEP.create_without_context());
                 }
                 if let NbtTag::Compound(c) = tag {
-                    for (k, v) in &c.child_tags {
-                        combined.child_tags.insert(k.clone(), v.clone());
-                    }
+                    combined.merge(c);
                 } else {
                     return Err(ERROR_EXPECTED_OBJECT
-                        .create_without_context(TextComponent::text(format!("{tag:?}"))));
+                        .create_without_context(TextComponent::text(tag.to_string())));
                 }
             }
 
-            target_path.set(&mut root, NbtTag::Compound(combined))?
+            target_path.for_each_or_create(
+                &mut root,
+                || NbtTag::Compound(NbtCompound::new()),
+                |target| {
+                    let NbtTag::Compound(target) = target else {
+                        return Err(ERROR_EXPECTED_OBJECT
+                            .create_without_context(TextComponent::text(target.to_string())));
+                    };
+                    let original = target.clone();
+                    target.merge(&combined);
+                    Ok(i32::from(*target != original))
+                },
+            )?
         }
     };
 
