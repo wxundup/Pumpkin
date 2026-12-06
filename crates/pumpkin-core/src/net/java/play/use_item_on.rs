@@ -77,8 +77,6 @@ impl JavaClient {
 
         let mut item = inventory.get_stack_in_hand(hand);
         let before = item.clone();
-        let item_id = item.item.id;
-        player.increment_stat(StatisticCategory::Used, item_id as i32, 1);
 
         let entity = &player.get_entity();
         let world = entity.world.load_full();
@@ -176,6 +174,12 @@ impl JavaClient {
         } else {
             item_result
         };
+        if matches!(
+            result,
+            BlockActionResult::Success | BlockActionResult::SuccessServer
+        ) {
+            player.increment_stat(StatisticCategory::Used, i32::from(before.item.id), 1);
+        }
         swing_for_result(player, hand, &result, &item);
 
         sync_used_hand_item(player, hand, slot_index, &before, item);

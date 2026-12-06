@@ -1675,14 +1675,6 @@ impl Player {
             Some((stack, slot)) => (stack, slot),
             None => (inventory.held_item(), None),
         };
-        if !item_stack.is_empty() && !is_spin_attack {
-            self.increment_stat(
-                statistics::StatisticCategory::Used,
-                item_stack.item.id as i32,
-                1,
-            );
-        }
-
         let base_damage = if is_spin_attack {
             f64::from(self.living_entity.auto_spin_attack_dmg.load())
         } else {
@@ -1956,6 +1948,16 @@ impl Player {
         // 2. Refactor compute cost as a closure: damage_held_item(self, |stack| -> i32 { ... })
         // 3. In practice, single-player scenarios are safe (this is not multiplayer). Document
         //    as a known limitation if refactoring is deemed too invasive.
+        // Vanilla `ItemStack.hurtEnemy` counts the use only for weapons hitting a living target.
+        if victim.get_living_entity().is_some()
+            && item_stack.get_data_component::<WeaponImpl>().is_some()
+        {
+            self.increment_stat(
+                statistics::StatisticCategory::Used,
+                i32::from(item_stack.item.id),
+                1,
+            );
+        }
         let durability_cost = Self::combat_weapon_durability_cost(&item_stack);
         if let Some(slot) = spin_slot {
             if self

@@ -252,11 +252,7 @@ impl BedrockClient {
                     if !stack.is_empty() {
                         let item_id = stack.item.id;
                         let before = stack.clone();
-                        player.increment_stat(
-                            pumpkin_data::statistic::StatisticCategory::Used,
-                            item_id as i32,
-                            1,
-                        );
+                        let mut placed = false;
                         let item_result = server.item_registry.use_on_block(
                             &mut stack,
                             player,
@@ -288,11 +284,25 @@ impl BedrockClient {
                                     &dummy_use_item_on,
                                     data.block_position,
                                     face,
-                                ) && player.gamemode.load() != GameMode::Creative
-                                {
-                                    stack.decrement(1);
+                                ) {
+                                    placed = true;
+                                    if player.gamemode.load() != GameMode::Creative {
+                                        stack.decrement(1);
+                                    }
                                 }
                             }
+                        }
+                        if placed
+                            || matches!(
+                                item_result,
+                                BlockActionResult::Success | BlockActionResult::SuccessServer
+                            )
+                        {
+                            player.increment_stat(
+                                pumpkin_data::statistic::StatisticCategory::Used,
+                                item_id as i32,
+                                1,
+                            );
                         }
                         if before.is_damageable() && stack.is_empty() {
                             player.increment_stat(
