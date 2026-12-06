@@ -5,8 +5,8 @@ use crate::block::entities::bell::BellBlockEntity;
 use crate::block::registry::BlockActionResult;
 use crate::block::{
     BlockBehaviour, BlockHitResult, BrokenArgs, CanPlaceAtArgs, GetStateForNeighborUpdateArgs,
-    NormalUseArgs, OnNeighborUpdateArgs, OnPlaceArgs, OnProjectileHitArgs, PathComputationType,
-    PlacedArgs,
+    NormalUseArgs, OnNeighborUpdateArgs, OnPlaceArgs, OnProjectileHitArgs, OnSyncedBlockEventArgs,
+    PathComputationType, PlacedArgs,
 };
 use crate::entity::EntityBase;
 use crate::world::World;
@@ -19,6 +19,8 @@ use pumpkin_data::{Block, BlockDirection, BlockState, BlockStateId};
 use pumpkin_macros::pumpkin_block;
 use pumpkin_util::math::position::BlockPos;
 use pumpkin_world::world::{BlockAccessor, BlockFlags};
+
+const BELL_SHAKE_EVENT: u8 = 1;
 
 pub(crate) fn ring_bell(
     position: BlockPos,
@@ -45,11 +47,19 @@ pub(crate) fn ring_bell(
     let props = BellLikeProperties::from_state_id(state_id);
     let direction = hit_direction.unwrap_or(props.facing);
 
-    if let Some(block_entity) = world.get_block_entity(&position)
-        && let Some(be) = block_entity.as_any().downcast_ref::<BellBlockEntity>()
-    {
-        be.activate(direction);
-    }
+    let Some(block_entity) = world.get_block_entity(&position) else {
+        return false;
+    };
+    let Some(be) = block_entity.as_any().downcast_ref::<BellBlockEntity>() else {
+        return false;
+    };
+    be.activate(direction);
+    // Vanilla `BellBlockEntity.onHit`
+    world.add_synced_block_event(
+        position,
+        BELL_SHAKE_EVENT,
+        direction.to_block_direction().to_index(),
+    );
 
     world.play_sound_fine(
         Sound::BlockBellUse,
@@ -118,6 +128,10 @@ impl WallMountedBlock for BellBlock {
 }
 
 impl BlockBehaviour for BellBlock {
+    fn on_synced_block_event(&self, args: OnSyncedBlockEventArgs<'_>) -> bool {
+        args.r#type == BELL_SHAKE_EVENT
+    }
+
     fn can_place_at(&self, args: CanPlaceAtArgs<'_>) -> bool {
         let direction = args
             .direction
