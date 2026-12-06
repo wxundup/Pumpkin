@@ -122,13 +122,36 @@ fn handle_bossbar_error(error: BossbarUpdateError) -> CommandSyntaxError {
             ERROR_UNKNOWN_BOSSBAR.create_without_context(TextComponent::text(location))
         }
         BossbarUpdateError::NoChanges(value, variation) => {
-            let key = variation.map_or_else(
-                || format!("commands.bossbar.set.{value}.unchanged"),
-                |var| format!("commands.bossbar.set.{value}.unchanged.{var}"),
-            );
-
-            crate::command::errors::error_types::DISPATCHER_PARSE_EXCEPTION
-                .create_without_context(TextComponent::translate_cross(key.clone(), key, []))
+            const fn unchanged(key: &'static str) -> CommandErrorType<0> {
+                CommandErrorType::new(key, key)
+            }
+            static COLOR: CommandErrorType<0> =
+                unchanged(translation::java::COMMANDS_BOSSBAR_SET_COLOR_UNCHANGED);
+            static MAX: CommandErrorType<0> =
+                unchanged(translation::java::COMMANDS_BOSSBAR_SET_MAX_UNCHANGED);
+            static NAME: CommandErrorType<0> =
+                unchanged(translation::java::COMMANDS_BOSSBAR_SET_NAME_UNCHANGED);
+            static PLAYERS: CommandErrorType<0> =
+                unchanged(translation::java::COMMANDS_BOSSBAR_SET_PLAYERS_UNCHANGED);
+            static STYLE: CommandErrorType<0> =
+                unchanged(translation::java::COMMANDS_BOSSBAR_SET_STYLE_UNCHANGED);
+            static VALUE: CommandErrorType<0> =
+                unchanged(translation::java::COMMANDS_BOSSBAR_SET_VALUE_UNCHANGED);
+            static HIDDEN: CommandErrorType<0> =
+                unchanged(translation::java::COMMANDS_BOSSBAR_SET_VISIBILITY_UNCHANGED_HIDDEN);
+            static VISIBLE: CommandErrorType<0> =
+                unchanged(translation::java::COMMANDS_BOSSBAR_SET_VISIBILITY_UNCHANGED_VISIBLE);
+            let error = match (value, variation) {
+                ("color", _) => &COLOR,
+                ("max", _) => &MAX,
+                ("name", _) => &NAME,
+                ("players", _) => &PLAYERS,
+                ("style", _) => &STYLE,
+                ("visibility", Some("hidden")) => &HIDDEN,
+                ("visibility", _) => &VISIBLE,
+                _ => &VALUE,
+            };
+            error.create_without_context()
         }
     }
 }
