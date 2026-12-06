@@ -123,7 +123,7 @@ fn apply_entity_data(item: &ItemStack, mob: &dyn EntityBase, user: Option<&Playe
     }
     let mut nbt = nbt.clone();
     for key in ["id", "UUID", "Pos"] {
-        nbt.child_tags.remove(key);
+        nbt.child_tags.shift_remove(key);
     }
     if !nbt.is_empty() {
         // Vanilla TypedEntityData.loadInto merges into the mob's own save so unset keys keep their state.

@@ -739,7 +739,7 @@ fn number_format_from_nbt(tag: &NbtTag) -> Option<NumberFormat> {
         "blank" => Some(NumberFormat::Blank),
         "styled" => {
             let mut style = nbt.clone();
-            style.child_tags.remove("type");
+            style.child_tags.shift_remove("type");
             Style::from_nbt(&NbtTag::Compound(style))
                 .ok()
                 .map(NumberFormat::Styled)

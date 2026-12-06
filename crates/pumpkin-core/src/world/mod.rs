@@ -8575,12 +8575,12 @@ impl World {
             .unwrap_or_else(std::sync::PoisonError::into_inner);
 
         let Some(pumpkin_nbt::tag::NbtTag::Compound(mut namespace_data)) =
-            custom_data.child_tags.remove(namespace)
+            custom_data.child_tags.shift_remove(namespace)
         else {
             return;
         };
 
-        namespace_data.child_tags.remove(key);
+        namespace_data.child_tags.shift_remove(key);
         if !namespace_data.is_empty() {
             custom_data.child_tags.insert(
                 namespace.into(),
@@ -8634,12 +8634,12 @@ impl World {
     pub fn remove_block_entity_custom_data(&self, pos: &BlockPos, namespace: &str, key: &str) {
         if let Some(mut entry) = self.custom_block_entity_data.get_mut(pos) {
             let Some(pumpkin_nbt::tag::NbtTag::Compound(mut namespace_data)) =
-                entry.child_tags.remove(namespace)
+                entry.child_tags.shift_remove(namespace)
             else {
                 return;
             };
 
-            namespace_data.child_tags.remove(key);
+            namespace_data.child_tags.shift_remove(key);
             if !namespace_data.is_empty() {
                 entry.child_tags.insert(
                     namespace.into(),
@@ -8912,7 +8912,7 @@ impl WorldPortalExt for WorldPortal {
 
     fn spawn_structure_entities(&self, entities: Vec<(NbtCompound, &'static Biome)>) {
         for (mut nbt, biome) in entities {
-            nbt.child_tags.remove("UUID");
+            nbt.child_tags.shift_remove("UUID");
             if let Some(entity) = load_static_entity_from_nbt(&nbt, Vector3::default(), &self.0) {
                 if let Some(mob) = entity.get_mob() {
                     mob.finalize_spawn_in_biome(biome);

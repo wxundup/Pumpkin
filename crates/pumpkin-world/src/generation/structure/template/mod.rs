@@ -302,7 +302,7 @@ pub(crate) fn place_template_entities(
                 (f64::from(origin.z) + pos.z).into(),
             ]),
         );
-        nbt.child_tags.remove("UUID");
+        nbt.child_tags.shift_remove("UUID");
 
         if let Some(rotation_nbt) = nbt.get_list("Rotation")
             && rotation_nbt.len() == 2

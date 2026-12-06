@@ -198,7 +198,7 @@ fn fill_mob_bucket_stack(
         "Dimension",
         "PortalCooldown",
     ] {
-        nbt.child_tags.remove(key);
+        nbt.child_tags.shift_remove(key);
     }
     bucket_stack.set_data_component(BucketEntityDataImpl { nbt: Some(nbt) });
     give_filled_bucket_stack(stack, player, bucket_stack, true);
@@ -229,7 +229,7 @@ fn apply_mob_bucket_components(
     {
         let mut nbt = raw_nbt.clone();
         for key in ["id", "UUID", "Pos"] {
-            nbt.child_tags.remove(key);
+            nbt.child_tags.shift_remove(key);
         }
         if !nbt.is_empty() {
             let mut merged = NbtCompound::new();

@@ -2666,7 +2666,7 @@ impl DataComponentCodec<Self> for EntityDataImpl {
             .get_entity_type()
             .ok_or_else(|| WritingError::Message("entity_data has no entity type".into()))?;
         let mut nbt = self.nbt.clone().unwrap_or_default();
-        nbt.child_tags.remove("id");
+        nbt.child_tags.shift_remove("id");
         seq.write_var_int(&VarInt(i32::from(entity_type.id)))?;
         seq.write_nbt(NbtTag::Compound(nbt))
     }
@@ -2682,7 +2682,7 @@ impl DataComponentCodec<Self> for EntityDataImpl {
             Some(NbtTag::Compound(c)) => c,
             _ => pumpkin_nbt::compound::NbtCompound::new(),
         };
-        nbt.child_tags.remove("id");
+        nbt.child_tags.shift_remove("id");
         Ok(Self {
             entity_type: Some(entity_type),
             nbt: (!nbt.child_tags.is_empty()).then_some(nbt),
@@ -2718,7 +2718,7 @@ impl DataComponentCodec<Self> for BlockEntityDataImpl {
         } else {
             0
         };
-        nbt.child_tags.remove("id");
+        nbt.child_tags.shift_remove("id");
         seq.write_var_int(&VarInt(type_id))?;
         seq.write_nbt(NbtTag::Compound(nbt))
     }

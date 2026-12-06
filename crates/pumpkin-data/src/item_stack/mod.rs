@@ -682,7 +682,7 @@ impl ItemStack {
 
         let mut namespace_data = custom_data
             .child_tags
-            .remove(namespace)
+            .shift_remove(namespace)
             .and_then(|tag| match tag {
                 NbtTag::Compound(compound) => Some(compound),
                 _ => None,
@@ -726,12 +726,13 @@ impl ItemStack {
             return;
         };
 
-        let Some(NbtTag::Compound(mut namespace_data)) = custom_data.child_tags.remove(namespace)
+        let Some(NbtTag::Compound(mut namespace_data)) =
+            custom_data.child_tags.shift_remove(namespace)
         else {
             return;
         };
 
-        namespace_data.child_tags.remove(key);
+        namespace_data.child_tags.shift_remove(key);
         if !namespace_data.is_empty() {
             custom_data
                 .child_tags

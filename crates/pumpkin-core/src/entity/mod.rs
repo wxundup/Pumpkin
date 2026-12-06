@@ -6438,12 +6438,13 @@ impl Entity {
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
 
-        let Some(NbtTag::Compound(mut namespace_data)) = custom_data.child_tags.remove(namespace)
+        let Some(NbtTag::Compound(mut namespace_data)) =
+            custom_data.child_tags.shift_remove(namespace)
         else {
             return;
         };
 
-        namespace_data.child_tags.remove(key);
+        namespace_data.child_tags.shift_remove(key);
         if !namespace_data.is_empty() {
             custom_data
                 .child_tags

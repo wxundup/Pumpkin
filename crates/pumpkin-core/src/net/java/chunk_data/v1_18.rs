@@ -209,14 +209,14 @@ pub fn write_chunk_data(
             continue;
         }
         let mut client_nbt = nbt.clone();
-        client_nbt.child_tags.remove("id");
-        client_nbt.child_tags.remove("x");
-        client_nbt.child_tags.remove("y");
-        client_nbt.child_tags.remove("z");
-        client_nbt.child_tags.remove("LootTable");
-        client_nbt.child_tags.remove("LootTableSeed");
-        client_nbt.child_tags.remove("PumpkinCustomData");
-        client_nbt.child_tags.remove("BukkitValues");
+        client_nbt.child_tags.shift_remove("id");
+        client_nbt.child_tags.shift_remove("x");
+        client_nbt.child_tags.shift_remove("y");
+        client_nbt.child_tags.shift_remove("z");
+        client_nbt.child_tags.shift_remove("LootTable");
+        client_nbt.child_tags.shift_remove("LootTableSeed");
+        client_nbt.child_tags.shift_remove("PumpkinCustomData");
+        client_nbt.child_tags.shift_remove("BukkitValues");
         write_compound_nbt(&mut write, &client_nbt, *version)?;
     }
 

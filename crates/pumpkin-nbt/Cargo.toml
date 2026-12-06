@@ -10,6 +10,7 @@ pumpkin-codecs.workspace = true
 thiserror.workspace = true
 bytes.workspace = true
 uuid.workspace = true
+indexmap.workspace = true
 
 flate2.workspace = true
 tracing.workspace = true

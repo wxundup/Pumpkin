@@ -214,7 +214,7 @@ impl Style {
         let mut component = super::TextComponent::empty();
         *component.0.style = self.clone();
         let mut nbt = component.0.to_nbt_compound();
-        nbt.child_tags.remove("text");
+        nbt.child_tags.shift_remove("text");
         nbt
     }
 

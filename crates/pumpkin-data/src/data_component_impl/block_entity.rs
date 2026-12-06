@@ -36,7 +36,7 @@ impl PartialEq for EntityDataImpl {
         }
         let strip_id = |opt: &Option<NbtCompound>| -> NbtCompound {
             let mut c = opt.clone().unwrap_or_default();
-            c.child_tags.remove("id");
+            c.child_tags.shift_remove("id");
             c
         };
         strip_id(&self.nbt) == strip_id(&other.nbt)
@@ -59,7 +59,7 @@ impl EntityDataImpl {
         let entity_type =
             crate::entity_type::EntityType::from_name(id.strip_prefix("minecraft:").unwrap_or(id))?;
         let mut nbt = c.clone();
-        nbt.child_tags.remove("id");
+        nbt.child_tags.shift_remove("id");
         Some(Self {
             entity_type: Some(entity_type),
             nbt: (!nbt.is_empty()).then_some(nbt),

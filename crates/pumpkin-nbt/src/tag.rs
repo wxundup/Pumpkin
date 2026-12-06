@@ -85,7 +85,7 @@ impl NbtTag {
             if Self::is_wrapper_compound(&compound) {
                 compound
                     .child_tags
-                    .remove("")
+                    .shift_remove("")
                     .unwrap_or(Self::Compound(compound))
             } else {
                 Self::Compound(compound)

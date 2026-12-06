@@ -331,7 +331,7 @@ impl NbtPathNode {
             }
             Self::CompoundChild(name) => {
                 if let NbtTag::Compound(compound) = parent {
-                    if compound.child_tags.remove(name.as_str()).is_some() {
+                    if compound.child_tags.shift_remove(name.as_str()).is_some() {
                         return 1;
                     }
                 }
@@ -369,7 +369,7 @@ impl NbtPathNode {
                     let pattern_tag = NbtTag::Compound(pattern.clone());
                     if let Some(curr) = compound.child_tags.get(name.as_str()) {
                         if compare_nbt(&pattern_tag, curr) {
-                            compound.child_tags.remove(name.as_str());
+                            compound.child_tags.shift_remove(name.as_str());
                             return 1;
                         }
                     }
