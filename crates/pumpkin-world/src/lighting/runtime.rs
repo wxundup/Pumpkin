@@ -7,6 +7,7 @@ use pumpkin_config::lighting::LightingEngineConfig;
 use pumpkin_data::{BlockDirection, BlockState};
 use pumpkin_util::math::position::BlockPos;
 use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 fn sky_level_into(light: u8, to: &BlockState, dir: BlockDirection) -> u8 {
     if light == 15 && dir == BlockDirection::Down && to.opacity == 0 {
@@ -24,6 +25,7 @@ pub struct DynamicLightEngine {
     sky_decrease: SegQueue<(BlockPos, u8)>,
     sky_increase: SegQueue<(BlockPos, u8)>,
     pending_checks: SegQueue<BlockPos>,
+    running: AtomicBool,
 }
 
 impl DynamicLightEngine {
@@ -37,6 +39,7 @@ impl DynamicLightEngine {
             sky_decrease: SegQueue::new(),
             sky_increase: SegQueue::new(),
             pending_checks: SegQueue::new(),
+            running: AtomicBool::new(false),
         }
     }
 }
@@ -63,6 +66,18 @@ impl DynamicLightEngine {
     /// Queues `pos` for [`Self::run_light_updates`], like vanilla `LevelLightEngine.checkBlock`.
     pub fn check_block(&self, pos: BlockPos) {
         self.pending_checks.push(pos);
+    }
+
+    /// Runs queued light work on Rayon, like vanilla `ThreadedLevelLightEngine.tryScheduleUpdate`.
+    pub fn try_schedule_update(&self, level: &Arc<Level>) {
+        if self.pending_checks.is_empty() || self.running.swap(true, Ordering::AcqRel) {
+            return;
+        }
+        let level = level.clone();
+        rayon::spawn(move || {
+            level.light_engine.run_light_updates(&level);
+            level.light_engine.running.store(false, Ordering::Release);
+        });
     }
 
     /// Checks and propagates queued positions, like vanilla `LevelLightEngine.runLightUpdates`.

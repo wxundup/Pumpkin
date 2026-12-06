@@ -1858,7 +1858,7 @@ impl World {
             player.process_inbound_packets();
         });
         let packet_elapsed = t_packets.elapsed();
-        self.level.light_engine.run_light_updates(&self.level);
+        self.level.light_engine.try_schedule_update(&self.level);
         // Vanilla counts openers while handling the packet, so lid events go out this tick
         if self.container_viewers_changed.swap(false, Relaxed) {
             let block_entities: Vec<_> = self
