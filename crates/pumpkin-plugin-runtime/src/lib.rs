@@ -356,6 +356,58 @@ mod tests {
         }
     }
 
+    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+    async fn an_isolated_store_does_not_wait_for_the_shared_root() {
+        let mode = StoreMode::Sequential;
+        let policy = LegacySyncReentry::new();
+        let holding_store = legacy_store(test_store(mode), &policy, mode).await;
+        let isolated = TestStore::with_policy(test_store(mode), policy.for_store(), mode).await;
+        let shared = TestStore::with_policy(test_store(mode), policy.for_store(), mode).await;
+        isolated.policy().isolate();
+        shared.policy().share();
+        shared.policy().isolate();
+
+        let started = Arc::new(Notify::new());
+        let release = Arc::new(Notify::new());
+        let holding = {
+            let (started, release) = (Arc::clone(&started), Arc::clone(&release));
+            let holding_store = holding_store.clone();
+            tokio::spawn(async move {
+                holding_store
+                    .call_guest(move |_| {
+                        Box::pin(async move {
+                            started.notify_one();
+                            release.notified().await;
+                            Ok(())
+                        })
+                    })
+                    .await
+            })
+        };
+        started.notified().await;
+
+        let isolated_call = isolated.call_guest(|_| Box::pin(async { Ok(1) }));
+        assert_eq!(
+            timeout(Duration::from_secs(5), isolated_call)
+                .await
+                .expect("isolated root waited for the shared root")
+                .expect("isolated root"),
+            1
+        );
+        let shared_call = shared.call_guest(|_| Box::pin(async { Ok(2) }));
+        tokio::pin!(shared_call);
+        assert!(
+            timeout(Duration::from_millis(50), &mut shared_call)
+                .await
+                .is_err(),
+            "isolate after share left the shared root"
+        );
+
+        release.notify_one();
+        holding.await.expect("holding task").expect("holding root");
+        assert_eq!(shared_call.await.expect("shared root"), 2);
+    }
+
     fn sync_reentry_component() -> Vec<u8> {
         let mut module = Module::new();
         let mut types = TypeSection::new();

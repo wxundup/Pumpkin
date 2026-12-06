@@ -215,7 +215,7 @@ impl PluginRuntime {
 
         let store = concurrent_store::start_legacy_store(
             store,
-            self.legacy_sync_reentry.clone(),
+            self.legacy_sync_reentry.for_store(),
             Arc::clone(&self.store_spawner),
             match api_version {
                 PluginApiVersion::V0_1 => StoreMode::Sequential,
@@ -301,7 +301,7 @@ async fn init_native_v0_2_plugin(
 
     let store = concurrent_store::start_legacy_store(
         store,
-        legacy_sync_reentry.clone(),
+        legacy_sync_reentry.for_store(),
         store_spawner,
         StoreMode::Concurrent,
     )
@@ -674,7 +674,7 @@ pub async fn on_load(
 
     let plugin_instance = wasm_plugin.plugin_instance.clone();
     let api_version = wasm_plugin.api_version;
-    wasm_plugin
+    let loaded = wasm_plugin
         .store
         .call_guest(move |mut guest| {
             Box::pin(async move {
@@ -720,7 +720,13 @@ pub async fn on_load(
                 }
             })
         })
-        .await
+        .await;
+    // No other plugin's event chain can reach a plugin without handlers, so its own work (a
+    // proxy polling sockets every tick) need not hold up every other plugin and the tick.
+    if matches!(api_version, PluginApiVersion::V0_1) && matches!(loaded, Ok(Ok(()))) {
+        wasm_plugin.store.policy().isolate();
+    }
+    loaded
 }
 
 pub async fn on_unload(

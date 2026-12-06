@@ -1293,6 +1293,11 @@ where
     }
 
     #[must_use]
+    pub fn policy(&self) -> &P {
+        &self.handle.shared.policy
+    }
+
+    #[must_use]
     pub fn driver_join(&self) -> DriverJoin {
         self.handle.driver_join()
     }

@@ -1553,6 +1553,7 @@ impl pumpkin::plugin::context::HostContext for PluginHostState {
             .ok_or_else(|| wasmtime::Error::msg("Plugin state uninitialized"))?
             .upgrade()
             .ok_or_else(|| wasmtime::Error::msg("Plugin has been dropped"))?;
+        plugin.store.policy().share();
 
         let ctx = self.get(&context)?.as_ref();
         let handler = Arc::new(WasmPluginEventHandler { handler_id, plugin });

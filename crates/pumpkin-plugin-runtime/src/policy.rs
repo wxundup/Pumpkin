@@ -1,6 +1,16 @@
-use std::future::Future;
+use std::{
+    future::Future,
+    sync::{
+        Arc,
+        atomic::{AtomicU8, Ordering},
+    },
+};
 
 use crate::chain::{ReentryContext, RootAdmission, RootAdmissionGuard, scope};
+
+const UNDECIDED: u8 = 0;
+const ISOLATED: u8 = 1;
+const SHARED: u8 = 2;
 
 mod sealed {
     pub trait StorePolicy {}
@@ -16,6 +26,8 @@ pub trait StorePolicy: sealed::StorePolicy + Clone + Send + Sync + 'static {
 #[derive(Clone, Debug)]
 pub struct LegacySyncReentry {
     root_admission: RootAdmission,
+    own_admission: RootAdmission,
+    isolation: Arc<AtomicU8>,
 }
 
 impl LegacySyncReentry {
@@ -27,16 +39,55 @@ impl LegacySyncReentry {
     pub fn new() -> Self {
         Self {
             root_admission: RootAdmission::new(),
+            own_admission: RootAdmission::new(),
+            isolation: Arc::new(AtomicU8::new(UNDECIDED)),
+        }
+    }
+
+    /// This policy for one more Store, which can later leave the shared admission with
+    /// [`Self::isolate`].
+    #[must_use]
+    pub fn for_store(&self) -> Self {
+        Self {
+            root_admission: self.root_admission.clone(),
+            own_admission: RootAdmission::new(),
+            isolation: Arc::new(AtomicU8::new(UNDECIDED)),
+        }
+    }
+
+    /// Gives the Store its own admission unless [`Self::share`] ran first. Only sound while no
+    /// other Store's chain can call into this one, such as a plugin without event handlers.
+    // ponytail: a command or IPC call from another plugin's chain back into an isolated Store can
+    // still deadlock if that Store calls into the caller's chain. Gate those too if one shows up.
+    pub fn isolate(&self) {
+        let _ = self.isolation.compare_exchange(
+            UNDECIDED,
+            ISOLATED,
+            Ordering::AcqRel,
+            Ordering::Acquire,
+        );
+    }
+
+    /// Keeps the Store on the shared admission from now on.
+    pub fn share(&self) {
+        self.isolation.store(SHARED, Ordering::Release);
+    }
+
+    fn admission(&self) -> &RootAdmission {
+        if self.isolation.load(Ordering::Acquire) == ISOLATED {
+            &self.own_admission
+        } else {
+            &self.root_admission
         }
     }
 
     #[must_use]
     pub(crate) fn inherited_context(&self) -> Option<ReentryContext> {
-        ReentryContext::current().filter(|context| self.root_admission.admits(*context))
+        ReentryContext::current().filter(|context| self.admission().admits(*context))
     }
 
     pub(crate) async fn acquire_root(&self) -> wasmtime::Result<RootAdmissionGuard> {
-        self.root_admission.acquire_root().await
+        self.admission().acquire_root().await
     }
 
     #[cfg(test)]
