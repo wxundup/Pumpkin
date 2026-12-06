@@ -701,6 +701,7 @@ pub struct Player {
     knockback_before_travel: AtomicBool,
     /// The send pass already ran the travel the next player tick would run.
     skip_server_travel: AtomicBool,
+    pending_hurt_velocity: AtomicBool,
     /// The amount of time (in ticks) the client has to report having finished loading before being timed out.
     pub client_loaded_timeout: AtomicU32,
     /// Counter for tracking chat and command spam. Decays each server tick.
@@ -1020,6 +1021,7 @@ impl Player {
             pending_swing_to_self: AtomicCell::new(None),
             knockback_before_travel: AtomicBool::new(false),
             skip_server_travel: AtomicBool::new(false),
+            pending_hurt_velocity: AtomicBool::new(false),
             // TODO: Send the CPlayerSpawnPosition packet when the client connects with proper values
             respawn_point: std::sync::Mutex::new(None),
             last_death_location: std::sync::Mutex::new(None),

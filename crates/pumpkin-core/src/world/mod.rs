@@ -1882,6 +1882,9 @@ impl World {
         let player_count = players.len();
 
         let t_players = std::time::Instant::now();
+        for player in players.iter() {
+            player.send_pending_hurt_velocity();
+        }
         players.par_iter().for_each(|player| {
             player.tick(server);
         });
