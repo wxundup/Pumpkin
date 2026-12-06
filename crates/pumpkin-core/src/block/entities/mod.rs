@@ -75,6 +75,10 @@ pub trait BlockEntity: Any + Send + Sync {
     where
         Self: Sized;
     fn tick(&self, _world: &Arc<World>) {}
+    /// Applies container viewer count changes, like vanilla `ContainerOpenersCounter`.
+    fn update_viewers(&self, _world: &Arc<World>) {}
+    /// Vanilla `recheckOpeners`, run from the block's scheduled tick.
+    fn recheck_viewers(&self, _world: &Arc<World>) {}
     fn resource_location(&self) -> &'static str;
     fn get_position(&self) -> BlockPos;
 

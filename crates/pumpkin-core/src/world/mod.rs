@@ -315,6 +315,8 @@ pub struct World {
     pub block_registry: Arc<BlockRegistry>,
     pub server: Weak<Server>,
     synced_block_event_queue: std::sync::Mutex<Vec<BlockEvent>>,
+    /// Set when a player opens or closes a screen, so viewer counts update after the packets.
+    pub container_viewers_changed: std::sync::atomic::AtomicBool,
     /// A map of unsent block changes, keyed by block position.
     unsent_block_changes: std::sync::Mutex<HashMap<BlockPos, BlockStateId>>,
     /// Persisted vanilla POI storage for portals, test controllers, and other block POIs.
@@ -519,6 +521,7 @@ impl World {
             sea_level: generation_settings.sea_level,
             min_y: i32::from(generation_settings.shape.min_y),
             synced_block_event_queue: std::sync::Mutex::new(Vec::new()),
+            container_viewers_changed: std::sync::atomic::AtomicBool::new(false),
             unsent_block_changes: std::sync::Mutex::new(HashMap::new()),
             portal_poi: std::sync::Mutex::new(portal_poi),
             poi_chunk_receiver: std::sync::Mutex::new(poi_chunk_receiver),
@@ -1851,6 +1854,17 @@ impl World {
             player.process_inbound_packets();
         });
         let packet_elapsed = t_packets.elapsed();
+        // Vanilla counts openers while handling the packet, so lid events go out this tick
+        if self.container_viewers_changed.swap(false, Relaxed) {
+            let block_entities: Vec<_> = self
+                .block_entities
+                .iter()
+                .flat_map(|chunk| chunk.values().cloned().collect::<Vec<_>>())
+                .collect();
+            for be in block_entities {
+                be.update_viewers(self);
+            }
+        }
         self.update_active_chunks();
         self.tick_environment();
         let mut raids = {
@@ -2140,6 +2154,7 @@ impl World {
         let t_be = std::time::Instant::now();
         block_entities.par_chunks(16).for_each(|batch| {
             for be in batch {
+                be.update_viewers(self);
                 be.tick(self);
             }
         });

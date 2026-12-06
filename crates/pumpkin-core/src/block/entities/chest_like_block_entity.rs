@@ -78,8 +78,17 @@ macro_rules! impl_block_entity_for_chest {
                 self.metadata.write_nbt(nbt);
             }
 
-            fn tick(&self, world: &Arc<$crate::world::World>) {
+            fn update_viewers(&self, world: &Arc<$crate::world::World>) {
                 $crate::block::viewer::ViewerCountTrackerExt::update_viewer_count::<$struct_name>(
+                    &self.viewers,
+                    self,
+                    world,
+                    &self.position,
+                );
+            }
+
+            fn recheck_viewers(&self, world: &Arc<$crate::world::World>) {
+                $crate::block::viewer::ViewerCountTrackerExt::recheck_viewer_count::<$struct_name>(
                     &self.viewers,
                     self,
                     world,
@@ -327,9 +336,10 @@ macro_rules! impl_viewer_count_listener_for_chest {
             fn on_container_open(
                 &self,
                 world: &Arc<$crate::world::World>,
-                _position: &pumpkin_util::math::position::BlockPos,
+                position: &pumpkin_util::math::position::BlockPos,
             ) {
                 self.play_sound(world, true);
+                $crate::block::viewer::schedule_recheck(world, position);
             }
 
             fn on_container_close(

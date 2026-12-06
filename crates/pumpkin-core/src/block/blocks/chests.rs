@@ -30,8 +30,8 @@ use std::sync::Mutex;
 use crate::block::{
     BlockBehaviour, BrokenArgs, EmitsRedstonePowerArgs, GetComparatorOutputArgs,
     GetRedstonePowerArgs, GetScreenHandlerFactoryArgs, GetStateForNeighborUpdateArgs,
-    NormalUseArgs, OnPlaceArgs, OnSyncedBlockEventArgs, PathComputationType, PlacedArgs,
-    RandomTickArgs, registry::BlockActionResult,
+    NormalUseArgs, OnPlaceArgs, OnScheduledTickArgs, OnSyncedBlockEventArgs, PathComputationType,
+    PlacedArgs, RandomTickArgs, registry::BlockActionResult,
 };
 use crate::entity::EntityBase;
 use crate::entity::passive::cat::CatEntity;
@@ -432,6 +432,12 @@ fn broken_chest_impl(args: &BrokenArgs<'_>) {
 pub struct ChestBlock;
 
 impl BlockBehaviour for ChestBlock {
+    fn on_scheduled_tick(&self, args: OnScheduledTickArgs<'_>) {
+        if let Some(be) = args.world.get_block_entity(args.position) {
+            be.recheck_viewers(args.world);
+        }
+    }
+
     fn on_place(&self, args: OnPlaceArgs<'_>) -> BlockStateId {
         on_place_chest_impl(&args)
     }
@@ -646,6 +652,12 @@ impl
 impl crate::block::blocks::weathering_copper::WeatheringCopper for CopperChestBlock {}
 
 impl BlockBehaviour for CopperChestBlock {
+    fn on_scheduled_tick(&self, args: OnScheduledTickArgs<'_>) {
+        if let Some(be) = args.world.get_block_entity(args.position) {
+            be.recheck_viewers(args.world);
+        }
+    }
+
     fn on_place(&self, args: OnPlaceArgs<'_>) -> BlockStateId {
         Self::least_oxidized_of_connected(args.world, args.position, on_place_chest_impl(&args))
     }
@@ -732,6 +744,12 @@ impl BlockBehaviour for CopperChestBlock {
 pub struct TrappedChestBlock;
 
 impl BlockBehaviour for TrappedChestBlock {
+    fn on_scheduled_tick(&self, args: OnScheduledTickArgs<'_>) {
+        if let Some(be) = args.world.get_block_entity(args.position) {
+            be.recheck_viewers(args.world);
+        }
+    }
+
     fn on_place(&self, args: OnPlaceArgs<'_>) -> BlockStateId {
         on_place_chest_impl(&args)
     }

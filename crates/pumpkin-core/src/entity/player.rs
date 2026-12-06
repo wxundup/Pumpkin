@@ -7336,6 +7336,9 @@ impl Player {
     }
 
     pub fn on_handled_screen_closed(&self) {
+        self.world()
+            .container_viewers_changed
+            .store(true, Ordering::Relaxed);
         let current_screen_handler: Arc<std::sync::Mutex<dyn ScreenHandler>> = self
             .current_screen_handler
             .lock()
@@ -7514,6 +7517,9 @@ impl Player {
                 .lock()
                 .unwrap_or_else(std::sync::PoisonError::into_inner) = screen_handler;
             self.open_container_pos.store(block_pos);
+            self.world()
+                .container_viewers_changed
+                .store(true, Ordering::Relaxed);
             Some(self.screen_handler_sync_id.load(Ordering::Relaxed))
         } else {
             if self.is_spectator() {
@@ -7647,6 +7653,9 @@ impl Player {
         screen_handler: Arc<std::sync::Mutex<dyn ScreenHandler>>,
         title: &TextComponent,
     ) {
+        self.world()
+            .container_viewers_changed
+            .store(true, Ordering::Relaxed);
         if !self
             .current_screen_handler
             .lock()
