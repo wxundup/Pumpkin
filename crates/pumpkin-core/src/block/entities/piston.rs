@@ -2,11 +2,12 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 
 use crossbeam::atomic::AtomicCell;
-use pumpkin_data::{Block, BlockDirection, BlockState};
+use pumpkin_data::{Block, BlockDirection, BlockState, BlockStateId};
 use pumpkin_nbt::compound::NbtCompound;
 use pumpkin_util::math::{boundingbox::BoundingBox, position::BlockPos, vector3::Vector3};
 
 use crate::world::{BlockFlags, World};
+use pumpkin_world::block::BlockStateCodec;
 
 use super::BlockEntity;
 
@@ -207,6 +208,7 @@ impl PistonBlockEntity {
     }
 }
 
+const BLOCK_STATE: &str = "blockState";
 const FACING: &str = "facing";
 const LAST_PROGRESS: &str = "progress";
 const EXTENDING: &str = "extending";
@@ -228,21 +230,26 @@ impl BlockEntity for PistonBlockEntity {
             let pos = self.position;
             world.remove_block_entity(&pos);
             if world.get_block(&pos) == &Block::MOVING_PISTON {
-                if self.pushed_block_state.is_air() {
+                let updated = world
+                    .update_from_neighbor_shapes(self.pushed_block_state.id, &pos)
+                    .to_state();
+                if updated.is_air() {
                     world.set_block_state(
                         &pos,
                         self.pushed_block_state.id,
-                        BlockFlags::FORCE_STATE | BlockFlags::MOVED,
+                        BlockFlags::FORCE_STATE
+                            | BlockFlags::MOVED
+                            | BlockFlags::SKIP_BLOCK_ENTITY_REPLACED_CALLBACK,
                     );
+                    world.break_block(&pos, None, BlockFlags::NOTIFY_ALL);
                 } else {
-                    let updated_state =
-                        world.update_from_neighbor_shapes(self.pushed_block_state.id, &pos);
+                    let updated = updated.set_waterlogged(false).unwrap_or(updated);
                     world.set_block_state(
                         &pos,
-                        updated_state,
+                        updated.id,
                         BlockFlags::NOTIFY_ALL | BlockFlags::MOVED,
                     );
-                    world.update_neighbors(&pos, None);
+                    world.update_neighbor(&pos, Block::from_state_id(updated.id));
                 }
             }
             return;
@@ -256,16 +263,21 @@ impl BlockEntity for PistonBlockEntity {
     where
         Self: Sized,
     {
-        // TODO
-        let pushed_block_state = Block::AIR.default_state;
-        let facing = nbt.get_byte(FACING).unwrap_or(0);
+        let pushed_block_state = nbt
+            .get_compound(BLOCK_STATE)
+            .and_then(BlockStateCodec::state_from_nbt)
+            .map_or(Block::AIR.default_state, BlockStateId::to_state);
+        let facing = nbt.get_numeric_int(FACING).unwrap_or(0);
         let last_progress = nbt.get_float(LAST_PROGRESS).unwrap_or(0.0);
         let extending = nbt.get_bool(EXTENDING).unwrap_or(false);
         let source = nbt.get_bool(SOURCE).unwrap_or(false);
         Self {
             pushed_block_state,
             position,
-            facing: BlockDirection::from_index(facing as u8).unwrap_or(BlockDirection::Down),
+            facing: u8::try_from(facing)
+                .ok()
+                .and_then(BlockDirection::from_index)
+                .unwrap_or(BlockDirection::Down),
             current_progress: last_progress.into(),
             last_progress: last_progress.into(),
             extending,
@@ -274,8 +286,11 @@ impl BlockEntity for PistonBlockEntity {
     }
 
     fn write_nbt(&self, nbt: &mut NbtCompound) {
-        // TODO: pushed_block_state
-        nbt.put_byte(FACING, self.facing.to_index() as i8);
+        nbt.put_compound(
+            BLOCK_STATE,
+            BlockStateCodec::state_to_nbt(self.pushed_block_state.id),
+        );
+        nbt.put_int(FACING, i32::from(self.facing.to_index()));
         nbt.put_float(LAST_PROGRESS, self.last_progress.load());
         nbt.put_bool(EXTENDING, self.extending);
         nbt.put_bool(SOURCE, self.source);
