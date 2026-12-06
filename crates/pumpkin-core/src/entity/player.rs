@@ -6464,13 +6464,21 @@ impl Player {
             if block_drop {
                 self.add_exhaustion(MINE_BLOCK_EXHAUSTION);
             }
-            let item_id = held.item.id;
-            self.increment_stat(statistics::StatisticCategory::Used, item_id as i32, 1);
-            self.increment_stat(
-                statistics::StatisticCategory::Mined,
-                block.id.as_u16() as i32,
-                1,
-            );
+            // Vanilla `Item.mineBlock` counts the use only for tools
+            if held.get_data_component::<ToolImpl>().is_some() {
+                self.increment_stat(
+                    statistics::StatisticCategory::Used,
+                    i32::from(held.item.id),
+                    1,
+                );
+            }
+            if block_drop {
+                self.increment_stat(
+                    statistics::StatisticCategory::Mined,
+                    block.id.as_u16() as i32,
+                    1,
+                );
+            }
             return true;
         }
         false

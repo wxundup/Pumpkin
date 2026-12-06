@@ -84,8 +84,9 @@ impl JavaClient {
                             server
                                 .block_registry
                                 .broken(&world, block, player, &position, server, state);
+                        } else {
+                            self.sync_block_state_to_client(&world, position);
                         }
-                        self.sync_block_state_to_client(&world, position);
                         self.update_sequence(player_action.sequence.0);
                         return;
                     }
@@ -107,6 +108,7 @@ impl JavaClient {
                             } else {
                                 BlockFlags::SKIP_DROPS | BlockFlags::NOTIFY_ALL
                             };
+                            let held = player.inventory().held_item();
                             let new_state = world.break_block(&position, Some(player), flags);
                             if new_state.is_some() {
                                 server.block_registry.broken(
@@ -121,15 +123,27 @@ impl JavaClient {
                                 if can_harvest {
                                     player.add_exhaustion(MINE_BLOCK_EXHAUSTION);
                                 }
-                                let item_id = player.inventory().held_item().item.id;
-                                player.increment_stat(StatisticCategory::Used, item_id as i32, 1);
-                                player.increment_stat(
-                                    StatisticCategory::Mined,
-                                    block.id.as_u16() as i32,
-                                    1,
-                                );
+                                // Vanilla `Item.mineBlock` counts the use only for tools
+                                if held
+                                    .get_data_component::<pumpkin_data::data_component_impl::ToolImpl>()
+                                    .is_some()
+                                {
+                                    player.increment_stat(
+                                        StatisticCategory::Used,
+                                        i32::from(held.item.id),
+                                        1,
+                                    );
+                                }
+                                if can_harvest {
+                                    player.increment_stat(
+                                        StatisticCategory::Mined,
+                                        block.id.as_u16() as i32,
+                                        1,
+                                    );
+                                }
+                            } else {
+                                self.sync_block_state_to_client(&world, position);
                             }
-                            self.sync_block_state_to_client(&world, position);
                         } else {
                             player.mining.store(true, Ordering::Relaxed);
                             player
@@ -234,8 +248,9 @@ impl JavaClient {
 
                     if gamemode == GameMode::Creative {
                         player.stop_mining();
-                        player.break_block(&location);
-                        self.sync_block_state_to_client(&world, location);
+                        if !player.break_block(&location) {
+                            self.sync_block_state_to_client(&world, location);
+                        }
                         self.update_sequence(player_action.sequence.0);
                         return;
                     }
@@ -246,8 +261,9 @@ impl JavaClient {
                             + 1) as f32;
                     if progress >= FINISHED_DIGGING_PROGRESS_THRESHOLD {
                         player.stop_mining();
-                        player.break_block(&location);
-                        self.sync_block_state_to_client(&world, location);
+                        if !player.break_block(&location) {
+                            self.sync_block_state_to_client(&world, location);
+                        }
                     } else {
                         // Vanilla `hasDelayedDestroy`: a finish can arrive before the server
                         // tick has caught up, so keep mining until progress reaches 1.0.
