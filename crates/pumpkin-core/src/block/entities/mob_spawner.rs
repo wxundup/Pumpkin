@@ -301,7 +301,7 @@ impl BaseSpawner {
                 }
             } else if !crate::entity::r#type::check_spawn_rules(
                 entity_type,
-                world,
+                world.as_ref(),
                 &spawn_block_pos,
                 world.is_thundering(),
                 EntitySpawnReason::Spawner,
@@ -344,8 +344,9 @@ impl BaseSpawner {
 
             base.set_rotation(rng.random::<f32>() * 360.0, 0.0);
             if let Some(mob) = entity.get_mob() {
-                if (spawn_data.custom_spawn_rules.is_none() && !mob.check_spawn_rules())
-                    || !mob.check_spawn_obstruction(world)
+                if (spawn_data.custom_spawn_rules.is_none()
+                    && !mob.check_spawn_rules(world.as_ref()))
+                    || !mob.check_spawn_obstruction(world.as_ref())
                 {
                     continue;
                 }

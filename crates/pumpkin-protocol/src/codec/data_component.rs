@@ -340,12 +340,12 @@ impl DataComponentCodec<Self> for CustomNameImpl {
             &self
                 .name
                 .clone()
-                .encode_for_version(&pumpkin_util::version::JavaMinecraftVersion::V_26_2),
+                .encode_for_version(&pumpkin_util::version::JavaMinecraftVersion::V_26_3),
         )
     }
 
     fn deserialize(seq: &mut impl NetworkReadExt) -> Result<Self, ReadingError> {
-        let tag = seq.get_nbt_with_version(&pumpkin_util::version::JavaMinecraftVersion::V_26_2)?;
+        let tag = seq.get_nbt_with_version(&pumpkin_util::version::JavaMinecraftVersion::V_26_3)?;
         let name = tag.as_ref().map_or_else(
             pumpkin_util::text::TextComponent::empty,
             pumpkin_util::text::TextComponent::from_nbt,
@@ -359,7 +359,7 @@ impl DataComponentCodec<Self> for LoreImpl {
         seq.write_var_int(&VarInt(self.lines.len() as i32))?;
         for line in &self.lines {
             seq.write_slice(
-                &line.encode_for_version(&pumpkin_util::version::JavaMinecraftVersion::V_26_2),
+                &line.encode_for_version(&pumpkin_util::version::JavaMinecraftVersion::V_26_3),
             )?;
         }
         Ok(())
@@ -377,7 +377,7 @@ impl DataComponentCodec<Self> for LoreImpl {
         let mut lines = Vec::with_capacity(count as usize);
         for _ in 0..count {
             let tag =
-                seq.get_nbt_with_version(&pumpkin_util::version::JavaMinecraftVersion::V_26_2)?;
+                seq.get_nbt_with_version(&pumpkin_util::version::JavaMinecraftVersion::V_26_3)?;
             let text = tag.as_ref().map_or_else(
                 pumpkin_util::text::TextComponent::empty,
                 pumpkin_util::text::TextComponent::from_nbt,
@@ -393,12 +393,12 @@ impl DataComponentCodec<Self> for ItemNameImpl {
         seq.write_slice(
             &self
                 .name()
-                .encode_for_version(&pumpkin_util::version::JavaMinecraftVersion::V_26_2),
+                .encode_for_version(&pumpkin_util::version::JavaMinecraftVersion::V_26_3),
         )
     }
 
     fn deserialize(seq: &mut impl NetworkReadExt) -> Result<Self, ReadingError> {
-        let tag = seq.get_nbt_with_version(&pumpkin_util::version::JavaMinecraftVersion::V_26_2)?;
+        let tag = seq.get_nbt_with_version(&pumpkin_util::version::JavaMinecraftVersion::V_26_3)?;
         Ok(Self::Component(tag.as_ref().map_or_else(
             pumpkin_util::text::TextComponent::empty,
             pumpkin_util::text::TextComponent::from_nbt,
@@ -476,7 +476,7 @@ impl DataComponentCodec<Self> for CustomDataImpl {
 
     fn deserialize(seq: &mut impl NetworkReadExt) -> Result<Self, ReadingError> {
         let data = seq
-            .get_compound_nbt_with_version(&pumpkin_util::version::JavaMinecraftVersion::V_26_2)?
+            .get_compound_nbt_with_version(&pumpkin_util::version::JavaMinecraftVersion::V_26_3)?
             .unwrap_or_else(pumpkin_nbt::compound::NbtCompound::new);
         Ok(Self { data })
     }
@@ -1722,7 +1722,7 @@ fn deserialize_adventure_predicate(seq: &mut impl NetworkReadExt) -> Result<NbtT
         }
         let has_nbt = seq.get_bool()?;
         if has_nbt {
-            let _ = seq.get_nbt_with_version(&JavaMinecraftVersion::V_26_2)?;
+            let _ = seq.get_nbt_with_version(&JavaMinecraftVersion::V_26_3)?;
         }
         let exact_len = seq.get_var_int()?.0;
         for _ in 0..exact_len {
@@ -1946,11 +1946,12 @@ impl DataComponentCodec<Self> for EnchantmentGlintOverrideImpl {
 }
 
 impl DataComponentCodec<Self> for IntangibleProjectileImpl {
-    fn serialize(&self, _seq: &mut impl NetworkWriteExt) -> Result<(), WritingError> {
-        Ok(())
+    fn serialize(&self, seq: &mut impl NetworkWriteExt) -> Result<(), WritingError> {
+        seq.write_nbt(self.write_data())
     }
 
-    fn deserialize(_seq: &mut impl NetworkReadExt) -> Result<Self, ReadingError> {
+    fn deserialize(seq: &mut impl NetworkReadExt) -> Result<Self, ReadingError> {
+        seq.get_nbt_with_version(&JavaMinecraftVersion::V_26_3)?;
         Ok(Self)
     }
 }
@@ -2494,11 +2495,10 @@ impl DataComponentCodec<Self> for MapPostProcessingImpl {
 impl DataComponentCodec<Self> for ChargedProjectilesImpl {
     fn serialize(&self, seq: &mut impl NetworkWriteExt) -> Result<(), WritingError> {
         seq.write_var_int(&VarInt::from(self.projectiles.len() as i32))?;
-        for _ in &self.projectiles {
-            seq.write_var_int(&VarInt(0))?;
-            seq.write_var_int(&VarInt(0))?;
-            seq.write_var_int(&VarInt(0))?;
-            seq.write_var_int(&VarInt(0))?;
+        for nbt in &self.projectiles {
+            let stack = pumpkin_data::item_stack::ItemStack::read_item_stack(nbt)
+                .ok_or_else(|| WritingError::Message("invalid charged projectile".into()))?;
+            serialize_item_stack_template(&stack, seq)?;
         }
         Ok(())
     }
@@ -2508,8 +2508,12 @@ impl DataComponentCodec<Self> for ChargedProjectilesImpl {
         let len = read_count(seq, MAX_PROJECTILES)?;
         let mut projectiles = Vec::with_capacity(len);
         for _ in 0..len {
-            let _ = deserialize_item_stack_template(seq)?;
-            projectiles.push(pumpkin_nbt::compound::NbtCompound::new());
+            let stack = deserialize_item_stack_template(seq)?;
+            projectiles.push(
+                stack
+                    .to_nbt()
+                    .ok_or_else(|| ReadingError::Message("invalid charged projectile".into()))?,
+            );
         }
         Ok(Self { projectiles })
     }
@@ -2685,7 +2689,7 @@ impl DataComponentCodec<Self> for BucketEntityDataImpl {
     }
 
     fn deserialize(seq: &mut impl NetworkReadExt) -> Result<Self, ReadingError> {
-        let tag = seq.get_nbt_with_version(&JavaMinecraftVersion::V_26_2)?;
+        let tag = seq.get_nbt_with_version(&JavaMinecraftVersion::V_26_3)?;
         let nbt = match tag {
             Some(NbtTag::Compound(c)) => Some(c),
             _ => None,
@@ -2753,7 +2757,7 @@ impl DataComponentCodec<Self> for InstrumentImpl {
             .map_err(|e| ReadingError::Message(format!("No sound: {e}")))?;
             let _use_duration = seq.get_f32()?;
             let _range = seq.get_f32()?;
-            let _description = seq.get_nbt_with_version(&JavaMinecraftVersion::V_26_2)?;
+            let _description = seq.get_nbt_with_version(&JavaMinecraftVersion::V_26_3)?;
             Cow::Borrowed("minecraft:ponder_goat_horn")
         } else {
             let idx = (raw_id - 1) as usize;
@@ -2783,7 +2787,7 @@ impl DataComponentCodec<Self> for ProvidesTrimMaterialImpl {
                 let _key = seq.get_str()?;
                 let _val = seq.get_str()?;
             }
-            let _description = seq.get_nbt_with_version(&JavaMinecraftVersion::V_26_2)?;
+            let _description = seq.get_nbt_with_version(&JavaMinecraftVersion::V_26_3)?;
             Cow::Borrowed("minecraft:quartz")
         } else {
             let idx = (raw_id - 1) as usize;
@@ -2832,7 +2836,7 @@ impl DataComponentCodec<Self> for JukeboxPlayableImpl {
                 }
             }
             let _ =
-                seq.get_nbt_with_version(&pumpkin_util::version::JavaMinecraftVersion::V_26_2)?;
+                seq.get_nbt_with_version(&pumpkin_util::version::JavaMinecraftVersion::V_26_3)?;
             let _ = seq.get_f32()?;
             let _ = seq.get_var_int()?;
             return Ok(Self { song: "" });
@@ -2876,7 +2880,7 @@ impl DataComponentCodec<Self> for LodestoneTrackerImpl {
             seq.write_bool(true)?;
             seq.write_string(&target.dimension)?;
             let pos = pumpkin_util::math::position::BlockPos::new(target.x, target.y, target.z);
-            seq.write_block_pos(&pos, &JavaMinecraftVersion::V_26_2)?;
+            seq.write_block_pos(&pos, &JavaMinecraftVersion::V_26_3)?;
         } else {
             seq.write_bool(false)?;
         }
@@ -2886,7 +2890,7 @@ impl DataComponentCodec<Self> for LodestoneTrackerImpl {
     fn deserialize(seq: &mut impl NetworkReadExt) -> Result<Self, ReadingError> {
         let target = if seq.get_bool()? {
             let dimension = seq.get_str()?.to_string();
-            let pos = seq.get_block_pos(&JavaMinecraftVersion::V_26_2)?;
+            let pos = seq.get_block_pos(&JavaMinecraftVersion::V_26_3)?;
             Some(pumpkin_data::data_component_impl::LodestoneTarget {
                 dimension,
                 x: pos.0.x,
@@ -3196,7 +3200,7 @@ impl DataComponentCodec<Self> for BeesImpl {
         let mut bees = Vec::with_capacity(len.min(64));
         for _ in 0..len {
             let _entity_type = seq.get_var_int()?;
-            let nbt = seq.get_nbt_with_version(&JavaMinecraftVersion::V_26_2)?;
+            let nbt = seq.get_nbt_with_version(&JavaMinecraftVersion::V_26_3)?;
             let ticks = seq.get_var_int()?.0;
             let min_ticks = seq.get_var_int()?.0;
             let mut bee_comp = pumpkin_nbt::compound::NbtCompound::new();
@@ -3407,7 +3411,7 @@ fn deserialize_sign_messages(
         Cow::Borrowed(""),
     ];
     for slot in &mut messages {
-        let tag = seq.get_nbt_with_version(&JavaMinecraftVersion::V_26_2)?;
+        let tag = seq.get_nbt_with_version(&JavaMinecraftVersion::V_26_3)?;
         if let Some(t) = tag {
             *slot = Cow::Owned(pumpkin_util::text::TextComponent::from_nbt(&t).get_text());
         }
@@ -3420,7 +3424,7 @@ fn deserialize_sign_messages(
             Cow::Borrowed(""),
         ];
         for slot in &mut filtered {
-            let tag = seq.get_nbt_with_version(&JavaMinecraftVersion::V_26_2)?;
+            let tag = seq.get_nbt_with_version(&JavaMinecraftVersion::V_26_3)?;
             if let Some(t) = tag {
                 *slot = Cow::Owned(pumpkin_util::text::TextComponent::from_nbt(&t).get_text());
             }
@@ -3916,6 +3920,19 @@ mod tests {
         let stew =
             pumpkin_data::item_stack::ItemStack::new(1, &pumpkin_data::item::Item::MUSHROOM_STEW);
         roundtrip(stew.get_data_component::<UseRemainderImpl>().unwrap());
+
+        let mut intangible_bytes = Vec::new();
+        IntangibleProjectileImpl
+            .serialize(&mut intangible_bytes)
+            .unwrap();
+        assert_eq!(intangible_bytes, [0x0A, 0x00]);
+
+        let mut arrow =
+            pumpkin_data::item_stack::ItemStack::new(1, &pumpkin_data::item::Item::ARROW);
+        arrow.set_data_component(IntangibleProjectileImpl);
+        roundtrip(&ChargedProjectilesImpl {
+            projectiles: vec![arrow.to_nbt().unwrap()],
+        });
 
         roundtrip(&TooltipDisplayImpl {
             hide_tooltip: false,

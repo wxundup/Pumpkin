@@ -1,4 +1,3 @@
-use crate::block::blocks::infested::InfestedBlock;
 use std::sync::atomic::{AtomicI32, Ordering};
 use std::sync::{Arc, Weak};
 
@@ -10,6 +9,7 @@ use pumpkin_util::math::position::BlockPos;
 
 use crate::entity::ai::behavior::hunting::{self, Hunt};
 use crate::entity::ai::target_match::TargetMatch;
+use crate::entity::mob::spawn::SpawnRuleLevel;
 use crate::entity::{
     Entity, EntityBase,
     ai::goal::{
@@ -62,21 +62,25 @@ impl SilverfishEntity {
 }
 
 impl Mob for SilverfishEntity {
+    fn get_walk_target_value_in(
+        &self,
+        pos: &pumpkin_util::math::position::BlockPos,
+        level: &dyn SpawnRuleLevel,
+    ) -> f32 {
+        let below = level.get_block(&pos.down());
+        if pumpkin_data::Block::from_name(&format!("infested_{}", below.name)).is_some() {
+            10.0
+        } else {
+            crate::entity::mob::monster_walk_target_value(level, pos)
+        }
+    }
+
     fn mob_play_step_sound(&self, _pos: &BlockPos, _state: &BlockState) {
         self.play_entity_sound(Sound::EntitySilverfishStep, 0.15, 1.0);
     }
 
     fn get_mob_entity(&self) -> &MobEntity {
         &self.entity
-    }
-
-    fn get_walk_target_value(&self, pos: &BlockPos) -> f32 {
-        let below = self.get_entity().world.load().get_block(&pos.down());
-        if InfestedBlock::is_compatible_host_block(below) {
-            10.0
-        } else {
-            super::monster_walk_target_value(self, pos)
-        }
     }
 
     fn mob_tick(&self, _caller: &dyn EntityBase) {

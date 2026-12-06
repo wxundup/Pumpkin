@@ -14,23 +14,6 @@ use crate::{
 
 pub struct InfestedBlock;
 
-impl InfestedBlock {
-    /// Vanilla `InfestedBlock.isCompatibleHostBlock`.
-    #[must_use]
-    pub fn is_compatible_host_block(block: &Block) -> bool {
-        [
-            &Block::STONE,
-            &Block::COBBLESTONE,
-            &Block::STONE_BRICKS,
-            &Block::MOSSY_STONE_BRICKS,
-            &Block::CRACKED_STONE_BRICKS,
-            &Block::CHISELED_STONE_BRICKS,
-            &Block::DEEPSLATE,
-        ]
-        .contains(&block)
-    }
-}
-
 impl BlockMetadata for InfestedBlock {
     fn ids() -> Box<[BlockId]> {
         [

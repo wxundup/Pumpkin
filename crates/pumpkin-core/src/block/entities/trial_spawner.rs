@@ -1328,7 +1328,7 @@ impl TrialSpawner {
         let spawn_block_pos = BlockPos::floored_v(spawn_pos);
         if !crate::entity::r#type::check_spawn_rules(
             entity_type,
-            world,
+            world.as_ref(),
             &spawn_block_pos,
             world.is_thundering(),
             EntitySpawnReason::TrialSpawner,
@@ -1346,7 +1346,7 @@ impl TrialSpawner {
         base.set_pos(spawn_pos);
         base.set_rotation(rng.random::<f32>() * 360.0, 0.0);
         if let Some(mob) = entity.get_mob() {
-            if !mob.check_spawn_obstruction(world) {
+            if !mob.check_spawn_obstruction(world.as_ref()) {
                 return None;
             }
             let has_no_configuration =
