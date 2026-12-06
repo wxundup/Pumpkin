@@ -913,7 +913,7 @@ impl TrialSpawnerStateData {
                 );
                 let seed = (world.level.seed.0 as i64).wrapping_add(low_res.as_long());
                 let drops = loot_table.generate_loot_with_context(
-                    seed,
+                    crate::world::loot::optional_seed(seed),
                     &crate::world::loot::LootContextParameters {
                         world: Some(world),
                         ..Default::default()
@@ -1546,7 +1546,7 @@ impl TrialSpawner {
             return;
         };
         let loot_drops = loot_table.generate_loot_with_context(
-            rand::random::<i64>(),
+            None,
             &crate::world::loot::LootContextParameters {
                 world: Some(world),
                 ..Default::default()

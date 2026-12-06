@@ -3356,10 +3356,9 @@ impl LivingEntity {
             });
         let world = self.entity.world.load();
         if let Some(loot_table) = world.get_loot_table(&key) {
-            let seed = mob
-                .map(|mob| mob.death_loot_table_seed.load(Relaxed))
-                .filter(|seed| *seed != 0)
-                .unwrap_or_else(rand::random);
+            let seed = mob.and_then(|mob| {
+                crate::world::loot::optional_seed(mob.death_loot_table_seed.load(Relaxed))
+            });
             for stack in crate::world::loot::generate_loot_from_handle(&loot_table, seed, params) {
                 self.entity.spawn_at_location(stack);
             }

@@ -1,4 +1,6 @@
 use std::borrow::Cow;
+
+use crate::identifier::Identifier;
 pub mod parser;
 pub use serde_json::Value as LootPredicateValue;
 
@@ -164,6 +166,7 @@ pub struct LootPool {
 pub struct LootTable {
     pub pools: &'static [LootPool],
     pub functions: &'static [LootFunction],
+    pub random_sequence: Option<&'static str>,
 }
 
 pub type ChestLootEntry = LootEntry;
@@ -442,6 +445,7 @@ impl From<LootPool> for DynamicLootPool {
 pub struct DynamicLootTable {
     pub pools: Vec<DynamicLootPool>,
     pub functions: Vec<DynamicLootFunction>,
+    pub random_sequence: Option<Identifier>,
 }
 
 impl From<&LootTable> for DynamicLootTable {
@@ -459,6 +463,7 @@ impl From<&LootTable> for DynamicLootTable {
                 .cloned()
                 .map(DynamicLootFunction::from)
                 .collect(),
+            random_sequence: table.random_sequence.map(Identifier::parse_static),
         }
     }
 }

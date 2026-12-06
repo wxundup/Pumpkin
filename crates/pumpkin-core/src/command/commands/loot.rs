@@ -379,8 +379,7 @@ impl CommandExecutor for LootExecutor {
                     tool: Some(tool_stack.unwrap_or_else(|| ItemStack::EMPTY.clone())),
                     ..Default::default()
                 };
-                let seed: i64 = rand::random();
-                drops = crate::world::loot::generate_loot_from_handle(&loot_table, seed, &params);
+                drops = crate::world::loot::generate_loot_from_handle(&loot_table, None, &params);
             }
             Source::Loot => {
                 let loot_table_str = StringArgumentType::get(context, "loot_table")?;
@@ -401,8 +400,7 @@ impl CommandExecutor for LootExecutor {
                     position: context.source.as_player().map(|p| p.position()),
                     ..Default::default()
                 };
-                let seed: i64 = rand::random();
-                drops = crate::world::loot::generate_loot_from_handle(&loot_table, seed, &params);
+                drops = crate::world::loot::generate_loot_from_handle(&loot_table, None, &params);
             }
             Source::Kill => {
                 let target_entities = EntityArgumentType::get_entities(context, "target")?;
@@ -443,10 +441,9 @@ impl CommandExecutor for LootExecutor {
                             ),
                             ..params.clone()
                         };
-                        let seed: i64 = rand::random();
                         drops.extend(crate::world::loot::generate_loot_from_handle(
                             &loot_table,
-                            seed,
+                            None,
                             &params,
                         ));
                         last_key = Some(key);
@@ -499,8 +496,7 @@ impl CommandExecutor for LootExecutor {
                     )),
                     ..Default::default()
                 };
-                let seed: i64 = rand::random();
-                drops = crate::world::loot::generate_loot_from_handle(&loot_table, seed, &params);
+                drops = crate::world::loot::generate_loot_from_handle(&loot_table, None, &params);
                 table_id_for_callback = Some(key.to_string());
             }
         }

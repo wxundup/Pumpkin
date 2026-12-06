@@ -370,7 +370,8 @@ fn cycle_display_item(
                 position: Some(pos.to_centered_f64()),
                 ..Default::default()
             };
-            generate_loot_from_handle(&handle, rand::random(), &params)
+            // Vanilla rolls the display item from `serverLevel.getRandom()`, not the table's sequence.
+            generate_loot_from_handle(&handle, Some(rand::random()), &params)
         })
         .unwrap_or_default();
     shared_data.set_display_item(
@@ -658,7 +659,7 @@ impl VaultBlockEntity {
                     tool: Some(stack.clone()),
                     ..Default::default()
                 };
-                generate_loot_from_handle(&handle, rand::random(), &params)
+                generate_loot_from_handle(&handle, None, &params)
             })
             .unwrap_or_default();
         if items.is_empty() {

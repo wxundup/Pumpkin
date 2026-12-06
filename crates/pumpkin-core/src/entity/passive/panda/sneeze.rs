@@ -105,10 +105,10 @@ impl PandaEntity {
             }
         }
 
-        self.drop_sneeze_gift(self.get_random().random());
+        self.drop_sneeze_gift(None);
     }
 
-    fn roll_sneeze_gift(&self, seed: i64) -> Vec<ItemStack> {
+    fn roll_sneeze_gift(&self, seed: Option<i64>) -> Vec<ItemStack> {
         let world = self.get_entity().world.load_full();
         let Some(table) = world.get_loot_table(PANDA_SNEEZE_LOOT_TABLE) else {
             return Vec::new();
@@ -124,7 +124,7 @@ impl PandaEntity {
 
     /// The end of vanilla `afterSneeze`. A plugin can cancel each stack through `EntityDropItemEvent`.
     /// Returns whether an item was dropped.
-    fn drop_sneeze_gift(&self, seed: i64) -> bool {
+    fn drop_sneeze_gift(&self, seed: Option<i64>) -> bool {
         let entity = self.get_entity();
         let world = entity.world.load_full();
         if !world.level_info.load().game_rules.mob_drops {
@@ -257,7 +257,8 @@ mod tests {
         let folder = tempfile::tempdir()?;
         let world = world(&folder);
         let panda = spawn_panda(&world, 0.5, 0.5);
-        let winning_seed = (0..100_000)
+        let winning_seed = (1..100_000)
+            .map(Some)
             .find(|seed| !panda.roll_sneeze_gift(*seed).is_empty())
             .ok_or("no seed wins the gift")?;
         let gift = panda.roll_sneeze_gift(winning_seed);

@@ -133,7 +133,12 @@ impl MinecartInventory {
         };
 
         let inventory: Arc<dyn Inventory> = self.clone();
-        crate::world::loot::fill_chest_inventory_handle(&inventory, &table, seed, params);
+        crate::world::loot::fill_chest_inventory_handle(
+            &inventory,
+            &table,
+            crate::world::loot::optional_seed(seed),
+            params,
+        );
     }
 }
 

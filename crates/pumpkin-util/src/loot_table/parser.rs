@@ -1,5 +1,7 @@
 use serde_json::Value;
 
+use crate::identifier::Identifier;
+
 use super::{
     DynamicLootCondition as Condition, DynamicLootEntry as Entry,
     DynamicLootEntryKind as EntryKind, DynamicLootFunction as Function, DynamicLootPool as Pool,
@@ -142,9 +144,14 @@ impl<R: Fn(&str) -> Option<Value>> Parser<'_, R> {
                 .collect::<Option<_>>()?,
             None => Vec::new(),
         };
+        let random_sequence = match value.get("random_sequence") {
+            Some(id) => Some(Identifier::parse(id.as_str()?).ok()?),
+            None => None,
+        };
         Some(Table {
             pools,
             functions: self.functions(value),
+            random_sequence,
         })
     }
 

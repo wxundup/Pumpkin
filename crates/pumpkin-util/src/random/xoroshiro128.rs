@@ -98,6 +98,30 @@ impl Xoroshiro {
         Self::new(lo, hi)
     }
 
+    /// Vanilla `RandomSequence.createSequence`: the MD5 of `key` is xored in before mixing.
+    #[must_use]
+    pub fn from_seed_and_key(seed: u64, key: Option<&str>) -> Self {
+        let (mut lo, mut hi) = Self::mix_u64(seed);
+        if let Some(key) = key {
+            let (key_lo, key_hi) = seed_from_hash_of(key);
+            lo ^= key_lo;
+            hi ^= key_hi;
+        }
+        Self::new(mix_stafford_13(lo), mix_stafford_13(hi))
+    }
+
+    /// Restores a generator from the state words written by [`Self::state`].
+    #[must_use]
+    pub const fn from_state(lo: u64, hi: u64) -> Self {
+        Self::new(lo, hi)
+    }
+
+    /// The `(lo, hi)` state words, as vanilla `Xoroshiro128PlusPlus.CODEC` saves them.
+    #[must_use]
+    pub const fn state(&self) -> (u64, u64) {
+        (self.lo, self.hi)
+    }
+
     /// Generates a random value with the specified number of bits.
     ///
     /// # Arguments
@@ -143,6 +167,14 @@ impl GaussianGenerator for Xoroshiro {
     fn set_stored_next_gaussian(&mut self, value: Option<f64>) {
         self.internal_next_gaussian = value;
     }
+}
+
+/// Vanilla `RandomSupport.seedFromHashOf`: the MD5 of `input` as two big-endian words.
+fn seed_from_hash_of(input: &str) -> (u64, u64) {
+    let bytes = md5::compute(input.as_bytes());
+    let lo = u64::from_be_bytes(bytes[0..8].try_into().unwrap_or([0; 8]));
+    let hi = u64::from_be_bytes(bytes[8..16].try_into().unwrap_or([0; 8]));
+    (lo, hi)
 }
 
 /// Stafford 13 mixing function for seed initialization.
@@ -226,10 +258,7 @@ pub struct XoroshiroSplitter {
 impl XoroshiroSplitter {
     #[must_use]
     pub fn split_string(&self, seed: &str) -> Xoroshiro {
-        let bytes = md5::compute(seed.as_bytes());
-        let l = u64::from_be_bytes(bytes[0..8].try_into().unwrap_or([0; 8]));
-        let m = u64::from_be_bytes(bytes[8..16].try_into().unwrap_or([0; 8]));
-
+        let (l, m) = seed_from_hash_of(seed);
         Xoroshiro::new(l ^ self.lo, m ^ self.hi)
     }
 

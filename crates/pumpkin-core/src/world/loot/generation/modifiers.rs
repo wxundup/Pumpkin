@@ -77,7 +77,7 @@ fn enchantment_options(options: Option<&Value>) -> Vec<&'static Enchantment> {
     )
 }
 
-impl Generator<'_, '_> {
+impl Generator<'_, '_, '_> {
     pub(super) fn modifier(&mut self, modifier: &str, stack: &mut Stack) {
         let Ok(modifier) = serde_json::from_str::<Value>(modifier) else {
             return;
@@ -193,7 +193,7 @@ impl Generator<'_, '_> {
             stack.count = 1;
         }
         stack.with_item_stack(|item| {
-            EnchantmentHelper::enchant_item(&mut self.rng, item, cost, options);
+            EnchantmentHelper::enchant_item(self.rng, item, cost, options);
         });
     }
 

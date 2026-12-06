@@ -715,8 +715,7 @@ impl MobEntity {
             None => None,
         };
         let mut inserted: Vec<EquipmentSlot> = Vec::new();
-        for stack in crate::world::loot::generate_loot_from_handle(&handle, rand::random(), &params)
-        {
+        for stack in crate::world::loot::generate_loot_from_handle(&handle, None, &params) {
             if stack.is_empty() {
                 continue;
             }
@@ -1596,8 +1595,7 @@ pub(crate) fn drop_from_gift_loot_table(
         this_entity: Some(this_entity),
         ..Default::default()
     };
-    let drops =
-        crate::world::loot::generate_loot_from_handle(&table, mob.get_random().random(), &params);
+    let drops = crate::world::loot::generate_loot_from_handle(&table, None, &params);
     let mut dropped = false;
     for stack in drops {
         let mut drop_event =

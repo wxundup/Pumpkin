@@ -83,12 +83,16 @@ pub trait BlockEntity: Any + Send + Sync {
     fn resource_location(&self) -> &'static str;
     fn get_position(&self) -> BlockPos;
 
-    /// Clears the pending loot-table key and runs `generate` with it and the seed.
+    /// Clears the pending loot-table key and runs `generate` with it, the seed and a placer.
     /// Implementations reserve the one-time unpack under the loot lock, release both chest locks
-    /// before generation, then place into still-empty slots.
+    /// before generation, then the placer puts loot into still-empty slots.
     // TODO vanilla `RandomizableContainerBlockEntity`: barrels, shulker boxes, dispensers, droppers, hoppers,
     // crafters and decorated pots hold loot tables too. Only chests implement this.
-    fn unpack_loot_table_with(&self, _generate: &mut dyn FnMut(String, i64) -> Vec<ItemStack>) {}
+    fn unpack_loot_table_with(
+        &self,
+        _generate: &mut dyn FnMut(String, i64, crate::world::loot::LootPlacer<'_>),
+    ) {
+    }
 
     /// Returns `true` if this block entity has a pending deferred loot table that has
     /// not yet been unpacked. Does not consume the loot table.

@@ -84,9 +84,11 @@ pub use recipe::RecipeManager;
 pub use server_test_manager::{GameTestBatchReport, GameTestRetryOptions, GameTestRunRequest};
 
 use crate::data::advancement_data::AdvancementManager;
+use crate::world::random_sequences::RandomSequences;
 
 const CUSTOM_BOSS_EVENTS: &str = "custom_boss_events";
 const COMMAND_STORAGE: &str = "command_storage";
+const RANDOM_SEQUENCES: &str = "random_sequences";
 
 pub type CommandStorage = HashMap<String, HashMap<String, NbtCompound>>;
 
@@ -172,7 +174,7 @@ pub struct Server {
     /// Global server stopwatches
     pub stopwatches: std::sync::Mutex<crate::world::stopwatches::Stopwatches>,
     /// Global server random sequences
-    pub random_sequences: std::sync::Mutex<crate::world::random_sequences::RandomSequences>,
+    pub random_sequences: std::sync::Mutex<RandomSequences>,
     // Manages player advancement
     pub advancement_manager: Arc<AdvancementManager>,
     // Whether the server whitelist is on or off
@@ -320,6 +322,16 @@ impl Server {
         let bossbars = data_files::read_saved_data(&world_path, "minecraft", CUSTOM_BOSS_EVENTS)
             .map_or_else(CustomBossbars::new, |data| CustomBossbars::from_nbt(&data));
         let command_storage = read_command_storage(&world_path);
+        let random_sequences =
+            data_files::read_saved_data(&world_path, "minecraft", RANDOM_SEQUENCES).map_or_else(
+                RandomSequences::new,
+                |data| {
+                    RandomSequences::from_nbt(&data).unwrap_or_else(|| {
+                        warn!("random_sequences.dat is invalid, starting with no random sequences");
+                        RandomSequences::new()
+                    })
+                },
+            );
 
         let listing = std::sync::Mutex::new(CachedStatus::new(
             &basic_config,
@@ -418,9 +430,7 @@ impl Server {
             player_data_storage,
             command_storage: std::sync::Mutex::new(command_storage),
             stopwatches: std::sync::Mutex::new(crate::world::stopwatches::Stopwatches::new()),
-            random_sequences: std::sync::Mutex::new(
-                crate::world::random_sequences::RandomSequences::new(),
-            ),
+            random_sequences: std::sync::Mutex::new(random_sequences),
             advancement_manager,
             white_list,
             tick_rate_manager,
@@ -702,6 +712,12 @@ impl Server {
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .to_nbt();
         save("minecraft", CUSTOM_BOSS_EVENTS, bossbars);
+        let random_sequences = self
+            .random_sequences
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .to_nbt();
+        save("minecraft", RANDOM_SEQUENCES, random_sequences);
         let storage = self
             .command_storage
             .lock()

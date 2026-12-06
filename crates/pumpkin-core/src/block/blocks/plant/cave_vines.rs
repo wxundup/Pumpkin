@@ -111,7 +111,7 @@ impl CaveVinesBlock {
                         this_entity: picker,
                         ..Default::default()
                     };
-                    crate::world::loot::generate_loot_from_handle(&handle, rand::random(), &params)
+                    crate::world::loot::generate_loot_from_handle(&handle, None, &params)
                 },
             );
         for stack in drops {

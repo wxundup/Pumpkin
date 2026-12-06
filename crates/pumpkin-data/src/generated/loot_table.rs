@@ -16010,6 +16010,7 @@ pub static ARCHAEOLOGY_DESERT_PYRAMID: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:archaeology/desert_pyramid"),
 };
 pub static ARCHAEOLOGY_DESERT_WELL: LootTable = LootTable {
     pools: &[LootPool {
@@ -16110,6 +16111,7 @@ pub static ARCHAEOLOGY_DESERT_WELL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:archaeology/desert_well"),
 };
 pub static ARCHAEOLOGY_OCEAN_RUIN_COLD: LootTable = LootTable {
     pools: &[LootPool {
@@ -16191,6 +16193,7 @@ pub static ARCHAEOLOGY_OCEAN_RUIN_COLD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:archaeology/ocean_ruin_cold"),
 };
 pub static ARCHAEOLOGY_OCEAN_RUIN_WARM: LootTable = LootTable {
     pools: &[LootPool {
@@ -16272,6 +16275,7 @@ pub static ARCHAEOLOGY_OCEAN_RUIN_WARM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:archaeology/ocean_ruin_warm"),
 };
 pub static ARCHAEOLOGY_TRAIL_RUINS_COMMON: LootTable = LootTable {
     pools: &[LootPool {
@@ -16500,6 +16504,7 @@ pub static ARCHAEOLOGY_TRAIL_RUINS_COMMON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:archaeology/trail_ruins_common"),
 };
 pub static ARCHAEOLOGY_TRAIL_RUINS_RARE: LootTable = LootTable {
     pools: &[LootPool {
@@ -16595,6 +16600,7 @@ pub static ARCHAEOLOGY_TRAIL_RUINS_RARE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:archaeology/trail_ruins_rare"),
 };
 pub static BARRELS_ABANDONED_CAMP_BARREL: LootTable = LootTable {
     pools: &[
@@ -16896,6 +16902,7 @@ pub static BARRELS_ABANDONED_CAMP_BARREL: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:barrels/abandoned_camp_barrel"),
 };
 pub static BLOCKS_ACACIA_BUTTON: LootTable = LootTable {
     pools: &[LootPool {
@@ -16912,6 +16919,7 @@ pub static BLOCKS_ACACIA_BUTTON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/acacia_button"),
 };
 pub static BLOCKS_ACACIA_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -16928,6 +16936,7 @@ pub static BLOCKS_ACACIA_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/acacia_door"),
 };
 pub static BLOCKS_ACACIA_FENCE: LootTable = LootTable {
     pools: &[LootPool {
@@ -16944,6 +16953,7 @@ pub static BLOCKS_ACACIA_FENCE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/acacia_fence"),
 };
 pub static BLOCKS_ACACIA_FENCE_GATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -16960,6 +16970,7 @@ pub static BLOCKS_ACACIA_FENCE_GATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/acacia_fence_gate"),
 };
 pub static BLOCKS_ACACIA_HANGING_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -16976,6 +16987,7 @@ pub static BLOCKS_ACACIA_HANGING_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/acacia_hanging_sign"),
 };
 pub static BLOCKS_ACACIA_LEAVES: LootTable = LootTable {
     pools: &[
@@ -17054,6 +17066,7 @@ pub static BLOCKS_ACACIA_LEAVES: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/acacia_leaves"),
 };
 pub static BLOCKS_ACACIA_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -17070,6 +17083,7 @@ pub static BLOCKS_ACACIA_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/acacia_log"),
 };
 pub static BLOCKS_ACACIA_PLANKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -17086,6 +17100,7 @@ pub static BLOCKS_ACACIA_PLANKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/acacia_planks"),
 };
 pub static BLOCKS_ACACIA_PRESSURE_PLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -17102,6 +17117,7 @@ pub static BLOCKS_ACACIA_PRESSURE_PLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/acacia_pressure_plate"),
 };
 pub static BLOCKS_ACACIA_SAPLING: LootTable = LootTable {
     pools: &[LootPool {
@@ -17118,6 +17134,7 @@ pub static BLOCKS_ACACIA_SAPLING: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/acacia_sapling"),
 };
 pub static BLOCKS_ACACIA_SHELF: LootTable = LootTable {
     pools: &[LootPool {
@@ -17134,6 +17151,7 @@ pub static BLOCKS_ACACIA_SHELF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/acacia_shelf"),
 };
 pub static BLOCKS_ACACIA_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -17150,6 +17168,7 @@ pub static BLOCKS_ACACIA_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/acacia_sign"),
 };
 pub static BLOCKS_ACACIA_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -17180,6 +17199,7 @@ pub static BLOCKS_ACACIA_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/acacia_slab"),
 };
 pub static BLOCKS_ACACIA_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -17196,6 +17216,7 @@ pub static BLOCKS_ACACIA_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/acacia_stairs"),
 };
 pub static BLOCKS_ACACIA_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -17212,6 +17233,7 @@ pub static BLOCKS_ACACIA_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/acacia_trapdoor"),
 };
 pub static BLOCKS_ACACIA_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -17228,6 +17250,7 @@ pub static BLOCKS_ACACIA_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/acacia_wood"),
 };
 pub static BLOCKS_ACTIVATOR_RAIL: LootTable = LootTable {
     pools: &[LootPool {
@@ -17244,6 +17267,7 @@ pub static BLOCKS_ACTIVATOR_RAIL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/activator_rail"),
 };
 pub static BLOCKS_ALLIUM: LootTable = LootTable {
     pools: &[LootPool {
@@ -17260,6 +17284,7 @@ pub static BLOCKS_ALLIUM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/allium"),
 };
 pub static BLOCKS_AMETHYST_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -17276,6 +17301,7 @@ pub static BLOCKS_AMETHYST_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/amethyst_block"),
 };
 pub static BLOCKS_AMETHYST_CLUSTER: LootTable = LootTable {
     pools: &[LootPool {
@@ -17350,6 +17376,7 @@ pub static BLOCKS_AMETHYST_CLUSTER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/amethyst_cluster"),
 };
 pub static BLOCKS_ANCIENT_DEBRIS: LootTable = LootTable {
     pools: &[LootPool {
@@ -17366,6 +17393,7 @@ pub static BLOCKS_ANCIENT_DEBRIS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/ancient_debris"),
 };
 pub static BLOCKS_ANDESITE: LootTable = LootTable {
     pools: &[LootPool {
@@ -17382,6 +17410,7 @@ pub static BLOCKS_ANDESITE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/andesite"),
 };
 pub static BLOCKS_ANDESITE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -17412,6 +17441,7 @@ pub static BLOCKS_ANDESITE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/andesite_slab"),
 };
 pub static BLOCKS_ANDESITE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -17428,6 +17458,7 @@ pub static BLOCKS_ANDESITE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/andesite_stairs"),
 };
 pub static BLOCKS_ANDESITE_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -17444,6 +17475,7 @@ pub static BLOCKS_ANDESITE_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/andesite_wall"),
 };
 pub static BLOCKS_ANVIL: LootTable = LootTable {
     pools: &[LootPool {
@@ -17460,6 +17492,7 @@ pub static BLOCKS_ANVIL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/anvil"),
 };
 pub static BLOCKS_ATTACHED_MELON_STEM: LootTable = LootTable {
     pools: &[LootPool {
@@ -17490,6 +17523,7 @@ pub static BLOCKS_ATTACHED_MELON_STEM: LootTable = LootTable {
         }],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/attached_melon_stem"),
 };
 pub static BLOCKS_ATTACHED_PUMPKIN_STEM: LootTable = LootTable {
     pools: &[LootPool {
@@ -17520,6 +17554,7 @@ pub static BLOCKS_ATTACHED_PUMPKIN_STEM: LootTable = LootTable {
         }],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/attached_pumpkin_stem"),
 };
 pub static BLOCKS_AZALEA: LootTable = LootTable {
     pools: &[LootPool {
@@ -17536,6 +17571,7 @@ pub static BLOCKS_AZALEA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/azalea"),
 };
 pub static BLOCKS_AZALEA_LEAVES: LootTable = LootTable {
     pools: &[
@@ -17614,6 +17650,7 @@ pub static BLOCKS_AZALEA_LEAVES: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/azalea_leaves"),
 };
 pub static BLOCKS_AZURE_BLUET: LootTable = LootTable {
     pools: &[LootPool {
@@ -17630,6 +17667,7 @@ pub static BLOCKS_AZURE_BLUET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/azure_bluet"),
 };
 pub static BLOCKS_BAMBOO: LootTable = LootTable {
     pools: &[LootPool {
@@ -17646,6 +17684,7 @@ pub static BLOCKS_BAMBOO: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bamboo"),
 };
 pub static BLOCKS_BAMBOO_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -17662,6 +17701,7 @@ pub static BLOCKS_BAMBOO_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bamboo_block"),
 };
 pub static BLOCKS_BAMBOO_BUTTON: LootTable = LootTable {
     pools: &[LootPool {
@@ -17678,6 +17718,7 @@ pub static BLOCKS_BAMBOO_BUTTON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bamboo_button"),
 };
 pub static BLOCKS_BAMBOO_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -17694,6 +17735,7 @@ pub static BLOCKS_BAMBOO_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bamboo_door"),
 };
 pub static BLOCKS_BAMBOO_FENCE: LootTable = LootTable {
     pools: &[LootPool {
@@ -17710,6 +17752,7 @@ pub static BLOCKS_BAMBOO_FENCE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bamboo_fence"),
 };
 pub static BLOCKS_BAMBOO_FENCE_GATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -17726,6 +17769,7 @@ pub static BLOCKS_BAMBOO_FENCE_GATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bamboo_fence_gate"),
 };
 pub static BLOCKS_BAMBOO_HANGING_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -17742,6 +17786,7 @@ pub static BLOCKS_BAMBOO_HANGING_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bamboo_hanging_sign"),
 };
 pub static BLOCKS_BAMBOO_MOSAIC: LootTable = LootTable {
     pools: &[LootPool {
@@ -17758,6 +17803,7 @@ pub static BLOCKS_BAMBOO_MOSAIC: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bamboo_mosaic"),
 };
 pub static BLOCKS_BAMBOO_MOSAIC_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -17788,6 +17834,7 @@ pub static BLOCKS_BAMBOO_MOSAIC_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bamboo_mosaic_slab"),
 };
 pub static BLOCKS_BAMBOO_MOSAIC_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -17804,6 +17851,7 @@ pub static BLOCKS_BAMBOO_MOSAIC_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bamboo_mosaic_stairs"),
 };
 pub static BLOCKS_BAMBOO_PLANKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -17820,6 +17868,7 @@ pub static BLOCKS_BAMBOO_PLANKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bamboo_planks"),
 };
 pub static BLOCKS_BAMBOO_PRESSURE_PLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -17836,6 +17885,7 @@ pub static BLOCKS_BAMBOO_PRESSURE_PLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bamboo_pressure_plate"),
 };
 pub static BLOCKS_BAMBOO_SAPLING: LootTable = LootTable {
     pools: &[LootPool {
@@ -17852,6 +17902,7 @@ pub static BLOCKS_BAMBOO_SAPLING: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bamboo_sapling"),
 };
 pub static BLOCKS_BAMBOO_SHELF: LootTable = LootTable {
     pools: &[LootPool {
@@ -17868,6 +17919,7 @@ pub static BLOCKS_BAMBOO_SHELF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bamboo_shelf"),
 };
 pub static BLOCKS_BAMBOO_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -17884,6 +17936,7 @@ pub static BLOCKS_BAMBOO_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bamboo_sign"),
 };
 pub static BLOCKS_BAMBOO_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -17914,6 +17967,7 @@ pub static BLOCKS_BAMBOO_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bamboo_slab"),
 };
 pub static BLOCKS_BAMBOO_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -17930,6 +17984,7 @@ pub static BLOCKS_BAMBOO_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bamboo_stairs"),
 };
 pub static BLOCKS_BAMBOO_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -17946,6 +18001,7 @@ pub static BLOCKS_BAMBOO_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bamboo_trapdoor"),
 };
 pub static BLOCKS_BARREL: LootTable = LootTable {
     pools: &[LootPool {
@@ -17962,6 +18018,7 @@ pub static BLOCKS_BARREL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/barrel"),
 };
 pub static BLOCKS_BASALT: LootTable = LootTable {
     pools: &[LootPool {
@@ -17978,6 +18035,7 @@ pub static BLOCKS_BASALT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/basalt"),
 };
 pub static BLOCKS_BEACON: LootTable = LootTable {
     pools: &[LootPool {
@@ -17994,6 +18052,7 @@ pub static BLOCKS_BEACON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/beacon"),
 };
 pub static BLOCKS_BEE_NEST: LootTable = LootTable {
     pools: &[LootPool {
@@ -18010,6 +18069,7 @@ pub static BLOCKS_BEE_NEST: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bee_nest"),
 };
 pub static BLOCKS_BEEHIVE: LootTable = LootTable {
     pools: &[LootPool {
@@ -18041,6 +18101,7 @@ pub static BLOCKS_BEEHIVE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/beehive"),
 };
 pub static BLOCKS_BEETROOTS: LootTable = LootTable {
     pools: &[
@@ -18098,6 +18159,7 @@ pub static BLOCKS_BEETROOTS: LootTable = LootTable {
         enchantment: None,
         condition: LootCondition::None,
     }],
+    random_sequence: Some("minecraft:blocks/beetroots"),
 };
 pub static BLOCKS_BELL: LootTable = LootTable {
     pools: &[LootPool {
@@ -18114,6 +18176,7 @@ pub static BLOCKS_BELL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bell"),
 };
 pub static BLOCKS_BIG_DRIPLEAF: LootTable = LootTable {
     pools: &[LootPool {
@@ -18130,6 +18193,7 @@ pub static BLOCKS_BIG_DRIPLEAF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/big_dripleaf"),
 };
 pub static BLOCKS_BIG_DRIPLEAF_STEM: LootTable = LootTable {
     pools: &[LootPool {
@@ -18146,6 +18210,7 @@ pub static BLOCKS_BIG_DRIPLEAF_STEM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/big_dripleaf_stem"),
 };
 pub static BLOCKS_BIRCH_BUTTON: LootTable = LootTable {
     pools: &[LootPool {
@@ -18162,6 +18227,7 @@ pub static BLOCKS_BIRCH_BUTTON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/birch_button"),
 };
 pub static BLOCKS_BIRCH_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -18178,6 +18244,7 @@ pub static BLOCKS_BIRCH_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/birch_door"),
 };
 pub static BLOCKS_BIRCH_FENCE: LootTable = LootTable {
     pools: &[LootPool {
@@ -18194,6 +18261,7 @@ pub static BLOCKS_BIRCH_FENCE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/birch_fence"),
 };
 pub static BLOCKS_BIRCH_FENCE_GATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -18210,6 +18278,7 @@ pub static BLOCKS_BIRCH_FENCE_GATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/birch_fence_gate"),
 };
 pub static BLOCKS_BIRCH_HANGING_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -18226,6 +18295,7 @@ pub static BLOCKS_BIRCH_HANGING_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/birch_hanging_sign"),
 };
 pub static BLOCKS_BIRCH_LEAVES: LootTable = LootTable {
     pools: &[
@@ -18304,6 +18374,7 @@ pub static BLOCKS_BIRCH_LEAVES: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/birch_leaves"),
 };
 pub static BLOCKS_BIRCH_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -18320,6 +18391,7 @@ pub static BLOCKS_BIRCH_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/birch_log"),
 };
 pub static BLOCKS_BIRCH_PLANKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -18336,6 +18408,7 @@ pub static BLOCKS_BIRCH_PLANKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/birch_planks"),
 };
 pub static BLOCKS_BIRCH_PRESSURE_PLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -18352,6 +18425,7 @@ pub static BLOCKS_BIRCH_PRESSURE_PLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/birch_pressure_plate"),
 };
 pub static BLOCKS_BIRCH_SAPLING: LootTable = LootTable {
     pools: &[LootPool {
@@ -18368,6 +18442,7 @@ pub static BLOCKS_BIRCH_SAPLING: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/birch_sapling"),
 };
 pub static BLOCKS_BIRCH_SHELF: LootTable = LootTable {
     pools: &[LootPool {
@@ -18384,6 +18459,7 @@ pub static BLOCKS_BIRCH_SHELF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/birch_shelf"),
 };
 pub static BLOCKS_BIRCH_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -18400,6 +18476,7 @@ pub static BLOCKS_BIRCH_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/birch_sign"),
 };
 pub static BLOCKS_BIRCH_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -18430,6 +18507,7 @@ pub static BLOCKS_BIRCH_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/birch_slab"),
 };
 pub static BLOCKS_BIRCH_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -18446,6 +18524,7 @@ pub static BLOCKS_BIRCH_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/birch_stairs"),
 };
 pub static BLOCKS_BIRCH_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -18462,6 +18541,7 @@ pub static BLOCKS_BIRCH_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/birch_trapdoor"),
 };
 pub static BLOCKS_BIRCH_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -18478,6 +18558,7 @@ pub static BLOCKS_BIRCH_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/birch_wood"),
 };
 pub static BLOCKS_BLACK_BANNER: LootTable = LootTable {
     pools: &[LootPool {
@@ -18494,6 +18575,7 @@ pub static BLOCKS_BLACK_BANNER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/black_banner"),
 };
 pub static BLOCKS_BLACK_BED: LootTable = LootTable {
     pools: &[LootPool {
@@ -18510,6 +18592,7 @@ pub static BLOCKS_BLACK_BED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/black_bed"),
 };
 pub static BLOCKS_BLACK_CANDLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -18556,6 +18639,7 @@ pub static BLOCKS_BLACK_CANDLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/black_candle"),
 };
 pub static BLOCKS_BLACK_CANDLE_CAKE: LootTable = LootTable {
     pools: &[LootPool {
@@ -18572,6 +18656,7 @@ pub static BLOCKS_BLACK_CANDLE_CAKE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/black_candle_cake"),
 };
 pub static BLOCKS_BLACK_CARPET: LootTable = LootTable {
     pools: &[LootPool {
@@ -18588,6 +18673,7 @@ pub static BLOCKS_BLACK_CARPET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/black_carpet"),
 };
 pub static BLOCKS_BLACK_CONCRETE: LootTable = LootTable {
     pools: &[LootPool {
@@ -18604,6 +18690,7 @@ pub static BLOCKS_BLACK_CONCRETE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/black_concrete"),
 };
 pub static BLOCKS_BLACK_CONCRETE_POWDER: LootTable = LootTable {
     pools: &[LootPool {
@@ -18620,6 +18707,7 @@ pub static BLOCKS_BLACK_CONCRETE_POWDER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/black_concrete_powder"),
 };
 pub static BLOCKS_BLACK_CONCRETE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -18650,6 +18738,7 @@ pub static BLOCKS_BLACK_CONCRETE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/black_concrete_slab"),
 };
 pub static BLOCKS_BLACK_CONCRETE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -18666,6 +18755,7 @@ pub static BLOCKS_BLACK_CONCRETE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/black_concrete_stairs"),
 };
 pub static BLOCKS_BLACK_GLAZED_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -18682,6 +18772,7 @@ pub static BLOCKS_BLACK_GLAZED_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/black_glazed_terracotta"),
 };
 pub static BLOCKS_BLACK_SHULKER_BOX: LootTable = LootTable {
     pools: &[LootPool {
@@ -18698,6 +18789,7 @@ pub static BLOCKS_BLACK_SHULKER_BOX: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/black_shulker_box"),
 };
 pub static BLOCKS_BLACK_STAINED_GLASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -18714,6 +18806,7 @@ pub static BLOCKS_BLACK_STAINED_GLASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/black_stained_glass"),
 };
 pub static BLOCKS_BLACK_STAINED_GLASS_PANE: LootTable = LootTable {
     pools: &[LootPool {
@@ -18730,6 +18823,7 @@ pub static BLOCKS_BLACK_STAINED_GLASS_PANE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/black_stained_glass_pane"),
 };
 pub static BLOCKS_BLACK_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -18746,6 +18840,7 @@ pub static BLOCKS_BLACK_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/black_terracotta"),
 };
 pub static BLOCKS_BLACK_WOOL: LootTable = LootTable {
     pools: &[LootPool {
@@ -18762,6 +18857,7 @@ pub static BLOCKS_BLACK_WOOL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/black_wool"),
 };
 pub static BLOCKS_BLACK_WOOL_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -18792,6 +18888,7 @@ pub static BLOCKS_BLACK_WOOL_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/black_wool_slab"),
 };
 pub static BLOCKS_BLACK_WOOL_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -18808,6 +18905,7 @@ pub static BLOCKS_BLACK_WOOL_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/black_wool_stairs"),
 };
 pub static BLOCKS_BLACKSTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -18824,6 +18922,7 @@ pub static BLOCKS_BLACKSTONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blackstone"),
 };
 pub static BLOCKS_BLACKSTONE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -18854,6 +18953,7 @@ pub static BLOCKS_BLACKSTONE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blackstone_slab"),
 };
 pub static BLOCKS_BLACKSTONE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -18870,6 +18970,7 @@ pub static BLOCKS_BLACKSTONE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blackstone_stairs"),
 };
 pub static BLOCKS_BLACKSTONE_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -18886,6 +18987,7 @@ pub static BLOCKS_BLACKSTONE_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blackstone_wall"),
 };
 pub static BLOCKS_BLAST_FURNACE: LootTable = LootTable {
     pools: &[LootPool {
@@ -18902,6 +19004,7 @@ pub static BLOCKS_BLAST_FURNACE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blast_furnace"),
 };
 pub static BLOCKS_BLUE_BANNER: LootTable = LootTable {
     pools: &[LootPool {
@@ -18918,6 +19021,7 @@ pub static BLOCKS_BLUE_BANNER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blue_banner"),
 };
 pub static BLOCKS_BLUE_BED: LootTable = LootTable {
     pools: &[LootPool {
@@ -18934,6 +19038,7 @@ pub static BLOCKS_BLUE_BED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blue_bed"),
 };
 pub static BLOCKS_BLUE_CANDLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -18980,6 +19085,7 @@ pub static BLOCKS_BLUE_CANDLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blue_candle"),
 };
 pub static BLOCKS_BLUE_CANDLE_CAKE: LootTable = LootTable {
     pools: &[LootPool {
@@ -18996,6 +19102,7 @@ pub static BLOCKS_BLUE_CANDLE_CAKE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blue_candle_cake"),
 };
 pub static BLOCKS_BLUE_CARPET: LootTable = LootTable {
     pools: &[LootPool {
@@ -19012,6 +19119,7 @@ pub static BLOCKS_BLUE_CARPET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blue_carpet"),
 };
 pub static BLOCKS_BLUE_CONCRETE: LootTable = LootTable {
     pools: &[LootPool {
@@ -19028,6 +19136,7 @@ pub static BLOCKS_BLUE_CONCRETE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blue_concrete"),
 };
 pub static BLOCKS_BLUE_CONCRETE_POWDER: LootTable = LootTable {
     pools: &[LootPool {
@@ -19044,6 +19153,7 @@ pub static BLOCKS_BLUE_CONCRETE_POWDER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blue_concrete_powder"),
 };
 pub static BLOCKS_BLUE_CONCRETE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -19074,6 +19184,7 @@ pub static BLOCKS_BLUE_CONCRETE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blue_concrete_slab"),
 };
 pub static BLOCKS_BLUE_CONCRETE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -19090,6 +19201,7 @@ pub static BLOCKS_BLUE_CONCRETE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blue_concrete_stairs"),
 };
 pub static BLOCKS_BLUE_GLAZED_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -19106,6 +19218,7 @@ pub static BLOCKS_BLUE_GLAZED_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blue_glazed_terracotta"),
 };
 pub static BLOCKS_BLUE_ICE: LootTable = LootTable {
     pools: &[LootPool {
@@ -19122,6 +19235,7 @@ pub static BLOCKS_BLUE_ICE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blue_ice"),
 };
 pub static BLOCKS_BLUE_ORCHID: LootTable = LootTable {
     pools: &[LootPool {
@@ -19138,6 +19252,7 @@ pub static BLOCKS_BLUE_ORCHID: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blue_orchid"),
 };
 pub static BLOCKS_BLUE_SHULKER_BOX: LootTable = LootTable {
     pools: &[LootPool {
@@ -19154,6 +19269,7 @@ pub static BLOCKS_BLUE_SHULKER_BOX: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blue_shulker_box"),
 };
 pub static BLOCKS_BLUE_STAINED_GLASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -19170,6 +19286,7 @@ pub static BLOCKS_BLUE_STAINED_GLASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blue_stained_glass"),
 };
 pub static BLOCKS_BLUE_STAINED_GLASS_PANE: LootTable = LootTable {
     pools: &[LootPool {
@@ -19186,6 +19303,7 @@ pub static BLOCKS_BLUE_STAINED_GLASS_PANE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blue_stained_glass_pane"),
 };
 pub static BLOCKS_BLUE_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -19202,6 +19320,7 @@ pub static BLOCKS_BLUE_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blue_terracotta"),
 };
 pub static BLOCKS_BLUE_WOOL: LootTable = LootTable {
     pools: &[LootPool {
@@ -19218,6 +19337,7 @@ pub static BLOCKS_BLUE_WOOL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blue_wool"),
 };
 pub static BLOCKS_BLUE_WOOL_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -19248,6 +19368,7 @@ pub static BLOCKS_BLUE_WOOL_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blue_wool_slab"),
 };
 pub static BLOCKS_BLUE_WOOL_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -19264,6 +19385,7 @@ pub static BLOCKS_BLUE_WOOL_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/blue_wool_stairs"),
 };
 pub static BLOCKS_BONE_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -19280,6 +19402,7 @@ pub static BLOCKS_BONE_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bone_block"),
 };
 pub static BLOCKS_BOOKSHELF: LootTable = LootTable {
     pools: &[LootPool {
@@ -19325,6 +19448,7 @@ pub static BLOCKS_BOOKSHELF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bookshelf"),
 };
 pub static BLOCKS_BRAIN_CORAL: LootTable = LootTable {
     pools: &[LootPool {
@@ -19341,6 +19465,7 @@ pub static BLOCKS_BRAIN_CORAL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brain_coral"),
 };
 pub static BLOCKS_BRAIN_CORAL_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -19372,6 +19497,7 @@ pub static BLOCKS_BRAIN_CORAL_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brain_coral_block"),
 };
 pub static BLOCKS_BRAIN_CORAL_FAN: LootTable = LootTable {
     pools: &[LootPool {
@@ -19388,6 +19514,7 @@ pub static BLOCKS_BRAIN_CORAL_FAN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brain_coral_fan"),
 };
 pub static BLOCKS_BREWING_STAND: LootTable = LootTable {
     pools: &[LootPool {
@@ -19404,6 +19531,7 @@ pub static BLOCKS_BREWING_STAND: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brewing_stand"),
 };
 pub static BLOCKS_BRICK_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -19434,6 +19562,7 @@ pub static BLOCKS_BRICK_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brick_slab"),
 };
 pub static BLOCKS_BRICK_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -19450,6 +19579,7 @@ pub static BLOCKS_BRICK_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brick_stairs"),
 };
 pub static BLOCKS_BRICK_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -19466,6 +19596,7 @@ pub static BLOCKS_BRICK_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brick_wall"),
 };
 pub static BLOCKS_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -19482,6 +19613,7 @@ pub static BLOCKS_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bricks"),
 };
 pub static BLOCKS_BROWN_BANNER: LootTable = LootTable {
     pools: &[LootPool {
@@ -19498,6 +19630,7 @@ pub static BLOCKS_BROWN_BANNER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brown_banner"),
 };
 pub static BLOCKS_BROWN_BED: LootTable = LootTable {
     pools: &[LootPool {
@@ -19514,6 +19647,7 @@ pub static BLOCKS_BROWN_BED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brown_bed"),
 };
 pub static BLOCKS_BROWN_CANDLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -19560,6 +19694,7 @@ pub static BLOCKS_BROWN_CANDLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brown_candle"),
 };
 pub static BLOCKS_BROWN_CANDLE_CAKE: LootTable = LootTable {
     pools: &[LootPool {
@@ -19576,6 +19711,7 @@ pub static BLOCKS_BROWN_CANDLE_CAKE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brown_candle_cake"),
 };
 pub static BLOCKS_BROWN_CARPET: LootTable = LootTable {
     pools: &[LootPool {
@@ -19592,6 +19728,7 @@ pub static BLOCKS_BROWN_CARPET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brown_carpet"),
 };
 pub static BLOCKS_BROWN_CONCRETE: LootTable = LootTable {
     pools: &[LootPool {
@@ -19608,6 +19745,7 @@ pub static BLOCKS_BROWN_CONCRETE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brown_concrete"),
 };
 pub static BLOCKS_BROWN_CONCRETE_POWDER: LootTable = LootTable {
     pools: &[LootPool {
@@ -19624,6 +19762,7 @@ pub static BLOCKS_BROWN_CONCRETE_POWDER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brown_concrete_powder"),
 };
 pub static BLOCKS_BROWN_CONCRETE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -19654,6 +19793,7 @@ pub static BLOCKS_BROWN_CONCRETE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brown_concrete_slab"),
 };
 pub static BLOCKS_BROWN_CONCRETE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -19670,6 +19810,7 @@ pub static BLOCKS_BROWN_CONCRETE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brown_concrete_stairs"),
 };
 pub static BLOCKS_BROWN_GLAZED_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -19686,6 +19827,7 @@ pub static BLOCKS_BROWN_GLAZED_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brown_glazed_terracotta"),
 };
 pub static BLOCKS_BROWN_MUSHROOM: LootTable = LootTable {
     pools: &[LootPool {
@@ -19702,6 +19844,7 @@ pub static BLOCKS_BROWN_MUSHROOM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brown_mushroom"),
 };
 pub static BLOCKS_BROWN_MUSHROOM_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -19758,6 +19901,7 @@ pub static BLOCKS_BROWN_MUSHROOM_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brown_mushroom_block"),
 };
 pub static BLOCKS_BROWN_SHULKER_BOX: LootTable = LootTable {
     pools: &[LootPool {
@@ -19774,6 +19918,7 @@ pub static BLOCKS_BROWN_SHULKER_BOX: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brown_shulker_box"),
 };
 pub static BLOCKS_BROWN_STAINED_GLASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -19790,6 +19935,7 @@ pub static BLOCKS_BROWN_STAINED_GLASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brown_stained_glass"),
 };
 pub static BLOCKS_BROWN_STAINED_GLASS_PANE: LootTable = LootTable {
     pools: &[LootPool {
@@ -19806,6 +19952,7 @@ pub static BLOCKS_BROWN_STAINED_GLASS_PANE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brown_stained_glass_pane"),
 };
 pub static BLOCKS_BROWN_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -19822,6 +19969,7 @@ pub static BLOCKS_BROWN_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brown_terracotta"),
 };
 pub static BLOCKS_BROWN_WOOL: LootTable = LootTable {
     pools: &[LootPool {
@@ -19838,6 +19986,7 @@ pub static BLOCKS_BROWN_WOOL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brown_wool"),
 };
 pub static BLOCKS_BROWN_WOOL_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -19868,6 +20017,7 @@ pub static BLOCKS_BROWN_WOOL_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brown_wool_slab"),
 };
 pub static BLOCKS_BROWN_WOOL_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -19884,6 +20034,7 @@ pub static BLOCKS_BROWN_WOOL_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/brown_wool_stairs"),
 };
 pub static BLOCKS_BUBBLE_CORAL: LootTable = LootTable {
     pools: &[LootPool {
@@ -19900,6 +20051,7 @@ pub static BLOCKS_BUBBLE_CORAL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bubble_coral"),
 };
 pub static BLOCKS_BUBBLE_CORAL_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -19931,6 +20083,7 @@ pub static BLOCKS_BUBBLE_CORAL_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bubble_coral_block"),
 };
 pub static BLOCKS_BUBBLE_CORAL_FAN: LootTable = LootTable {
     pools: &[LootPool {
@@ -19947,10 +20100,12 @@ pub static BLOCKS_BUBBLE_CORAL_FAN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bubble_coral_fan"),
 };
 pub static BLOCKS_BUDDING_AMETHYST: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/budding_amethyst"),
 };
 pub static BLOCKS_BUSH: LootTable = LootTable {
     pools: &[LootPool {
@@ -19970,6 +20125,7 @@ pub static BLOCKS_BUSH: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/bush"),
 };
 pub static BLOCKS_CACTUS: LootTable = LootTable {
     pools: &[LootPool {
@@ -19986,6 +20142,7 @@ pub static BLOCKS_CACTUS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cactus"),
 };
 pub static BLOCKS_CACTUS_FLOWER: LootTable = LootTable {
     pools: &[LootPool {
@@ -20002,10 +20159,12 @@ pub static BLOCKS_CACTUS_FLOWER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cactus_flower"),
 };
 pub static BLOCKS_CAKE: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cake"),
 };
 pub static BLOCKS_CALCITE: LootTable = LootTable {
     pools: &[LootPool {
@@ -20022,6 +20181,7 @@ pub static BLOCKS_CALCITE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/calcite"),
 };
 pub static BLOCKS_CALIBRATED_SCULK_SENSOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -20038,6 +20198,7 @@ pub static BLOCKS_CALIBRATED_SCULK_SENSOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/calibrated_sculk_sensor"),
 };
 pub static BLOCKS_CAMPFIRE: LootTable = LootTable {
     pools: &[LootPool {
@@ -20076,6 +20237,7 @@ pub static BLOCKS_CAMPFIRE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/campfire"),
 };
 pub static BLOCKS_CANDLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -20122,6 +20284,7 @@ pub static BLOCKS_CANDLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/candle"),
 };
 pub static BLOCKS_CANDLE_CAKE: LootTable = LootTable {
     pools: &[LootPool {
@@ -20138,6 +20301,7 @@ pub static BLOCKS_CANDLE_CAKE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/candle_cake"),
 };
 pub static BLOCKS_CARROTS: LootTable = LootTable {
     pools: &[
@@ -20180,6 +20344,7 @@ pub static BLOCKS_CARROTS: LootTable = LootTable {
         enchantment: None,
         condition: LootCondition::None,
     }],
+    random_sequence: Some("minecraft:blocks/carrots"),
 };
 pub static BLOCKS_CARTOGRAPHY_TABLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -20196,6 +20361,7 @@ pub static BLOCKS_CARTOGRAPHY_TABLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cartography_table"),
 };
 pub static BLOCKS_CARVED_PUMPKIN: LootTable = LootTable {
     pools: &[LootPool {
@@ -20212,6 +20378,7 @@ pub static BLOCKS_CARVED_PUMPKIN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/carved_pumpkin"),
 };
 pub static BLOCKS_CAULDRON: LootTable = LootTable {
     pools: &[LootPool {
@@ -20228,6 +20395,7 @@ pub static BLOCKS_CAULDRON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cauldron"),
 };
 pub static BLOCKS_CAVE_VINES: LootTable = LootTable {
     pools: &[LootPool {
@@ -20244,6 +20412,7 @@ pub static BLOCKS_CAVE_VINES: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cave_vines"),
 };
 pub static BLOCKS_CAVE_VINES_PLANT: LootTable = LootTable {
     pools: &[LootPool {
@@ -20260,6 +20429,7 @@ pub static BLOCKS_CAVE_VINES_PLANT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cave_vines_plant"),
 };
 pub static BLOCKS_CHERRY_BUTTON: LootTable = LootTable {
     pools: &[LootPool {
@@ -20276,6 +20446,7 @@ pub static BLOCKS_CHERRY_BUTTON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cherry_button"),
 };
 pub static BLOCKS_CHERRY_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -20292,6 +20463,7 @@ pub static BLOCKS_CHERRY_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cherry_door"),
 };
 pub static BLOCKS_CHERRY_FENCE: LootTable = LootTable {
     pools: &[LootPool {
@@ -20308,6 +20480,7 @@ pub static BLOCKS_CHERRY_FENCE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cherry_fence"),
 };
 pub static BLOCKS_CHERRY_FENCE_GATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -20324,6 +20497,7 @@ pub static BLOCKS_CHERRY_FENCE_GATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cherry_fence_gate"),
 };
 pub static BLOCKS_CHERRY_HANGING_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -20340,6 +20514,7 @@ pub static BLOCKS_CHERRY_HANGING_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cherry_hanging_sign"),
 };
 pub static BLOCKS_CHERRY_LEAVES: LootTable = LootTable {
     pools: &[
@@ -20418,6 +20593,7 @@ pub static BLOCKS_CHERRY_LEAVES: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cherry_leaves"),
 };
 pub static BLOCKS_CHERRY_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -20434,6 +20610,7 @@ pub static BLOCKS_CHERRY_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cherry_log"),
 };
 pub static BLOCKS_CHERRY_PLANKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -20450,6 +20627,7 @@ pub static BLOCKS_CHERRY_PLANKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cherry_planks"),
 };
 pub static BLOCKS_CHERRY_PRESSURE_PLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -20466,6 +20644,7 @@ pub static BLOCKS_CHERRY_PRESSURE_PLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cherry_pressure_plate"),
 };
 pub static BLOCKS_CHERRY_SAPLING: LootTable = LootTable {
     pools: &[LootPool {
@@ -20482,6 +20661,7 @@ pub static BLOCKS_CHERRY_SAPLING: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cherry_sapling"),
 };
 pub static BLOCKS_CHERRY_SHELF: LootTable = LootTable {
     pools: &[LootPool {
@@ -20498,6 +20678,7 @@ pub static BLOCKS_CHERRY_SHELF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cherry_shelf"),
 };
 pub static BLOCKS_CHERRY_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -20514,6 +20695,7 @@ pub static BLOCKS_CHERRY_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cherry_sign"),
 };
 pub static BLOCKS_CHERRY_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -20544,6 +20726,7 @@ pub static BLOCKS_CHERRY_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cherry_slab"),
 };
 pub static BLOCKS_CHERRY_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -20560,6 +20743,7 @@ pub static BLOCKS_CHERRY_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cherry_stairs"),
 };
 pub static BLOCKS_CHERRY_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -20576,6 +20760,7 @@ pub static BLOCKS_CHERRY_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cherry_trapdoor"),
 };
 pub static BLOCKS_CHERRY_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -20592,6 +20777,7 @@ pub static BLOCKS_CHERRY_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cherry_wood"),
 };
 pub static BLOCKS_CHEST: LootTable = LootTable {
     pools: &[LootPool {
@@ -20608,6 +20794,7 @@ pub static BLOCKS_CHEST: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/chest"),
 };
 pub static BLOCKS_CHIPPED_ANVIL: LootTable = LootTable {
     pools: &[LootPool {
@@ -20624,6 +20811,7 @@ pub static BLOCKS_CHIPPED_ANVIL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/chipped_anvil"),
 };
 pub static BLOCKS_CHISELED_BOOKSHELF: LootTable = LootTable {
     pools: &[LootPool {
@@ -20640,6 +20828,7 @@ pub static BLOCKS_CHISELED_BOOKSHELF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/chiseled_bookshelf"),
 };
 pub static BLOCKS_CHISELED_CINNABAR: LootTable = LootTable {
     pools: &[LootPool {
@@ -20656,6 +20845,7 @@ pub static BLOCKS_CHISELED_CINNABAR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/chiseled_cinnabar"),
 };
 pub static BLOCKS_CHISELED_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -20672,6 +20862,7 @@ pub static BLOCKS_CHISELED_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/chiseled_copper"),
 };
 pub static BLOCKS_CHISELED_DEEPSLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -20688,6 +20879,7 @@ pub static BLOCKS_CHISELED_DEEPSLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/chiseled_deepslate"),
 };
 pub static BLOCKS_CHISELED_NETHER_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -20704,6 +20896,7 @@ pub static BLOCKS_CHISELED_NETHER_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/chiseled_nether_bricks"),
 };
 pub static BLOCKS_CHISELED_POLISHED_BLACKSTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -20720,6 +20913,7 @@ pub static BLOCKS_CHISELED_POLISHED_BLACKSTONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/chiseled_polished_blackstone"),
 };
 pub static BLOCKS_CHISELED_QUARTZ_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -20736,6 +20930,7 @@ pub static BLOCKS_CHISELED_QUARTZ_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/chiseled_quartz_block"),
 };
 pub static BLOCKS_CHISELED_RED_SANDSTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -20752,6 +20947,7 @@ pub static BLOCKS_CHISELED_RED_SANDSTONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/chiseled_red_sandstone"),
 };
 pub static BLOCKS_CHISELED_RESIN_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -20768,6 +20964,7 @@ pub static BLOCKS_CHISELED_RESIN_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/chiseled_resin_bricks"),
 };
 pub static BLOCKS_CHISELED_SANDSTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -20784,6 +20981,7 @@ pub static BLOCKS_CHISELED_SANDSTONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/chiseled_sandstone"),
 };
 pub static BLOCKS_CHISELED_STONE_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -20800,6 +20998,7 @@ pub static BLOCKS_CHISELED_STONE_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/chiseled_stone_bricks"),
 };
 pub static BLOCKS_CHISELED_SULFUR: LootTable = LootTable {
     pools: &[LootPool {
@@ -20816,6 +21015,7 @@ pub static BLOCKS_CHISELED_SULFUR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/chiseled_sulfur"),
 };
 pub static BLOCKS_CHISELED_TUFF: LootTable = LootTable {
     pools: &[LootPool {
@@ -20832,6 +21032,7 @@ pub static BLOCKS_CHISELED_TUFF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/chiseled_tuff"),
 };
 pub static BLOCKS_CHISELED_TUFF_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -20848,6 +21049,7 @@ pub static BLOCKS_CHISELED_TUFF_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/chiseled_tuff_bricks"),
 };
 pub static BLOCKS_CHORUS_FLOWER: LootTable = LootTable {
     pools: &[LootPool {
@@ -20870,6 +21072,7 @@ pub static BLOCKS_CHORUS_FLOWER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/chorus_flower"),
 };
 pub static BLOCKS_CHORUS_PLANT: LootTable = LootTable {
     pools: &[LootPool {
@@ -20903,6 +21106,7 @@ pub static BLOCKS_CHORUS_PLANT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/chorus_plant"),
 };
 pub static BLOCKS_CINNABAR: LootTable = LootTable {
     pools: &[LootPool {
@@ -20919,6 +21123,7 @@ pub static BLOCKS_CINNABAR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cinnabar"),
 };
 pub static BLOCKS_CINNABAR_BRICK_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -20949,6 +21154,7 @@ pub static BLOCKS_CINNABAR_BRICK_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cinnabar_brick_slab"),
 };
 pub static BLOCKS_CINNABAR_BRICK_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -20965,6 +21171,7 @@ pub static BLOCKS_CINNABAR_BRICK_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cinnabar_brick_stairs"),
 };
 pub static BLOCKS_CINNABAR_BRICK_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -20981,6 +21188,7 @@ pub static BLOCKS_CINNABAR_BRICK_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cinnabar_brick_wall"),
 };
 pub static BLOCKS_CINNABAR_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -20997,6 +21205,7 @@ pub static BLOCKS_CINNABAR_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cinnabar_bricks"),
 };
 pub static BLOCKS_CINNABAR_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -21027,6 +21236,7 @@ pub static BLOCKS_CINNABAR_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cinnabar_slab"),
 };
 pub static BLOCKS_CINNABAR_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -21043,6 +21253,7 @@ pub static BLOCKS_CINNABAR_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cinnabar_stairs"),
 };
 pub static BLOCKS_CINNABAR_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -21059,6 +21270,7 @@ pub static BLOCKS_CINNABAR_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cinnabar_wall"),
 };
 pub static BLOCKS_CLAY: LootTable = LootTable {
     pools: &[LootPool {
@@ -21104,6 +21316,7 @@ pub static BLOCKS_CLAY: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/clay"),
 };
 pub static BLOCKS_CLOSED_EYEBLOSSOM: LootTable = LootTable {
     pools: &[LootPool {
@@ -21120,6 +21333,7 @@ pub static BLOCKS_CLOSED_EYEBLOSSOM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/closed_eyeblossom"),
 };
 pub static BLOCKS_COAL_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -21136,6 +21350,7 @@ pub static BLOCKS_COAL_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/coal_block"),
 };
 pub static BLOCKS_COAL_ORE: LootTable = LootTable {
     pools: &[LootPool {
@@ -21178,6 +21393,7 @@ pub static BLOCKS_COAL_ORE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/coal_ore"),
 };
 pub static BLOCKS_COARSE_DIRT: LootTable = LootTable {
     pools: &[LootPool {
@@ -21194,6 +21410,7 @@ pub static BLOCKS_COARSE_DIRT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/coarse_dirt"),
 };
 pub static BLOCKS_COBBLED_DEEPSLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -21210,6 +21427,7 @@ pub static BLOCKS_COBBLED_DEEPSLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cobbled_deepslate"),
 };
 pub static BLOCKS_COBBLED_DEEPSLATE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -21240,6 +21458,7 @@ pub static BLOCKS_COBBLED_DEEPSLATE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cobbled_deepslate_slab"),
 };
 pub static BLOCKS_COBBLED_DEEPSLATE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -21256,6 +21475,7 @@ pub static BLOCKS_COBBLED_DEEPSLATE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cobbled_deepslate_stairs"),
 };
 pub static BLOCKS_COBBLED_DEEPSLATE_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -21272,6 +21492,7 @@ pub static BLOCKS_COBBLED_DEEPSLATE_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cobbled_deepslate_wall"),
 };
 pub static BLOCKS_COBBLESTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -21288,6 +21509,7 @@ pub static BLOCKS_COBBLESTONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cobblestone"),
 };
 pub static BLOCKS_COBBLESTONE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -21318,6 +21540,7 @@ pub static BLOCKS_COBBLESTONE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cobblestone_slab"),
 };
 pub static BLOCKS_COBBLESTONE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -21334,6 +21557,7 @@ pub static BLOCKS_COBBLESTONE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cobblestone_stairs"),
 };
 pub static BLOCKS_COBBLESTONE_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -21350,6 +21574,7 @@ pub static BLOCKS_COBBLESTONE_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cobblestone_wall"),
 };
 pub static BLOCKS_COBWEB: LootTable = LootTable {
     pools: &[LootPool {
@@ -21384,6 +21609,7 @@ pub static BLOCKS_COBWEB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cobweb"),
 };
 pub static BLOCKS_COCOA: LootTable = LootTable {
     pools: &[LootPool {
@@ -21414,6 +21640,7 @@ pub static BLOCKS_COCOA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cocoa"),
 };
 pub static BLOCKS_COMPARATOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -21430,6 +21657,7 @@ pub static BLOCKS_COMPARATOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/comparator"),
 };
 pub static BLOCKS_COMPOSTER: LootTable = LootTable {
     pools: &[
@@ -21465,6 +21693,7 @@ pub static BLOCKS_COMPOSTER: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/composter"),
 };
 pub static BLOCKS_CONDUIT: LootTable = LootTable {
     pools: &[LootPool {
@@ -21481,6 +21710,7 @@ pub static BLOCKS_CONDUIT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/conduit"),
 };
 pub static BLOCKS_COPPER_BARS: LootTable = LootTable {
     pools: &[LootPool {
@@ -21497,6 +21727,7 @@ pub static BLOCKS_COPPER_BARS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/copper_bars"),
 };
 pub static BLOCKS_COPPER_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -21513,6 +21744,7 @@ pub static BLOCKS_COPPER_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/copper_block"),
 };
 pub static BLOCKS_COPPER_BULB: LootTable = LootTable {
     pools: &[LootPool {
@@ -21529,6 +21761,7 @@ pub static BLOCKS_COPPER_BULB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/copper_bulb"),
 };
 pub static BLOCKS_COPPER_CHAIN: LootTable = LootTable {
     pools: &[LootPool {
@@ -21545,6 +21778,7 @@ pub static BLOCKS_COPPER_CHAIN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/copper_chain"),
 };
 pub static BLOCKS_COPPER_CHEST: LootTable = LootTable {
     pools: &[LootPool {
@@ -21561,6 +21795,7 @@ pub static BLOCKS_COPPER_CHEST: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/copper_chest"),
 };
 pub static BLOCKS_COPPER_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -21577,6 +21812,7 @@ pub static BLOCKS_COPPER_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/copper_door"),
 };
 pub static BLOCKS_COPPER_GOLEM_STATUE: LootTable = LootTable {
     pools: &[LootPool {
@@ -21593,6 +21829,7 @@ pub static BLOCKS_COPPER_GOLEM_STATUE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/copper_golem_statue"),
 };
 pub static BLOCKS_COPPER_GRATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -21609,6 +21846,7 @@ pub static BLOCKS_COPPER_GRATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/copper_grate"),
 };
 pub static BLOCKS_COPPER_LANTERN: LootTable = LootTable {
     pools: &[LootPool {
@@ -21625,6 +21863,7 @@ pub static BLOCKS_COPPER_LANTERN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/copper_lantern"),
 };
 pub static BLOCKS_COPPER_ORE: LootTable = LootTable {
     pools: &[LootPool {
@@ -21678,6 +21917,7 @@ pub static BLOCKS_COPPER_ORE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/copper_ore"),
 };
 pub static BLOCKS_COPPER_TORCH: LootTable = LootTable {
     pools: &[LootPool {
@@ -21694,6 +21934,7 @@ pub static BLOCKS_COPPER_TORCH: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/copper_torch"),
 };
 pub static BLOCKS_COPPER_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -21710,6 +21951,7 @@ pub static BLOCKS_COPPER_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/copper_trapdoor"),
 };
 pub static BLOCKS_CORNFLOWER: LootTable = LootTable {
     pools: &[LootPool {
@@ -21726,6 +21968,7 @@ pub static BLOCKS_CORNFLOWER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cornflower"),
 };
 pub static BLOCKS_CRACKED_DEEPSLATE_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -21742,6 +21985,7 @@ pub static BLOCKS_CRACKED_DEEPSLATE_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cracked_deepslate_bricks"),
 };
 pub static BLOCKS_CRACKED_DEEPSLATE_TILES: LootTable = LootTable {
     pools: &[LootPool {
@@ -21758,6 +22002,7 @@ pub static BLOCKS_CRACKED_DEEPSLATE_TILES: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cracked_deepslate_tiles"),
 };
 pub static BLOCKS_CRACKED_NETHER_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -21774,6 +22019,7 @@ pub static BLOCKS_CRACKED_NETHER_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cracked_nether_bricks"),
 };
 pub static BLOCKS_CRACKED_POLISHED_BLACKSTONE_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -21790,6 +22036,7 @@ pub static BLOCKS_CRACKED_POLISHED_BLACKSTONE_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cracked_polished_blackstone_bricks"),
 };
 pub static BLOCKS_CRACKED_STONE_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -21806,6 +22053,7 @@ pub static BLOCKS_CRACKED_STONE_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cracked_stone_bricks"),
 };
 pub static BLOCKS_CRAFTER: LootTable = LootTable {
     pools: &[LootPool {
@@ -21822,6 +22070,7 @@ pub static BLOCKS_CRAFTER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crafter"),
 };
 pub static BLOCKS_CRAFTING_TABLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -21838,6 +22087,7 @@ pub static BLOCKS_CRAFTING_TABLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crafting_table"),
 };
 pub static BLOCKS_CREAKING_HEART: LootTable = LootTable {
     pools: &[LootPool {
@@ -21901,6 +22151,7 @@ pub static BLOCKS_CREAKING_HEART: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/creaking_heart"),
 };
 pub static BLOCKS_CREEPER_HEAD: LootTable = LootTable {
     pools: &[LootPool {
@@ -21917,6 +22168,7 @@ pub static BLOCKS_CREEPER_HEAD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/creeper_head"),
 };
 pub static BLOCKS_CRIMSON_BUTTON: LootTable = LootTable {
     pools: &[LootPool {
@@ -21933,6 +22185,7 @@ pub static BLOCKS_CRIMSON_BUTTON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crimson_button"),
 };
 pub static BLOCKS_CRIMSON_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -21949,6 +22202,7 @@ pub static BLOCKS_CRIMSON_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crimson_door"),
 };
 pub static BLOCKS_CRIMSON_FENCE: LootTable = LootTable {
     pools: &[LootPool {
@@ -21965,6 +22219,7 @@ pub static BLOCKS_CRIMSON_FENCE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crimson_fence"),
 };
 pub static BLOCKS_CRIMSON_FENCE_GATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -21981,6 +22236,7 @@ pub static BLOCKS_CRIMSON_FENCE_GATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crimson_fence_gate"),
 };
 pub static BLOCKS_CRIMSON_FUNGUS: LootTable = LootTable {
     pools: &[LootPool {
@@ -21997,6 +22253,7 @@ pub static BLOCKS_CRIMSON_FUNGUS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crimson_fungus"),
 };
 pub static BLOCKS_CRIMSON_HANGING_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -22013,6 +22270,7 @@ pub static BLOCKS_CRIMSON_HANGING_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crimson_hanging_sign"),
 };
 pub static BLOCKS_CRIMSON_HYPHAE: LootTable = LootTable {
     pools: &[LootPool {
@@ -22029,6 +22287,7 @@ pub static BLOCKS_CRIMSON_HYPHAE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crimson_hyphae"),
 };
 pub static BLOCKS_CRIMSON_NYLIUM: LootTable = LootTable {
     pools: &[LootPool {
@@ -22060,6 +22319,7 @@ pub static BLOCKS_CRIMSON_NYLIUM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crimson_nylium"),
 };
 pub static BLOCKS_CRIMSON_PLANKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -22076,6 +22336,7 @@ pub static BLOCKS_CRIMSON_PLANKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crimson_planks"),
 };
 pub static BLOCKS_CRIMSON_PRESSURE_PLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -22092,6 +22353,7 @@ pub static BLOCKS_CRIMSON_PRESSURE_PLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crimson_pressure_plate"),
 };
 pub static BLOCKS_CRIMSON_ROOTS: LootTable = LootTable {
     pools: &[LootPool {
@@ -22108,6 +22370,7 @@ pub static BLOCKS_CRIMSON_ROOTS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crimson_roots"),
 };
 pub static BLOCKS_CRIMSON_SHELF: LootTable = LootTable {
     pools: &[LootPool {
@@ -22124,6 +22387,7 @@ pub static BLOCKS_CRIMSON_SHELF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crimson_shelf"),
 };
 pub static BLOCKS_CRIMSON_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -22140,6 +22404,7 @@ pub static BLOCKS_CRIMSON_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crimson_sign"),
 };
 pub static BLOCKS_CRIMSON_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -22170,6 +22435,7 @@ pub static BLOCKS_CRIMSON_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crimson_slab"),
 };
 pub static BLOCKS_CRIMSON_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -22186,6 +22452,7 @@ pub static BLOCKS_CRIMSON_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crimson_stairs"),
 };
 pub static BLOCKS_CRIMSON_STEM: LootTable = LootTable {
     pools: &[LootPool {
@@ -22202,6 +22469,7 @@ pub static BLOCKS_CRIMSON_STEM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crimson_stem"),
 };
 pub static BLOCKS_CRIMSON_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -22218,6 +22486,7 @@ pub static BLOCKS_CRIMSON_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crimson_trapdoor"),
 };
 pub static BLOCKS_CRYING_OBSIDIAN: LootTable = LootTable {
     pools: &[LootPool {
@@ -22234,6 +22503,7 @@ pub static BLOCKS_CRYING_OBSIDIAN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/crying_obsidian"),
 };
 pub static BLOCKS_CUT_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -22250,6 +22520,7 @@ pub static BLOCKS_CUT_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cut_copper"),
 };
 pub static BLOCKS_CUT_COPPER_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -22280,6 +22551,7 @@ pub static BLOCKS_CUT_COPPER_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cut_copper_slab"),
 };
 pub static BLOCKS_CUT_COPPER_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -22296,6 +22568,7 @@ pub static BLOCKS_CUT_COPPER_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cut_copper_stairs"),
 };
 pub static BLOCKS_CUT_RED_SANDSTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -22312,6 +22585,7 @@ pub static BLOCKS_CUT_RED_SANDSTONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cut_red_sandstone"),
 };
 pub static BLOCKS_CUT_RED_SANDSTONE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -22342,6 +22616,7 @@ pub static BLOCKS_CUT_RED_SANDSTONE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cut_red_sandstone_slab"),
 };
 pub static BLOCKS_CUT_SANDSTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -22358,6 +22633,7 @@ pub static BLOCKS_CUT_SANDSTONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cut_sandstone"),
 };
 pub static BLOCKS_CUT_SANDSTONE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -22388,6 +22664,7 @@ pub static BLOCKS_CUT_SANDSTONE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cut_sandstone_slab"),
 };
 pub static BLOCKS_CYAN_BANNER: LootTable = LootTable {
     pools: &[LootPool {
@@ -22404,6 +22681,7 @@ pub static BLOCKS_CYAN_BANNER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cyan_banner"),
 };
 pub static BLOCKS_CYAN_BED: LootTable = LootTable {
     pools: &[LootPool {
@@ -22420,6 +22698,7 @@ pub static BLOCKS_CYAN_BED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cyan_bed"),
 };
 pub static BLOCKS_CYAN_CANDLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -22466,6 +22745,7 @@ pub static BLOCKS_CYAN_CANDLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cyan_candle"),
 };
 pub static BLOCKS_CYAN_CANDLE_CAKE: LootTable = LootTable {
     pools: &[LootPool {
@@ -22482,6 +22762,7 @@ pub static BLOCKS_CYAN_CANDLE_CAKE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cyan_candle_cake"),
 };
 pub static BLOCKS_CYAN_CARPET: LootTable = LootTable {
     pools: &[LootPool {
@@ -22498,6 +22779,7 @@ pub static BLOCKS_CYAN_CARPET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cyan_carpet"),
 };
 pub static BLOCKS_CYAN_CONCRETE: LootTable = LootTable {
     pools: &[LootPool {
@@ -22514,6 +22796,7 @@ pub static BLOCKS_CYAN_CONCRETE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cyan_concrete"),
 };
 pub static BLOCKS_CYAN_CONCRETE_POWDER: LootTable = LootTable {
     pools: &[LootPool {
@@ -22530,6 +22813,7 @@ pub static BLOCKS_CYAN_CONCRETE_POWDER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cyan_concrete_powder"),
 };
 pub static BLOCKS_CYAN_CONCRETE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -22560,6 +22844,7 @@ pub static BLOCKS_CYAN_CONCRETE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cyan_concrete_slab"),
 };
 pub static BLOCKS_CYAN_CONCRETE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -22576,6 +22861,7 @@ pub static BLOCKS_CYAN_CONCRETE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cyan_concrete_stairs"),
 };
 pub static BLOCKS_CYAN_GLAZED_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -22592,6 +22878,7 @@ pub static BLOCKS_CYAN_GLAZED_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cyan_glazed_terracotta"),
 };
 pub static BLOCKS_CYAN_SHULKER_BOX: LootTable = LootTable {
     pools: &[LootPool {
@@ -22608,6 +22895,7 @@ pub static BLOCKS_CYAN_SHULKER_BOX: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cyan_shulker_box"),
 };
 pub static BLOCKS_CYAN_STAINED_GLASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -22624,6 +22912,7 @@ pub static BLOCKS_CYAN_STAINED_GLASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cyan_stained_glass"),
 };
 pub static BLOCKS_CYAN_STAINED_GLASS_PANE: LootTable = LootTable {
     pools: &[LootPool {
@@ -22640,6 +22929,7 @@ pub static BLOCKS_CYAN_STAINED_GLASS_PANE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cyan_stained_glass_pane"),
 };
 pub static BLOCKS_CYAN_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -22656,6 +22946,7 @@ pub static BLOCKS_CYAN_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cyan_terracotta"),
 };
 pub static BLOCKS_CYAN_WOOL: LootTable = LootTable {
     pools: &[LootPool {
@@ -22672,6 +22963,7 @@ pub static BLOCKS_CYAN_WOOL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cyan_wool"),
 };
 pub static BLOCKS_CYAN_WOOL_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -22702,6 +22994,7 @@ pub static BLOCKS_CYAN_WOOL_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cyan_wool_slab"),
 };
 pub static BLOCKS_CYAN_WOOL_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -22718,6 +23011,7 @@ pub static BLOCKS_CYAN_WOOL_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/cyan_wool_stairs"),
 };
 pub static BLOCKS_DAMAGED_ANVIL: LootTable = LootTable {
     pools: &[LootPool {
@@ -22734,6 +23028,7 @@ pub static BLOCKS_DAMAGED_ANVIL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/damaged_anvil"),
 };
 pub static BLOCKS_DANDELION: LootTable = LootTable {
     pools: &[LootPool {
@@ -22750,6 +23045,7 @@ pub static BLOCKS_DANDELION: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dandelion"),
 };
 pub static BLOCKS_DARK_OAK_BUTTON: LootTable = LootTable {
     pools: &[LootPool {
@@ -22766,6 +23062,7 @@ pub static BLOCKS_DARK_OAK_BUTTON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dark_oak_button"),
 };
 pub static BLOCKS_DARK_OAK_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -22782,6 +23079,7 @@ pub static BLOCKS_DARK_OAK_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dark_oak_door"),
 };
 pub static BLOCKS_DARK_OAK_FENCE: LootTable = LootTable {
     pools: &[LootPool {
@@ -22798,6 +23096,7 @@ pub static BLOCKS_DARK_OAK_FENCE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dark_oak_fence"),
 };
 pub static BLOCKS_DARK_OAK_FENCE_GATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -22814,6 +23113,7 @@ pub static BLOCKS_DARK_OAK_FENCE_GATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dark_oak_fence_gate"),
 };
 pub static BLOCKS_DARK_OAK_HANGING_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -22830,6 +23130,7 @@ pub static BLOCKS_DARK_OAK_HANGING_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dark_oak_hanging_sign"),
 };
 pub static BLOCKS_DARK_OAK_LEAVES: LootTable = LootTable {
     pools: &[
@@ -22936,6 +23237,7 @@ pub static BLOCKS_DARK_OAK_LEAVES: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dark_oak_leaves"),
 };
 pub static BLOCKS_DARK_OAK_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -22952,6 +23254,7 @@ pub static BLOCKS_DARK_OAK_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dark_oak_log"),
 };
 pub static BLOCKS_DARK_OAK_PLANKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -22968,6 +23271,7 @@ pub static BLOCKS_DARK_OAK_PLANKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dark_oak_planks"),
 };
 pub static BLOCKS_DARK_OAK_PRESSURE_PLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -22984,6 +23288,7 @@ pub static BLOCKS_DARK_OAK_PRESSURE_PLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dark_oak_pressure_plate"),
 };
 pub static BLOCKS_DARK_OAK_SAPLING: LootTable = LootTable {
     pools: &[LootPool {
@@ -23000,6 +23305,7 @@ pub static BLOCKS_DARK_OAK_SAPLING: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dark_oak_sapling"),
 };
 pub static BLOCKS_DARK_OAK_SHELF: LootTable = LootTable {
     pools: &[LootPool {
@@ -23016,6 +23322,7 @@ pub static BLOCKS_DARK_OAK_SHELF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dark_oak_shelf"),
 };
 pub static BLOCKS_DARK_OAK_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -23032,6 +23339,7 @@ pub static BLOCKS_DARK_OAK_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dark_oak_sign"),
 };
 pub static BLOCKS_DARK_OAK_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -23062,6 +23370,7 @@ pub static BLOCKS_DARK_OAK_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dark_oak_slab"),
 };
 pub static BLOCKS_DARK_OAK_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -23078,6 +23387,7 @@ pub static BLOCKS_DARK_OAK_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dark_oak_stairs"),
 };
 pub static BLOCKS_DARK_OAK_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -23094,6 +23404,7 @@ pub static BLOCKS_DARK_OAK_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dark_oak_trapdoor"),
 };
 pub static BLOCKS_DARK_OAK_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -23110,6 +23421,7 @@ pub static BLOCKS_DARK_OAK_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dark_oak_wood"),
 };
 pub static BLOCKS_DARK_PRISMARINE: LootTable = LootTable {
     pools: &[LootPool {
@@ -23126,6 +23438,7 @@ pub static BLOCKS_DARK_PRISMARINE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dark_prismarine"),
 };
 pub static BLOCKS_DARK_PRISMARINE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -23156,6 +23469,7 @@ pub static BLOCKS_DARK_PRISMARINE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dark_prismarine_slab"),
 };
 pub static BLOCKS_DARK_PRISMARINE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -23172,6 +23486,7 @@ pub static BLOCKS_DARK_PRISMARINE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dark_prismarine_stairs"),
 };
 pub static BLOCKS_DAYLIGHT_DETECTOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -23188,6 +23503,7 @@ pub static BLOCKS_DAYLIGHT_DETECTOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/daylight_detector"),
 };
 pub static BLOCKS_DEAD_BRAIN_CORAL: LootTable = LootTable {
     pools: &[LootPool {
@@ -23204,6 +23520,7 @@ pub static BLOCKS_DEAD_BRAIN_CORAL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dead_brain_coral"),
 };
 pub static BLOCKS_DEAD_BRAIN_CORAL_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -23220,6 +23537,7 @@ pub static BLOCKS_DEAD_BRAIN_CORAL_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dead_brain_coral_block"),
 };
 pub static BLOCKS_DEAD_BRAIN_CORAL_FAN: LootTable = LootTable {
     pools: &[LootPool {
@@ -23236,6 +23554,7 @@ pub static BLOCKS_DEAD_BRAIN_CORAL_FAN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dead_brain_coral_fan"),
 };
 pub static BLOCKS_DEAD_BUBBLE_CORAL: LootTable = LootTable {
     pools: &[LootPool {
@@ -23252,6 +23571,7 @@ pub static BLOCKS_DEAD_BUBBLE_CORAL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dead_bubble_coral"),
 };
 pub static BLOCKS_DEAD_BUBBLE_CORAL_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -23268,6 +23588,7 @@ pub static BLOCKS_DEAD_BUBBLE_CORAL_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dead_bubble_coral_block"),
 };
 pub static BLOCKS_DEAD_BUBBLE_CORAL_FAN: LootTable = LootTable {
     pools: &[LootPool {
@@ -23284,6 +23605,7 @@ pub static BLOCKS_DEAD_BUBBLE_CORAL_FAN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dead_bubble_coral_fan"),
 };
 pub static BLOCKS_DEAD_BUSH: LootTable = LootTable {
     pools: &[LootPool {
@@ -23332,6 +23654,7 @@ pub static BLOCKS_DEAD_BUSH: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dead_bush"),
 };
 pub static BLOCKS_DEAD_FIRE_CORAL: LootTable = LootTable {
     pools: &[LootPool {
@@ -23348,6 +23671,7 @@ pub static BLOCKS_DEAD_FIRE_CORAL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dead_fire_coral"),
 };
 pub static BLOCKS_DEAD_FIRE_CORAL_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -23364,6 +23688,7 @@ pub static BLOCKS_DEAD_FIRE_CORAL_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dead_fire_coral_block"),
 };
 pub static BLOCKS_DEAD_FIRE_CORAL_FAN: LootTable = LootTable {
     pools: &[LootPool {
@@ -23380,6 +23705,7 @@ pub static BLOCKS_DEAD_FIRE_CORAL_FAN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dead_fire_coral_fan"),
 };
 pub static BLOCKS_DEAD_HORN_CORAL: LootTable = LootTable {
     pools: &[LootPool {
@@ -23396,6 +23722,7 @@ pub static BLOCKS_DEAD_HORN_CORAL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dead_horn_coral"),
 };
 pub static BLOCKS_DEAD_HORN_CORAL_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -23412,6 +23739,7 @@ pub static BLOCKS_DEAD_HORN_CORAL_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dead_horn_coral_block"),
 };
 pub static BLOCKS_DEAD_HORN_CORAL_FAN: LootTable = LootTable {
     pools: &[LootPool {
@@ -23428,6 +23756,7 @@ pub static BLOCKS_DEAD_HORN_CORAL_FAN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dead_horn_coral_fan"),
 };
 pub static BLOCKS_DEAD_TUBE_CORAL: LootTable = LootTable {
     pools: &[LootPool {
@@ -23444,6 +23773,7 @@ pub static BLOCKS_DEAD_TUBE_CORAL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dead_tube_coral"),
 };
 pub static BLOCKS_DEAD_TUBE_CORAL_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -23460,6 +23790,7 @@ pub static BLOCKS_DEAD_TUBE_CORAL_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dead_tube_coral_block"),
 };
 pub static BLOCKS_DEAD_TUBE_CORAL_FAN: LootTable = LootTable {
     pools: &[LootPool {
@@ -23476,6 +23807,7 @@ pub static BLOCKS_DEAD_TUBE_CORAL_FAN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dead_tube_coral_fan"),
 };
 pub static BLOCKS_DECORATED_POT: LootTable = LootTable {
     pools: &[LootPool {
@@ -23507,6 +23839,7 @@ pub static BLOCKS_DECORATED_POT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/decorated_pot"),
 };
 pub static BLOCKS_DEEPSLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -23538,6 +23871,7 @@ pub static BLOCKS_DEEPSLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/deepslate"),
 };
 pub static BLOCKS_DEEPSLATE_BRICK_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -23568,6 +23902,7 @@ pub static BLOCKS_DEEPSLATE_BRICK_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/deepslate_brick_slab"),
 };
 pub static BLOCKS_DEEPSLATE_BRICK_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -23584,6 +23919,7 @@ pub static BLOCKS_DEEPSLATE_BRICK_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/deepslate_brick_stairs"),
 };
 pub static BLOCKS_DEEPSLATE_BRICK_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -23600,6 +23936,7 @@ pub static BLOCKS_DEEPSLATE_BRICK_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/deepslate_brick_wall"),
 };
 pub static BLOCKS_DEEPSLATE_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -23616,6 +23953,7 @@ pub static BLOCKS_DEEPSLATE_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/deepslate_bricks"),
 };
 pub static BLOCKS_DEEPSLATE_COAL_ORE: LootTable = LootTable {
     pools: &[LootPool {
@@ -23658,6 +23996,7 @@ pub static BLOCKS_DEEPSLATE_COAL_ORE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/deepslate_coal_ore"),
 };
 pub static BLOCKS_DEEPSLATE_COPPER_ORE: LootTable = LootTable {
     pools: &[LootPool {
@@ -23711,6 +24050,7 @@ pub static BLOCKS_DEEPSLATE_COPPER_ORE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/deepslate_copper_ore"),
 };
 pub static BLOCKS_DEEPSLATE_DIAMOND_ORE: LootTable = LootTable {
     pools: &[LootPool {
@@ -23753,6 +24093,7 @@ pub static BLOCKS_DEEPSLATE_DIAMOND_ORE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/deepslate_diamond_ore"),
 };
 pub static BLOCKS_DEEPSLATE_EMERALD_ORE: LootTable = LootTable {
     pools: &[LootPool {
@@ -23795,6 +24136,7 @@ pub static BLOCKS_DEEPSLATE_EMERALD_ORE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/deepslate_emerald_ore"),
 };
 pub static BLOCKS_DEEPSLATE_GOLD_ORE: LootTable = LootTable {
     pools: &[LootPool {
@@ -23837,6 +24179,7 @@ pub static BLOCKS_DEEPSLATE_GOLD_ORE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/deepslate_gold_ore"),
 };
 pub static BLOCKS_DEEPSLATE_IRON_ORE: LootTable = LootTable {
     pools: &[LootPool {
@@ -23879,6 +24222,7 @@ pub static BLOCKS_DEEPSLATE_IRON_ORE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/deepslate_iron_ore"),
 };
 pub static BLOCKS_DEEPSLATE_LAPIS_ORE: LootTable = LootTable {
     pools: &[LootPool {
@@ -23932,6 +24276,7 @@ pub static BLOCKS_DEEPSLATE_LAPIS_ORE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/deepslate_lapis_ore"),
 };
 pub static BLOCKS_DEEPSLATE_REDSTONE_ORE: LootTable = LootTable {
     pools: &[LootPool {
@@ -23987,6 +24332,7 @@ pub static BLOCKS_DEEPSLATE_REDSTONE_ORE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/deepslate_redstone_ore"),
 };
 pub static BLOCKS_DEEPSLATE_TILE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -24017,6 +24363,7 @@ pub static BLOCKS_DEEPSLATE_TILE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/deepslate_tile_slab"),
 };
 pub static BLOCKS_DEEPSLATE_TILE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -24033,6 +24380,7 @@ pub static BLOCKS_DEEPSLATE_TILE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/deepslate_tile_stairs"),
 };
 pub static BLOCKS_DEEPSLATE_TILE_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -24049,6 +24397,7 @@ pub static BLOCKS_DEEPSLATE_TILE_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/deepslate_tile_wall"),
 };
 pub static BLOCKS_DEEPSLATE_TILES: LootTable = LootTable {
     pools: &[LootPool {
@@ -24065,6 +24414,7 @@ pub static BLOCKS_DEEPSLATE_TILES: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/deepslate_tiles"),
 };
 pub static BLOCKS_DETECTOR_RAIL: LootTable = LootTable {
     pools: &[LootPool {
@@ -24081,6 +24431,7 @@ pub static BLOCKS_DETECTOR_RAIL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/detector_rail"),
 };
 pub static BLOCKS_DIAMOND_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -24097,6 +24448,7 @@ pub static BLOCKS_DIAMOND_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/diamond_block"),
 };
 pub static BLOCKS_DIAMOND_ORE: LootTable = LootTable {
     pools: &[LootPool {
@@ -24139,6 +24491,7 @@ pub static BLOCKS_DIAMOND_ORE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/diamond_ore"),
 };
 pub static BLOCKS_DIORITE: LootTable = LootTable {
     pools: &[LootPool {
@@ -24155,6 +24508,7 @@ pub static BLOCKS_DIORITE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/diorite"),
 };
 pub static BLOCKS_DIORITE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -24185,6 +24539,7 @@ pub static BLOCKS_DIORITE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/diorite_slab"),
 };
 pub static BLOCKS_DIORITE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -24201,6 +24556,7 @@ pub static BLOCKS_DIORITE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/diorite_stairs"),
 };
 pub static BLOCKS_DIORITE_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -24217,6 +24573,7 @@ pub static BLOCKS_DIORITE_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/diorite_wall"),
 };
 pub static BLOCKS_DIRT: LootTable = LootTable {
     pools: &[LootPool {
@@ -24233,6 +24590,7 @@ pub static BLOCKS_DIRT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dirt"),
 };
 pub static BLOCKS_DIRT_PATH: LootTable = LootTable {
     pools: &[LootPool {
@@ -24249,6 +24607,7 @@ pub static BLOCKS_DIRT_PATH: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dirt_path"),
 };
 pub static BLOCKS_DISPENSER: LootTable = LootTable {
     pools: &[LootPool {
@@ -24265,6 +24624,7 @@ pub static BLOCKS_DISPENSER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dispenser"),
 };
 pub static BLOCKS_DRAGON_EGG: LootTable = LootTable {
     pools: &[LootPool {
@@ -24281,6 +24641,7 @@ pub static BLOCKS_DRAGON_EGG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dragon_egg"),
 };
 pub static BLOCKS_DRAGON_HEAD: LootTable = LootTable {
     pools: &[LootPool {
@@ -24297,6 +24658,7 @@ pub static BLOCKS_DRAGON_HEAD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dragon_head"),
 };
 pub static BLOCKS_DRIED_GHAST: LootTable = LootTable {
     pools: &[LootPool {
@@ -24313,6 +24675,7 @@ pub static BLOCKS_DRIED_GHAST: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dried_ghast"),
 };
 pub static BLOCKS_DRIED_KELP_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -24329,6 +24692,7 @@ pub static BLOCKS_DRIED_KELP_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dried_kelp_block"),
 };
 pub static BLOCKS_DRIPSTONE_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -24345,6 +24709,7 @@ pub static BLOCKS_DRIPSTONE_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dripstone_block"),
 };
 pub static BLOCKS_DROPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -24361,6 +24726,7 @@ pub static BLOCKS_DROPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/dropper"),
 };
 pub static BLOCKS_EMERALD_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -24377,6 +24743,7 @@ pub static BLOCKS_EMERALD_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/emerald_block"),
 };
 pub static BLOCKS_EMERALD_ORE: LootTable = LootTable {
     pools: &[LootPool {
@@ -24419,6 +24786,7 @@ pub static BLOCKS_EMERALD_ORE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/emerald_ore"),
 };
 pub static BLOCKS_ENCHANTING_TABLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -24435,6 +24803,7 @@ pub static BLOCKS_ENCHANTING_TABLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/enchanting_table"),
 };
 pub static BLOCKS_END_ROD: LootTable = LootTable {
     pools: &[LootPool {
@@ -24451,6 +24820,7 @@ pub static BLOCKS_END_ROD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/end_rod"),
 };
 pub static BLOCKS_END_STONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -24467,6 +24837,7 @@ pub static BLOCKS_END_STONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/end_stone"),
 };
 pub static BLOCKS_END_STONE_BRICK_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -24497,6 +24868,7 @@ pub static BLOCKS_END_STONE_BRICK_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/end_stone_brick_slab"),
 };
 pub static BLOCKS_END_STONE_BRICK_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -24513,6 +24885,7 @@ pub static BLOCKS_END_STONE_BRICK_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/end_stone_brick_stairs"),
 };
 pub static BLOCKS_END_STONE_BRICK_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -24529,6 +24902,7 @@ pub static BLOCKS_END_STONE_BRICK_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/end_stone_brick_wall"),
 };
 pub static BLOCKS_END_STONE_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -24545,6 +24919,7 @@ pub static BLOCKS_END_STONE_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/end_stone_bricks"),
 };
 pub static BLOCKS_ENDER_CHEST: LootTable = LootTable {
     pools: &[LootPool {
@@ -24590,6 +24965,7 @@ pub static BLOCKS_ENDER_CHEST: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/ender_chest"),
 };
 pub static BLOCKS_EXPOSED_CHISELED_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -24606,6 +24982,7 @@ pub static BLOCKS_EXPOSED_CHISELED_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/exposed_chiseled_copper"),
 };
 pub static BLOCKS_EXPOSED_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -24622,6 +24999,7 @@ pub static BLOCKS_EXPOSED_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/exposed_copper"),
 };
 pub static BLOCKS_EXPOSED_COPPER_BARS: LootTable = LootTable {
     pools: &[LootPool {
@@ -24638,6 +25016,7 @@ pub static BLOCKS_EXPOSED_COPPER_BARS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/exposed_copper_bars"),
 };
 pub static BLOCKS_EXPOSED_COPPER_BULB: LootTable = LootTable {
     pools: &[LootPool {
@@ -24654,6 +25033,7 @@ pub static BLOCKS_EXPOSED_COPPER_BULB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/exposed_copper_bulb"),
 };
 pub static BLOCKS_EXPOSED_COPPER_CHAIN: LootTable = LootTable {
     pools: &[LootPool {
@@ -24670,6 +25050,7 @@ pub static BLOCKS_EXPOSED_COPPER_CHAIN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/exposed_copper_chain"),
 };
 pub static BLOCKS_EXPOSED_COPPER_CHEST: LootTable = LootTable {
     pools: &[LootPool {
@@ -24686,6 +25067,7 @@ pub static BLOCKS_EXPOSED_COPPER_CHEST: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/exposed_copper_chest"),
 };
 pub static BLOCKS_EXPOSED_COPPER_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -24702,6 +25084,7 @@ pub static BLOCKS_EXPOSED_COPPER_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/exposed_copper_door"),
 };
 pub static BLOCKS_EXPOSED_COPPER_GOLEM_STATUE: LootTable = LootTable {
     pools: &[LootPool {
@@ -24718,6 +25101,7 @@ pub static BLOCKS_EXPOSED_COPPER_GOLEM_STATUE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/exposed_copper_golem_statue"),
 };
 pub static BLOCKS_EXPOSED_COPPER_GRATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -24734,6 +25118,7 @@ pub static BLOCKS_EXPOSED_COPPER_GRATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/exposed_copper_grate"),
 };
 pub static BLOCKS_EXPOSED_COPPER_LANTERN: LootTable = LootTable {
     pools: &[LootPool {
@@ -24750,6 +25135,7 @@ pub static BLOCKS_EXPOSED_COPPER_LANTERN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/exposed_copper_lantern"),
 };
 pub static BLOCKS_EXPOSED_COPPER_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -24766,6 +25152,7 @@ pub static BLOCKS_EXPOSED_COPPER_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/exposed_copper_trapdoor"),
 };
 pub static BLOCKS_EXPOSED_CUT_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -24782,6 +25169,7 @@ pub static BLOCKS_EXPOSED_CUT_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/exposed_cut_copper"),
 };
 pub static BLOCKS_EXPOSED_CUT_COPPER_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -24812,6 +25200,7 @@ pub static BLOCKS_EXPOSED_CUT_COPPER_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/exposed_cut_copper_slab"),
 };
 pub static BLOCKS_EXPOSED_CUT_COPPER_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -24828,6 +25217,7 @@ pub static BLOCKS_EXPOSED_CUT_COPPER_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/exposed_cut_copper_stairs"),
 };
 pub static BLOCKS_EXPOSED_LIGHTNING_ROD: LootTable = LootTable {
     pools: &[LootPool {
@@ -24844,6 +25234,7 @@ pub static BLOCKS_EXPOSED_LIGHTNING_ROD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/exposed_lightning_rod"),
 };
 pub static BLOCKS_FARMLAND: LootTable = LootTable {
     pools: &[LootPool {
@@ -24860,6 +25251,7 @@ pub static BLOCKS_FARMLAND: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/farmland"),
 };
 pub static BLOCKS_FERN: LootTable = LootTable {
     pools: &[LootPool {
@@ -24904,10 +25296,12 @@ pub static BLOCKS_FERN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/fern"),
 };
 pub static BLOCKS_FIRE: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/fire"),
 };
 pub static BLOCKS_FIRE_CORAL: LootTable = LootTable {
     pools: &[LootPool {
@@ -24924,6 +25318,7 @@ pub static BLOCKS_FIRE_CORAL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/fire_coral"),
 };
 pub static BLOCKS_FIRE_CORAL_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -24955,6 +25350,7 @@ pub static BLOCKS_FIRE_CORAL_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/fire_coral_block"),
 };
 pub static BLOCKS_FIRE_CORAL_FAN: LootTable = LootTable {
     pools: &[LootPool {
@@ -24971,6 +25367,7 @@ pub static BLOCKS_FIRE_CORAL_FAN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/fire_coral_fan"),
 };
 pub static BLOCKS_FIREFLY_BUSH: LootTable = LootTable {
     pools: &[LootPool {
@@ -24987,6 +25384,7 @@ pub static BLOCKS_FIREFLY_BUSH: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/firefly_bush"),
 };
 pub static BLOCKS_FLETCHING_TABLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -25003,6 +25401,7 @@ pub static BLOCKS_FLETCHING_TABLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/fletching_table"),
 };
 pub static BLOCKS_FLOWER_POT: LootTable = LootTable {
     pools: &[LootPool {
@@ -25019,6 +25418,7 @@ pub static BLOCKS_FLOWER_POT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/flower_pot"),
 };
 pub static BLOCKS_FLOWERING_AZALEA: LootTable = LootTable {
     pools: &[LootPool {
@@ -25035,6 +25435,7 @@ pub static BLOCKS_FLOWERING_AZALEA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/flowering_azalea"),
 };
 pub static BLOCKS_FLOWERING_AZALEA_LEAVES: LootTable = LootTable {
     pools: &[
@@ -25113,14 +25514,17 @@ pub static BLOCKS_FLOWERING_AZALEA_LEAVES: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/flowering_azalea_leaves"),
 };
 pub static BLOCKS_FROGSPAWN: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/frogspawn"),
 };
 pub static BLOCKS_FROSTED_ICE: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/frosted_ice"),
 };
 pub static BLOCKS_FURNACE: LootTable = LootTable {
     pools: &[LootPool {
@@ -25137,6 +25541,7 @@ pub static BLOCKS_FURNACE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/furnace"),
 };
 pub static BLOCKS_GILDED_BLACKSTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -25196,6 +25601,7 @@ pub static BLOCKS_GILDED_BLACKSTONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gilded_blackstone"),
 };
 pub static BLOCKS_GLASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -25212,6 +25618,7 @@ pub static BLOCKS_GLASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/glass"),
 };
 pub static BLOCKS_GLASS_PANE: LootTable = LootTable {
     pools: &[LootPool {
@@ -25228,6 +25635,7 @@ pub static BLOCKS_GLASS_PANE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/glass_pane"),
 };
 pub static BLOCKS_GLOW_LICHEN: LootTable = LootTable {
     pools: &[LootPool {
@@ -25306,6 +25714,7 @@ pub static BLOCKS_GLOW_LICHEN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/glow_lichen"),
 };
 pub static BLOCKS_GLOWSTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -25369,6 +25778,7 @@ pub static BLOCKS_GLOWSTONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/glowstone"),
 };
 pub static BLOCKS_GOLD_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -25385,6 +25795,7 @@ pub static BLOCKS_GOLD_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gold_block"),
 };
 pub static BLOCKS_GOLD_ORE: LootTable = LootTable {
     pools: &[LootPool {
@@ -25427,6 +25838,7 @@ pub static BLOCKS_GOLD_ORE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gold_ore"),
 };
 pub static BLOCKS_GOLDEN_DANDELION: LootTable = LootTable {
     pools: &[LootPool {
@@ -25443,6 +25855,7 @@ pub static BLOCKS_GOLDEN_DANDELION: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/golden_dandelion"),
 };
 pub static BLOCKS_GRANITE: LootTable = LootTable {
     pools: &[LootPool {
@@ -25459,6 +25872,7 @@ pub static BLOCKS_GRANITE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/granite"),
 };
 pub static BLOCKS_GRANITE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -25489,6 +25903,7 @@ pub static BLOCKS_GRANITE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/granite_slab"),
 };
 pub static BLOCKS_GRANITE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -25505,6 +25920,7 @@ pub static BLOCKS_GRANITE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/granite_stairs"),
 };
 pub static BLOCKS_GRANITE_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -25521,6 +25937,7 @@ pub static BLOCKS_GRANITE_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/granite_wall"),
 };
 pub static BLOCKS_GRASS_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -25552,6 +25969,7 @@ pub static BLOCKS_GRASS_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/grass_block"),
 };
 pub static BLOCKS_GRAVEL: LootTable = LootTable {
     pools: &[LootPool {
@@ -25601,6 +26019,7 @@ pub static BLOCKS_GRAVEL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gravel"),
 };
 pub static BLOCKS_GRAY_BANNER: LootTable = LootTable {
     pools: &[LootPool {
@@ -25617,6 +26036,7 @@ pub static BLOCKS_GRAY_BANNER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gray_banner"),
 };
 pub static BLOCKS_GRAY_BED: LootTable = LootTable {
     pools: &[LootPool {
@@ -25633,6 +26053,7 @@ pub static BLOCKS_GRAY_BED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gray_bed"),
 };
 pub static BLOCKS_GRAY_CANDLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -25679,6 +26100,7 @@ pub static BLOCKS_GRAY_CANDLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gray_candle"),
 };
 pub static BLOCKS_GRAY_CANDLE_CAKE: LootTable = LootTable {
     pools: &[LootPool {
@@ -25695,6 +26117,7 @@ pub static BLOCKS_GRAY_CANDLE_CAKE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gray_candle_cake"),
 };
 pub static BLOCKS_GRAY_CARPET: LootTable = LootTable {
     pools: &[LootPool {
@@ -25711,6 +26134,7 @@ pub static BLOCKS_GRAY_CARPET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gray_carpet"),
 };
 pub static BLOCKS_GRAY_CONCRETE: LootTable = LootTable {
     pools: &[LootPool {
@@ -25727,6 +26151,7 @@ pub static BLOCKS_GRAY_CONCRETE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gray_concrete"),
 };
 pub static BLOCKS_GRAY_CONCRETE_POWDER: LootTable = LootTable {
     pools: &[LootPool {
@@ -25743,6 +26168,7 @@ pub static BLOCKS_GRAY_CONCRETE_POWDER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gray_concrete_powder"),
 };
 pub static BLOCKS_GRAY_CONCRETE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -25773,6 +26199,7 @@ pub static BLOCKS_GRAY_CONCRETE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gray_concrete_slab"),
 };
 pub static BLOCKS_GRAY_CONCRETE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -25789,6 +26216,7 @@ pub static BLOCKS_GRAY_CONCRETE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gray_concrete_stairs"),
 };
 pub static BLOCKS_GRAY_GLAZED_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -25805,6 +26233,7 @@ pub static BLOCKS_GRAY_GLAZED_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gray_glazed_terracotta"),
 };
 pub static BLOCKS_GRAY_SHULKER_BOX: LootTable = LootTable {
     pools: &[LootPool {
@@ -25821,6 +26250,7 @@ pub static BLOCKS_GRAY_SHULKER_BOX: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gray_shulker_box"),
 };
 pub static BLOCKS_GRAY_STAINED_GLASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -25837,6 +26267,7 @@ pub static BLOCKS_GRAY_STAINED_GLASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gray_stained_glass"),
 };
 pub static BLOCKS_GRAY_STAINED_GLASS_PANE: LootTable = LootTable {
     pools: &[LootPool {
@@ -25853,6 +26284,7 @@ pub static BLOCKS_GRAY_STAINED_GLASS_PANE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gray_stained_glass_pane"),
 };
 pub static BLOCKS_GRAY_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -25869,6 +26301,7 @@ pub static BLOCKS_GRAY_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gray_terracotta"),
 };
 pub static BLOCKS_GRAY_WOOL: LootTable = LootTable {
     pools: &[LootPool {
@@ -25885,6 +26318,7 @@ pub static BLOCKS_GRAY_WOOL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gray_wool"),
 };
 pub static BLOCKS_GRAY_WOOL_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -25915,6 +26349,7 @@ pub static BLOCKS_GRAY_WOOL_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gray_wool_slab"),
 };
 pub static BLOCKS_GRAY_WOOL_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -25931,6 +26366,7 @@ pub static BLOCKS_GRAY_WOOL_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/gray_wool_stairs"),
 };
 pub static BLOCKS_GREEN_BANNER: LootTable = LootTable {
     pools: &[LootPool {
@@ -25947,6 +26383,7 @@ pub static BLOCKS_GREEN_BANNER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/green_banner"),
 };
 pub static BLOCKS_GREEN_BED: LootTable = LootTable {
     pools: &[LootPool {
@@ -25963,6 +26400,7 @@ pub static BLOCKS_GREEN_BED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/green_bed"),
 };
 pub static BLOCKS_GREEN_CANDLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -26009,6 +26447,7 @@ pub static BLOCKS_GREEN_CANDLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/green_candle"),
 };
 pub static BLOCKS_GREEN_CANDLE_CAKE: LootTable = LootTable {
     pools: &[LootPool {
@@ -26025,6 +26464,7 @@ pub static BLOCKS_GREEN_CANDLE_CAKE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/green_candle_cake"),
 };
 pub static BLOCKS_GREEN_CARPET: LootTable = LootTable {
     pools: &[LootPool {
@@ -26041,6 +26481,7 @@ pub static BLOCKS_GREEN_CARPET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/green_carpet"),
 };
 pub static BLOCKS_GREEN_CONCRETE: LootTable = LootTable {
     pools: &[LootPool {
@@ -26057,6 +26498,7 @@ pub static BLOCKS_GREEN_CONCRETE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/green_concrete"),
 };
 pub static BLOCKS_GREEN_CONCRETE_POWDER: LootTable = LootTable {
     pools: &[LootPool {
@@ -26073,6 +26515,7 @@ pub static BLOCKS_GREEN_CONCRETE_POWDER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/green_concrete_powder"),
 };
 pub static BLOCKS_GREEN_CONCRETE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -26103,6 +26546,7 @@ pub static BLOCKS_GREEN_CONCRETE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/green_concrete_slab"),
 };
 pub static BLOCKS_GREEN_CONCRETE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -26119,6 +26563,7 @@ pub static BLOCKS_GREEN_CONCRETE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/green_concrete_stairs"),
 };
 pub static BLOCKS_GREEN_GLAZED_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -26135,6 +26580,7 @@ pub static BLOCKS_GREEN_GLAZED_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/green_glazed_terracotta"),
 };
 pub static BLOCKS_GREEN_SHULKER_BOX: LootTable = LootTable {
     pools: &[LootPool {
@@ -26151,6 +26597,7 @@ pub static BLOCKS_GREEN_SHULKER_BOX: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/green_shulker_box"),
 };
 pub static BLOCKS_GREEN_STAINED_GLASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -26167,6 +26614,7 @@ pub static BLOCKS_GREEN_STAINED_GLASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/green_stained_glass"),
 };
 pub static BLOCKS_GREEN_STAINED_GLASS_PANE: LootTable = LootTable {
     pools: &[LootPool {
@@ -26183,6 +26631,7 @@ pub static BLOCKS_GREEN_STAINED_GLASS_PANE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/green_stained_glass_pane"),
 };
 pub static BLOCKS_GREEN_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -26199,6 +26648,7 @@ pub static BLOCKS_GREEN_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/green_terracotta"),
 };
 pub static BLOCKS_GREEN_WOOL: LootTable = LootTable {
     pools: &[LootPool {
@@ -26215,6 +26665,7 @@ pub static BLOCKS_GREEN_WOOL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/green_wool"),
 };
 pub static BLOCKS_GREEN_WOOL_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -26245,6 +26696,7 @@ pub static BLOCKS_GREEN_WOOL_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/green_wool_slab"),
 };
 pub static BLOCKS_GREEN_WOOL_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -26261,6 +26713,7 @@ pub static BLOCKS_GREEN_WOOL_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/green_wool_stairs"),
 };
 pub static BLOCKS_GRINDSTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -26277,6 +26730,7 @@ pub static BLOCKS_GRINDSTONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/grindstone"),
 };
 pub static BLOCKS_HANGING_ROOTS: LootTable = LootTable {
     pools: &[LootPool {
@@ -26293,6 +26747,7 @@ pub static BLOCKS_HANGING_ROOTS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/hanging_roots"),
 };
 pub static BLOCKS_HAY_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -26309,6 +26764,7 @@ pub static BLOCKS_HAY_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/hay_block"),
 };
 pub static BLOCKS_HEAVY_CORE: LootTable = LootTable {
     pools: &[LootPool {
@@ -26325,6 +26781,7 @@ pub static BLOCKS_HEAVY_CORE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/heavy_core"),
 };
 pub static BLOCKS_HEAVY_WEIGHTED_PRESSURE_PLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -26341,6 +26798,7 @@ pub static BLOCKS_HEAVY_WEIGHTED_PRESSURE_PLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/heavy_weighted_pressure_plate"),
 };
 pub static BLOCKS_HONEY_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -26357,6 +26815,7 @@ pub static BLOCKS_HONEY_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/honey_block"),
 };
 pub static BLOCKS_HONEYCOMB_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -26373,6 +26832,7 @@ pub static BLOCKS_HONEYCOMB_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/honeycomb_block"),
 };
 pub static BLOCKS_HOPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -26389,6 +26849,7 @@ pub static BLOCKS_HOPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/hopper"),
 };
 pub static BLOCKS_HORN_CORAL: LootTable = LootTable {
     pools: &[LootPool {
@@ -26405,6 +26866,7 @@ pub static BLOCKS_HORN_CORAL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/horn_coral"),
 };
 pub static BLOCKS_HORN_CORAL_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -26436,6 +26898,7 @@ pub static BLOCKS_HORN_CORAL_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/horn_coral_block"),
 };
 pub static BLOCKS_HORN_CORAL_FAN: LootTable = LootTable {
     pools: &[LootPool {
@@ -26452,6 +26915,7 @@ pub static BLOCKS_HORN_CORAL_FAN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/horn_coral_fan"),
 };
 pub static BLOCKS_ICE: LootTable = LootTable {
     pools: &[LootPool {
@@ -26468,6 +26932,7 @@ pub static BLOCKS_ICE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/ice"),
 };
 pub static BLOCKS_INFESTED_CHISELED_STONE_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -26484,6 +26949,7 @@ pub static BLOCKS_INFESTED_CHISELED_STONE_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/infested_chiseled_stone_bricks"),
 };
 pub static BLOCKS_INFESTED_COBBLESTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -26500,6 +26966,7 @@ pub static BLOCKS_INFESTED_COBBLESTONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/infested_cobblestone"),
 };
 pub static BLOCKS_INFESTED_CRACKED_STONE_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -26516,6 +26983,7 @@ pub static BLOCKS_INFESTED_CRACKED_STONE_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/infested_cracked_stone_bricks"),
 };
 pub static BLOCKS_INFESTED_DEEPSLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -26532,6 +27000,7 @@ pub static BLOCKS_INFESTED_DEEPSLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/infested_deepslate"),
 };
 pub static BLOCKS_INFESTED_MOSSY_STONE_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -26548,6 +27017,7 @@ pub static BLOCKS_INFESTED_MOSSY_STONE_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/infested_mossy_stone_bricks"),
 };
 pub static BLOCKS_INFESTED_STONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -26564,6 +27034,7 @@ pub static BLOCKS_INFESTED_STONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/infested_stone"),
 };
 pub static BLOCKS_INFESTED_STONE_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -26580,6 +27051,7 @@ pub static BLOCKS_INFESTED_STONE_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/infested_stone_bricks"),
 };
 pub static BLOCKS_IRON_BARS: LootTable = LootTable {
     pools: &[LootPool {
@@ -26596,6 +27068,7 @@ pub static BLOCKS_IRON_BARS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/iron_bars"),
 };
 pub static BLOCKS_IRON_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -26612,6 +27085,7 @@ pub static BLOCKS_IRON_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/iron_block"),
 };
 pub static BLOCKS_IRON_CHAIN: LootTable = LootTable {
     pools: &[LootPool {
@@ -26628,6 +27102,7 @@ pub static BLOCKS_IRON_CHAIN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/iron_chain"),
 };
 pub static BLOCKS_IRON_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -26644,6 +27119,7 @@ pub static BLOCKS_IRON_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/iron_door"),
 };
 pub static BLOCKS_IRON_ORE: LootTable = LootTable {
     pools: &[LootPool {
@@ -26686,6 +27162,7 @@ pub static BLOCKS_IRON_ORE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/iron_ore"),
 };
 pub static BLOCKS_IRON_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -26702,6 +27179,7 @@ pub static BLOCKS_IRON_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/iron_trapdoor"),
 };
 pub static BLOCKS_JACK_O_LANTERN: LootTable = LootTable {
     pools: &[LootPool {
@@ -26718,6 +27196,7 @@ pub static BLOCKS_JACK_O_LANTERN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/jack_o_lantern"),
 };
 pub static BLOCKS_JUKEBOX: LootTable = LootTable {
     pools: &[LootPool {
@@ -26734,6 +27213,7 @@ pub static BLOCKS_JUKEBOX: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/jukebox"),
 };
 pub static BLOCKS_JUNGLE_BUTTON: LootTable = LootTable {
     pools: &[LootPool {
@@ -26750,6 +27230,7 @@ pub static BLOCKS_JUNGLE_BUTTON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/jungle_button"),
 };
 pub static BLOCKS_JUNGLE_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -26766,6 +27247,7 @@ pub static BLOCKS_JUNGLE_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/jungle_door"),
 };
 pub static BLOCKS_JUNGLE_FENCE: LootTable = LootTable {
     pools: &[LootPool {
@@ -26782,6 +27264,7 @@ pub static BLOCKS_JUNGLE_FENCE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/jungle_fence"),
 };
 pub static BLOCKS_JUNGLE_FENCE_GATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -26798,6 +27281,7 @@ pub static BLOCKS_JUNGLE_FENCE_GATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/jungle_fence_gate"),
 };
 pub static BLOCKS_JUNGLE_HANGING_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -26814,6 +27298,7 @@ pub static BLOCKS_JUNGLE_HANGING_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/jungle_hanging_sign"),
 };
 pub static BLOCKS_JUNGLE_LEAVES: LootTable = LootTable {
     pools: &[
@@ -26898,6 +27383,7 @@ pub static BLOCKS_JUNGLE_LEAVES: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/jungle_leaves"),
 };
 pub static BLOCKS_JUNGLE_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -26914,6 +27400,7 @@ pub static BLOCKS_JUNGLE_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/jungle_log"),
 };
 pub static BLOCKS_JUNGLE_PLANKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -26930,6 +27417,7 @@ pub static BLOCKS_JUNGLE_PLANKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/jungle_planks"),
 };
 pub static BLOCKS_JUNGLE_PRESSURE_PLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -26946,6 +27434,7 @@ pub static BLOCKS_JUNGLE_PRESSURE_PLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/jungle_pressure_plate"),
 };
 pub static BLOCKS_JUNGLE_SAPLING: LootTable = LootTable {
     pools: &[LootPool {
@@ -26962,6 +27451,7 @@ pub static BLOCKS_JUNGLE_SAPLING: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/jungle_sapling"),
 };
 pub static BLOCKS_JUNGLE_SHELF: LootTable = LootTable {
     pools: &[LootPool {
@@ -26978,6 +27468,7 @@ pub static BLOCKS_JUNGLE_SHELF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/jungle_shelf"),
 };
 pub static BLOCKS_JUNGLE_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -26994,6 +27485,7 @@ pub static BLOCKS_JUNGLE_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/jungle_sign"),
 };
 pub static BLOCKS_JUNGLE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -27024,6 +27516,7 @@ pub static BLOCKS_JUNGLE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/jungle_slab"),
 };
 pub static BLOCKS_JUNGLE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -27040,6 +27533,7 @@ pub static BLOCKS_JUNGLE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/jungle_stairs"),
 };
 pub static BLOCKS_JUNGLE_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -27056,6 +27550,7 @@ pub static BLOCKS_JUNGLE_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/jungle_trapdoor"),
 };
 pub static BLOCKS_JUNGLE_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -27072,6 +27567,7 @@ pub static BLOCKS_JUNGLE_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/jungle_wood"),
 };
 pub static BLOCKS_KELP: LootTable = LootTable {
     pools: &[LootPool {
@@ -27088,6 +27584,7 @@ pub static BLOCKS_KELP: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/kelp"),
 };
 pub static BLOCKS_KELP_PLANT: LootTable = LootTable {
     pools: &[LootPool {
@@ -27104,6 +27601,7 @@ pub static BLOCKS_KELP_PLANT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/kelp_plant"),
 };
 pub static BLOCKS_LADDER: LootTable = LootTable {
     pools: &[LootPool {
@@ -27120,6 +27618,7 @@ pub static BLOCKS_LADDER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/ladder"),
 };
 pub static BLOCKS_LANTERN: LootTable = LootTable {
     pools: &[LootPool {
@@ -27136,6 +27635,7 @@ pub static BLOCKS_LANTERN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lantern"),
 };
 pub static BLOCKS_LAPIS_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -27152,6 +27652,7 @@ pub static BLOCKS_LAPIS_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lapis_block"),
 };
 pub static BLOCKS_LAPIS_ORE: LootTable = LootTable {
     pools: &[LootPool {
@@ -27205,6 +27706,7 @@ pub static BLOCKS_LAPIS_ORE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lapis_ore"),
 };
 pub static BLOCKS_LARGE_AMETHYST_BUD: LootTable = LootTable {
     pools: &[LootPool {
@@ -27221,6 +27723,7 @@ pub static BLOCKS_LARGE_AMETHYST_BUD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/large_amethyst_bud"),
 };
 pub static BLOCKS_LARGE_FERN: LootTable = LootTable {
     pools: &[
@@ -27314,6 +27817,7 @@ pub static BLOCKS_LARGE_FERN: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/large_fern"),
 };
 pub static BLOCKS_LAVA_CAULDRON: LootTable = LootTable {
     pools: &[LootPool {
@@ -27330,6 +27834,7 @@ pub static BLOCKS_LAVA_CAULDRON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lava_cauldron"),
 };
 pub static BLOCKS_LEAF_LITTER: LootTable = LootTable {
     pools: &[LootPool {
@@ -27384,6 +27889,7 @@ pub static BLOCKS_LEAF_LITTER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/leaf_litter"),
 };
 pub static BLOCKS_LECTERN: LootTable = LootTable {
     pools: &[LootPool {
@@ -27400,6 +27906,7 @@ pub static BLOCKS_LECTERN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lectern"),
 };
 pub static BLOCKS_LEVER: LootTable = LootTable {
     pools: &[LootPool {
@@ -27416,6 +27923,7 @@ pub static BLOCKS_LEVER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lever"),
 };
 pub static BLOCKS_LIGHT_BLUE_BANNER: LootTable = LootTable {
     pools: &[LootPool {
@@ -27432,6 +27940,7 @@ pub static BLOCKS_LIGHT_BLUE_BANNER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_blue_banner"),
 };
 pub static BLOCKS_LIGHT_BLUE_BED: LootTable = LootTable {
     pools: &[LootPool {
@@ -27448,6 +27957,7 @@ pub static BLOCKS_LIGHT_BLUE_BED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_blue_bed"),
 };
 pub static BLOCKS_LIGHT_BLUE_CANDLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -27494,6 +28004,7 @@ pub static BLOCKS_LIGHT_BLUE_CANDLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_blue_candle"),
 };
 pub static BLOCKS_LIGHT_BLUE_CANDLE_CAKE: LootTable = LootTable {
     pools: &[LootPool {
@@ -27510,6 +28021,7 @@ pub static BLOCKS_LIGHT_BLUE_CANDLE_CAKE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_blue_candle_cake"),
 };
 pub static BLOCKS_LIGHT_BLUE_CARPET: LootTable = LootTable {
     pools: &[LootPool {
@@ -27526,6 +28038,7 @@ pub static BLOCKS_LIGHT_BLUE_CARPET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_blue_carpet"),
 };
 pub static BLOCKS_LIGHT_BLUE_CONCRETE: LootTable = LootTable {
     pools: &[LootPool {
@@ -27542,6 +28055,7 @@ pub static BLOCKS_LIGHT_BLUE_CONCRETE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_blue_concrete"),
 };
 pub static BLOCKS_LIGHT_BLUE_CONCRETE_POWDER: LootTable = LootTable {
     pools: &[LootPool {
@@ -27558,6 +28072,7 @@ pub static BLOCKS_LIGHT_BLUE_CONCRETE_POWDER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_blue_concrete_powder"),
 };
 pub static BLOCKS_LIGHT_BLUE_CONCRETE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -27588,6 +28103,7 @@ pub static BLOCKS_LIGHT_BLUE_CONCRETE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_blue_concrete_slab"),
 };
 pub static BLOCKS_LIGHT_BLUE_CONCRETE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -27604,6 +28120,7 @@ pub static BLOCKS_LIGHT_BLUE_CONCRETE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_blue_concrete_stairs"),
 };
 pub static BLOCKS_LIGHT_BLUE_GLAZED_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -27620,6 +28137,7 @@ pub static BLOCKS_LIGHT_BLUE_GLAZED_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_blue_glazed_terracotta"),
 };
 pub static BLOCKS_LIGHT_BLUE_SHULKER_BOX: LootTable = LootTable {
     pools: &[LootPool {
@@ -27636,6 +28154,7 @@ pub static BLOCKS_LIGHT_BLUE_SHULKER_BOX: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_blue_shulker_box"),
 };
 pub static BLOCKS_LIGHT_BLUE_STAINED_GLASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -27652,6 +28171,7 @@ pub static BLOCKS_LIGHT_BLUE_STAINED_GLASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_blue_stained_glass"),
 };
 pub static BLOCKS_LIGHT_BLUE_STAINED_GLASS_PANE: LootTable = LootTable {
     pools: &[LootPool {
@@ -27668,6 +28188,7 @@ pub static BLOCKS_LIGHT_BLUE_STAINED_GLASS_PANE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_blue_stained_glass_pane"),
 };
 pub static BLOCKS_LIGHT_BLUE_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -27684,6 +28205,7 @@ pub static BLOCKS_LIGHT_BLUE_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_blue_terracotta"),
 };
 pub static BLOCKS_LIGHT_BLUE_WOOL: LootTable = LootTable {
     pools: &[LootPool {
@@ -27700,6 +28222,7 @@ pub static BLOCKS_LIGHT_BLUE_WOOL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_blue_wool"),
 };
 pub static BLOCKS_LIGHT_BLUE_WOOL_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -27730,6 +28253,7 @@ pub static BLOCKS_LIGHT_BLUE_WOOL_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_blue_wool_slab"),
 };
 pub static BLOCKS_LIGHT_BLUE_WOOL_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -27746,6 +28270,7 @@ pub static BLOCKS_LIGHT_BLUE_WOOL_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_blue_wool_stairs"),
 };
 pub static BLOCKS_LIGHT_GRAY_BANNER: LootTable = LootTable {
     pools: &[LootPool {
@@ -27762,6 +28287,7 @@ pub static BLOCKS_LIGHT_GRAY_BANNER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_gray_banner"),
 };
 pub static BLOCKS_LIGHT_GRAY_BED: LootTable = LootTable {
     pools: &[LootPool {
@@ -27778,6 +28304,7 @@ pub static BLOCKS_LIGHT_GRAY_BED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_gray_bed"),
 };
 pub static BLOCKS_LIGHT_GRAY_CANDLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -27824,6 +28351,7 @@ pub static BLOCKS_LIGHT_GRAY_CANDLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_gray_candle"),
 };
 pub static BLOCKS_LIGHT_GRAY_CANDLE_CAKE: LootTable = LootTable {
     pools: &[LootPool {
@@ -27840,6 +28368,7 @@ pub static BLOCKS_LIGHT_GRAY_CANDLE_CAKE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_gray_candle_cake"),
 };
 pub static BLOCKS_LIGHT_GRAY_CARPET: LootTable = LootTable {
     pools: &[LootPool {
@@ -27856,6 +28385,7 @@ pub static BLOCKS_LIGHT_GRAY_CARPET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_gray_carpet"),
 };
 pub static BLOCKS_LIGHT_GRAY_CONCRETE: LootTable = LootTable {
     pools: &[LootPool {
@@ -27872,6 +28402,7 @@ pub static BLOCKS_LIGHT_GRAY_CONCRETE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_gray_concrete"),
 };
 pub static BLOCKS_LIGHT_GRAY_CONCRETE_POWDER: LootTable = LootTable {
     pools: &[LootPool {
@@ -27888,6 +28419,7 @@ pub static BLOCKS_LIGHT_GRAY_CONCRETE_POWDER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_gray_concrete_powder"),
 };
 pub static BLOCKS_LIGHT_GRAY_CONCRETE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -27918,6 +28450,7 @@ pub static BLOCKS_LIGHT_GRAY_CONCRETE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_gray_concrete_slab"),
 };
 pub static BLOCKS_LIGHT_GRAY_CONCRETE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -27934,6 +28467,7 @@ pub static BLOCKS_LIGHT_GRAY_CONCRETE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_gray_concrete_stairs"),
 };
 pub static BLOCKS_LIGHT_GRAY_GLAZED_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -27950,6 +28484,7 @@ pub static BLOCKS_LIGHT_GRAY_GLAZED_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_gray_glazed_terracotta"),
 };
 pub static BLOCKS_LIGHT_GRAY_SHULKER_BOX: LootTable = LootTable {
     pools: &[LootPool {
@@ -27966,6 +28501,7 @@ pub static BLOCKS_LIGHT_GRAY_SHULKER_BOX: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_gray_shulker_box"),
 };
 pub static BLOCKS_LIGHT_GRAY_STAINED_GLASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -27982,6 +28518,7 @@ pub static BLOCKS_LIGHT_GRAY_STAINED_GLASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_gray_stained_glass"),
 };
 pub static BLOCKS_LIGHT_GRAY_STAINED_GLASS_PANE: LootTable = LootTable {
     pools: &[LootPool {
@@ -27998,6 +28535,7 @@ pub static BLOCKS_LIGHT_GRAY_STAINED_GLASS_PANE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_gray_stained_glass_pane"),
 };
 pub static BLOCKS_LIGHT_GRAY_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -28014,6 +28552,7 @@ pub static BLOCKS_LIGHT_GRAY_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_gray_terracotta"),
 };
 pub static BLOCKS_LIGHT_GRAY_WOOL: LootTable = LootTable {
     pools: &[LootPool {
@@ -28030,6 +28569,7 @@ pub static BLOCKS_LIGHT_GRAY_WOOL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_gray_wool"),
 };
 pub static BLOCKS_LIGHT_GRAY_WOOL_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -28060,6 +28600,7 @@ pub static BLOCKS_LIGHT_GRAY_WOOL_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_gray_wool_slab"),
 };
 pub static BLOCKS_LIGHT_GRAY_WOOL_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -28076,6 +28617,7 @@ pub static BLOCKS_LIGHT_GRAY_WOOL_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_gray_wool_stairs"),
 };
 pub static BLOCKS_LIGHT_WEIGHTED_PRESSURE_PLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -28092,6 +28634,7 @@ pub static BLOCKS_LIGHT_WEIGHTED_PRESSURE_PLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/light_weighted_pressure_plate"),
 };
 pub static BLOCKS_LIGHTNING_ROD: LootTable = LootTable {
     pools: &[LootPool {
@@ -28108,6 +28651,7 @@ pub static BLOCKS_LIGHTNING_ROD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lightning_rod"),
 };
 pub static BLOCKS_LILAC: LootTable = LootTable {
     pools: &[LootPool {
@@ -28124,6 +28668,7 @@ pub static BLOCKS_LILAC: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lilac"),
 };
 pub static BLOCKS_LILY_OF_THE_VALLEY: LootTable = LootTable {
     pools: &[LootPool {
@@ -28140,6 +28685,7 @@ pub static BLOCKS_LILY_OF_THE_VALLEY: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lily_of_the_valley"),
 };
 pub static BLOCKS_LILY_PAD: LootTable = LootTable {
     pools: &[LootPool {
@@ -28156,6 +28702,7 @@ pub static BLOCKS_LILY_PAD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lily_pad"),
 };
 pub static BLOCKS_LIME_BANNER: LootTable = LootTable {
     pools: &[LootPool {
@@ -28172,6 +28719,7 @@ pub static BLOCKS_LIME_BANNER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lime_banner"),
 };
 pub static BLOCKS_LIME_BED: LootTable = LootTable {
     pools: &[LootPool {
@@ -28188,6 +28736,7 @@ pub static BLOCKS_LIME_BED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lime_bed"),
 };
 pub static BLOCKS_LIME_CANDLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -28234,6 +28783,7 @@ pub static BLOCKS_LIME_CANDLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lime_candle"),
 };
 pub static BLOCKS_LIME_CANDLE_CAKE: LootTable = LootTable {
     pools: &[LootPool {
@@ -28250,6 +28800,7 @@ pub static BLOCKS_LIME_CANDLE_CAKE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lime_candle_cake"),
 };
 pub static BLOCKS_LIME_CARPET: LootTable = LootTable {
     pools: &[LootPool {
@@ -28266,6 +28817,7 @@ pub static BLOCKS_LIME_CARPET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lime_carpet"),
 };
 pub static BLOCKS_LIME_CONCRETE: LootTable = LootTable {
     pools: &[LootPool {
@@ -28282,6 +28834,7 @@ pub static BLOCKS_LIME_CONCRETE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lime_concrete"),
 };
 pub static BLOCKS_LIME_CONCRETE_POWDER: LootTable = LootTable {
     pools: &[LootPool {
@@ -28298,6 +28851,7 @@ pub static BLOCKS_LIME_CONCRETE_POWDER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lime_concrete_powder"),
 };
 pub static BLOCKS_LIME_CONCRETE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -28328,6 +28882,7 @@ pub static BLOCKS_LIME_CONCRETE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lime_concrete_slab"),
 };
 pub static BLOCKS_LIME_CONCRETE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -28344,6 +28899,7 @@ pub static BLOCKS_LIME_CONCRETE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lime_concrete_stairs"),
 };
 pub static BLOCKS_LIME_GLAZED_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -28360,6 +28916,7 @@ pub static BLOCKS_LIME_GLAZED_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lime_glazed_terracotta"),
 };
 pub static BLOCKS_LIME_SHULKER_BOX: LootTable = LootTable {
     pools: &[LootPool {
@@ -28376,6 +28933,7 @@ pub static BLOCKS_LIME_SHULKER_BOX: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lime_shulker_box"),
 };
 pub static BLOCKS_LIME_STAINED_GLASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -28392,6 +28950,7 @@ pub static BLOCKS_LIME_STAINED_GLASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lime_stained_glass"),
 };
 pub static BLOCKS_LIME_STAINED_GLASS_PANE: LootTable = LootTable {
     pools: &[LootPool {
@@ -28408,6 +28967,7 @@ pub static BLOCKS_LIME_STAINED_GLASS_PANE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lime_stained_glass_pane"),
 };
 pub static BLOCKS_LIME_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -28424,6 +28984,7 @@ pub static BLOCKS_LIME_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lime_terracotta"),
 };
 pub static BLOCKS_LIME_WOOL: LootTable = LootTable {
     pools: &[LootPool {
@@ -28440,6 +29001,7 @@ pub static BLOCKS_LIME_WOOL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lime_wool"),
 };
 pub static BLOCKS_LIME_WOOL_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -28470,6 +29032,7 @@ pub static BLOCKS_LIME_WOOL_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lime_wool_slab"),
 };
 pub static BLOCKS_LIME_WOOL_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -28486,6 +29049,7 @@ pub static BLOCKS_LIME_WOOL_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lime_wool_stairs"),
 };
 pub static BLOCKS_LODESTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -28502,6 +29066,7 @@ pub static BLOCKS_LODESTONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/lodestone"),
 };
 pub static BLOCKS_LOOM: LootTable = LootTable {
     pools: &[LootPool {
@@ -28518,6 +29083,7 @@ pub static BLOCKS_LOOM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/loom"),
 };
 pub static BLOCKS_MAGENTA_BANNER: LootTable = LootTable {
     pools: &[LootPool {
@@ -28534,6 +29100,7 @@ pub static BLOCKS_MAGENTA_BANNER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/magenta_banner"),
 };
 pub static BLOCKS_MAGENTA_BED: LootTable = LootTable {
     pools: &[LootPool {
@@ -28550,6 +29117,7 @@ pub static BLOCKS_MAGENTA_BED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/magenta_bed"),
 };
 pub static BLOCKS_MAGENTA_CANDLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -28596,6 +29164,7 @@ pub static BLOCKS_MAGENTA_CANDLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/magenta_candle"),
 };
 pub static BLOCKS_MAGENTA_CANDLE_CAKE: LootTable = LootTable {
     pools: &[LootPool {
@@ -28612,6 +29181,7 @@ pub static BLOCKS_MAGENTA_CANDLE_CAKE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/magenta_candle_cake"),
 };
 pub static BLOCKS_MAGENTA_CARPET: LootTable = LootTable {
     pools: &[LootPool {
@@ -28628,6 +29198,7 @@ pub static BLOCKS_MAGENTA_CARPET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/magenta_carpet"),
 };
 pub static BLOCKS_MAGENTA_CONCRETE: LootTable = LootTable {
     pools: &[LootPool {
@@ -28644,6 +29215,7 @@ pub static BLOCKS_MAGENTA_CONCRETE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/magenta_concrete"),
 };
 pub static BLOCKS_MAGENTA_CONCRETE_POWDER: LootTable = LootTable {
     pools: &[LootPool {
@@ -28660,6 +29232,7 @@ pub static BLOCKS_MAGENTA_CONCRETE_POWDER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/magenta_concrete_powder"),
 };
 pub static BLOCKS_MAGENTA_CONCRETE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -28690,6 +29263,7 @@ pub static BLOCKS_MAGENTA_CONCRETE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/magenta_concrete_slab"),
 };
 pub static BLOCKS_MAGENTA_CONCRETE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -28706,6 +29280,7 @@ pub static BLOCKS_MAGENTA_CONCRETE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/magenta_concrete_stairs"),
 };
 pub static BLOCKS_MAGENTA_GLAZED_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -28722,6 +29297,7 @@ pub static BLOCKS_MAGENTA_GLAZED_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/magenta_glazed_terracotta"),
 };
 pub static BLOCKS_MAGENTA_SHULKER_BOX: LootTable = LootTable {
     pools: &[LootPool {
@@ -28738,6 +29314,7 @@ pub static BLOCKS_MAGENTA_SHULKER_BOX: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/magenta_shulker_box"),
 };
 pub static BLOCKS_MAGENTA_STAINED_GLASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -28754,6 +29331,7 @@ pub static BLOCKS_MAGENTA_STAINED_GLASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/magenta_stained_glass"),
 };
 pub static BLOCKS_MAGENTA_STAINED_GLASS_PANE: LootTable = LootTable {
     pools: &[LootPool {
@@ -28770,6 +29348,7 @@ pub static BLOCKS_MAGENTA_STAINED_GLASS_PANE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/magenta_stained_glass_pane"),
 };
 pub static BLOCKS_MAGENTA_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -28786,6 +29365,7 @@ pub static BLOCKS_MAGENTA_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/magenta_terracotta"),
 };
 pub static BLOCKS_MAGENTA_WOOL: LootTable = LootTable {
     pools: &[LootPool {
@@ -28802,6 +29382,7 @@ pub static BLOCKS_MAGENTA_WOOL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/magenta_wool"),
 };
 pub static BLOCKS_MAGENTA_WOOL_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -28832,6 +29413,7 @@ pub static BLOCKS_MAGENTA_WOOL_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/magenta_wool_slab"),
 };
 pub static BLOCKS_MAGENTA_WOOL_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -28848,6 +29430,7 @@ pub static BLOCKS_MAGENTA_WOOL_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/magenta_wool_stairs"),
 };
 pub static BLOCKS_MAGMA_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -28864,6 +29447,7 @@ pub static BLOCKS_MAGMA_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/magma_block"),
 };
 pub static BLOCKS_MANGROVE_BUTTON: LootTable = LootTable {
     pools: &[LootPool {
@@ -28880,6 +29464,7 @@ pub static BLOCKS_MANGROVE_BUTTON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mangrove_button"),
 };
 pub static BLOCKS_MANGROVE_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -28896,6 +29481,7 @@ pub static BLOCKS_MANGROVE_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mangrove_door"),
 };
 pub static BLOCKS_MANGROVE_FENCE: LootTable = LootTable {
     pools: &[LootPool {
@@ -28912,6 +29498,7 @@ pub static BLOCKS_MANGROVE_FENCE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mangrove_fence"),
 };
 pub static BLOCKS_MANGROVE_FENCE_GATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -28928,6 +29515,7 @@ pub static BLOCKS_MANGROVE_FENCE_GATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mangrove_fence_gate"),
 };
 pub static BLOCKS_MANGROVE_HANGING_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -28944,6 +29532,7 @@ pub static BLOCKS_MANGROVE_HANGING_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mangrove_hanging_sign"),
 };
 pub static BLOCKS_MANGROVE_LEAVES: LootTable = LootTable {
     pools: &[LootPool {
@@ -28998,6 +29587,7 @@ pub static BLOCKS_MANGROVE_LEAVES: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mangrove_leaves"),
 };
 pub static BLOCKS_MANGROVE_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -29014,6 +29604,7 @@ pub static BLOCKS_MANGROVE_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mangrove_log"),
 };
 pub static BLOCKS_MANGROVE_PLANKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -29030,6 +29621,7 @@ pub static BLOCKS_MANGROVE_PLANKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mangrove_planks"),
 };
 pub static BLOCKS_MANGROVE_PRESSURE_PLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -29046,6 +29638,7 @@ pub static BLOCKS_MANGROVE_PRESSURE_PLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mangrove_pressure_plate"),
 };
 pub static BLOCKS_MANGROVE_PROPAGULE: LootTable = LootTable {
     pools: &[LootPool {
@@ -29066,6 +29659,7 @@ pub static BLOCKS_MANGROVE_PROPAGULE: LootTable = LootTable {
         enchantment: None,
         condition: LootCondition::None,
     }],
+    random_sequence: Some("minecraft:blocks/mangrove_propagule"),
 };
 pub static BLOCKS_MANGROVE_ROOTS: LootTable = LootTable {
     pools: &[LootPool {
@@ -29082,6 +29676,7 @@ pub static BLOCKS_MANGROVE_ROOTS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mangrove_roots"),
 };
 pub static BLOCKS_MANGROVE_SHELF: LootTable = LootTable {
     pools: &[LootPool {
@@ -29098,6 +29693,7 @@ pub static BLOCKS_MANGROVE_SHELF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mangrove_shelf"),
 };
 pub static BLOCKS_MANGROVE_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -29114,6 +29710,7 @@ pub static BLOCKS_MANGROVE_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mangrove_sign"),
 };
 pub static BLOCKS_MANGROVE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -29144,6 +29741,7 @@ pub static BLOCKS_MANGROVE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mangrove_slab"),
 };
 pub static BLOCKS_MANGROVE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -29160,6 +29758,7 @@ pub static BLOCKS_MANGROVE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mangrove_stairs"),
 };
 pub static BLOCKS_MANGROVE_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -29176,6 +29775,7 @@ pub static BLOCKS_MANGROVE_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mangrove_trapdoor"),
 };
 pub static BLOCKS_MANGROVE_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -29192,6 +29792,7 @@ pub static BLOCKS_MANGROVE_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mangrove_wood"),
 };
 pub static BLOCKS_MEDIUM_AMETHYST_BUD: LootTable = LootTable {
     pools: &[LootPool {
@@ -29208,6 +29809,7 @@ pub static BLOCKS_MEDIUM_AMETHYST_BUD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/medium_amethyst_bud"),
 };
 pub static BLOCKS_MELON: LootTable = LootTable {
     pools: &[LootPool {
@@ -29271,6 +29873,7 @@ pub static BLOCKS_MELON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/melon"),
 };
 pub static BLOCKS_MELON_STEM: LootTable = LootTable {
     pools: &[LootPool {
@@ -29380,6 +29983,7 @@ pub static BLOCKS_MELON_STEM: LootTable = LootTable {
         }],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/melon_stem"),
 };
 pub static BLOCKS_MOSS_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -29396,6 +30000,7 @@ pub static BLOCKS_MOSS_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/moss_block"),
 };
 pub static BLOCKS_MOSS_CARPET: LootTable = LootTable {
     pools: &[LootPool {
@@ -29412,6 +30017,7 @@ pub static BLOCKS_MOSS_CARPET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/moss_carpet"),
 };
 pub static BLOCKS_MOSSY_COBBLESTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -29428,6 +30034,7 @@ pub static BLOCKS_MOSSY_COBBLESTONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mossy_cobblestone"),
 };
 pub static BLOCKS_MOSSY_COBBLESTONE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -29458,6 +30065,7 @@ pub static BLOCKS_MOSSY_COBBLESTONE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mossy_cobblestone_slab"),
 };
 pub static BLOCKS_MOSSY_COBBLESTONE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -29474,6 +30082,7 @@ pub static BLOCKS_MOSSY_COBBLESTONE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mossy_cobblestone_stairs"),
 };
 pub static BLOCKS_MOSSY_COBBLESTONE_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -29490,6 +30099,7 @@ pub static BLOCKS_MOSSY_COBBLESTONE_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mossy_cobblestone_wall"),
 };
 pub static BLOCKS_MOSSY_STONE_BRICK_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -29520,6 +30130,7 @@ pub static BLOCKS_MOSSY_STONE_BRICK_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mossy_stone_brick_slab"),
 };
 pub static BLOCKS_MOSSY_STONE_BRICK_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -29536,6 +30147,7 @@ pub static BLOCKS_MOSSY_STONE_BRICK_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mossy_stone_brick_stairs"),
 };
 pub static BLOCKS_MOSSY_STONE_BRICK_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -29552,6 +30164,7 @@ pub static BLOCKS_MOSSY_STONE_BRICK_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mossy_stone_brick_wall"),
 };
 pub static BLOCKS_MOSSY_STONE_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -29568,6 +30181,7 @@ pub static BLOCKS_MOSSY_STONE_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mossy_stone_bricks"),
 };
 pub static BLOCKS_MUD: LootTable = LootTable {
     pools: &[LootPool {
@@ -29584,6 +30198,7 @@ pub static BLOCKS_MUD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mud"),
 };
 pub static BLOCKS_MUD_BRICK_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -29614,6 +30229,7 @@ pub static BLOCKS_MUD_BRICK_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mud_brick_slab"),
 };
 pub static BLOCKS_MUD_BRICK_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -29630,6 +30246,7 @@ pub static BLOCKS_MUD_BRICK_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mud_brick_stairs"),
 };
 pub static BLOCKS_MUD_BRICK_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -29646,6 +30263,7 @@ pub static BLOCKS_MUD_BRICK_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mud_brick_wall"),
 };
 pub static BLOCKS_MUD_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -29662,6 +30280,7 @@ pub static BLOCKS_MUD_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mud_bricks"),
 };
 pub static BLOCKS_MUDDY_MANGROVE_ROOTS: LootTable = LootTable {
     pools: &[LootPool {
@@ -29678,6 +30297,7 @@ pub static BLOCKS_MUDDY_MANGROVE_ROOTS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/muddy_mangrove_roots"),
 };
 pub static BLOCKS_MUSHROOM_STEM: LootTable = LootTable {
     pools: &[LootPool {
@@ -29694,6 +30314,7 @@ pub static BLOCKS_MUSHROOM_STEM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mushroom_stem"),
 };
 pub static BLOCKS_MYCELIUM: LootTable = LootTable {
     pools: &[LootPool {
@@ -29725,6 +30346,7 @@ pub static BLOCKS_MYCELIUM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/mycelium"),
 };
 pub static BLOCKS_NETHER_BRICK_FENCE: LootTable = LootTable {
     pools: &[LootPool {
@@ -29741,6 +30363,7 @@ pub static BLOCKS_NETHER_BRICK_FENCE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/nether_brick_fence"),
 };
 pub static BLOCKS_NETHER_BRICK_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -29771,6 +30394,7 @@ pub static BLOCKS_NETHER_BRICK_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/nether_brick_slab"),
 };
 pub static BLOCKS_NETHER_BRICK_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -29787,6 +30411,7 @@ pub static BLOCKS_NETHER_BRICK_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/nether_brick_stairs"),
 };
 pub static BLOCKS_NETHER_BRICK_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -29803,6 +30428,7 @@ pub static BLOCKS_NETHER_BRICK_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/nether_brick_wall"),
 };
 pub static BLOCKS_NETHER_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -29819,6 +30445,7 @@ pub static BLOCKS_NETHER_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/nether_bricks"),
 };
 pub static BLOCKS_NETHER_GOLD_ORE: LootTable = LootTable {
     pools: &[LootPool {
@@ -29872,10 +30499,12 @@ pub static BLOCKS_NETHER_GOLD_ORE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/nether_gold_ore"),
 };
 pub static BLOCKS_NETHER_PORTAL: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/nether_portal"),
 };
 pub static BLOCKS_NETHER_QUARTZ_ORE: LootTable = LootTable {
     pools: &[LootPool {
@@ -29918,6 +30547,7 @@ pub static BLOCKS_NETHER_QUARTZ_ORE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/nether_quartz_ore"),
 };
 pub static BLOCKS_NETHER_SPROUTS: LootTable = LootTable {
     pools: &[LootPool {
@@ -29934,6 +30564,7 @@ pub static BLOCKS_NETHER_SPROUTS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/nether_sprouts"),
 };
 pub static BLOCKS_NETHER_WART: LootTable = LootTable {
     pools: &[LootPool {
@@ -29971,6 +30602,7 @@ pub static BLOCKS_NETHER_WART: LootTable = LootTable {
         }],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/nether_wart"),
 };
 pub static BLOCKS_NETHER_WART_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -29987,6 +30619,7 @@ pub static BLOCKS_NETHER_WART_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/nether_wart_block"),
 };
 pub static BLOCKS_NETHERITE_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -30003,6 +30636,7 @@ pub static BLOCKS_NETHERITE_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/netherite_block"),
 };
 pub static BLOCKS_NETHERRACK: LootTable = LootTable {
     pools: &[LootPool {
@@ -30019,6 +30653,7 @@ pub static BLOCKS_NETHERRACK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/netherrack"),
 };
 pub static BLOCKS_NOTE_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -30035,6 +30670,7 @@ pub static BLOCKS_NOTE_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/note_block"),
 };
 pub static BLOCKS_OAK_BUTTON: LootTable = LootTable {
     pools: &[LootPool {
@@ -30051,6 +30687,7 @@ pub static BLOCKS_OAK_BUTTON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oak_button"),
 };
 pub static BLOCKS_OAK_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -30067,6 +30704,7 @@ pub static BLOCKS_OAK_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oak_door"),
 };
 pub static BLOCKS_OAK_FENCE: LootTable = LootTable {
     pools: &[LootPool {
@@ -30083,6 +30721,7 @@ pub static BLOCKS_OAK_FENCE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oak_fence"),
 };
 pub static BLOCKS_OAK_FENCE_GATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -30099,6 +30738,7 @@ pub static BLOCKS_OAK_FENCE_GATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oak_fence_gate"),
 };
 pub static BLOCKS_OAK_HANGING_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -30115,6 +30755,7 @@ pub static BLOCKS_OAK_HANGING_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oak_hanging_sign"),
 };
 pub static BLOCKS_OAK_LEAVES: LootTable = LootTable {
     pools: &[
@@ -30221,6 +30862,7 @@ pub static BLOCKS_OAK_LEAVES: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oak_leaves"),
 };
 pub static BLOCKS_OAK_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -30237,6 +30879,7 @@ pub static BLOCKS_OAK_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oak_log"),
 };
 pub static BLOCKS_OAK_PLANKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -30253,6 +30896,7 @@ pub static BLOCKS_OAK_PLANKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oak_planks"),
 };
 pub static BLOCKS_OAK_PRESSURE_PLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -30269,6 +30913,7 @@ pub static BLOCKS_OAK_PRESSURE_PLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oak_pressure_plate"),
 };
 pub static BLOCKS_OAK_SAPLING: LootTable = LootTable {
     pools: &[LootPool {
@@ -30285,6 +30930,7 @@ pub static BLOCKS_OAK_SAPLING: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oak_sapling"),
 };
 pub static BLOCKS_OAK_SHELF: LootTable = LootTable {
     pools: &[LootPool {
@@ -30301,6 +30947,7 @@ pub static BLOCKS_OAK_SHELF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oak_shelf"),
 };
 pub static BLOCKS_OAK_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -30317,6 +30964,7 @@ pub static BLOCKS_OAK_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oak_sign"),
 };
 pub static BLOCKS_OAK_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -30347,6 +30995,7 @@ pub static BLOCKS_OAK_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oak_slab"),
 };
 pub static BLOCKS_OAK_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -30363,6 +31012,7 @@ pub static BLOCKS_OAK_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oak_stairs"),
 };
 pub static BLOCKS_OAK_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -30379,6 +31029,7 @@ pub static BLOCKS_OAK_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oak_trapdoor"),
 };
 pub static BLOCKS_OAK_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -30395,6 +31046,7 @@ pub static BLOCKS_OAK_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oak_wood"),
 };
 pub static BLOCKS_OBSERVER: LootTable = LootTable {
     pools: &[LootPool {
@@ -30411,6 +31063,7 @@ pub static BLOCKS_OBSERVER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/observer"),
 };
 pub static BLOCKS_OBSIDIAN: LootTable = LootTable {
     pools: &[LootPool {
@@ -30427,6 +31080,7 @@ pub static BLOCKS_OBSIDIAN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/obsidian"),
 };
 pub static BLOCKS_OCHRE_FROGLIGHT: LootTable = LootTable {
     pools: &[LootPool {
@@ -30443,6 +31097,7 @@ pub static BLOCKS_OCHRE_FROGLIGHT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/ochre_froglight"),
 };
 pub static BLOCKS_OPEN_EYEBLOSSOM: LootTable = LootTable {
     pools: &[LootPool {
@@ -30459,6 +31114,7 @@ pub static BLOCKS_OPEN_EYEBLOSSOM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/open_eyeblossom"),
 };
 pub static BLOCKS_ORANGE_BANNER: LootTable = LootTable {
     pools: &[LootPool {
@@ -30475,6 +31131,7 @@ pub static BLOCKS_ORANGE_BANNER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/orange_banner"),
 };
 pub static BLOCKS_ORANGE_BED: LootTable = LootTable {
     pools: &[LootPool {
@@ -30491,6 +31148,7 @@ pub static BLOCKS_ORANGE_BED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/orange_bed"),
 };
 pub static BLOCKS_ORANGE_CANDLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -30537,6 +31195,7 @@ pub static BLOCKS_ORANGE_CANDLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/orange_candle"),
 };
 pub static BLOCKS_ORANGE_CANDLE_CAKE: LootTable = LootTable {
     pools: &[LootPool {
@@ -30553,6 +31212,7 @@ pub static BLOCKS_ORANGE_CANDLE_CAKE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/orange_candle_cake"),
 };
 pub static BLOCKS_ORANGE_CARPET: LootTable = LootTable {
     pools: &[LootPool {
@@ -30569,6 +31229,7 @@ pub static BLOCKS_ORANGE_CARPET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/orange_carpet"),
 };
 pub static BLOCKS_ORANGE_CONCRETE: LootTable = LootTable {
     pools: &[LootPool {
@@ -30585,6 +31246,7 @@ pub static BLOCKS_ORANGE_CONCRETE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/orange_concrete"),
 };
 pub static BLOCKS_ORANGE_CONCRETE_POWDER: LootTable = LootTable {
     pools: &[LootPool {
@@ -30601,6 +31263,7 @@ pub static BLOCKS_ORANGE_CONCRETE_POWDER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/orange_concrete_powder"),
 };
 pub static BLOCKS_ORANGE_CONCRETE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -30631,6 +31294,7 @@ pub static BLOCKS_ORANGE_CONCRETE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/orange_concrete_slab"),
 };
 pub static BLOCKS_ORANGE_CONCRETE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -30647,6 +31311,7 @@ pub static BLOCKS_ORANGE_CONCRETE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/orange_concrete_stairs"),
 };
 pub static BLOCKS_ORANGE_GLAZED_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -30663,6 +31328,7 @@ pub static BLOCKS_ORANGE_GLAZED_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/orange_glazed_terracotta"),
 };
 pub static BLOCKS_ORANGE_POPLAR_LEAVES: LootTable = LootTable {
     pools: &[
@@ -30741,6 +31407,7 @@ pub static BLOCKS_ORANGE_POPLAR_LEAVES: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/orange_poplar_leaves"),
 };
 pub static BLOCKS_ORANGE_SHULKER_BOX: LootTable = LootTable {
     pools: &[LootPool {
@@ -30757,6 +31424,7 @@ pub static BLOCKS_ORANGE_SHULKER_BOX: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/orange_shulker_box"),
 };
 pub static BLOCKS_ORANGE_STAINED_GLASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -30773,6 +31441,7 @@ pub static BLOCKS_ORANGE_STAINED_GLASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/orange_stained_glass"),
 };
 pub static BLOCKS_ORANGE_STAINED_GLASS_PANE: LootTable = LootTable {
     pools: &[LootPool {
@@ -30789,6 +31458,7 @@ pub static BLOCKS_ORANGE_STAINED_GLASS_PANE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/orange_stained_glass_pane"),
 };
 pub static BLOCKS_ORANGE_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -30805,6 +31475,7 @@ pub static BLOCKS_ORANGE_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/orange_terracotta"),
 };
 pub static BLOCKS_ORANGE_TULIP: LootTable = LootTable {
     pools: &[LootPool {
@@ -30821,6 +31492,7 @@ pub static BLOCKS_ORANGE_TULIP: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/orange_tulip"),
 };
 pub static BLOCKS_ORANGE_WOOL: LootTable = LootTable {
     pools: &[LootPool {
@@ -30837,6 +31509,7 @@ pub static BLOCKS_ORANGE_WOOL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/orange_wool"),
 };
 pub static BLOCKS_ORANGE_WOOL_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -30867,6 +31540,7 @@ pub static BLOCKS_ORANGE_WOOL_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/orange_wool_slab"),
 };
 pub static BLOCKS_ORANGE_WOOL_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -30883,6 +31557,7 @@ pub static BLOCKS_ORANGE_WOOL_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/orange_wool_stairs"),
 };
 pub static BLOCKS_OXEYE_DAISY: LootTable = LootTable {
     pools: &[LootPool {
@@ -30899,6 +31574,7 @@ pub static BLOCKS_OXEYE_DAISY: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oxeye_daisy"),
 };
 pub static BLOCKS_OXIDIZED_CHISELED_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -30915,6 +31591,7 @@ pub static BLOCKS_OXIDIZED_CHISELED_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oxidized_chiseled_copper"),
 };
 pub static BLOCKS_OXIDIZED_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -30931,6 +31608,7 @@ pub static BLOCKS_OXIDIZED_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oxidized_copper"),
 };
 pub static BLOCKS_OXIDIZED_COPPER_BARS: LootTable = LootTable {
     pools: &[LootPool {
@@ -30947,6 +31625,7 @@ pub static BLOCKS_OXIDIZED_COPPER_BARS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oxidized_copper_bars"),
 };
 pub static BLOCKS_OXIDIZED_COPPER_BULB: LootTable = LootTable {
     pools: &[LootPool {
@@ -30963,6 +31642,7 @@ pub static BLOCKS_OXIDIZED_COPPER_BULB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oxidized_copper_bulb"),
 };
 pub static BLOCKS_OXIDIZED_COPPER_CHAIN: LootTable = LootTable {
     pools: &[LootPool {
@@ -30979,6 +31659,7 @@ pub static BLOCKS_OXIDIZED_COPPER_CHAIN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oxidized_copper_chain"),
 };
 pub static BLOCKS_OXIDIZED_COPPER_CHEST: LootTable = LootTable {
     pools: &[LootPool {
@@ -30995,6 +31676,7 @@ pub static BLOCKS_OXIDIZED_COPPER_CHEST: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oxidized_copper_chest"),
 };
 pub static BLOCKS_OXIDIZED_COPPER_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -31011,6 +31693,7 @@ pub static BLOCKS_OXIDIZED_COPPER_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oxidized_copper_door"),
 };
 pub static BLOCKS_OXIDIZED_COPPER_GOLEM_STATUE: LootTable = LootTable {
     pools: &[LootPool {
@@ -31027,6 +31710,7 @@ pub static BLOCKS_OXIDIZED_COPPER_GOLEM_STATUE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oxidized_copper_golem_statue"),
 };
 pub static BLOCKS_OXIDIZED_COPPER_GRATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -31043,6 +31727,7 @@ pub static BLOCKS_OXIDIZED_COPPER_GRATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oxidized_copper_grate"),
 };
 pub static BLOCKS_OXIDIZED_COPPER_LANTERN: LootTable = LootTable {
     pools: &[LootPool {
@@ -31059,6 +31744,7 @@ pub static BLOCKS_OXIDIZED_COPPER_LANTERN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oxidized_copper_lantern"),
 };
 pub static BLOCKS_OXIDIZED_COPPER_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -31075,6 +31761,7 @@ pub static BLOCKS_OXIDIZED_COPPER_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oxidized_copper_trapdoor"),
 };
 pub static BLOCKS_OXIDIZED_CUT_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -31091,6 +31778,7 @@ pub static BLOCKS_OXIDIZED_CUT_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oxidized_cut_copper"),
 };
 pub static BLOCKS_OXIDIZED_CUT_COPPER_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -31121,6 +31809,7 @@ pub static BLOCKS_OXIDIZED_CUT_COPPER_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oxidized_cut_copper_slab"),
 };
 pub static BLOCKS_OXIDIZED_CUT_COPPER_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -31137,6 +31826,7 @@ pub static BLOCKS_OXIDIZED_CUT_COPPER_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oxidized_cut_copper_stairs"),
 };
 pub static BLOCKS_OXIDIZED_LIGHTNING_ROD: LootTable = LootTable {
     pools: &[LootPool {
@@ -31153,6 +31843,7 @@ pub static BLOCKS_OXIDIZED_LIGHTNING_ROD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/oxidized_lightning_rod"),
 };
 pub static BLOCKS_PACKED_ICE: LootTable = LootTable {
     pools: &[LootPool {
@@ -31169,6 +31860,7 @@ pub static BLOCKS_PACKED_ICE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/packed_ice"),
 };
 pub static BLOCKS_PACKED_MUD: LootTable = LootTable {
     pools: &[LootPool {
@@ -31185,6 +31877,7 @@ pub static BLOCKS_PACKED_MUD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/packed_mud"),
 };
 pub static BLOCKS_PALE_HANGING_MOSS: LootTable = LootTable {
     pools: &[LootPool {
@@ -31204,6 +31897,7 @@ pub static BLOCKS_PALE_HANGING_MOSS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pale_hanging_moss"),
 };
 pub static BLOCKS_PALE_MOSS_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -31220,6 +31914,7 @@ pub static BLOCKS_PALE_MOSS_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pale_moss_block"),
 };
 pub static BLOCKS_PALE_MOSS_CARPET: LootTable = LootTable {
     pools: &[LootPool {
@@ -31240,6 +31935,7 @@ pub static BLOCKS_PALE_MOSS_CARPET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pale_moss_carpet"),
 };
 pub static BLOCKS_PALE_OAK_BUTTON: LootTable = LootTable {
     pools: &[LootPool {
@@ -31256,6 +31952,7 @@ pub static BLOCKS_PALE_OAK_BUTTON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pale_oak_button"),
 };
 pub static BLOCKS_PALE_OAK_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -31272,6 +31969,7 @@ pub static BLOCKS_PALE_OAK_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pale_oak_door"),
 };
 pub static BLOCKS_PALE_OAK_FENCE: LootTable = LootTable {
     pools: &[LootPool {
@@ -31288,6 +31986,7 @@ pub static BLOCKS_PALE_OAK_FENCE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pale_oak_fence"),
 };
 pub static BLOCKS_PALE_OAK_FENCE_GATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -31304,6 +32003,7 @@ pub static BLOCKS_PALE_OAK_FENCE_GATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pale_oak_fence_gate"),
 };
 pub static BLOCKS_PALE_OAK_HANGING_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -31320,6 +32020,7 @@ pub static BLOCKS_PALE_OAK_HANGING_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pale_oak_hanging_sign"),
 };
 pub static BLOCKS_PALE_OAK_LEAVES: LootTable = LootTable {
     pools: &[
@@ -31398,6 +32099,7 @@ pub static BLOCKS_PALE_OAK_LEAVES: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pale_oak_leaves"),
 };
 pub static BLOCKS_PALE_OAK_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -31414,6 +32116,7 @@ pub static BLOCKS_PALE_OAK_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pale_oak_log"),
 };
 pub static BLOCKS_PALE_OAK_PLANKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -31430,6 +32133,7 @@ pub static BLOCKS_PALE_OAK_PLANKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pale_oak_planks"),
 };
 pub static BLOCKS_PALE_OAK_PRESSURE_PLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -31446,6 +32150,7 @@ pub static BLOCKS_PALE_OAK_PRESSURE_PLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pale_oak_pressure_plate"),
 };
 pub static BLOCKS_PALE_OAK_SAPLING: LootTable = LootTable {
     pools: &[LootPool {
@@ -31462,6 +32167,7 @@ pub static BLOCKS_PALE_OAK_SAPLING: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pale_oak_sapling"),
 };
 pub static BLOCKS_PALE_OAK_SHELF: LootTable = LootTable {
     pools: &[LootPool {
@@ -31478,6 +32184,7 @@ pub static BLOCKS_PALE_OAK_SHELF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pale_oak_shelf"),
 };
 pub static BLOCKS_PALE_OAK_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -31494,6 +32201,7 @@ pub static BLOCKS_PALE_OAK_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pale_oak_sign"),
 };
 pub static BLOCKS_PALE_OAK_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -31524,6 +32232,7 @@ pub static BLOCKS_PALE_OAK_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pale_oak_slab"),
 };
 pub static BLOCKS_PALE_OAK_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -31540,6 +32249,7 @@ pub static BLOCKS_PALE_OAK_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pale_oak_stairs"),
 };
 pub static BLOCKS_PALE_OAK_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -31556,6 +32266,7 @@ pub static BLOCKS_PALE_OAK_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pale_oak_trapdoor"),
 };
 pub static BLOCKS_PALE_OAK_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -31572,6 +32283,7 @@ pub static BLOCKS_PALE_OAK_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pale_oak_wood"),
 };
 pub static BLOCKS_PEARLESCENT_FROGLIGHT: LootTable = LootTable {
     pools: &[LootPool {
@@ -31588,6 +32300,7 @@ pub static BLOCKS_PEARLESCENT_FROGLIGHT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pearlescent_froglight"),
 };
 pub static BLOCKS_PEONY: LootTable = LootTable {
     pools: &[LootPool {
@@ -31604,6 +32317,7 @@ pub static BLOCKS_PEONY: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/peony"),
 };
 pub static BLOCKS_PETRIFIED_OAK_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -31634,6 +32348,7 @@ pub static BLOCKS_PETRIFIED_OAK_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/petrified_oak_slab"),
 };
 pub static BLOCKS_PIGLIN_HEAD: LootTable = LootTable {
     pools: &[LootPool {
@@ -31650,6 +32365,7 @@ pub static BLOCKS_PIGLIN_HEAD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/piglin_head"),
 };
 pub static BLOCKS_PINK_BANNER: LootTable = LootTable {
     pools: &[LootPool {
@@ -31666,6 +32382,7 @@ pub static BLOCKS_PINK_BANNER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pink_banner"),
 };
 pub static BLOCKS_PINK_BED: LootTable = LootTable {
     pools: &[LootPool {
@@ -31682,6 +32399,7 @@ pub static BLOCKS_PINK_BED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pink_bed"),
 };
 pub static BLOCKS_PINK_CANDLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -31728,6 +32446,7 @@ pub static BLOCKS_PINK_CANDLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pink_candle"),
 };
 pub static BLOCKS_PINK_CANDLE_CAKE: LootTable = LootTable {
     pools: &[LootPool {
@@ -31744,6 +32463,7 @@ pub static BLOCKS_PINK_CANDLE_CAKE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pink_candle_cake"),
 };
 pub static BLOCKS_PINK_CARPET: LootTable = LootTable {
     pools: &[LootPool {
@@ -31760,6 +32480,7 @@ pub static BLOCKS_PINK_CARPET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pink_carpet"),
 };
 pub static BLOCKS_PINK_CONCRETE: LootTable = LootTable {
     pools: &[LootPool {
@@ -31776,6 +32497,7 @@ pub static BLOCKS_PINK_CONCRETE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pink_concrete"),
 };
 pub static BLOCKS_PINK_CONCRETE_POWDER: LootTable = LootTable {
     pools: &[LootPool {
@@ -31792,6 +32514,7 @@ pub static BLOCKS_PINK_CONCRETE_POWDER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pink_concrete_powder"),
 };
 pub static BLOCKS_PINK_CONCRETE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -31822,6 +32545,7 @@ pub static BLOCKS_PINK_CONCRETE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pink_concrete_slab"),
 };
 pub static BLOCKS_PINK_CONCRETE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -31838,6 +32562,7 @@ pub static BLOCKS_PINK_CONCRETE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pink_concrete_stairs"),
 };
 pub static BLOCKS_PINK_GLAZED_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -31854,6 +32579,7 @@ pub static BLOCKS_PINK_GLAZED_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pink_glazed_terracotta"),
 };
 pub static BLOCKS_PINK_PETALS: LootTable = LootTable {
     pools: &[LootPool {
@@ -31908,6 +32634,7 @@ pub static BLOCKS_PINK_PETALS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pink_petals"),
 };
 pub static BLOCKS_PINK_SHULKER_BOX: LootTable = LootTable {
     pools: &[LootPool {
@@ -31924,6 +32651,7 @@ pub static BLOCKS_PINK_SHULKER_BOX: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pink_shulker_box"),
 };
 pub static BLOCKS_PINK_STAINED_GLASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -31940,6 +32668,7 @@ pub static BLOCKS_PINK_STAINED_GLASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pink_stained_glass"),
 };
 pub static BLOCKS_PINK_STAINED_GLASS_PANE: LootTable = LootTable {
     pools: &[LootPool {
@@ -31956,6 +32685,7 @@ pub static BLOCKS_PINK_STAINED_GLASS_PANE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pink_stained_glass_pane"),
 };
 pub static BLOCKS_PINK_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -31972,6 +32702,7 @@ pub static BLOCKS_PINK_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pink_terracotta"),
 };
 pub static BLOCKS_PINK_TULIP: LootTable = LootTable {
     pools: &[LootPool {
@@ -31988,6 +32719,7 @@ pub static BLOCKS_PINK_TULIP: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pink_tulip"),
 };
 pub static BLOCKS_PINK_WOOL: LootTable = LootTable {
     pools: &[LootPool {
@@ -32004,6 +32736,7 @@ pub static BLOCKS_PINK_WOOL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pink_wool"),
 };
 pub static BLOCKS_PINK_WOOL_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -32034,6 +32767,7 @@ pub static BLOCKS_PINK_WOOL_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pink_wool_slab"),
 };
 pub static BLOCKS_PINK_WOOL_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -32050,6 +32784,7 @@ pub static BLOCKS_PINK_WOOL_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pink_wool_stairs"),
 };
 pub static BLOCKS_PISTON: LootTable = LootTable {
     pools: &[LootPool {
@@ -32066,6 +32801,7 @@ pub static BLOCKS_PISTON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/piston"),
 };
 pub static BLOCKS_PITCHER_CROP: LootTable = LootTable {
     pools: &[LootPool {
@@ -32172,6 +32908,7 @@ pub static BLOCKS_PITCHER_CROP: LootTable = LootTable {
         enchantment: None,
         condition: LootCondition::None,
     }],
+    random_sequence: Some("minecraft:blocks/pitcher_crop"),
 };
 pub static BLOCKS_PITCHER_PLANT: LootTable = LootTable {
     pools: &[LootPool {
@@ -32192,6 +32929,7 @@ pub static BLOCKS_PITCHER_PLANT: LootTable = LootTable {
         enchantment: None,
         condition: LootCondition::None,
     }],
+    random_sequence: Some("minecraft:blocks/pitcher_plant"),
 };
 pub static BLOCKS_PLAYER_HEAD: LootTable = LootTable {
     pools: &[LootPool {
@@ -32208,6 +32946,7 @@ pub static BLOCKS_PLAYER_HEAD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/player_head"),
 };
 pub static BLOCKS_PODZOL: LootTable = LootTable {
     pools: &[LootPool {
@@ -32239,6 +32978,7 @@ pub static BLOCKS_PODZOL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/podzol"),
 };
 pub static BLOCKS_POINTED_DRIPSTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -32255,6 +32995,7 @@ pub static BLOCKS_POINTED_DRIPSTONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pointed_dripstone"),
 };
 pub static BLOCKS_POLISHED_ANDESITE: LootTable = LootTable {
     pools: &[LootPool {
@@ -32271,6 +33012,7 @@ pub static BLOCKS_POLISHED_ANDESITE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_andesite"),
 };
 pub static BLOCKS_POLISHED_ANDESITE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -32301,6 +33043,7 @@ pub static BLOCKS_POLISHED_ANDESITE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_andesite_slab"),
 };
 pub static BLOCKS_POLISHED_ANDESITE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -32317,6 +33060,7 @@ pub static BLOCKS_POLISHED_ANDESITE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_andesite_stairs"),
 };
 pub static BLOCKS_POLISHED_BASALT: LootTable = LootTable {
     pools: &[LootPool {
@@ -32333,6 +33077,7 @@ pub static BLOCKS_POLISHED_BASALT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_basalt"),
 };
 pub static BLOCKS_POLISHED_BLACKSTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -32349,6 +33094,7 @@ pub static BLOCKS_POLISHED_BLACKSTONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_blackstone"),
 };
 pub static BLOCKS_POLISHED_BLACKSTONE_BRICK_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -32379,6 +33125,7 @@ pub static BLOCKS_POLISHED_BLACKSTONE_BRICK_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_blackstone_brick_slab"),
 };
 pub static BLOCKS_POLISHED_BLACKSTONE_BRICK_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -32395,6 +33142,7 @@ pub static BLOCKS_POLISHED_BLACKSTONE_BRICK_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_blackstone_brick_stairs"),
 };
 pub static BLOCKS_POLISHED_BLACKSTONE_BRICK_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -32411,6 +33159,7 @@ pub static BLOCKS_POLISHED_BLACKSTONE_BRICK_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_blackstone_brick_wall"),
 };
 pub static BLOCKS_POLISHED_BLACKSTONE_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -32427,6 +33176,7 @@ pub static BLOCKS_POLISHED_BLACKSTONE_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_blackstone_bricks"),
 };
 pub static BLOCKS_POLISHED_BLACKSTONE_BUTTON: LootTable = LootTable {
     pools: &[LootPool {
@@ -32443,6 +33193,7 @@ pub static BLOCKS_POLISHED_BLACKSTONE_BUTTON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_blackstone_button"),
 };
 pub static BLOCKS_POLISHED_BLACKSTONE_PRESSURE_PLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -32459,6 +33210,7 @@ pub static BLOCKS_POLISHED_BLACKSTONE_PRESSURE_PLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_blackstone_pressure_plate"),
 };
 pub static BLOCKS_POLISHED_BLACKSTONE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -32489,6 +33241,7 @@ pub static BLOCKS_POLISHED_BLACKSTONE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_blackstone_slab"),
 };
 pub static BLOCKS_POLISHED_BLACKSTONE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -32505,6 +33258,7 @@ pub static BLOCKS_POLISHED_BLACKSTONE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_blackstone_stairs"),
 };
 pub static BLOCKS_POLISHED_BLACKSTONE_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -32521,6 +33275,7 @@ pub static BLOCKS_POLISHED_BLACKSTONE_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_blackstone_wall"),
 };
 pub static BLOCKS_POLISHED_CINNABAR: LootTable = LootTable {
     pools: &[LootPool {
@@ -32537,6 +33292,7 @@ pub static BLOCKS_POLISHED_CINNABAR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_cinnabar"),
 };
 pub static BLOCKS_POLISHED_CINNABAR_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -32567,6 +33323,7 @@ pub static BLOCKS_POLISHED_CINNABAR_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_cinnabar_slab"),
 };
 pub static BLOCKS_POLISHED_CINNABAR_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -32583,6 +33340,7 @@ pub static BLOCKS_POLISHED_CINNABAR_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_cinnabar_stairs"),
 };
 pub static BLOCKS_POLISHED_CINNABAR_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -32599,6 +33357,7 @@ pub static BLOCKS_POLISHED_CINNABAR_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_cinnabar_wall"),
 };
 pub static BLOCKS_POLISHED_DEEPSLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -32615,6 +33374,7 @@ pub static BLOCKS_POLISHED_DEEPSLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_deepslate"),
 };
 pub static BLOCKS_POLISHED_DEEPSLATE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -32645,6 +33405,7 @@ pub static BLOCKS_POLISHED_DEEPSLATE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_deepslate_slab"),
 };
 pub static BLOCKS_POLISHED_DEEPSLATE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -32661,6 +33422,7 @@ pub static BLOCKS_POLISHED_DEEPSLATE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_deepslate_stairs"),
 };
 pub static BLOCKS_POLISHED_DEEPSLATE_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -32677,6 +33439,7 @@ pub static BLOCKS_POLISHED_DEEPSLATE_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_deepslate_wall"),
 };
 pub static BLOCKS_POLISHED_DIORITE: LootTable = LootTable {
     pools: &[LootPool {
@@ -32693,6 +33456,7 @@ pub static BLOCKS_POLISHED_DIORITE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_diorite"),
 };
 pub static BLOCKS_POLISHED_DIORITE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -32723,6 +33487,7 @@ pub static BLOCKS_POLISHED_DIORITE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_diorite_slab"),
 };
 pub static BLOCKS_POLISHED_DIORITE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -32739,6 +33504,7 @@ pub static BLOCKS_POLISHED_DIORITE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_diorite_stairs"),
 };
 pub static BLOCKS_POLISHED_GRANITE: LootTable = LootTable {
     pools: &[LootPool {
@@ -32755,6 +33521,7 @@ pub static BLOCKS_POLISHED_GRANITE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_granite"),
 };
 pub static BLOCKS_POLISHED_GRANITE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -32785,6 +33552,7 @@ pub static BLOCKS_POLISHED_GRANITE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_granite_slab"),
 };
 pub static BLOCKS_POLISHED_GRANITE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -32801,6 +33569,7 @@ pub static BLOCKS_POLISHED_GRANITE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_granite_stairs"),
 };
 pub static BLOCKS_POLISHED_SULFUR: LootTable = LootTable {
     pools: &[LootPool {
@@ -32817,6 +33586,7 @@ pub static BLOCKS_POLISHED_SULFUR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_sulfur"),
 };
 pub static BLOCKS_POLISHED_SULFUR_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -32847,6 +33617,7 @@ pub static BLOCKS_POLISHED_SULFUR_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_sulfur_slab"),
 };
 pub static BLOCKS_POLISHED_SULFUR_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -32863,6 +33634,7 @@ pub static BLOCKS_POLISHED_SULFUR_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_sulfur_stairs"),
 };
 pub static BLOCKS_POLISHED_SULFUR_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -32879,6 +33651,7 @@ pub static BLOCKS_POLISHED_SULFUR_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_sulfur_wall"),
 };
 pub static BLOCKS_POLISHED_TUFF: LootTable = LootTable {
     pools: &[LootPool {
@@ -32895,6 +33668,7 @@ pub static BLOCKS_POLISHED_TUFF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_tuff"),
 };
 pub static BLOCKS_POLISHED_TUFF_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -32925,6 +33699,7 @@ pub static BLOCKS_POLISHED_TUFF_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_tuff_slab"),
 };
 pub static BLOCKS_POLISHED_TUFF_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -32941,6 +33716,7 @@ pub static BLOCKS_POLISHED_TUFF_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_tuff_stairs"),
 };
 pub static BLOCKS_POLISHED_TUFF_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -32957,6 +33733,7 @@ pub static BLOCKS_POLISHED_TUFF_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_tuff_wall"),
 };
 pub static BLOCKS_POPLAR_BUTTON: LootTable = LootTable {
     pools: &[LootPool {
@@ -32973,6 +33750,7 @@ pub static BLOCKS_POPLAR_BUTTON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/poplar_button"),
 };
 pub static BLOCKS_POPLAR_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -32989,6 +33767,7 @@ pub static BLOCKS_POPLAR_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/poplar_door"),
 };
 pub static BLOCKS_POPLAR_FENCE: LootTable = LootTable {
     pools: &[LootPool {
@@ -33005,6 +33784,7 @@ pub static BLOCKS_POPLAR_FENCE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/poplar_fence"),
 };
 pub static BLOCKS_POPLAR_FENCE_GATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -33021,6 +33801,7 @@ pub static BLOCKS_POPLAR_FENCE_GATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/poplar_fence_gate"),
 };
 pub static BLOCKS_POPLAR_HANGING_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -33037,6 +33818,7 @@ pub static BLOCKS_POPLAR_HANGING_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/poplar_hanging_sign"),
 };
 pub static BLOCKS_POPLAR_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -33053,6 +33835,7 @@ pub static BLOCKS_POPLAR_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/poplar_log"),
 };
 pub static BLOCKS_POPLAR_PLANKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -33069,6 +33852,7 @@ pub static BLOCKS_POPLAR_PLANKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/poplar_planks"),
 };
 pub static BLOCKS_POPLAR_PRESSURE_PLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -33085,6 +33869,7 @@ pub static BLOCKS_POPLAR_PRESSURE_PLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/poplar_pressure_plate"),
 };
 pub static BLOCKS_POPLAR_SAPLING: LootTable = LootTable {
     pools: &[LootPool {
@@ -33101,6 +33886,7 @@ pub static BLOCKS_POPLAR_SAPLING: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/poplar_sapling"),
 };
 pub static BLOCKS_POPLAR_SHELF: LootTable = LootTable {
     pools: &[LootPool {
@@ -33117,6 +33903,7 @@ pub static BLOCKS_POPLAR_SHELF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/poplar_shelf"),
 };
 pub static BLOCKS_POPLAR_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -33133,6 +33920,7 @@ pub static BLOCKS_POPLAR_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/poplar_sign"),
 };
 pub static BLOCKS_POPLAR_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -33163,6 +33951,7 @@ pub static BLOCKS_POPLAR_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/poplar_slab"),
 };
 pub static BLOCKS_POPLAR_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -33179,6 +33968,7 @@ pub static BLOCKS_POPLAR_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/poplar_stairs"),
 };
 pub static BLOCKS_POPLAR_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -33195,6 +33985,7 @@ pub static BLOCKS_POPLAR_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/poplar_trapdoor"),
 };
 pub static BLOCKS_POPLAR_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -33211,6 +34002,7 @@ pub static BLOCKS_POPLAR_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/poplar_wood"),
 };
 pub static BLOCKS_POPPY: LootTable = LootTable {
     pools: &[LootPool {
@@ -33227,6 +34019,7 @@ pub static BLOCKS_POPPY: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/poppy"),
 };
 pub static BLOCKS_POTATOES: LootTable = LootTable {
     pools: &[
@@ -33282,6 +34075,7 @@ pub static BLOCKS_POTATOES: LootTable = LootTable {
         enchantment: None,
         condition: LootCondition::None,
     }],
+    random_sequence: Some("minecraft:blocks/potatoes"),
 };
 pub static BLOCKS_POTENT_SULFUR: LootTable = LootTable {
     pools: &[LootPool {
@@ -33298,6 +34092,7 @@ pub static BLOCKS_POTENT_SULFUR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potent_sulfur"),
 };
 pub static BLOCKS_POTTED_ACACIA_SAPLING: LootTable = LootTable {
     pools: &[
@@ -33329,6 +34124,7 @@ pub static BLOCKS_POTTED_ACACIA_SAPLING: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_acacia_sapling"),
 };
 pub static BLOCKS_POTTED_ALLIUM: LootTable = LootTable {
     pools: &[
@@ -33360,6 +34156,7 @@ pub static BLOCKS_POTTED_ALLIUM: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_allium"),
 };
 pub static BLOCKS_POTTED_AZALEA_BUSH: LootTable = LootTable {
     pools: &[
@@ -33391,6 +34188,7 @@ pub static BLOCKS_POTTED_AZALEA_BUSH: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_azalea_bush"),
 };
 pub static BLOCKS_POTTED_AZURE_BLUET: LootTable = LootTable {
     pools: &[
@@ -33422,6 +34220,7 @@ pub static BLOCKS_POTTED_AZURE_BLUET: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_azure_bluet"),
 };
 pub static BLOCKS_POTTED_BAMBOO: LootTable = LootTable {
     pools: &[
@@ -33453,6 +34252,7 @@ pub static BLOCKS_POTTED_BAMBOO: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_bamboo"),
 };
 pub static BLOCKS_POTTED_BIRCH_SAPLING: LootTable = LootTable {
     pools: &[
@@ -33484,6 +34284,7 @@ pub static BLOCKS_POTTED_BIRCH_SAPLING: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_birch_sapling"),
 };
 pub static BLOCKS_POTTED_BLUE_ORCHID: LootTable = LootTable {
     pools: &[
@@ -33515,6 +34316,7 @@ pub static BLOCKS_POTTED_BLUE_ORCHID: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_blue_orchid"),
 };
 pub static BLOCKS_POTTED_BROWN_MUSHROOM: LootTable = LootTable {
     pools: &[
@@ -33546,6 +34348,7 @@ pub static BLOCKS_POTTED_BROWN_MUSHROOM: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_brown_mushroom"),
 };
 pub static BLOCKS_POTTED_CACTUS: LootTable = LootTable {
     pools: &[
@@ -33577,6 +34380,7 @@ pub static BLOCKS_POTTED_CACTUS: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_cactus"),
 };
 pub static BLOCKS_POTTED_CHERRY_SAPLING: LootTable = LootTable {
     pools: &[
@@ -33608,6 +34412,7 @@ pub static BLOCKS_POTTED_CHERRY_SAPLING: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_cherry_sapling"),
 };
 pub static BLOCKS_POTTED_CLOSED_EYEBLOSSOM: LootTable = LootTable {
     pools: &[
@@ -33639,6 +34444,7 @@ pub static BLOCKS_POTTED_CLOSED_EYEBLOSSOM: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_closed_eyeblossom"),
 };
 pub static BLOCKS_POTTED_CORNFLOWER: LootTable = LootTable {
     pools: &[
@@ -33670,6 +34476,7 @@ pub static BLOCKS_POTTED_CORNFLOWER: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_cornflower"),
 };
 pub static BLOCKS_POTTED_CRIMSON_FUNGUS: LootTable = LootTable {
     pools: &[
@@ -33701,6 +34508,7 @@ pub static BLOCKS_POTTED_CRIMSON_FUNGUS: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_crimson_fungus"),
 };
 pub static BLOCKS_POTTED_CRIMSON_ROOTS: LootTable = LootTable {
     pools: &[
@@ -33732,6 +34540,7 @@ pub static BLOCKS_POTTED_CRIMSON_ROOTS: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_crimson_roots"),
 };
 pub static BLOCKS_POTTED_DANDELION: LootTable = LootTable {
     pools: &[
@@ -33763,6 +34572,7 @@ pub static BLOCKS_POTTED_DANDELION: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_dandelion"),
 };
 pub static BLOCKS_POTTED_DARK_OAK_SAPLING: LootTable = LootTable {
     pools: &[
@@ -33794,6 +34604,7 @@ pub static BLOCKS_POTTED_DARK_OAK_SAPLING: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_dark_oak_sapling"),
 };
 pub static BLOCKS_POTTED_DEAD_BUSH: LootTable = LootTable {
     pools: &[
@@ -33825,6 +34636,7 @@ pub static BLOCKS_POTTED_DEAD_BUSH: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_dead_bush"),
 };
 pub static BLOCKS_POTTED_FERN: LootTable = LootTable {
     pools: &[
@@ -33856,6 +34668,7 @@ pub static BLOCKS_POTTED_FERN: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_fern"),
 };
 pub static BLOCKS_POTTED_FLOWERING_AZALEA_BUSH: LootTable = LootTable {
     pools: &[
@@ -33887,6 +34700,7 @@ pub static BLOCKS_POTTED_FLOWERING_AZALEA_BUSH: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_flowering_azalea_bush"),
 };
 pub static BLOCKS_POTTED_GOLDEN_DANDELION: LootTable = LootTable {
     pools: &[
@@ -33918,6 +34732,7 @@ pub static BLOCKS_POTTED_GOLDEN_DANDELION: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_golden_dandelion"),
 };
 pub static BLOCKS_POTTED_JUNGLE_SAPLING: LootTable = LootTable {
     pools: &[
@@ -33949,6 +34764,7 @@ pub static BLOCKS_POTTED_JUNGLE_SAPLING: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_jungle_sapling"),
 };
 pub static BLOCKS_POTTED_LILY_OF_THE_VALLEY: LootTable = LootTable {
     pools: &[
@@ -33980,6 +34796,7 @@ pub static BLOCKS_POTTED_LILY_OF_THE_VALLEY: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_lily_of_the_valley"),
 };
 pub static BLOCKS_POTTED_MANGROVE_PROPAGULE: LootTable = LootTable {
     pools: &[
@@ -34011,6 +34828,7 @@ pub static BLOCKS_POTTED_MANGROVE_PROPAGULE: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_mangrove_propagule"),
 };
 pub static BLOCKS_POTTED_OAK_SAPLING: LootTable = LootTable {
     pools: &[
@@ -34042,6 +34860,7 @@ pub static BLOCKS_POTTED_OAK_SAPLING: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_oak_sapling"),
 };
 pub static BLOCKS_POTTED_OPEN_EYEBLOSSOM: LootTable = LootTable {
     pools: &[
@@ -34073,6 +34892,7 @@ pub static BLOCKS_POTTED_OPEN_EYEBLOSSOM: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_open_eyeblossom"),
 };
 pub static BLOCKS_POTTED_ORANGE_TULIP: LootTable = LootTable {
     pools: &[
@@ -34104,6 +34924,7 @@ pub static BLOCKS_POTTED_ORANGE_TULIP: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_orange_tulip"),
 };
 pub static BLOCKS_POTTED_OXEYE_DAISY: LootTable = LootTable {
     pools: &[
@@ -34135,6 +34956,7 @@ pub static BLOCKS_POTTED_OXEYE_DAISY: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_oxeye_daisy"),
 };
 pub static BLOCKS_POTTED_PALE_OAK_SAPLING: LootTable = LootTable {
     pools: &[
@@ -34166,6 +34988,7 @@ pub static BLOCKS_POTTED_PALE_OAK_SAPLING: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_pale_oak_sapling"),
 };
 pub static BLOCKS_POTTED_PINK_TULIP: LootTable = LootTable {
     pools: &[
@@ -34197,6 +35020,7 @@ pub static BLOCKS_POTTED_PINK_TULIP: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_pink_tulip"),
 };
 pub static BLOCKS_POTTED_POPLAR_SAPLING: LootTable = LootTable {
     pools: &[
@@ -34228,6 +35052,7 @@ pub static BLOCKS_POTTED_POPLAR_SAPLING: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_poplar_sapling"),
 };
 pub static BLOCKS_POTTED_POPPY: LootTable = LootTable {
     pools: &[
@@ -34259,6 +35084,7 @@ pub static BLOCKS_POTTED_POPPY: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_poppy"),
 };
 pub static BLOCKS_POTTED_RED_MUSHROOM: LootTable = LootTable {
     pools: &[
@@ -34290,6 +35116,7 @@ pub static BLOCKS_POTTED_RED_MUSHROOM: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_red_mushroom"),
 };
 pub static BLOCKS_POTTED_RED_TULIP: LootTable = LootTable {
     pools: &[
@@ -34321,6 +35148,7 @@ pub static BLOCKS_POTTED_RED_TULIP: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_red_tulip"),
 };
 pub static BLOCKS_POTTED_SPRUCE_SAPLING: LootTable = LootTable {
     pools: &[
@@ -34352,6 +35180,7 @@ pub static BLOCKS_POTTED_SPRUCE_SAPLING: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_spruce_sapling"),
 };
 pub static BLOCKS_POTTED_TORCHFLOWER: LootTable = LootTable {
     pools: &[
@@ -34383,6 +35212,7 @@ pub static BLOCKS_POTTED_TORCHFLOWER: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_torchflower"),
 };
 pub static BLOCKS_POTTED_WARPED_FUNGUS: LootTable = LootTable {
     pools: &[
@@ -34414,6 +35244,7 @@ pub static BLOCKS_POTTED_WARPED_FUNGUS: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_warped_fungus"),
 };
 pub static BLOCKS_POTTED_WARPED_ROOTS: LootTable = LootTable {
     pools: &[
@@ -34445,6 +35276,7 @@ pub static BLOCKS_POTTED_WARPED_ROOTS: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_warped_roots"),
 };
 pub static BLOCKS_POTTED_WHITE_TULIP: LootTable = LootTable {
     pools: &[
@@ -34476,6 +35308,7 @@ pub static BLOCKS_POTTED_WHITE_TULIP: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_white_tulip"),
 };
 pub static BLOCKS_POTTED_WITHER_ROSE: LootTable = LootTable {
     pools: &[
@@ -34507,10 +35340,12 @@ pub static BLOCKS_POTTED_WITHER_ROSE: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/potted_wither_rose"),
 };
 pub static BLOCKS_POWDER_SNOW: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/powder_snow"),
 };
 pub static BLOCKS_POWDER_SNOW_CAULDRON: LootTable = LootTable {
     pools: &[LootPool {
@@ -34527,6 +35362,7 @@ pub static BLOCKS_POWDER_SNOW_CAULDRON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/powder_snow_cauldron"),
 };
 pub static BLOCKS_POWERED_RAIL: LootTable = LootTable {
     pools: &[LootPool {
@@ -34543,6 +35379,7 @@ pub static BLOCKS_POWERED_RAIL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/powered_rail"),
 };
 pub static BLOCKS_PRISMARINE: LootTable = LootTable {
     pools: &[LootPool {
@@ -34559,6 +35396,7 @@ pub static BLOCKS_PRISMARINE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/prismarine"),
 };
 pub static BLOCKS_PRISMARINE_BRICK_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -34589,6 +35427,7 @@ pub static BLOCKS_PRISMARINE_BRICK_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/prismarine_brick_slab"),
 };
 pub static BLOCKS_PRISMARINE_BRICK_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -34605,6 +35444,7 @@ pub static BLOCKS_PRISMARINE_BRICK_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/prismarine_brick_stairs"),
 };
 pub static BLOCKS_PRISMARINE_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -34621,6 +35461,7 @@ pub static BLOCKS_PRISMARINE_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/prismarine_bricks"),
 };
 pub static BLOCKS_PRISMARINE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -34651,6 +35492,7 @@ pub static BLOCKS_PRISMARINE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/prismarine_slab"),
 };
 pub static BLOCKS_PRISMARINE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -34667,6 +35509,7 @@ pub static BLOCKS_PRISMARINE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/prismarine_stairs"),
 };
 pub static BLOCKS_PRISMARINE_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -34683,6 +35526,7 @@ pub static BLOCKS_PRISMARINE_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/prismarine_wall"),
 };
 pub static BLOCKS_PUMPKIN: LootTable = LootTable {
     pools: &[LootPool {
@@ -34699,6 +35543,7 @@ pub static BLOCKS_PUMPKIN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pumpkin"),
 };
 pub static BLOCKS_PUMPKIN_STEM: LootTable = LootTable {
     pools: &[LootPool {
@@ -34808,6 +35653,7 @@ pub static BLOCKS_PUMPKIN_STEM: LootTable = LootTable {
         }],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/pumpkin_stem"),
 };
 pub static BLOCKS_PURPLE_BANNER: LootTable = LootTable {
     pools: &[LootPool {
@@ -34824,6 +35670,7 @@ pub static BLOCKS_PURPLE_BANNER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purple_banner"),
 };
 pub static BLOCKS_PURPLE_BED: LootTable = LootTable {
     pools: &[LootPool {
@@ -34840,6 +35687,7 @@ pub static BLOCKS_PURPLE_BED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purple_bed"),
 };
 pub static BLOCKS_PURPLE_CANDLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -34886,6 +35734,7 @@ pub static BLOCKS_PURPLE_CANDLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purple_candle"),
 };
 pub static BLOCKS_PURPLE_CANDLE_CAKE: LootTable = LootTable {
     pools: &[LootPool {
@@ -34902,6 +35751,7 @@ pub static BLOCKS_PURPLE_CANDLE_CAKE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purple_candle_cake"),
 };
 pub static BLOCKS_PURPLE_CARPET: LootTable = LootTable {
     pools: &[LootPool {
@@ -34918,6 +35768,7 @@ pub static BLOCKS_PURPLE_CARPET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purple_carpet"),
 };
 pub static BLOCKS_PURPLE_CONCRETE: LootTable = LootTable {
     pools: &[LootPool {
@@ -34934,6 +35785,7 @@ pub static BLOCKS_PURPLE_CONCRETE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purple_concrete"),
 };
 pub static BLOCKS_PURPLE_CONCRETE_POWDER: LootTable = LootTable {
     pools: &[LootPool {
@@ -34950,6 +35802,7 @@ pub static BLOCKS_PURPLE_CONCRETE_POWDER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purple_concrete_powder"),
 };
 pub static BLOCKS_PURPLE_CONCRETE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -34980,6 +35833,7 @@ pub static BLOCKS_PURPLE_CONCRETE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purple_concrete_slab"),
 };
 pub static BLOCKS_PURPLE_CONCRETE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -34996,6 +35850,7 @@ pub static BLOCKS_PURPLE_CONCRETE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purple_concrete_stairs"),
 };
 pub static BLOCKS_PURPLE_GLAZED_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -35012,6 +35867,7 @@ pub static BLOCKS_PURPLE_GLAZED_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purple_glazed_terracotta"),
 };
 pub static BLOCKS_PURPLE_SHULKER_BOX: LootTable = LootTable {
     pools: &[LootPool {
@@ -35028,6 +35884,7 @@ pub static BLOCKS_PURPLE_SHULKER_BOX: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purple_shulker_box"),
 };
 pub static BLOCKS_PURPLE_STAINED_GLASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -35044,6 +35901,7 @@ pub static BLOCKS_PURPLE_STAINED_GLASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purple_stained_glass"),
 };
 pub static BLOCKS_PURPLE_STAINED_GLASS_PANE: LootTable = LootTable {
     pools: &[LootPool {
@@ -35060,6 +35918,7 @@ pub static BLOCKS_PURPLE_STAINED_GLASS_PANE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purple_stained_glass_pane"),
 };
 pub static BLOCKS_PURPLE_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -35076,6 +35935,7 @@ pub static BLOCKS_PURPLE_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purple_terracotta"),
 };
 pub static BLOCKS_PURPLE_WOOL: LootTable = LootTable {
     pools: &[LootPool {
@@ -35092,6 +35952,7 @@ pub static BLOCKS_PURPLE_WOOL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purple_wool"),
 };
 pub static BLOCKS_PURPLE_WOOL_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -35122,6 +35983,7 @@ pub static BLOCKS_PURPLE_WOOL_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purple_wool_slab"),
 };
 pub static BLOCKS_PURPLE_WOOL_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -35138,6 +36000,7 @@ pub static BLOCKS_PURPLE_WOOL_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purple_wool_stairs"),
 };
 pub static BLOCKS_PURPUR_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -35154,6 +36017,7 @@ pub static BLOCKS_PURPUR_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purpur_block"),
 };
 pub static BLOCKS_PURPUR_PILLAR: LootTable = LootTable {
     pools: &[LootPool {
@@ -35170,6 +36034,7 @@ pub static BLOCKS_PURPUR_PILLAR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purpur_pillar"),
 };
 pub static BLOCKS_PURPUR_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -35200,6 +36065,7 @@ pub static BLOCKS_PURPUR_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purpur_slab"),
 };
 pub static BLOCKS_PURPUR_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -35216,6 +36082,7 @@ pub static BLOCKS_PURPUR_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/purpur_stairs"),
 };
 pub static BLOCKS_QUARTZ_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -35232,6 +36099,7 @@ pub static BLOCKS_QUARTZ_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/quartz_block"),
 };
 pub static BLOCKS_QUARTZ_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -35248,6 +36116,7 @@ pub static BLOCKS_QUARTZ_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/quartz_bricks"),
 };
 pub static BLOCKS_QUARTZ_PILLAR: LootTable = LootTable {
     pools: &[LootPool {
@@ -35264,6 +36133,7 @@ pub static BLOCKS_QUARTZ_PILLAR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/quartz_pillar"),
 };
 pub static BLOCKS_QUARTZ_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -35294,6 +36164,7 @@ pub static BLOCKS_QUARTZ_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/quartz_slab"),
 };
 pub static BLOCKS_QUARTZ_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -35310,6 +36181,7 @@ pub static BLOCKS_QUARTZ_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/quartz_stairs"),
 };
 pub static BLOCKS_RAIL: LootTable = LootTable {
     pools: &[LootPool {
@@ -35326,6 +36198,7 @@ pub static BLOCKS_RAIL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/rail"),
 };
 pub static BLOCKS_RAW_COPPER_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -35342,6 +36215,7 @@ pub static BLOCKS_RAW_COPPER_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/raw_copper_block"),
 };
 pub static BLOCKS_RAW_GOLD_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -35358,6 +36232,7 @@ pub static BLOCKS_RAW_GOLD_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/raw_gold_block"),
 };
 pub static BLOCKS_RAW_IRON_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -35374,6 +36249,7 @@ pub static BLOCKS_RAW_IRON_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/raw_iron_block"),
 };
 pub static BLOCKS_RED_BANNER: LootTable = LootTable {
     pools: &[LootPool {
@@ -35390,6 +36266,7 @@ pub static BLOCKS_RED_BANNER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_banner"),
 };
 pub static BLOCKS_RED_BED: LootTable = LootTable {
     pools: &[LootPool {
@@ -35406,6 +36283,7 @@ pub static BLOCKS_RED_BED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_bed"),
 };
 pub static BLOCKS_RED_CANDLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -35452,6 +36330,7 @@ pub static BLOCKS_RED_CANDLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_candle"),
 };
 pub static BLOCKS_RED_CANDLE_CAKE: LootTable = LootTable {
     pools: &[LootPool {
@@ -35468,6 +36347,7 @@ pub static BLOCKS_RED_CANDLE_CAKE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_candle_cake"),
 };
 pub static BLOCKS_RED_CARPET: LootTable = LootTable {
     pools: &[LootPool {
@@ -35484,6 +36364,7 @@ pub static BLOCKS_RED_CARPET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_carpet"),
 };
 pub static BLOCKS_RED_CONCRETE: LootTable = LootTable {
     pools: &[LootPool {
@@ -35500,6 +36381,7 @@ pub static BLOCKS_RED_CONCRETE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_concrete"),
 };
 pub static BLOCKS_RED_CONCRETE_POWDER: LootTable = LootTable {
     pools: &[LootPool {
@@ -35516,6 +36398,7 @@ pub static BLOCKS_RED_CONCRETE_POWDER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_concrete_powder"),
 };
 pub static BLOCKS_RED_CONCRETE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -35546,6 +36429,7 @@ pub static BLOCKS_RED_CONCRETE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_concrete_slab"),
 };
 pub static BLOCKS_RED_CONCRETE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -35562,6 +36446,7 @@ pub static BLOCKS_RED_CONCRETE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_concrete_stairs"),
 };
 pub static BLOCKS_RED_GLAZED_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -35578,6 +36463,7 @@ pub static BLOCKS_RED_GLAZED_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_glazed_terracotta"),
 };
 pub static BLOCKS_RED_MUSHROOM: LootTable = LootTable {
     pools: &[LootPool {
@@ -35594,6 +36480,7 @@ pub static BLOCKS_RED_MUSHROOM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_mushroom"),
 };
 pub static BLOCKS_RED_MUSHROOM_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -35650,6 +36537,7 @@ pub static BLOCKS_RED_MUSHROOM_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_mushroom_block"),
 };
 pub static BLOCKS_RED_NETHER_BRICK_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -35680,6 +36568,7 @@ pub static BLOCKS_RED_NETHER_BRICK_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_nether_brick_slab"),
 };
 pub static BLOCKS_RED_NETHER_BRICK_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -35696,6 +36585,7 @@ pub static BLOCKS_RED_NETHER_BRICK_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_nether_brick_stairs"),
 };
 pub static BLOCKS_RED_NETHER_BRICK_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -35712,6 +36602,7 @@ pub static BLOCKS_RED_NETHER_BRICK_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_nether_brick_wall"),
 };
 pub static BLOCKS_RED_NETHER_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -35728,6 +36619,7 @@ pub static BLOCKS_RED_NETHER_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_nether_bricks"),
 };
 pub static BLOCKS_RED_POPLAR_LEAVES: LootTable = LootTable {
     pools: &[
@@ -35806,6 +36698,7 @@ pub static BLOCKS_RED_POPLAR_LEAVES: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_poplar_leaves"),
 };
 pub static BLOCKS_RED_SAND: LootTable = LootTable {
     pools: &[LootPool {
@@ -35822,6 +36715,7 @@ pub static BLOCKS_RED_SAND: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_sand"),
 };
 pub static BLOCKS_RED_SANDSTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -35838,6 +36732,7 @@ pub static BLOCKS_RED_SANDSTONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_sandstone"),
 };
 pub static BLOCKS_RED_SANDSTONE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -35868,6 +36763,7 @@ pub static BLOCKS_RED_SANDSTONE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_sandstone_slab"),
 };
 pub static BLOCKS_RED_SANDSTONE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -35884,6 +36780,7 @@ pub static BLOCKS_RED_SANDSTONE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_sandstone_stairs"),
 };
 pub static BLOCKS_RED_SANDSTONE_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -35900,6 +36797,7 @@ pub static BLOCKS_RED_SANDSTONE_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_sandstone_wall"),
 };
 pub static BLOCKS_RED_SHRUB: LootTable = LootTable {
     pools: &[LootPool {
@@ -35916,6 +36814,7 @@ pub static BLOCKS_RED_SHRUB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_shrub"),
 };
 pub static BLOCKS_RED_SHULKER_BOX: LootTable = LootTable {
     pools: &[LootPool {
@@ -35932,6 +36831,7 @@ pub static BLOCKS_RED_SHULKER_BOX: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_shulker_box"),
 };
 pub static BLOCKS_RED_STAINED_GLASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -35948,6 +36848,7 @@ pub static BLOCKS_RED_STAINED_GLASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_stained_glass"),
 };
 pub static BLOCKS_RED_STAINED_GLASS_PANE: LootTable = LootTable {
     pools: &[LootPool {
@@ -35964,6 +36865,7 @@ pub static BLOCKS_RED_STAINED_GLASS_PANE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_stained_glass_pane"),
 };
 pub static BLOCKS_RED_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -35980,6 +36882,7 @@ pub static BLOCKS_RED_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_terracotta"),
 };
 pub static BLOCKS_RED_TULIP: LootTable = LootTable {
     pools: &[LootPool {
@@ -35996,6 +36899,7 @@ pub static BLOCKS_RED_TULIP: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_tulip"),
 };
 pub static BLOCKS_RED_WOOL: LootTable = LootTable {
     pools: &[LootPool {
@@ -36012,6 +36916,7 @@ pub static BLOCKS_RED_WOOL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_wool"),
 };
 pub static BLOCKS_RED_WOOL_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -36042,6 +36947,7 @@ pub static BLOCKS_RED_WOOL_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_wool_slab"),
 };
 pub static BLOCKS_RED_WOOL_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -36058,6 +36964,7 @@ pub static BLOCKS_RED_WOOL_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/red_wool_stairs"),
 };
 pub static BLOCKS_REDSTONE_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -36074,6 +36981,7 @@ pub static BLOCKS_REDSTONE_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/redstone_block"),
 };
 pub static BLOCKS_REDSTONE_LAMP: LootTable = LootTable {
     pools: &[LootPool {
@@ -36090,6 +36998,7 @@ pub static BLOCKS_REDSTONE_LAMP: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/redstone_lamp"),
 };
 pub static BLOCKS_REDSTONE_ORE: LootTable = LootTable {
     pools: &[LootPool {
@@ -36145,6 +37054,7 @@ pub static BLOCKS_REDSTONE_ORE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/redstone_ore"),
 };
 pub static BLOCKS_REDSTONE_TORCH: LootTable = LootTable {
     pools: &[LootPool {
@@ -36161,6 +37071,7 @@ pub static BLOCKS_REDSTONE_TORCH: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/redstone_torch"),
 };
 pub static BLOCKS_REDSTONE_WIRE: LootTable = LootTable {
     pools: &[LootPool {
@@ -36177,10 +37088,12 @@ pub static BLOCKS_REDSTONE_WIRE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/redstone_wire"),
 };
 pub static BLOCKS_REINFORCED_DEEPSLATE: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/reinforced_deepslate"),
 };
 pub static BLOCKS_REPEATER: LootTable = LootTable {
     pools: &[LootPool {
@@ -36197,6 +37110,7 @@ pub static BLOCKS_REPEATER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/repeater"),
 };
 pub static BLOCKS_RESIN_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -36213,6 +37127,7 @@ pub static BLOCKS_RESIN_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/resin_block"),
 };
 pub static BLOCKS_RESIN_BRICK_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -36243,6 +37158,7 @@ pub static BLOCKS_RESIN_BRICK_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/resin_brick_slab"),
 };
 pub static BLOCKS_RESIN_BRICK_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -36259,6 +37175,7 @@ pub static BLOCKS_RESIN_BRICK_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/resin_brick_stairs"),
 };
 pub static BLOCKS_RESIN_BRICK_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -36275,6 +37192,7 @@ pub static BLOCKS_RESIN_BRICK_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/resin_brick_wall"),
 };
 pub static BLOCKS_RESIN_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -36291,6 +37209,7 @@ pub static BLOCKS_RESIN_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/resin_bricks"),
 };
 pub static BLOCKS_RESIN_CLUMP: LootTable = LootTable {
     pools: &[LootPool {
@@ -36369,6 +37288,7 @@ pub static BLOCKS_RESIN_CLUMP: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/resin_clump"),
 };
 pub static BLOCKS_RESPAWN_ANCHOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -36385,6 +37305,7 @@ pub static BLOCKS_RESPAWN_ANCHOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/respawn_anchor"),
 };
 pub static BLOCKS_ROOTED_DIRT: LootTable = LootTable {
     pools: &[LootPool {
@@ -36401,6 +37322,7 @@ pub static BLOCKS_ROOTED_DIRT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/rooted_dirt"),
 };
 pub static BLOCKS_ROSE_BUSH: LootTable = LootTable {
     pools: &[LootPool {
@@ -36417,6 +37339,7 @@ pub static BLOCKS_ROSE_BUSH: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/rose_bush"),
 };
 pub static BLOCKS_SAND: LootTable = LootTable {
     pools: &[LootPool {
@@ -36433,6 +37356,7 @@ pub static BLOCKS_SAND: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sand"),
 };
 pub static BLOCKS_SANDSTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -36449,6 +37373,7 @@ pub static BLOCKS_SANDSTONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sandstone"),
 };
 pub static BLOCKS_SANDSTONE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -36479,6 +37404,7 @@ pub static BLOCKS_SANDSTONE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sandstone_slab"),
 };
 pub static BLOCKS_SANDSTONE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -36495,6 +37421,7 @@ pub static BLOCKS_SANDSTONE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sandstone_stairs"),
 };
 pub static BLOCKS_SANDSTONE_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -36511,6 +37438,7 @@ pub static BLOCKS_SANDSTONE_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sandstone_wall"),
 };
 pub static BLOCKS_SCAFFOLDING: LootTable = LootTable {
     pools: &[LootPool {
@@ -36527,6 +37455,7 @@ pub static BLOCKS_SCAFFOLDING: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/scaffolding"),
 };
 pub static BLOCKS_SCULK: LootTable = LootTable {
     pools: &[LootPool {
@@ -36543,6 +37472,7 @@ pub static BLOCKS_SCULK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sculk"),
 };
 pub static BLOCKS_SCULK_CATALYST: LootTable = LootTable {
     pools: &[LootPool {
@@ -36559,6 +37489,7 @@ pub static BLOCKS_SCULK_CATALYST: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sculk_catalyst"),
 };
 pub static BLOCKS_SCULK_SENSOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -36575,6 +37506,7 @@ pub static BLOCKS_SCULK_SENSOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sculk_sensor"),
 };
 pub static BLOCKS_SCULK_SHRIEKER: LootTable = LootTable {
     pools: &[LootPool {
@@ -36591,6 +37523,7 @@ pub static BLOCKS_SCULK_SHRIEKER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sculk_shrieker"),
 };
 pub static BLOCKS_SCULK_VEIN: LootTable = LootTable {
     pools: &[LootPool {
@@ -36669,6 +37602,7 @@ pub static BLOCKS_SCULK_VEIN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sculk_vein"),
 };
 pub static BLOCKS_SEA_LANTERN: LootTable = LootTable {
     pools: &[LootPool {
@@ -36732,6 +37666,7 @@ pub static BLOCKS_SEA_LANTERN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sea_lantern"),
 };
 pub static BLOCKS_SEA_PICKLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -36778,6 +37713,7 @@ pub static BLOCKS_SEA_PICKLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sea_pickle"),
 };
 pub static BLOCKS_SEAGRASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -36794,6 +37730,7 @@ pub static BLOCKS_SEAGRASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/seagrass"),
 };
 pub static BLOCKS_SHELF_MUSHROOM: LootTable = LootTable {
     pools: &[LootPool {
@@ -36824,6 +37761,7 @@ pub static BLOCKS_SHELF_MUSHROOM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/shelf_mushroom"),
 };
 pub static BLOCKS_SHORT_DRY_GRASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -36843,6 +37781,7 @@ pub static BLOCKS_SHORT_DRY_GRASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/short_dry_grass"),
 };
 pub static BLOCKS_SHORT_GRASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -36887,6 +37826,7 @@ pub static BLOCKS_SHORT_GRASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/short_grass"),
 };
 pub static BLOCKS_SHROOMLIGHT: LootTable = LootTable {
     pools: &[LootPool {
@@ -36903,6 +37843,7 @@ pub static BLOCKS_SHROOMLIGHT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/shroomlight"),
 };
 pub static BLOCKS_SHULKER_BOX: LootTable = LootTable {
     pools: &[LootPool {
@@ -36919,6 +37860,7 @@ pub static BLOCKS_SHULKER_BOX: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/shulker_box"),
 };
 pub static BLOCKS_SKELETON_SKULL: LootTable = LootTable {
     pools: &[LootPool {
@@ -36935,6 +37877,7 @@ pub static BLOCKS_SKELETON_SKULL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/skeleton_skull"),
 };
 pub static BLOCKS_SLIME_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -36951,6 +37894,7 @@ pub static BLOCKS_SLIME_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/slime_block"),
 };
 pub static BLOCKS_SMALL_AMETHYST_BUD: LootTable = LootTable {
     pools: &[LootPool {
@@ -36967,6 +37911,7 @@ pub static BLOCKS_SMALL_AMETHYST_BUD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/small_amethyst_bud"),
 };
 pub static BLOCKS_SMALL_DRIPLEAF: LootTable = LootTable {
     pools: &[LootPool {
@@ -36983,6 +37928,7 @@ pub static BLOCKS_SMALL_DRIPLEAF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/small_dripleaf"),
 };
 pub static BLOCKS_SMITHING_TABLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -36999,6 +37945,7 @@ pub static BLOCKS_SMITHING_TABLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/smithing_table"),
 };
 pub static BLOCKS_SMOKER: LootTable = LootTable {
     pools: &[LootPool {
@@ -37015,6 +37962,7 @@ pub static BLOCKS_SMOKER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/smoker"),
 };
 pub static BLOCKS_SMOOTH_BASALT: LootTable = LootTable {
     pools: &[LootPool {
@@ -37031,6 +37979,7 @@ pub static BLOCKS_SMOOTH_BASALT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/smooth_basalt"),
 };
 pub static BLOCKS_SMOOTH_QUARTZ: LootTable = LootTable {
     pools: &[LootPool {
@@ -37047,6 +37996,7 @@ pub static BLOCKS_SMOOTH_QUARTZ: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/smooth_quartz"),
 };
 pub static BLOCKS_SMOOTH_QUARTZ_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -37077,6 +38027,7 @@ pub static BLOCKS_SMOOTH_QUARTZ_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/smooth_quartz_slab"),
 };
 pub static BLOCKS_SMOOTH_QUARTZ_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -37093,6 +38044,7 @@ pub static BLOCKS_SMOOTH_QUARTZ_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/smooth_quartz_stairs"),
 };
 pub static BLOCKS_SMOOTH_RED_SANDSTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -37109,6 +38061,7 @@ pub static BLOCKS_SMOOTH_RED_SANDSTONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/smooth_red_sandstone"),
 };
 pub static BLOCKS_SMOOTH_RED_SANDSTONE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -37139,6 +38092,7 @@ pub static BLOCKS_SMOOTH_RED_SANDSTONE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/smooth_red_sandstone_slab"),
 };
 pub static BLOCKS_SMOOTH_RED_SANDSTONE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -37155,6 +38109,7 @@ pub static BLOCKS_SMOOTH_RED_SANDSTONE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/smooth_red_sandstone_stairs"),
 };
 pub static BLOCKS_SMOOTH_SANDSTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -37171,6 +38126,7 @@ pub static BLOCKS_SMOOTH_SANDSTONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/smooth_sandstone"),
 };
 pub static BLOCKS_SMOOTH_SANDSTONE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -37201,6 +38157,7 @@ pub static BLOCKS_SMOOTH_SANDSTONE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/smooth_sandstone_slab"),
 };
 pub static BLOCKS_SMOOTH_SANDSTONE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -37217,6 +38174,7 @@ pub static BLOCKS_SMOOTH_SANDSTONE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/smooth_sandstone_stairs"),
 };
 pub static BLOCKS_SMOOTH_STONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -37233,6 +38191,7 @@ pub static BLOCKS_SMOOTH_STONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/smooth_stone"),
 };
 pub static BLOCKS_SMOOTH_STONE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -37263,6 +38222,7 @@ pub static BLOCKS_SMOOTH_STONE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/smooth_stone_slab"),
 };
 pub static BLOCKS_SNIFFER_EGG: LootTable = LootTable {
     pools: &[LootPool {
@@ -37279,6 +38239,7 @@ pub static BLOCKS_SNIFFER_EGG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sniffer_egg"),
 };
 pub static BLOCKS_SNOW: LootTable = LootTable {
     pools: &[LootPool {
@@ -37534,6 +38495,7 @@ pub static BLOCKS_SNOW: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/snow"),
 };
 pub static BLOCKS_SNOW_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -37579,6 +38541,7 @@ pub static BLOCKS_SNOW_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/snow_block"),
 };
 pub static BLOCKS_SOUL_CAMPFIRE: LootTable = LootTable {
     pools: &[LootPool {
@@ -37617,10 +38580,12 @@ pub static BLOCKS_SOUL_CAMPFIRE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/soul_campfire"),
 };
 pub static BLOCKS_SOUL_FIRE: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/soul_fire"),
 };
 pub static BLOCKS_SOUL_LANTERN: LootTable = LootTable {
     pools: &[LootPool {
@@ -37637,6 +38602,7 @@ pub static BLOCKS_SOUL_LANTERN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/soul_lantern"),
 };
 pub static BLOCKS_SOUL_SAND: LootTable = LootTable {
     pools: &[LootPool {
@@ -37653,6 +38619,7 @@ pub static BLOCKS_SOUL_SAND: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/soul_sand"),
 };
 pub static BLOCKS_SOUL_SOIL: LootTable = LootTable {
     pools: &[LootPool {
@@ -37669,6 +38636,7 @@ pub static BLOCKS_SOUL_SOIL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/soul_soil"),
 };
 pub static BLOCKS_SOUL_TORCH: LootTable = LootTable {
     pools: &[LootPool {
@@ -37685,10 +38653,12 @@ pub static BLOCKS_SOUL_TORCH: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/soul_torch"),
 };
 pub static BLOCKS_SPAWNER: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/spawner"),
 };
 pub static BLOCKS_SPONGE: LootTable = LootTable {
     pools: &[LootPool {
@@ -37705,6 +38675,7 @@ pub static BLOCKS_SPONGE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sponge"),
 };
 pub static BLOCKS_SPORE_BLOSSOM: LootTable = LootTable {
     pools: &[LootPool {
@@ -37721,6 +38692,7 @@ pub static BLOCKS_SPORE_BLOSSOM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/spore_blossom"),
 };
 pub static BLOCKS_SPRUCE_BUTTON: LootTable = LootTable {
     pools: &[LootPool {
@@ -37737,6 +38709,7 @@ pub static BLOCKS_SPRUCE_BUTTON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/spruce_button"),
 };
 pub static BLOCKS_SPRUCE_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -37753,6 +38726,7 @@ pub static BLOCKS_SPRUCE_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/spruce_door"),
 };
 pub static BLOCKS_SPRUCE_FENCE: LootTable = LootTable {
     pools: &[LootPool {
@@ -37769,6 +38743,7 @@ pub static BLOCKS_SPRUCE_FENCE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/spruce_fence"),
 };
 pub static BLOCKS_SPRUCE_FENCE_GATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -37785,6 +38760,7 @@ pub static BLOCKS_SPRUCE_FENCE_GATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/spruce_fence_gate"),
 };
 pub static BLOCKS_SPRUCE_HANGING_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -37801,6 +38777,7 @@ pub static BLOCKS_SPRUCE_HANGING_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/spruce_hanging_sign"),
 };
 pub static BLOCKS_SPRUCE_LEAVES: LootTable = LootTable {
     pools: &[
@@ -37879,6 +38856,7 @@ pub static BLOCKS_SPRUCE_LEAVES: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/spruce_leaves"),
 };
 pub static BLOCKS_SPRUCE_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -37895,6 +38873,7 @@ pub static BLOCKS_SPRUCE_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/spruce_log"),
 };
 pub static BLOCKS_SPRUCE_PLANKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -37911,6 +38890,7 @@ pub static BLOCKS_SPRUCE_PLANKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/spruce_planks"),
 };
 pub static BLOCKS_SPRUCE_PRESSURE_PLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -37927,6 +38907,7 @@ pub static BLOCKS_SPRUCE_PRESSURE_PLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/spruce_pressure_plate"),
 };
 pub static BLOCKS_SPRUCE_SAPLING: LootTable = LootTable {
     pools: &[LootPool {
@@ -37943,6 +38924,7 @@ pub static BLOCKS_SPRUCE_SAPLING: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/spruce_sapling"),
 };
 pub static BLOCKS_SPRUCE_SHELF: LootTable = LootTable {
     pools: &[LootPool {
@@ -37959,6 +38941,7 @@ pub static BLOCKS_SPRUCE_SHELF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/spruce_shelf"),
 };
 pub static BLOCKS_SPRUCE_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -37975,6 +38958,7 @@ pub static BLOCKS_SPRUCE_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/spruce_sign"),
 };
 pub static BLOCKS_SPRUCE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -38005,6 +38989,7 @@ pub static BLOCKS_SPRUCE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/spruce_slab"),
 };
 pub static BLOCKS_SPRUCE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -38021,6 +39006,7 @@ pub static BLOCKS_SPRUCE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/spruce_stairs"),
 };
 pub static BLOCKS_SPRUCE_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -38037,6 +39023,7 @@ pub static BLOCKS_SPRUCE_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/spruce_trapdoor"),
 };
 pub static BLOCKS_SPRUCE_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -38053,6 +39040,7 @@ pub static BLOCKS_SPRUCE_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/spruce_wood"),
 };
 pub static BLOCKS_STICKY_PISTON: LootTable = LootTable {
     pools: &[LootPool {
@@ -38069,6 +39057,7 @@ pub static BLOCKS_STICKY_PISTON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sticky_piston"),
 };
 pub static BLOCKS_STONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -38100,6 +39089,7 @@ pub static BLOCKS_STONE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stone"),
 };
 pub static BLOCKS_STONE_BRICK_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -38130,6 +39120,7 @@ pub static BLOCKS_STONE_BRICK_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stone_brick_slab"),
 };
 pub static BLOCKS_STONE_BRICK_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -38146,6 +39137,7 @@ pub static BLOCKS_STONE_BRICK_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stone_brick_stairs"),
 };
 pub static BLOCKS_STONE_BRICK_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -38162,6 +39154,7 @@ pub static BLOCKS_STONE_BRICK_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stone_brick_wall"),
 };
 pub static BLOCKS_STONE_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -38178,6 +39171,7 @@ pub static BLOCKS_STONE_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stone_bricks"),
 };
 pub static BLOCKS_STONE_BUTTON: LootTable = LootTable {
     pools: &[LootPool {
@@ -38194,6 +39188,7 @@ pub static BLOCKS_STONE_BUTTON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stone_button"),
 };
 pub static BLOCKS_STONE_PRESSURE_PLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -38210,6 +39205,7 @@ pub static BLOCKS_STONE_PRESSURE_PLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stone_pressure_plate"),
 };
 pub static BLOCKS_STONE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -38240,6 +39236,7 @@ pub static BLOCKS_STONE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stone_slab"),
 };
 pub static BLOCKS_STONE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -38256,6 +39253,7 @@ pub static BLOCKS_STONE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stone_stairs"),
 };
 pub static BLOCKS_STONECUTTER: LootTable = LootTable {
     pools: &[LootPool {
@@ -38272,6 +39270,7 @@ pub static BLOCKS_STONECUTTER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stonecutter"),
 };
 pub static BLOCKS_STRAW_BED: LootTable = LootTable {
     pools: &[LootPool {
@@ -38288,6 +39287,7 @@ pub static BLOCKS_STRAW_BED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/straw_bed"),
 };
 pub static BLOCKS_STRIPPED_ACACIA_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -38304,6 +39304,7 @@ pub static BLOCKS_STRIPPED_ACACIA_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_acacia_log"),
 };
 pub static BLOCKS_STRIPPED_ACACIA_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -38320,6 +39321,7 @@ pub static BLOCKS_STRIPPED_ACACIA_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_acacia_wood"),
 };
 pub static BLOCKS_STRIPPED_BAMBOO_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -38336,6 +39338,7 @@ pub static BLOCKS_STRIPPED_BAMBOO_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_bamboo_block"),
 };
 pub static BLOCKS_STRIPPED_BIRCH_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -38352,6 +39355,7 @@ pub static BLOCKS_STRIPPED_BIRCH_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_birch_log"),
 };
 pub static BLOCKS_STRIPPED_BIRCH_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -38368,6 +39372,7 @@ pub static BLOCKS_STRIPPED_BIRCH_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_birch_wood"),
 };
 pub static BLOCKS_STRIPPED_CHERRY_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -38384,6 +39389,7 @@ pub static BLOCKS_STRIPPED_CHERRY_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_cherry_log"),
 };
 pub static BLOCKS_STRIPPED_CHERRY_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -38400,6 +39406,7 @@ pub static BLOCKS_STRIPPED_CHERRY_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_cherry_wood"),
 };
 pub static BLOCKS_STRIPPED_CRIMSON_HYPHAE: LootTable = LootTable {
     pools: &[LootPool {
@@ -38416,6 +39423,7 @@ pub static BLOCKS_STRIPPED_CRIMSON_HYPHAE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_crimson_hyphae"),
 };
 pub static BLOCKS_STRIPPED_CRIMSON_STEM: LootTable = LootTable {
     pools: &[LootPool {
@@ -38432,6 +39440,7 @@ pub static BLOCKS_STRIPPED_CRIMSON_STEM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_crimson_stem"),
 };
 pub static BLOCKS_STRIPPED_DARK_OAK_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -38448,6 +39457,7 @@ pub static BLOCKS_STRIPPED_DARK_OAK_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_dark_oak_log"),
 };
 pub static BLOCKS_STRIPPED_DARK_OAK_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -38464,6 +39474,7 @@ pub static BLOCKS_STRIPPED_DARK_OAK_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_dark_oak_wood"),
 };
 pub static BLOCKS_STRIPPED_JUNGLE_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -38480,6 +39491,7 @@ pub static BLOCKS_STRIPPED_JUNGLE_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_jungle_log"),
 };
 pub static BLOCKS_STRIPPED_JUNGLE_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -38496,6 +39508,7 @@ pub static BLOCKS_STRIPPED_JUNGLE_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_jungle_wood"),
 };
 pub static BLOCKS_STRIPPED_MANGROVE_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -38512,6 +39525,7 @@ pub static BLOCKS_STRIPPED_MANGROVE_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_mangrove_log"),
 };
 pub static BLOCKS_STRIPPED_MANGROVE_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -38528,6 +39542,7 @@ pub static BLOCKS_STRIPPED_MANGROVE_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_mangrove_wood"),
 };
 pub static BLOCKS_STRIPPED_OAK_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -38544,6 +39559,7 @@ pub static BLOCKS_STRIPPED_OAK_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_oak_log"),
 };
 pub static BLOCKS_STRIPPED_OAK_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -38560,6 +39576,7 @@ pub static BLOCKS_STRIPPED_OAK_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_oak_wood"),
 };
 pub static BLOCKS_STRIPPED_PALE_OAK_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -38576,6 +39593,7 @@ pub static BLOCKS_STRIPPED_PALE_OAK_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_pale_oak_log"),
 };
 pub static BLOCKS_STRIPPED_PALE_OAK_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -38592,6 +39610,7 @@ pub static BLOCKS_STRIPPED_PALE_OAK_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_pale_oak_wood"),
 };
 pub static BLOCKS_STRIPPED_POPLAR_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -38608,6 +39627,7 @@ pub static BLOCKS_STRIPPED_POPLAR_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_poplar_log"),
 };
 pub static BLOCKS_STRIPPED_POPLAR_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -38624,6 +39644,7 @@ pub static BLOCKS_STRIPPED_POPLAR_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_poplar_wood"),
 };
 pub static BLOCKS_STRIPPED_SPRUCE_LOG: LootTable = LootTable {
     pools: &[LootPool {
@@ -38640,6 +39661,7 @@ pub static BLOCKS_STRIPPED_SPRUCE_LOG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_spruce_log"),
 };
 pub static BLOCKS_STRIPPED_SPRUCE_WOOD: LootTable = LootTable {
     pools: &[LootPool {
@@ -38656,6 +39678,7 @@ pub static BLOCKS_STRIPPED_SPRUCE_WOOD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_spruce_wood"),
 };
 pub static BLOCKS_STRIPPED_WARPED_HYPHAE: LootTable = LootTable {
     pools: &[LootPool {
@@ -38672,6 +39695,7 @@ pub static BLOCKS_STRIPPED_WARPED_HYPHAE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_warped_hyphae"),
 };
 pub static BLOCKS_STRIPPED_WARPED_STEM: LootTable = LootTable {
     pools: &[LootPool {
@@ -38688,6 +39712,7 @@ pub static BLOCKS_STRIPPED_WARPED_STEM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/stripped_warped_stem"),
 };
 pub static BLOCKS_SUGAR_CANE: LootTable = LootTable {
     pools: &[LootPool {
@@ -38704,6 +39729,7 @@ pub static BLOCKS_SUGAR_CANE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sugar_cane"),
 };
 pub static BLOCKS_SULFUR: LootTable = LootTable {
     pools: &[LootPool {
@@ -38720,6 +39746,7 @@ pub static BLOCKS_SULFUR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sulfur"),
 };
 pub static BLOCKS_SULFUR_BRICK_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -38750,6 +39777,7 @@ pub static BLOCKS_SULFUR_BRICK_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sulfur_brick_slab"),
 };
 pub static BLOCKS_SULFUR_BRICK_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -38766,6 +39794,7 @@ pub static BLOCKS_SULFUR_BRICK_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sulfur_brick_stairs"),
 };
 pub static BLOCKS_SULFUR_BRICK_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -38782,6 +39811,7 @@ pub static BLOCKS_SULFUR_BRICK_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sulfur_brick_wall"),
 };
 pub static BLOCKS_SULFUR_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -38798,6 +39828,7 @@ pub static BLOCKS_SULFUR_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sulfur_bricks"),
 };
 pub static BLOCKS_SULFUR_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -38828,6 +39859,7 @@ pub static BLOCKS_SULFUR_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sulfur_slab"),
 };
 pub static BLOCKS_SULFUR_SPIKE: LootTable = LootTable {
     pools: &[LootPool {
@@ -38844,6 +39876,7 @@ pub static BLOCKS_SULFUR_SPIKE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sulfur_spike"),
 };
 pub static BLOCKS_SULFUR_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -38860,6 +39893,7 @@ pub static BLOCKS_SULFUR_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sulfur_stairs"),
 };
 pub static BLOCKS_SULFUR_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -38876,6 +39910,7 @@ pub static BLOCKS_SULFUR_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sulfur_wall"),
 };
 pub static BLOCKS_SUNFLOWER: LootTable = LootTable {
     pools: &[LootPool {
@@ -38892,14 +39927,17 @@ pub static BLOCKS_SUNFLOWER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/sunflower"),
 };
 pub static BLOCKS_SUSPICIOUS_GRAVEL: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/suspicious_gravel"),
 };
 pub static BLOCKS_SUSPICIOUS_SAND: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/suspicious_sand"),
 };
 pub static BLOCKS_SWEET_BERRY_BUSH: LootTable = LootTable {
     pools: &[
@@ -38969,6 +40007,7 @@ pub static BLOCKS_SWEET_BERRY_BUSH: LootTable = LootTable {
         enchantment: None,
         condition: LootCondition::None,
     }],
+    random_sequence: Some("minecraft:blocks/sweet_berry_bush"),
 };
 pub static BLOCKS_TALL_DRY_GRASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -38988,6 +40027,7 @@ pub static BLOCKS_TALL_DRY_GRASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/tall_dry_grass"),
 };
 pub static BLOCKS_TALL_GRASS: LootTable = LootTable {
     pools: &[
@@ -39081,6 +40121,7 @@ pub static BLOCKS_TALL_GRASS: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/tall_grass"),
 };
 pub static BLOCKS_TALL_SEAGRASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -39104,6 +40145,7 @@ pub static BLOCKS_TALL_SEAGRASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/tall_seagrass"),
 };
 pub static BLOCKS_TARGET: LootTable = LootTable {
     pools: &[LootPool {
@@ -39120,6 +40162,7 @@ pub static BLOCKS_TARGET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/target"),
 };
 pub static BLOCKS_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -39136,6 +40179,7 @@ pub static BLOCKS_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/terracotta"),
 };
 pub static BLOCKS_TINTED_GLASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -39152,6 +40196,7 @@ pub static BLOCKS_TINTED_GLASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/tinted_glass"),
 };
 pub static BLOCKS_TNT: LootTable = LootTable {
     pools: &[LootPool {
@@ -39168,6 +40213,7 @@ pub static BLOCKS_TNT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/tnt"),
 };
 pub static BLOCKS_TORCH: LootTable = LootTable {
     pools: &[LootPool {
@@ -39184,6 +40230,7 @@ pub static BLOCKS_TORCH: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/torch"),
 };
 pub static BLOCKS_TORCHFLOWER: LootTable = LootTable {
     pools: &[LootPool {
@@ -39200,6 +40247,7 @@ pub static BLOCKS_TORCHFLOWER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/torchflower"),
 };
 pub static BLOCKS_TORCHFLOWER_CROP: LootTable = LootTable {
     pools: &[LootPool {
@@ -39220,6 +40268,7 @@ pub static BLOCKS_TORCHFLOWER_CROP: LootTable = LootTable {
         enchantment: None,
         condition: LootCondition::None,
     }],
+    random_sequence: Some("minecraft:blocks/torchflower_crop"),
 };
 pub static BLOCKS_TRAPPED_CHEST: LootTable = LootTable {
     pools: &[LootPool {
@@ -39236,10 +40285,12 @@ pub static BLOCKS_TRAPPED_CHEST: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/trapped_chest"),
 };
 pub static BLOCKS_TRIAL_SPAWNER: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/trial_spawner"),
 };
 pub static BLOCKS_TRIPWIRE: LootTable = LootTable {
     pools: &[LootPool {
@@ -39256,6 +40307,7 @@ pub static BLOCKS_TRIPWIRE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/tripwire"),
 };
 pub static BLOCKS_TRIPWIRE_HOOK: LootTable = LootTable {
     pools: &[LootPool {
@@ -39272,6 +40324,7 @@ pub static BLOCKS_TRIPWIRE_HOOK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/tripwire_hook"),
 };
 pub static BLOCKS_TUBE_CORAL: LootTable = LootTable {
     pools: &[LootPool {
@@ -39288,6 +40341,7 @@ pub static BLOCKS_TUBE_CORAL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/tube_coral"),
 };
 pub static BLOCKS_TUBE_CORAL_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -39319,6 +40373,7 @@ pub static BLOCKS_TUBE_CORAL_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/tube_coral_block"),
 };
 pub static BLOCKS_TUBE_CORAL_FAN: LootTable = LootTable {
     pools: &[LootPool {
@@ -39335,6 +40390,7 @@ pub static BLOCKS_TUBE_CORAL_FAN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/tube_coral_fan"),
 };
 pub static BLOCKS_TUFF: LootTable = LootTable {
     pools: &[LootPool {
@@ -39351,6 +40407,7 @@ pub static BLOCKS_TUFF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/tuff"),
 };
 pub static BLOCKS_TUFF_BRICK_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -39381,6 +40438,7 @@ pub static BLOCKS_TUFF_BRICK_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/tuff_brick_slab"),
 };
 pub static BLOCKS_TUFF_BRICK_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -39397,6 +40455,7 @@ pub static BLOCKS_TUFF_BRICK_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/tuff_brick_stairs"),
 };
 pub static BLOCKS_TUFF_BRICK_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -39413,6 +40472,7 @@ pub static BLOCKS_TUFF_BRICK_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/tuff_brick_wall"),
 };
 pub static BLOCKS_TUFF_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -39429,6 +40489,7 @@ pub static BLOCKS_TUFF_BRICKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/tuff_bricks"),
 };
 pub static BLOCKS_TUFF_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -39459,6 +40520,7 @@ pub static BLOCKS_TUFF_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/tuff_slab"),
 };
 pub static BLOCKS_TUFF_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -39475,6 +40537,7 @@ pub static BLOCKS_TUFF_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/tuff_stairs"),
 };
 pub static BLOCKS_TUFF_WALL: LootTable = LootTable {
     pools: &[LootPool {
@@ -39491,6 +40554,7 @@ pub static BLOCKS_TUFF_WALL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/tuff_wall"),
 };
 pub static BLOCKS_TURTLE_EGG: LootTable = LootTable {
     pools: &[LootPool {
@@ -39507,6 +40571,7 @@ pub static BLOCKS_TURTLE_EGG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/turtle_egg"),
 };
 pub static BLOCKS_TWISTING_VINES: LootTable = LootTable {
     pools: &[LootPool {
@@ -39544,6 +40609,7 @@ pub static BLOCKS_TWISTING_VINES: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/twisting_vines"),
 };
 pub static BLOCKS_TWISTING_VINES_PLANT: LootTable = LootTable {
     pools: &[LootPool {
@@ -39581,10 +40647,12 @@ pub static BLOCKS_TWISTING_VINES_PLANT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/twisting_vines_plant"),
 };
 pub static BLOCKS_VAULT: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/vault"),
 };
 pub static BLOCKS_VERDANT_FROGLIGHT: LootTable = LootTable {
     pools: &[LootPool {
@@ -39601,6 +40669,7 @@ pub static BLOCKS_VERDANT_FROGLIGHT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/verdant_froglight"),
 };
 pub static BLOCKS_VINE: LootTable = LootTable {
     pools: &[LootPool {
@@ -39617,6 +40686,7 @@ pub static BLOCKS_VINE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/vine"),
 };
 pub static BLOCKS_WARPED_BUTTON: LootTable = LootTable {
     pools: &[LootPool {
@@ -39633,6 +40703,7 @@ pub static BLOCKS_WARPED_BUTTON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/warped_button"),
 };
 pub static BLOCKS_WARPED_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -39649,6 +40720,7 @@ pub static BLOCKS_WARPED_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/warped_door"),
 };
 pub static BLOCKS_WARPED_FENCE: LootTable = LootTable {
     pools: &[LootPool {
@@ -39665,6 +40737,7 @@ pub static BLOCKS_WARPED_FENCE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/warped_fence"),
 };
 pub static BLOCKS_WARPED_FENCE_GATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -39681,6 +40754,7 @@ pub static BLOCKS_WARPED_FENCE_GATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/warped_fence_gate"),
 };
 pub static BLOCKS_WARPED_FUNGUS: LootTable = LootTable {
     pools: &[LootPool {
@@ -39697,6 +40771,7 @@ pub static BLOCKS_WARPED_FUNGUS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/warped_fungus"),
 };
 pub static BLOCKS_WARPED_HANGING_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -39713,6 +40788,7 @@ pub static BLOCKS_WARPED_HANGING_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/warped_hanging_sign"),
 };
 pub static BLOCKS_WARPED_HYPHAE: LootTable = LootTable {
     pools: &[LootPool {
@@ -39729,6 +40805,7 @@ pub static BLOCKS_WARPED_HYPHAE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/warped_hyphae"),
 };
 pub static BLOCKS_WARPED_NYLIUM: LootTable = LootTable {
     pools: &[LootPool {
@@ -39760,6 +40837,7 @@ pub static BLOCKS_WARPED_NYLIUM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/warped_nylium"),
 };
 pub static BLOCKS_WARPED_PLANKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -39776,6 +40854,7 @@ pub static BLOCKS_WARPED_PLANKS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/warped_planks"),
 };
 pub static BLOCKS_WARPED_PRESSURE_PLATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -39792,6 +40871,7 @@ pub static BLOCKS_WARPED_PRESSURE_PLATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/warped_pressure_plate"),
 };
 pub static BLOCKS_WARPED_ROOTS: LootTable = LootTable {
     pools: &[LootPool {
@@ -39808,6 +40888,7 @@ pub static BLOCKS_WARPED_ROOTS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/warped_roots"),
 };
 pub static BLOCKS_WARPED_SHELF: LootTable = LootTable {
     pools: &[LootPool {
@@ -39824,6 +40905,7 @@ pub static BLOCKS_WARPED_SHELF: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/warped_shelf"),
 };
 pub static BLOCKS_WARPED_SIGN: LootTable = LootTable {
     pools: &[LootPool {
@@ -39840,6 +40922,7 @@ pub static BLOCKS_WARPED_SIGN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/warped_sign"),
 };
 pub static BLOCKS_WARPED_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -39870,6 +40953,7 @@ pub static BLOCKS_WARPED_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/warped_slab"),
 };
 pub static BLOCKS_WARPED_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -39886,6 +40970,7 @@ pub static BLOCKS_WARPED_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/warped_stairs"),
 };
 pub static BLOCKS_WARPED_STEM: LootTable = LootTable {
     pools: &[LootPool {
@@ -39902,6 +40987,7 @@ pub static BLOCKS_WARPED_STEM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/warped_stem"),
 };
 pub static BLOCKS_WARPED_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -39918,6 +41004,7 @@ pub static BLOCKS_WARPED_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/warped_trapdoor"),
 };
 pub static BLOCKS_WARPED_WART_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -39934,6 +41021,7 @@ pub static BLOCKS_WARPED_WART_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/warped_wart_block"),
 };
 pub static BLOCKS_WATER_CAULDRON: LootTable = LootTable {
     pools: &[LootPool {
@@ -39950,6 +41038,7 @@ pub static BLOCKS_WATER_CAULDRON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/water_cauldron"),
 };
 pub static BLOCKS_WAXED_CHISELED_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -39966,6 +41055,7 @@ pub static BLOCKS_WAXED_CHISELED_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_chiseled_copper"),
 };
 pub static BLOCKS_WAXED_COPPER_BARS: LootTable = LootTable {
     pools: &[LootPool {
@@ -39982,6 +41072,7 @@ pub static BLOCKS_WAXED_COPPER_BARS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_copper_bars"),
 };
 pub static BLOCKS_WAXED_COPPER_BLOCK: LootTable = LootTable {
     pools: &[LootPool {
@@ -39998,6 +41089,7 @@ pub static BLOCKS_WAXED_COPPER_BLOCK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_copper_block"),
 };
 pub static BLOCKS_WAXED_COPPER_BULB: LootTable = LootTable {
     pools: &[LootPool {
@@ -40014,6 +41106,7 @@ pub static BLOCKS_WAXED_COPPER_BULB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_copper_bulb"),
 };
 pub static BLOCKS_WAXED_COPPER_CHAIN: LootTable = LootTable {
     pools: &[LootPool {
@@ -40030,6 +41123,7 @@ pub static BLOCKS_WAXED_COPPER_CHAIN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_copper_chain"),
 };
 pub static BLOCKS_WAXED_COPPER_CHEST: LootTable = LootTable {
     pools: &[LootPool {
@@ -40046,6 +41140,7 @@ pub static BLOCKS_WAXED_COPPER_CHEST: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_copper_chest"),
 };
 pub static BLOCKS_WAXED_COPPER_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -40062,6 +41157,7 @@ pub static BLOCKS_WAXED_COPPER_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_copper_door"),
 };
 pub static BLOCKS_WAXED_COPPER_GOLEM_STATUE: LootTable = LootTable {
     pools: &[LootPool {
@@ -40078,6 +41174,7 @@ pub static BLOCKS_WAXED_COPPER_GOLEM_STATUE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_copper_golem_statue"),
 };
 pub static BLOCKS_WAXED_COPPER_GRATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -40094,6 +41191,7 @@ pub static BLOCKS_WAXED_COPPER_GRATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_copper_grate"),
 };
 pub static BLOCKS_WAXED_COPPER_LANTERN: LootTable = LootTable {
     pools: &[LootPool {
@@ -40110,6 +41208,7 @@ pub static BLOCKS_WAXED_COPPER_LANTERN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_copper_lantern"),
 };
 pub static BLOCKS_WAXED_COPPER_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -40126,6 +41225,7 @@ pub static BLOCKS_WAXED_COPPER_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_copper_trapdoor"),
 };
 pub static BLOCKS_WAXED_CUT_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -40142,6 +41242,7 @@ pub static BLOCKS_WAXED_CUT_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_cut_copper"),
 };
 pub static BLOCKS_WAXED_CUT_COPPER_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -40172,6 +41273,7 @@ pub static BLOCKS_WAXED_CUT_COPPER_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_cut_copper_slab"),
 };
 pub static BLOCKS_WAXED_CUT_COPPER_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -40188,6 +41290,7 @@ pub static BLOCKS_WAXED_CUT_COPPER_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_cut_copper_stairs"),
 };
 pub static BLOCKS_WAXED_EXPOSED_CHISELED_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -40204,6 +41307,7 @@ pub static BLOCKS_WAXED_EXPOSED_CHISELED_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_exposed_chiseled_copper"),
 };
 pub static BLOCKS_WAXED_EXPOSED_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -40220,6 +41324,7 @@ pub static BLOCKS_WAXED_EXPOSED_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_exposed_copper"),
 };
 pub static BLOCKS_WAXED_EXPOSED_COPPER_BARS: LootTable = LootTable {
     pools: &[LootPool {
@@ -40236,6 +41341,7 @@ pub static BLOCKS_WAXED_EXPOSED_COPPER_BARS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_exposed_copper_bars"),
 };
 pub static BLOCKS_WAXED_EXPOSED_COPPER_BULB: LootTable = LootTable {
     pools: &[LootPool {
@@ -40252,6 +41358,7 @@ pub static BLOCKS_WAXED_EXPOSED_COPPER_BULB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_exposed_copper_bulb"),
 };
 pub static BLOCKS_WAXED_EXPOSED_COPPER_CHAIN: LootTable = LootTable {
     pools: &[LootPool {
@@ -40268,6 +41375,7 @@ pub static BLOCKS_WAXED_EXPOSED_COPPER_CHAIN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_exposed_copper_chain"),
 };
 pub static BLOCKS_WAXED_EXPOSED_COPPER_CHEST: LootTable = LootTable {
     pools: &[LootPool {
@@ -40284,6 +41392,7 @@ pub static BLOCKS_WAXED_EXPOSED_COPPER_CHEST: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_exposed_copper_chest"),
 };
 pub static BLOCKS_WAXED_EXPOSED_COPPER_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -40300,6 +41409,7 @@ pub static BLOCKS_WAXED_EXPOSED_COPPER_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_exposed_copper_door"),
 };
 pub static BLOCKS_WAXED_EXPOSED_COPPER_GOLEM_STATUE: LootTable = LootTable {
     pools: &[LootPool {
@@ -40316,6 +41426,7 @@ pub static BLOCKS_WAXED_EXPOSED_COPPER_GOLEM_STATUE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_exposed_copper_golem_statue"),
 };
 pub static BLOCKS_WAXED_EXPOSED_COPPER_GRATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -40332,6 +41443,7 @@ pub static BLOCKS_WAXED_EXPOSED_COPPER_GRATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_exposed_copper_grate"),
 };
 pub static BLOCKS_WAXED_EXPOSED_COPPER_LANTERN: LootTable = LootTable {
     pools: &[LootPool {
@@ -40348,6 +41460,7 @@ pub static BLOCKS_WAXED_EXPOSED_COPPER_LANTERN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_exposed_copper_lantern"),
 };
 pub static BLOCKS_WAXED_EXPOSED_COPPER_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -40364,6 +41477,7 @@ pub static BLOCKS_WAXED_EXPOSED_COPPER_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_exposed_copper_trapdoor"),
 };
 pub static BLOCKS_WAXED_EXPOSED_CUT_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -40380,6 +41494,7 @@ pub static BLOCKS_WAXED_EXPOSED_CUT_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_exposed_cut_copper"),
 };
 pub static BLOCKS_WAXED_EXPOSED_CUT_COPPER_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -40410,6 +41525,7 @@ pub static BLOCKS_WAXED_EXPOSED_CUT_COPPER_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_exposed_cut_copper_slab"),
 };
 pub static BLOCKS_WAXED_EXPOSED_CUT_COPPER_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -40426,6 +41542,7 @@ pub static BLOCKS_WAXED_EXPOSED_CUT_COPPER_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_exposed_cut_copper_stairs"),
 };
 pub static BLOCKS_WAXED_EXPOSED_LIGHTNING_ROD: LootTable = LootTable {
     pools: &[LootPool {
@@ -40442,6 +41559,7 @@ pub static BLOCKS_WAXED_EXPOSED_LIGHTNING_ROD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_exposed_lightning_rod"),
 };
 pub static BLOCKS_WAXED_LIGHTNING_ROD: LootTable = LootTable {
     pools: &[LootPool {
@@ -40458,6 +41576,7 @@ pub static BLOCKS_WAXED_LIGHTNING_ROD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_lightning_rod"),
 };
 pub static BLOCKS_WAXED_OXIDIZED_CHISELED_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -40474,6 +41593,7 @@ pub static BLOCKS_WAXED_OXIDIZED_CHISELED_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_oxidized_chiseled_copper"),
 };
 pub static BLOCKS_WAXED_OXIDIZED_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -40490,6 +41610,7 @@ pub static BLOCKS_WAXED_OXIDIZED_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_oxidized_copper"),
 };
 pub static BLOCKS_WAXED_OXIDIZED_COPPER_BARS: LootTable = LootTable {
     pools: &[LootPool {
@@ -40506,6 +41627,7 @@ pub static BLOCKS_WAXED_OXIDIZED_COPPER_BARS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_oxidized_copper_bars"),
 };
 pub static BLOCKS_WAXED_OXIDIZED_COPPER_BULB: LootTable = LootTable {
     pools: &[LootPool {
@@ -40522,6 +41644,7 @@ pub static BLOCKS_WAXED_OXIDIZED_COPPER_BULB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_oxidized_copper_bulb"),
 };
 pub static BLOCKS_WAXED_OXIDIZED_COPPER_CHAIN: LootTable = LootTable {
     pools: &[LootPool {
@@ -40538,6 +41661,7 @@ pub static BLOCKS_WAXED_OXIDIZED_COPPER_CHAIN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_oxidized_copper_chain"),
 };
 pub static BLOCKS_WAXED_OXIDIZED_COPPER_CHEST: LootTable = LootTable {
     pools: &[LootPool {
@@ -40554,6 +41678,7 @@ pub static BLOCKS_WAXED_OXIDIZED_COPPER_CHEST: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_oxidized_copper_chest"),
 };
 pub static BLOCKS_WAXED_OXIDIZED_COPPER_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -40570,6 +41695,7 @@ pub static BLOCKS_WAXED_OXIDIZED_COPPER_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_oxidized_copper_door"),
 };
 pub static BLOCKS_WAXED_OXIDIZED_COPPER_GOLEM_STATUE: LootTable = LootTable {
     pools: &[LootPool {
@@ -40586,6 +41712,7 @@ pub static BLOCKS_WAXED_OXIDIZED_COPPER_GOLEM_STATUE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_oxidized_copper_golem_statue"),
 };
 pub static BLOCKS_WAXED_OXIDIZED_COPPER_GRATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -40602,6 +41729,7 @@ pub static BLOCKS_WAXED_OXIDIZED_COPPER_GRATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_oxidized_copper_grate"),
 };
 pub static BLOCKS_WAXED_OXIDIZED_COPPER_LANTERN: LootTable = LootTable {
     pools: &[LootPool {
@@ -40618,6 +41746,7 @@ pub static BLOCKS_WAXED_OXIDIZED_COPPER_LANTERN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_oxidized_copper_lantern"),
 };
 pub static BLOCKS_WAXED_OXIDIZED_COPPER_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -40634,6 +41763,7 @@ pub static BLOCKS_WAXED_OXIDIZED_COPPER_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_oxidized_copper_trapdoor"),
 };
 pub static BLOCKS_WAXED_OXIDIZED_CUT_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -40650,6 +41780,7 @@ pub static BLOCKS_WAXED_OXIDIZED_CUT_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_oxidized_cut_copper"),
 };
 pub static BLOCKS_WAXED_OXIDIZED_CUT_COPPER_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -40680,6 +41811,7 @@ pub static BLOCKS_WAXED_OXIDIZED_CUT_COPPER_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_oxidized_cut_copper_slab"),
 };
 pub static BLOCKS_WAXED_OXIDIZED_CUT_COPPER_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -40696,6 +41828,7 @@ pub static BLOCKS_WAXED_OXIDIZED_CUT_COPPER_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_oxidized_cut_copper_stairs"),
 };
 pub static BLOCKS_WAXED_OXIDIZED_LIGHTNING_ROD: LootTable = LootTable {
     pools: &[LootPool {
@@ -40712,6 +41845,7 @@ pub static BLOCKS_WAXED_OXIDIZED_LIGHTNING_ROD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_oxidized_lightning_rod"),
 };
 pub static BLOCKS_WAXED_WEATHERED_CHISELED_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -40728,6 +41862,7 @@ pub static BLOCKS_WAXED_WEATHERED_CHISELED_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_weathered_chiseled_copper"),
 };
 pub static BLOCKS_WAXED_WEATHERED_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -40744,6 +41879,7 @@ pub static BLOCKS_WAXED_WEATHERED_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_weathered_copper"),
 };
 pub static BLOCKS_WAXED_WEATHERED_COPPER_BARS: LootTable = LootTable {
     pools: &[LootPool {
@@ -40760,6 +41896,7 @@ pub static BLOCKS_WAXED_WEATHERED_COPPER_BARS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_weathered_copper_bars"),
 };
 pub static BLOCKS_WAXED_WEATHERED_COPPER_BULB: LootTable = LootTable {
     pools: &[LootPool {
@@ -40776,6 +41913,7 @@ pub static BLOCKS_WAXED_WEATHERED_COPPER_BULB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_weathered_copper_bulb"),
 };
 pub static BLOCKS_WAXED_WEATHERED_COPPER_CHAIN: LootTable = LootTable {
     pools: &[LootPool {
@@ -40792,6 +41930,7 @@ pub static BLOCKS_WAXED_WEATHERED_COPPER_CHAIN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_weathered_copper_chain"),
 };
 pub static BLOCKS_WAXED_WEATHERED_COPPER_CHEST: LootTable = LootTable {
     pools: &[LootPool {
@@ -40808,6 +41947,7 @@ pub static BLOCKS_WAXED_WEATHERED_COPPER_CHEST: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_weathered_copper_chest"),
 };
 pub static BLOCKS_WAXED_WEATHERED_COPPER_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -40824,6 +41964,7 @@ pub static BLOCKS_WAXED_WEATHERED_COPPER_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_weathered_copper_door"),
 };
 pub static BLOCKS_WAXED_WEATHERED_COPPER_GOLEM_STATUE: LootTable = LootTable {
     pools: &[LootPool {
@@ -40840,6 +41981,7 @@ pub static BLOCKS_WAXED_WEATHERED_COPPER_GOLEM_STATUE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_weathered_copper_golem_statue"),
 };
 pub static BLOCKS_WAXED_WEATHERED_COPPER_GRATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -40856,6 +41998,7 @@ pub static BLOCKS_WAXED_WEATHERED_COPPER_GRATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_weathered_copper_grate"),
 };
 pub static BLOCKS_WAXED_WEATHERED_COPPER_LANTERN: LootTable = LootTable {
     pools: &[LootPool {
@@ -40872,6 +42015,7 @@ pub static BLOCKS_WAXED_WEATHERED_COPPER_LANTERN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_weathered_copper_lantern"),
 };
 pub static BLOCKS_WAXED_WEATHERED_COPPER_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -40888,6 +42032,7 @@ pub static BLOCKS_WAXED_WEATHERED_COPPER_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_weathered_copper_trapdoor"),
 };
 pub static BLOCKS_WAXED_WEATHERED_CUT_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -40904,6 +42049,7 @@ pub static BLOCKS_WAXED_WEATHERED_CUT_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_weathered_cut_copper"),
 };
 pub static BLOCKS_WAXED_WEATHERED_CUT_COPPER_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -40934,6 +42080,7 @@ pub static BLOCKS_WAXED_WEATHERED_CUT_COPPER_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_weathered_cut_copper_slab"),
 };
 pub static BLOCKS_WAXED_WEATHERED_CUT_COPPER_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -40950,6 +42097,7 @@ pub static BLOCKS_WAXED_WEATHERED_CUT_COPPER_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_weathered_cut_copper_stairs"),
 };
 pub static BLOCKS_WAXED_WEATHERED_LIGHTNING_ROD: LootTable = LootTable {
     pools: &[LootPool {
@@ -40966,6 +42114,7 @@ pub static BLOCKS_WAXED_WEATHERED_LIGHTNING_ROD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/waxed_weathered_lightning_rod"),
 };
 pub static BLOCKS_WEATHERED_CHISELED_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -40982,6 +42131,7 @@ pub static BLOCKS_WEATHERED_CHISELED_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/weathered_chiseled_copper"),
 };
 pub static BLOCKS_WEATHERED_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -40998,6 +42148,7 @@ pub static BLOCKS_WEATHERED_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/weathered_copper"),
 };
 pub static BLOCKS_WEATHERED_COPPER_BARS: LootTable = LootTable {
     pools: &[LootPool {
@@ -41014,6 +42165,7 @@ pub static BLOCKS_WEATHERED_COPPER_BARS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/weathered_copper_bars"),
 };
 pub static BLOCKS_WEATHERED_COPPER_BULB: LootTable = LootTable {
     pools: &[LootPool {
@@ -41030,6 +42182,7 @@ pub static BLOCKS_WEATHERED_COPPER_BULB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/weathered_copper_bulb"),
 };
 pub static BLOCKS_WEATHERED_COPPER_CHAIN: LootTable = LootTable {
     pools: &[LootPool {
@@ -41046,6 +42199,7 @@ pub static BLOCKS_WEATHERED_COPPER_CHAIN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/weathered_copper_chain"),
 };
 pub static BLOCKS_WEATHERED_COPPER_CHEST: LootTable = LootTable {
     pools: &[LootPool {
@@ -41062,6 +42216,7 @@ pub static BLOCKS_WEATHERED_COPPER_CHEST: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/weathered_copper_chest"),
 };
 pub static BLOCKS_WEATHERED_COPPER_DOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -41078,6 +42233,7 @@ pub static BLOCKS_WEATHERED_COPPER_DOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/weathered_copper_door"),
 };
 pub static BLOCKS_WEATHERED_COPPER_GOLEM_STATUE: LootTable = LootTable {
     pools: &[LootPool {
@@ -41094,6 +42250,7 @@ pub static BLOCKS_WEATHERED_COPPER_GOLEM_STATUE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/weathered_copper_golem_statue"),
 };
 pub static BLOCKS_WEATHERED_COPPER_GRATE: LootTable = LootTable {
     pools: &[LootPool {
@@ -41110,6 +42267,7 @@ pub static BLOCKS_WEATHERED_COPPER_GRATE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/weathered_copper_grate"),
 };
 pub static BLOCKS_WEATHERED_COPPER_LANTERN: LootTable = LootTable {
     pools: &[LootPool {
@@ -41126,6 +42284,7 @@ pub static BLOCKS_WEATHERED_COPPER_LANTERN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/weathered_copper_lantern"),
 };
 pub static BLOCKS_WEATHERED_COPPER_TRAPDOOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -41142,6 +42301,7 @@ pub static BLOCKS_WEATHERED_COPPER_TRAPDOOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/weathered_copper_trapdoor"),
 };
 pub static BLOCKS_WEATHERED_CUT_COPPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -41158,6 +42318,7 @@ pub static BLOCKS_WEATHERED_CUT_COPPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/weathered_cut_copper"),
 };
 pub static BLOCKS_WEATHERED_CUT_COPPER_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -41188,6 +42349,7 @@ pub static BLOCKS_WEATHERED_CUT_COPPER_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/weathered_cut_copper_slab"),
 };
 pub static BLOCKS_WEATHERED_CUT_COPPER_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -41204,6 +42366,7 @@ pub static BLOCKS_WEATHERED_CUT_COPPER_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/weathered_cut_copper_stairs"),
 };
 pub static BLOCKS_WEATHERED_LIGHTNING_ROD: LootTable = LootTable {
     pools: &[LootPool {
@@ -41220,6 +42383,7 @@ pub static BLOCKS_WEATHERED_LIGHTNING_ROD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/weathered_lightning_rod"),
 };
 pub static BLOCKS_WEEPING_VINES: LootTable = LootTable {
     pools: &[LootPool {
@@ -41257,6 +42421,7 @@ pub static BLOCKS_WEEPING_VINES: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/weeping_vines"),
 };
 pub static BLOCKS_WEEPING_VINES_PLANT: LootTable = LootTable {
     pools: &[LootPool {
@@ -41294,6 +42459,7 @@ pub static BLOCKS_WEEPING_VINES_PLANT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/weeping_vines_plant"),
 };
 pub static BLOCKS_WET_SPONGE: LootTable = LootTable {
     pools: &[LootPool {
@@ -41310,6 +42476,7 @@ pub static BLOCKS_WET_SPONGE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/wet_sponge"),
 };
 pub static BLOCKS_WHEAT: LootTable = LootTable {
     pools: &[
@@ -41367,6 +42534,7 @@ pub static BLOCKS_WHEAT: LootTable = LootTable {
         enchantment: None,
         condition: LootCondition::None,
     }],
+    random_sequence: Some("minecraft:blocks/wheat"),
 };
 pub static BLOCKS_WHITE_BANNER: LootTable = LootTable {
     pools: &[LootPool {
@@ -41383,6 +42551,7 @@ pub static BLOCKS_WHITE_BANNER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/white_banner"),
 };
 pub static BLOCKS_WHITE_BED: LootTable = LootTable {
     pools: &[LootPool {
@@ -41399,6 +42568,7 @@ pub static BLOCKS_WHITE_BED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/white_bed"),
 };
 pub static BLOCKS_WHITE_CANDLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -41445,6 +42615,7 @@ pub static BLOCKS_WHITE_CANDLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/white_candle"),
 };
 pub static BLOCKS_WHITE_CANDLE_CAKE: LootTable = LootTable {
     pools: &[LootPool {
@@ -41461,6 +42632,7 @@ pub static BLOCKS_WHITE_CANDLE_CAKE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/white_candle_cake"),
 };
 pub static BLOCKS_WHITE_CARPET: LootTable = LootTable {
     pools: &[LootPool {
@@ -41477,6 +42649,7 @@ pub static BLOCKS_WHITE_CARPET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/white_carpet"),
 };
 pub static BLOCKS_WHITE_CONCRETE: LootTable = LootTable {
     pools: &[LootPool {
@@ -41493,6 +42666,7 @@ pub static BLOCKS_WHITE_CONCRETE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/white_concrete"),
 };
 pub static BLOCKS_WHITE_CONCRETE_POWDER: LootTable = LootTable {
     pools: &[LootPool {
@@ -41509,6 +42683,7 @@ pub static BLOCKS_WHITE_CONCRETE_POWDER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/white_concrete_powder"),
 };
 pub static BLOCKS_WHITE_CONCRETE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -41539,6 +42714,7 @@ pub static BLOCKS_WHITE_CONCRETE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/white_concrete_slab"),
 };
 pub static BLOCKS_WHITE_CONCRETE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -41555,6 +42731,7 @@ pub static BLOCKS_WHITE_CONCRETE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/white_concrete_stairs"),
 };
 pub static BLOCKS_WHITE_GLAZED_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -41571,6 +42748,7 @@ pub static BLOCKS_WHITE_GLAZED_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/white_glazed_terracotta"),
 };
 pub static BLOCKS_WHITE_SHULKER_BOX: LootTable = LootTable {
     pools: &[LootPool {
@@ -41587,6 +42765,7 @@ pub static BLOCKS_WHITE_SHULKER_BOX: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/white_shulker_box"),
 };
 pub static BLOCKS_WHITE_STAINED_GLASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -41603,6 +42782,7 @@ pub static BLOCKS_WHITE_STAINED_GLASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/white_stained_glass"),
 };
 pub static BLOCKS_WHITE_STAINED_GLASS_PANE: LootTable = LootTable {
     pools: &[LootPool {
@@ -41619,6 +42799,7 @@ pub static BLOCKS_WHITE_STAINED_GLASS_PANE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/white_stained_glass_pane"),
 };
 pub static BLOCKS_WHITE_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -41635,6 +42816,7 @@ pub static BLOCKS_WHITE_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/white_terracotta"),
 };
 pub static BLOCKS_WHITE_TULIP: LootTable = LootTable {
     pools: &[LootPool {
@@ -41651,6 +42833,7 @@ pub static BLOCKS_WHITE_TULIP: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/white_tulip"),
 };
 pub static BLOCKS_WHITE_WOOL: LootTable = LootTable {
     pools: &[LootPool {
@@ -41667,6 +42850,7 @@ pub static BLOCKS_WHITE_WOOL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/white_wool"),
 };
 pub static BLOCKS_WHITE_WOOL_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -41697,6 +42881,7 @@ pub static BLOCKS_WHITE_WOOL_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/white_wool_slab"),
 };
 pub static BLOCKS_WHITE_WOOL_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -41713,6 +42898,7 @@ pub static BLOCKS_WHITE_WOOL_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/white_wool_stairs"),
 };
 pub static BLOCKS_WILDFLOWERS: LootTable = LootTable {
     pools: &[LootPool {
@@ -41767,6 +42953,7 @@ pub static BLOCKS_WILDFLOWERS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/wildflowers"),
 };
 pub static BLOCKS_WITHER_ROSE: LootTable = LootTable {
     pools: &[LootPool {
@@ -41783,6 +42970,7 @@ pub static BLOCKS_WITHER_ROSE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/wither_rose"),
 };
 pub static BLOCKS_WITHER_SKELETON_SKULL: LootTable = LootTable {
     pools: &[LootPool {
@@ -41799,6 +42987,7 @@ pub static BLOCKS_WITHER_SKELETON_SKULL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/wither_skeleton_skull"),
 };
 pub static BLOCKS_YELLOW_BANNER: LootTable = LootTable {
     pools: &[LootPool {
@@ -41815,6 +43004,7 @@ pub static BLOCKS_YELLOW_BANNER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/yellow_banner"),
 };
 pub static BLOCKS_YELLOW_BED: LootTable = LootTable {
     pools: &[LootPool {
@@ -41831,6 +43021,7 @@ pub static BLOCKS_YELLOW_BED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/yellow_bed"),
 };
 pub static BLOCKS_YELLOW_CANDLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -41877,6 +43068,7 @@ pub static BLOCKS_YELLOW_CANDLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/yellow_candle"),
 };
 pub static BLOCKS_YELLOW_CANDLE_CAKE: LootTable = LootTable {
     pools: &[LootPool {
@@ -41893,6 +43085,7 @@ pub static BLOCKS_YELLOW_CANDLE_CAKE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/yellow_candle_cake"),
 };
 pub static BLOCKS_YELLOW_CARPET: LootTable = LootTable {
     pools: &[LootPool {
@@ -41909,6 +43102,7 @@ pub static BLOCKS_YELLOW_CARPET: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/yellow_carpet"),
 };
 pub static BLOCKS_YELLOW_CONCRETE: LootTable = LootTable {
     pools: &[LootPool {
@@ -41925,6 +43119,7 @@ pub static BLOCKS_YELLOW_CONCRETE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/yellow_concrete"),
 };
 pub static BLOCKS_YELLOW_CONCRETE_POWDER: LootTable = LootTable {
     pools: &[LootPool {
@@ -41941,6 +43136,7 @@ pub static BLOCKS_YELLOW_CONCRETE_POWDER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/yellow_concrete_powder"),
 };
 pub static BLOCKS_YELLOW_CONCRETE_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -41971,6 +43167,7 @@ pub static BLOCKS_YELLOW_CONCRETE_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/yellow_concrete_slab"),
 };
 pub static BLOCKS_YELLOW_CONCRETE_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -41987,6 +43184,7 @@ pub static BLOCKS_YELLOW_CONCRETE_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/yellow_concrete_stairs"),
 };
 pub static BLOCKS_YELLOW_GLAZED_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -42003,6 +43201,7 @@ pub static BLOCKS_YELLOW_GLAZED_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/yellow_glazed_terracotta"),
 };
 pub static BLOCKS_YELLOW_POPLAR_LEAVES: LootTable = LootTable {
     pools: &[
@@ -42081,6 +43280,7 @@ pub static BLOCKS_YELLOW_POPLAR_LEAVES: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/yellow_poplar_leaves"),
 };
 pub static BLOCKS_YELLOW_SHULKER_BOX: LootTable = LootTable {
     pools: &[LootPool {
@@ -42097,6 +43297,7 @@ pub static BLOCKS_YELLOW_SHULKER_BOX: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/yellow_shulker_box"),
 };
 pub static BLOCKS_YELLOW_STAINED_GLASS: LootTable = LootTable {
     pools: &[LootPool {
@@ -42113,6 +43314,7 @@ pub static BLOCKS_YELLOW_STAINED_GLASS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/yellow_stained_glass"),
 };
 pub static BLOCKS_YELLOW_STAINED_GLASS_PANE: LootTable = LootTable {
     pools: &[LootPool {
@@ -42129,6 +43331,7 @@ pub static BLOCKS_YELLOW_STAINED_GLASS_PANE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/yellow_stained_glass_pane"),
 };
 pub static BLOCKS_YELLOW_TERRACOTTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -42145,6 +43348,7 @@ pub static BLOCKS_YELLOW_TERRACOTTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/yellow_terracotta"),
 };
 pub static BLOCKS_YELLOW_WOOL: LootTable = LootTable {
     pools: &[LootPool {
@@ -42161,6 +43365,7 @@ pub static BLOCKS_YELLOW_WOOL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/yellow_wool"),
 };
 pub static BLOCKS_YELLOW_WOOL_SLAB: LootTable = LootTable {
     pools: &[LootPool {
@@ -42191,6 +43396,7 @@ pub static BLOCKS_YELLOW_WOOL_SLAB: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/yellow_wool_slab"),
 };
 pub static BLOCKS_YELLOW_WOOL_STAIRS: LootTable = LootTable {
     pools: &[LootPool {
@@ -42207,6 +43413,7 @@ pub static BLOCKS_YELLOW_WOOL_STAIRS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/yellow_wool_stairs"),
 };
 pub static BLOCKS_ZOMBIE_HEAD: LootTable = LootTable {
     pools: &[LootPool {
@@ -42223,6 +43430,7 @@ pub static BLOCKS_ZOMBIE_HEAD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:blocks/zombie_head"),
 };
 pub static BRUSH_ARMADILLO: LootTable = LootTable {
     pools: &[LootPool {
@@ -42239,6 +43447,7 @@ pub static BRUSH_ARMADILLO: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:brush/armadillo"),
 };
 pub static CARVE_PUMPKIN: LootTable = LootTable {
     pools: &[LootPool {
@@ -42262,6 +43471,7 @@ pub static CARVE_PUMPKIN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:carve/pumpkin"),
 };
 pub static CHARGED_CREEPER_CREEPER: LootTable = LootTable {
     pools: &[LootPool {
@@ -42278,6 +43488,7 @@ pub static CHARGED_CREEPER_CREEPER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:charged_creeper/creeper"),
 };
 pub static CHARGED_CREEPER_PIGLIN: LootTable = LootTable {
     pools: &[LootPool {
@@ -42294,6 +43505,7 @@ pub static CHARGED_CREEPER_PIGLIN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:charged_creeper/piglin"),
 };
 pub static CHARGED_CREEPER_ROOT: LootTable = LootTable {
     pools: &[LootPool {
@@ -42361,6 +43573,7 @@ pub static CHARGED_CREEPER_ROOT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:charged_creeper/root"),
 };
 pub static CHARGED_CREEPER_SKELETON: LootTable = LootTable {
     pools: &[LootPool {
@@ -42377,6 +43590,7 @@ pub static CHARGED_CREEPER_SKELETON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:charged_creeper/skeleton"),
 };
 pub static CHARGED_CREEPER_WITHER_SKELETON: LootTable = LootTable {
     pools: &[LootPool {
@@ -42393,6 +43607,7 @@ pub static CHARGED_CREEPER_WITHER_SKELETON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:charged_creeper/wither_skeleton"),
 };
 pub static CHARGED_CREEPER_ZOMBIE: LootTable = LootTable {
     pools: &[LootPool {
@@ -42409,6 +43624,7 @@ pub static CHARGED_CREEPER_ZOMBIE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:charged_creeper/zombie"),
 };
 pub static CHESTS_ABANDONED_CAMP_COMMON_CHEST: LootTable = LootTable {
     pools: &[
@@ -43029,6 +44245,7 @@ pub static CHESTS_ABANDONED_CAMP_COMMON_CHEST: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/abandoned_camp_common_chest"),
 };
 pub static CHESTS_ABANDONED_CAMP_SECRET_CHEST: LootTable = LootTable {
     pools: &[
@@ -43387,6 +44604,7 @@ pub static CHESTS_ABANDONED_CAMP_SECRET_CHEST: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/abandoned_camp_secret_chest"),
 };
 pub static CHESTS_ABANDONED_MINESHAFT: LootTable = LootTable {
     pools: &[
@@ -43749,6 +44967,7 @@ pub static CHESTS_ABANDONED_MINESHAFT: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/abandoned_mineshaft"),
 };
 pub static CHESTS_ANCIENT_CITY: LootTable = LootTable {
     pools: &[
@@ -44220,6 +45439,7 @@ pub static CHESTS_ANCIENT_CITY: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/ancient_city"),
 };
 pub static CHESTS_ANCIENT_CITY_ICE_BOX: LootTable = LootTable {
     pools: &[LootPool {
@@ -44341,6 +45561,7 @@ pub static CHESTS_ANCIENT_CITY_ICE_BOX: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/ancient_city_ice_box"),
 };
 pub static CHESTS_BASTION_BRIDGE: LootTable = LootTable {
     pools: &[
@@ -44767,6 +45988,7 @@ pub static CHESTS_BASTION_BRIDGE: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/bastion_bridge"),
 };
 pub static CHESTS_BASTION_HOGLIN_STABLE: LootTable = LootTable {
     pools: &[
@@ -45235,6 +46457,7 @@ pub static CHESTS_BASTION_HOGLIN_STABLE: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/bastion_hoglin_stable"),
 };
 pub static CHESTS_BASTION_OTHER: LootTable = LootTable {
     pools: &[
@@ -45893,6 +47116,7 @@ pub static CHESTS_BASTION_OTHER: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/bastion_other"),
 };
 pub static CHESTS_BASTION_TREASURE: LootTable = LootTable {
     pools: &[
@@ -46366,6 +47590,7 @@ pub static CHESTS_BASTION_TREASURE: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/bastion_treasure"),
 };
 pub static CHESTS_BURIED_TREASURE: LootTable = LootTable {
     pools: &[
@@ -46675,6 +47900,7 @@ pub static CHESTS_BURIED_TREASURE: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/buried_treasure"),
 };
 pub static CHESTS_DESERT_PYRAMID: LootTable = LootTable {
     pools: &[
@@ -47011,6 +48237,7 @@ pub static CHESTS_DESERT_PYRAMID: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/desert_pyramid"),
 };
 pub static CHESTS_END_CITY_TREASURE: LootTable = LootTable {
     pools: &[
@@ -47364,6 +48591,7 @@ pub static CHESTS_END_CITY_TREASURE: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/end_city_treasure"),
 };
 pub static CHESTS_IGLOO_CHEST: LootTable = LootTable {
     pools: &[
@@ -47482,6 +48710,7 @@ pub static CHESTS_IGLOO_CHEST: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/igloo_chest"),
 };
 pub static CHESTS_JUNGLE_TEMPLE: LootTable = LootTable {
     pools: &[
@@ -47704,6 +48933,7 @@ pub static CHESTS_JUNGLE_TEMPLE: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/jungle_temple"),
 };
 pub static CHESTS_JUNGLE_TEMPLE_DISPENSER: LootTable = LootTable {
     pools: &[LootPool {
@@ -47733,6 +48963,7 @@ pub static CHESTS_JUNGLE_TEMPLE_DISPENSER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/jungle_temple_dispenser"),
 };
 pub static CHESTS_NETHER_BRIDGE: LootTable = LootTable {
     pools: &[
@@ -47912,6 +49143,7 @@ pub static CHESTS_NETHER_BRIDGE: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/nether_bridge"),
 };
 pub static CHESTS_PILLAGER_OUTPOST: LootTable = LootTable {
     pools: &[
@@ -48171,6 +49403,7 @@ pub static CHESTS_PILLAGER_OUTPOST: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/pillager_outpost"),
 };
 pub static CHESTS_RUINED_PORTAL: LootTable = LootTable {
     pools: &[
@@ -48528,6 +49761,7 @@ pub static CHESTS_RUINED_PORTAL: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/ruined_portal"),
 };
 pub static CHESTS_SHIPWRECK_MAP: LootTable = LootTable {
     pools: &[
@@ -48732,6 +49966,7 @@ pub static CHESTS_SHIPWRECK_MAP: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/shipwreck_map"),
 };
 pub static CHESTS_SHIPWRECK_SUPPLY: LootTable = LootTable {
     pools: &[
@@ -49158,6 +50393,7 @@ pub static CHESTS_SHIPWRECK_SUPPLY: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/shipwreck_supply"),
 };
 pub static CHESTS_SHIPWRECK_TREASURE: LootTable = LootTable {
     pools: &[
@@ -49401,6 +50637,7 @@ pub static CHESTS_SHIPWRECK_TREASURE: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/shipwreck_treasure"),
 };
 pub static CHESTS_SIMPLE_DUNGEON: LootTable = LootTable {
     pools: &[
@@ -49754,6 +50991,7 @@ pub static CHESTS_SIMPLE_DUNGEON: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/simple_dungeon"),
 };
 pub static CHESTS_SPAWN_BONUS_CHEST: LootTable = LootTable {
     pools: &[
@@ -50023,6 +51261,7 @@ pub static CHESTS_SPAWN_BONUS_CHEST: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/spawn_bonus_chest"),
 };
 pub static CHESTS_STRONGHOLD_CORRIDOR: LootTable = LootTable {
     pools: &[
@@ -50284,6 +51523,7 @@ pub static CHESTS_STRONGHOLD_CORRIDOR: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/stronghold_corridor"),
 };
 pub static CHESTS_STRONGHOLD_CROSSING: LootTable = LootTable {
     pools: &[LootPool {
@@ -50420,6 +51660,7 @@ pub static CHESTS_STRONGHOLD_CROSSING: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/stronghold_crossing"),
 };
 pub static CHESTS_STRONGHOLD_LIBRARY: LootTable = LootTable {
     pools: &[
@@ -50510,6 +51751,7 @@ pub static CHESTS_STRONGHOLD_LIBRARY: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/stronghold_library"),
 };
 pub static CHESTS_TRIAL_CHAMBERS_CORRIDOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -50719,6 +51961,7 @@ pub static CHESTS_TRIAL_CHAMBERS_CORRIDOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/trial_chambers/corridor"),
 };
 pub static CHESTS_TRIAL_CHAMBERS_ENTRANCE: LootTable = LootTable {
     pools: &[LootPool {
@@ -50812,6 +52055,7 @@ pub static CHESTS_TRIAL_CHAMBERS_ENTRANCE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/trial_chambers/entrance"),
 };
 pub static CHESTS_TRIAL_CHAMBERS_INTERSECTION: LootTable = LootTable {
     pools: &[LootPool {
@@ -50971,6 +52215,7 @@ pub static CHESTS_TRIAL_CHAMBERS_INTERSECTION: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/trial_chambers/intersection"),
 };
 pub static CHESTS_TRIAL_CHAMBERS_INTERSECTION_BARREL: LootTable = LootTable {
     pools: &[LootPool {
@@ -51175,6 +52420,7 @@ pub static CHESTS_TRIAL_CHAMBERS_INTERSECTION_BARREL: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/trial_chambers/intersection_barrel"),
 };
 pub static CHESTS_TRIAL_CHAMBERS_REWARD: LootTable = LootTable {
     pools: &[
@@ -51231,6 +52477,7 @@ pub static CHESTS_TRIAL_CHAMBERS_REWARD: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/trial_chambers/reward"),
 };
 pub static CHESTS_TRIAL_CHAMBERS_REWARD_COMMON: LootTable = LootTable {
     pools: &[LootPool {
@@ -51410,6 +52657,7 @@ pub static CHESTS_TRIAL_CHAMBERS_REWARD_COMMON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/trial_chambers/reward_common"),
 };
 pub static CHESTS_TRIAL_CHAMBERS_REWARD_OMINOUS: LootTable = LootTable {
     pools: &[
@@ -51470,6 +52718,7 @@ pub static CHESTS_TRIAL_CHAMBERS_REWARD_OMINOUS: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/trial_chambers/reward_ominous"),
 };
 pub static CHESTS_TRIAL_CHAMBERS_REWARD_OMINOUS_COMMON: LootTable = LootTable {
     pools: &[LootPool {
@@ -51581,6 +52830,7 @@ pub static CHESTS_TRIAL_CHAMBERS_REWARD_OMINOUS_COMMON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/trial_chambers/reward_ominous_common"),
 };
 pub static CHESTS_TRIAL_CHAMBERS_REWARD_OMINOUS_RARE: LootTable = LootTable {
     pools: &[LootPool {
@@ -51698,6 +52948,7 @@ pub static CHESTS_TRIAL_CHAMBERS_REWARD_OMINOUS_RARE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/trial_chambers/reward_ominous_rare"),
 };
 pub static CHESTS_TRIAL_CHAMBERS_REWARD_OMINOUS_UNIQUE: LootTable = LootTable {
     pools: &[LootPool {
@@ -51744,6 +52995,7 @@ pub static CHESTS_TRIAL_CHAMBERS_REWARD_OMINOUS_UNIQUE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/trial_chambers/reward_ominous_unique"),
 };
 pub static CHESTS_TRIAL_CHAMBERS_REWARD_RARE: LootTable = LootTable {
     pools: &[LootPool {
@@ -51906,6 +53158,7 @@ pub static CHESTS_TRIAL_CHAMBERS_REWARD_RARE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/trial_chambers/reward_rare"),
 };
 pub static CHESTS_TRIAL_CHAMBERS_REWARD_UNIQUE: LootTable = LootTable {
     pools: &[LootPool {
@@ -51952,6 +53205,7 @@ pub static CHESTS_TRIAL_CHAMBERS_REWARD_UNIQUE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/trial_chambers/reward_unique"),
 };
 pub static CHESTS_TRIAL_CHAMBERS_SUPPLY: LootTable = LootTable {
     pools: &[LootPool {
@@ -52237,6 +53491,7 @@ pub static CHESTS_TRIAL_CHAMBERS_SUPPLY: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/trial_chambers/supply"),
 };
 pub static CHESTS_UNDERWATER_RUIN_BIG: LootTable = LootTable {
     pools: &[
@@ -52457,6 +53712,7 @@ pub static CHESTS_UNDERWATER_RUIN_BIG: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/underwater_ruin_big"),
 };
 pub static CHESTS_UNDERWATER_RUIN_SMALL: LootTable = LootTable {
     pools: &[
@@ -52654,6 +53910,7 @@ pub static CHESTS_UNDERWATER_RUIN_SMALL: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/underwater_ruin_small"),
 };
 pub static CHESTS_VILLAGE_VILLAGE_ARMORER: LootTable = LootTable {
     pools: &[LootPool {
@@ -52716,6 +53973,7 @@ pub static CHESTS_VILLAGE_VILLAGE_ARMORER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/village/village_armorer"),
 };
 pub static CHESTS_VILLAGE_VILLAGE_BUTCHER: LootTable = LootTable {
     pools: &[LootPool {
@@ -52822,6 +54080,7 @@ pub static CHESTS_VILLAGE_VILLAGE_BUTCHER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/village/village_butcher"),
 };
 pub static CHESTS_VILLAGE_VILLAGE_CARTOGRAPHER: LootTable = LootTable {
     pools: &[
@@ -52942,6 +54201,7 @@ pub static CHESTS_VILLAGE_VILLAGE_CARTOGRAPHER: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/village/village_cartographer"),
 };
 pub static CHESTS_VILLAGE_VILLAGE_DESERT_HOUSE: LootTable = LootTable {
     pools: &[
@@ -53093,6 +54353,7 @@ pub static CHESTS_VILLAGE_VILLAGE_DESERT_HOUSE: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/village/village_desert_house"),
 };
 pub static CHESTS_VILLAGE_VILLAGE_FISHER: LootTable = LootTable {
     pools: &[LootPool {
@@ -53216,6 +54477,7 @@ pub static CHESTS_VILLAGE_VILLAGE_FISHER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/village/village_fisher"),
 };
 pub static CHESTS_VILLAGE_VILLAGE_FLETCHER: LootTable = LootTable {
     pools: &[LootPool {
@@ -53322,6 +54584,7 @@ pub static CHESTS_VILLAGE_VILLAGE_FLETCHER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/village/village_fletcher"),
 };
 pub static CHESTS_VILLAGE_VILLAGE_MASON: LootTable = LootTable {
     pools: &[LootPool {
@@ -53412,6 +54675,7 @@ pub static CHESTS_VILLAGE_VILLAGE_MASON: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/village/village_mason"),
 };
 pub static CHESTS_VILLAGE_VILLAGE_PLAINS_HOUSE: LootTable = LootTable {
     pools: &[
@@ -53587,6 +54851,7 @@ pub static CHESTS_VILLAGE_VILLAGE_PLAINS_HOUSE: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/village/village_plains_house"),
 };
 pub static CHESTS_VILLAGE_VILLAGE_SAVANNA_HOUSE: LootTable = LootTable {
     pools: &[
@@ -53762,6 +55027,7 @@ pub static CHESTS_VILLAGE_VILLAGE_SAVANNA_HOUSE: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/village/village_savanna_house"),
 };
 pub static CHESTS_VILLAGE_VILLAGE_SHEPHERD: LootTable = LootTable {
     pools: &[LootPool {
@@ -53892,6 +55158,7 @@ pub static CHESTS_VILLAGE_VILLAGE_SHEPHERD: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/village/village_shepherd"),
 };
 pub static CHESTS_VILLAGE_VILLAGE_SNOWY_HOUSE: LootTable = LootTable {
     pools: &[
@@ -54067,6 +55334,7 @@ pub static CHESTS_VILLAGE_VILLAGE_SNOWY_HOUSE: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/village/village_snowy_house"),
 };
 pub static CHESTS_VILLAGE_VILLAGE_TAIGA_HOUSE: LootTable = LootTable {
     pools: &[
@@ -54276,6 +55544,7 @@ pub static CHESTS_VILLAGE_VILLAGE_TAIGA_HOUSE: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/village/village_taiga_house"),
 };
 pub static CHESTS_VILLAGE_VILLAGE_TANNERY: LootTable = LootTable {
     pools: &[
@@ -54407,6 +55676,7 @@ pub static CHESTS_VILLAGE_VILLAGE_TANNERY: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/village/village_tannery"),
 };
 pub static CHESTS_VILLAGE_VILLAGE_TEMPLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -54523,6 +55793,7 @@ pub static CHESTS_VILLAGE_VILLAGE_TEMPLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/village/village_temple"),
 };
 pub static CHESTS_VILLAGE_VILLAGE_TOOLSMITH: LootTable = LootTable {
     pools: &[LootPool {
@@ -54653,6 +55924,7 @@ pub static CHESTS_VILLAGE_VILLAGE_TOOLSMITH: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:chests/village/village_toolsmith"),
 };
 pub static CHESTS_VILLAGE_VILLAGE_WEAPONSMITH: LootTable = LootTable {
     pools: &[
@@ -54908,6 +56180,7 @@ pub static CHESTS_VILLAGE_VILLAGE_WEAPONSMITH: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/village/village_weaponsmith"),
 };
 pub static CHESTS_WOODLAND_MANSION: LootTable = LootTable {
     pools: &[
@@ -55269,6 +56542,7 @@ pub static CHESTS_WOODLAND_MANSION: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:chests/woodland_mansion"),
 };
 pub static DISPENSERS_TRIAL_CHAMBERS_CHAMBER: LootTable = LootTable {
     pools: &[LootPool {
@@ -55544,6 +56818,7 @@ pub static DISPENSERS_TRIAL_CHAMBERS_CHAMBER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:dispensers/trial_chambers/chamber"),
 };
 pub static DISPENSERS_TRIAL_CHAMBERS_CORRIDOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -55570,6 +56845,7 @@ pub static DISPENSERS_TRIAL_CHAMBERS_CORRIDOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:dispensers/trial_chambers/corridor"),
 };
 pub static DISPENSERS_TRIAL_CHAMBERS_WATER: LootTable = LootTable {
     pools: &[LootPool {
@@ -55593,30 +56869,37 @@ pub static DISPENSERS_TRIAL_CHAMBERS_WATER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:dispensers/trial_chambers/water"),
 };
 pub static ENTITIES_ALLAY: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/allay"),
 };
 pub static ENTITIES_ARMADILLO: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/armadillo"),
 };
 pub static ENTITIES_ARMOR_STAND: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/armor_stand"),
 };
 pub static ENTITIES_AXOLOTL: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/axolotl"),
 };
 pub static ENTITIES_BAT: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/bat"),
 };
 pub static ENTITIES_BEE: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/bee"),
 };
 pub static ENTITIES_BLAZE: LootTable = LootTable {
     pools: &[LootPool {
@@ -55656,6 +56939,7 @@ pub static ENTITIES_BLAZE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/blaze"),
 };
 pub static ENTITIES_BOGGED: LootTable = LootTable {
     pools: &[
@@ -55776,6 +57060,7 @@ pub static ENTITIES_BOGGED: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/bogged"),
 };
 pub static ENTITIES_BREEZE: LootTable = LootTable {
     pools: &[LootPool {
@@ -55815,10 +57100,12 @@ pub static ENTITIES_BREEZE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/breeze"),
 };
 pub static ENTITIES_CAMEL: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/camel"),
 };
 pub static ENTITIES_CAMEL_HUSK: LootTable = LootTable {
     pools: &[LootPool {
@@ -55858,6 +57145,7 @@ pub static ENTITIES_CAMEL_HUSK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/camel_husk"),
 };
 pub static ENTITIES_CAT: LootTable = LootTable {
     pools: &[LootPool {
@@ -55884,6 +57172,7 @@ pub static ENTITIES_CAT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/cat"),
 };
 pub static ENTITIES_CAVE_SPIDER: LootTable = LootTable {
     pools: &[
@@ -55961,6 +57250,7 @@ pub static ENTITIES_CAVE_SPIDER: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/cave_spider"),
 };
 pub static ENTITIES_CHICKEN: LootTable = LootTable {
     pools: &[
@@ -56035,6 +57325,7 @@ pub static ENTITIES_CHICKEN: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/chicken"),
 };
 pub static ENTITIES_COD: LootTable = LootTable {
     pools: &[
@@ -56073,6 +57364,7 @@ pub static ENTITIES_COD: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/cod"),
 };
 pub static ENTITIES_COPPER_GOLEM: LootTable = LootTable {
     pools: &[LootPool {
@@ -56112,6 +57404,7 @@ pub static ENTITIES_COPPER_GOLEM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/copper_golem"),
 };
 pub static ENTITIES_COW: LootTable = LootTable {
     pools: &[
@@ -56197,10 +57490,12 @@ pub static ENTITIES_COW: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/cow"),
 };
 pub static ENTITIES_CREAKING: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/creaking"),
 };
 pub static ENTITIES_CREEPER: LootTable = LootTable {
     pools: &[
@@ -56261,6 +57556,7 @@ pub static ENTITIES_CREEPER: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/creeper"),
 };
 pub static ENTITIES_DOLPHIN: LootTable = LootTable {
     pools: &[LootPool {
@@ -56308,6 +57604,7 @@ pub static ENTITIES_DOLPHIN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/dolphin"),
 };
 pub static ENTITIES_DONKEY: LootTable = LootTable {
     pools: &[LootPool {
@@ -56347,6 +57644,7 @@ pub static ENTITIES_DONKEY: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/donkey"),
 };
 pub static ENTITIES_DROWNED: LootTable = LootTable {
     pools: &[
@@ -56409,6 +57707,7 @@ pub static ENTITIES_DROWNED: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/drowned"),
 };
 pub static ENTITIES_ELDER_GUARDIAN: LootTable = LootTable {
     pools: &[
@@ -56574,10 +57873,12 @@ pub static ENTITIES_ELDER_GUARDIAN: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/elder_guardian"),
 };
 pub static ENTITIES_ENDER_DRAGON: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/ender_dragon"),
 };
 pub static ENTITIES_ENDERMAN: LootTable = LootTable {
     pools: &[LootPool {
@@ -56617,10 +57918,12 @@ pub static ENTITIES_ENDERMAN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/enderman"),
 };
 pub static ENTITIES_ENDERMITE: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/endermite"),
 };
 pub static ENTITIES_EVOKER: LootTable = LootTable {
     pools: &[
@@ -56675,14 +57978,17 @@ pub static ENTITIES_EVOKER: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/evoker"),
 };
 pub static ENTITIES_FOX: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/fox"),
 };
 pub static ENTITIES_FROG: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/frog"),
 };
 pub static ENTITIES_GHAST: LootTable = LootTable {
     pools: &[
@@ -56792,10 +58098,12 @@ pub static ENTITIES_GHAST: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/ghast"),
 };
 pub static ENTITIES_GIANT: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/giant"),
 };
 pub static ENTITIES_GLOW_SQUID: LootTable = LootTable {
     pools: &[LootPool {
@@ -56835,10 +58143,12 @@ pub static ENTITIES_GLOW_SQUID: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/glow_squid"),
 };
 pub static ENTITIES_GOAT: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/goat"),
 };
 pub static ENTITIES_GUARDIAN: LootTable = LootTable {
     pools: &[
@@ -56969,10 +58279,12 @@ pub static ENTITIES_GUARDIAN: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/guardian"),
 };
 pub static ENTITIES_HAPPY_GHAST: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/happy_ghast"),
 };
 pub static ENTITIES_HOGLIN: LootTable = LootTable {
     pools: &[
@@ -57058,6 +58370,7 @@ pub static ENTITIES_HOGLIN: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/hoglin"),
 };
 pub static ENTITIES_HORSE: LootTable = LootTable {
     pools: &[LootPool {
@@ -57097,6 +58410,7 @@ pub static ENTITIES_HORSE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/horse"),
 };
 pub static ENTITIES_HUSK: LootTable = LootTable {
     pools: &[
@@ -57221,10 +58535,12 @@ pub static ENTITIES_HUSK: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/husk"),
 };
 pub static ENTITIES_ILLUSIONER: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/illusioner"),
 };
 pub static ENTITIES_IRON_GOLEM: LootTable = LootTable {
     pools: &[
@@ -57276,6 +58592,7 @@ pub static ENTITIES_IRON_GOLEM: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/iron_golem"),
 };
 pub static ENTITIES_LLAMA: LootTable = LootTable {
     pools: &[LootPool {
@@ -57315,6 +58632,7 @@ pub static ENTITIES_LLAMA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/llama"),
 };
 pub static ENTITIES_MAGMA_CUBE: LootTable = LootTable {
     pools: &[LootPool {
@@ -57416,10 +58734,12 @@ pub static ENTITIES_MAGMA_CUBE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/magma_cube"),
 };
 pub static ENTITIES_MANNEQUIN: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/mannequin"),
 };
 pub static ENTITIES_MOOSHROOM: LootTable = LootTable {
     pools: &[
@@ -57505,6 +58825,7 @@ pub static ENTITIES_MOOSHROOM: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/mooshroom"),
 };
 pub static ENTITIES_MULE: LootTable = LootTable {
     pools: &[LootPool {
@@ -57544,6 +58865,7 @@ pub static ENTITIES_MULE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/mule"),
 };
 pub static ENTITIES_NAUTILUS: LootTable = LootTable {
     pools: &[LootPool {
@@ -57568,10 +58890,12 @@ pub static ENTITIES_NAUTILUS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/nautilus"),
 };
 pub static ENTITIES_OCELOT: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/ocelot"),
 };
 pub static ENTITIES_PANDA: LootTable = LootTable {
     pools: &[LootPool {
@@ -57595,6 +58919,7 @@ pub static ENTITIES_PANDA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/panda"),
 };
 pub static ENTITIES_PARCHED: LootTable = LootTable {
     pools: &[
@@ -57715,6 +59040,7 @@ pub static ENTITIES_PARCHED: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/parched"),
 };
 pub static ENTITIES_PARROT: LootTable = LootTable {
     pools: &[LootPool {
@@ -57754,6 +59080,7 @@ pub static ENTITIES_PARROT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/parrot"),
 };
 pub static ENTITIES_PHANTOM: LootTable = LootTable {
     pools: &[LootPool {
@@ -57793,6 +59120,7 @@ pub static ENTITIES_PHANTOM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/phantom"),
 };
 pub static ENTITIES_PIG: LootTable = LootTable {
     pools: &[LootPool {
@@ -57840,14 +59168,17 @@ pub static ENTITIES_PIG: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/pig"),
 };
 pub static ENTITIES_PIGLIN: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/piglin"),
 };
 pub static ENTITIES_PIGLIN_BRUTE: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/piglin_brute"),
 };
 pub static ENTITIES_PILLAGER: LootTable = LootTable {
     pools: &[LootPool {
@@ -57883,10 +59214,12 @@ pub static ENTITIES_PILLAGER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/pillager"),
 };
 pub static ENTITIES_PLAYER: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/player"),
 };
 pub static ENTITIES_POLAR_BEAR: LootTable = LootTable {
     pools: &[LootPool {
@@ -57974,6 +59307,7 @@ pub static ENTITIES_POLAR_BEAR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/polar_bear"),
 };
 pub static ENTITIES_PUFFERFISH: LootTable = LootTable {
     pools: &[
@@ -58012,6 +59346,7 @@ pub static ENTITIES_PUFFERFISH: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/pufferfish"),
 };
 pub static ENTITIES_RABBIT: LootTable = LootTable {
     pools: &[
@@ -58115,6 +59450,7 @@ pub static ENTITIES_RABBIT: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/rabbit"),
 };
 pub static ENTITIES_RAVAGER: LootTable = LootTable {
     pools: &[LootPool {
@@ -58138,6 +59474,7 @@ pub static ENTITIES_RAVAGER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/ravager"),
 };
 pub static ENTITIES_SALMON: LootTable = LootTable {
     pools: &[
@@ -58176,6 +59513,7 @@ pub static ENTITIES_SALMON: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/salmon"),
 };
 pub static ENTITIES_SHEEP: LootTable = LootTable {
     pools: &[
@@ -58399,6 +59737,7 @@ pub static ENTITIES_SHEEP: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/sheep"),
 };
 pub static ENTITIES_SHEEP_BLACK: LootTable = LootTable {
     pools: &[LootPool {
@@ -58415,6 +59754,7 @@ pub static ENTITIES_SHEEP_BLACK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/sheep/black"),
 };
 pub static ENTITIES_SHEEP_BLUE: LootTable = LootTable {
     pools: &[LootPool {
@@ -58431,6 +59771,7 @@ pub static ENTITIES_SHEEP_BLUE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/sheep/blue"),
 };
 pub static ENTITIES_SHEEP_BROWN: LootTable = LootTable {
     pools: &[LootPool {
@@ -58447,6 +59788,7 @@ pub static ENTITIES_SHEEP_BROWN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/sheep/brown"),
 };
 pub static ENTITIES_SHEEP_CYAN: LootTable = LootTable {
     pools: &[LootPool {
@@ -58463,6 +59805,7 @@ pub static ENTITIES_SHEEP_CYAN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/sheep/cyan"),
 };
 pub static ENTITIES_SHEEP_GRAY: LootTable = LootTable {
     pools: &[LootPool {
@@ -58479,6 +59822,7 @@ pub static ENTITIES_SHEEP_GRAY: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/sheep/gray"),
 };
 pub static ENTITIES_SHEEP_GREEN: LootTable = LootTable {
     pools: &[LootPool {
@@ -58495,6 +59839,7 @@ pub static ENTITIES_SHEEP_GREEN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/sheep/green"),
 };
 pub static ENTITIES_SHEEP_LIGHT_BLUE: LootTable = LootTable {
     pools: &[LootPool {
@@ -58511,6 +59856,7 @@ pub static ENTITIES_SHEEP_LIGHT_BLUE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/sheep/light_blue"),
 };
 pub static ENTITIES_SHEEP_LIGHT_GRAY: LootTable = LootTable {
     pools: &[LootPool {
@@ -58527,6 +59873,7 @@ pub static ENTITIES_SHEEP_LIGHT_GRAY: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/sheep/light_gray"),
 };
 pub static ENTITIES_SHEEP_LIME: LootTable = LootTable {
     pools: &[LootPool {
@@ -58543,6 +59890,7 @@ pub static ENTITIES_SHEEP_LIME: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/sheep/lime"),
 };
 pub static ENTITIES_SHEEP_MAGENTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -58559,6 +59907,7 @@ pub static ENTITIES_SHEEP_MAGENTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/sheep/magenta"),
 };
 pub static ENTITIES_SHEEP_ORANGE: LootTable = LootTable {
     pools: &[LootPool {
@@ -58575,6 +59924,7 @@ pub static ENTITIES_SHEEP_ORANGE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/sheep/orange"),
 };
 pub static ENTITIES_SHEEP_PINK: LootTable = LootTable {
     pools: &[LootPool {
@@ -58591,6 +59941,7 @@ pub static ENTITIES_SHEEP_PINK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/sheep/pink"),
 };
 pub static ENTITIES_SHEEP_PURPLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -58607,6 +59958,7 @@ pub static ENTITIES_SHEEP_PURPLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/sheep/purple"),
 };
 pub static ENTITIES_SHEEP_RED: LootTable = LootTable {
     pools: &[LootPool {
@@ -58623,6 +59975,7 @@ pub static ENTITIES_SHEEP_RED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/sheep/red"),
 };
 pub static ENTITIES_SHEEP_WHITE: LootTable = LootTable {
     pools: &[LootPool {
@@ -58639,6 +59992,7 @@ pub static ENTITIES_SHEEP_WHITE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/sheep/white"),
 };
 pub static ENTITIES_SHEEP_YELLOW: LootTable = LootTable {
     pools: &[LootPool {
@@ -58655,6 +60009,7 @@ pub static ENTITIES_SHEEP_YELLOW: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/sheep/yellow"),
 };
 pub static ENTITIES_SHULKER: LootTable = LootTable {
     pools: &[LootPool {
@@ -58676,10 +60031,12 @@ pub static ENTITIES_SHULKER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/shulker"),
 };
 pub static ENTITIES_SILVERFISH: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/silverfish"),
 };
 pub static ENTITIES_SKELETON: LootTable = LootTable {
     pools: &[
@@ -58757,6 +60114,7 @@ pub static ENTITIES_SKELETON: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/skeleton"),
 };
 pub static ENTITIES_SKELETON_HORSE: LootTable = LootTable {
     pools: &[LootPool {
@@ -58796,6 +60154,7 @@ pub static ENTITIES_SKELETON_HORSE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/skeleton_horse"),
 };
 pub static ENTITIES_SLIME: LootTable = LootTable {
     pools: &[LootPool {
@@ -58860,10 +60219,12 @@ pub static ENTITIES_SLIME: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/slime"),
 };
 pub static ENTITIES_SNIFFER: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/sniffer"),
 };
 pub static ENTITIES_SNOW_GOLEM: LootTable = LootTable {
     pools: &[LootPool {
@@ -58890,6 +60251,7 @@ pub static ENTITIES_SNOW_GOLEM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/snow_golem"),
 };
 pub static ENTITIES_SPIDER: LootTable = LootTable {
     pools: &[
@@ -58967,6 +60329,7 @@ pub static ENTITIES_SPIDER: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/spider"),
 };
 pub static ENTITIES_SQUID: LootTable = LootTable {
     pools: &[LootPool {
@@ -59006,6 +60369,7 @@ pub static ENTITIES_SQUID: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/squid"),
 };
 pub static ENTITIES_STRAY: LootTable = LootTable {
     pools: &[
@@ -59126,6 +60490,7 @@ pub static ENTITIES_STRAY: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/stray"),
 };
 pub static ENTITIES_STRIDER: LootTable = LootTable {
     pools: &[LootPool {
@@ -59165,14 +60530,17 @@ pub static ENTITIES_STRIDER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/strider"),
 };
 pub static ENTITIES_SULFUR_CUBE: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/sulfur_cube"),
 };
 pub static ENTITIES_TADPOLE: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/tadpole"),
 };
 pub static ENTITIES_TRADER_LLAMA: LootTable = LootTable {
     pools: &[LootPool {
@@ -59212,6 +60580,7 @@ pub static ENTITIES_TRADER_LLAMA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/trader_llama"),
 };
 pub static ENTITIES_TROPICAL_FISH: LootTable = LootTable {
     pools: &[
@@ -59250,6 +60619,7 @@ pub static ENTITIES_TROPICAL_FISH: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/tropical_fish"),
 };
 pub static ENTITIES_TURTLE: LootTable = LootTable {
     pools: &[
@@ -59307,14 +60677,17 @@ pub static ENTITIES_TURTLE: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/turtle"),
 };
 pub static ENTITIES_VEX: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/vex"),
 };
 pub static ENTITIES_VILLAGER: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/villager"),
 };
 pub static ENTITIES_VINDICATOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -59354,10 +60727,12 @@ pub static ENTITIES_VINDICATOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/vindicator"),
 };
 pub static ENTITIES_WANDERING_TRADER: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/wandering_trader"),
 };
 pub static ENTITIES_WARDEN: LootTable = LootTable {
     pools: &[LootPool {
@@ -59374,6 +60749,7 @@ pub static ENTITIES_WARDEN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/warden"),
 };
 pub static ENTITIES_WITCH: LootTable = LootTable {
     pools: &[
@@ -59606,10 +60982,12 @@ pub static ENTITIES_WITCH: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/witch"),
 };
 pub static ENTITIES_WITHER: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/wither"),
 };
 pub static ENTITIES_WITHER_SKELETON: LootTable = LootTable {
     pools: &[
@@ -59708,10 +61086,12 @@ pub static ENTITIES_WITHER_SKELETON: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/wither_skeleton"),
 };
 pub static ENTITIES_WOLF: LootTable = LootTable {
     pools: &[],
     functions: &[],
+    random_sequence: Some("minecraft:entities/wolf"),
 };
 pub static ENTITIES_ZOGLIN: LootTable = LootTable {
     pools: &[LootPool {
@@ -59751,6 +61131,7 @@ pub static ENTITIES_ZOGLIN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/zoglin"),
 };
 pub static ENTITIES_ZOMBIE: LootTable = LootTable {
     pools: &[
@@ -59894,6 +61275,7 @@ pub static ENTITIES_ZOMBIE: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/zombie"),
 };
 pub static ENTITIES_ZOMBIE_HORSE: LootTable = LootTable {
     pools: &[LootPool {
@@ -59933,6 +61315,7 @@ pub static ENTITIES_ZOMBIE_HORSE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/zombie_horse"),
 };
 pub static ENTITIES_ZOMBIE_NAUTILUS: LootTable = LootTable {
     pools: &[LootPool {
@@ -59972,6 +61355,7 @@ pub static ENTITIES_ZOMBIE_NAUTILUS: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:entities/zombie_nautilus"),
 };
 pub static ENTITIES_ZOMBIE_VILLAGER: LootTable = LootTable {
     pools: &[
@@ -60057,6 +61441,7 @@ pub static ENTITIES_ZOMBIE_VILLAGER: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/zombie_villager"),
 };
 pub static ENTITIES_ZOMBIFIED_PIGLIN: LootTable = LootTable {
     pools: &[
@@ -60155,6 +61540,7 @@ pub static ENTITIES_ZOMBIFIED_PIGLIN: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:entities/zombified_piglin"),
 };
 pub static EQUIPMENT_TRIAL_CHAMBER: LootTable = LootTable {
     pools: &[LootPool {
@@ -60228,6 +61614,7 @@ pub static EQUIPMENT_TRIAL_CHAMBER: LootTable = LootTable {
                         },
                     ],
                     functions: &[],
+                    random_sequence: None,
                 }),
                 weight: 4i32,
                 quality: 0i32,
@@ -60303,6 +61690,7 @@ pub static EQUIPMENT_TRIAL_CHAMBER: LootTable = LootTable {
                         },
                     ],
                     functions: &[],
+                    random_sequence: None,
                 }),
                 weight: 2i32,
                 quality: 0i32,
@@ -60378,6 +61766,7 @@ pub static EQUIPMENT_TRIAL_CHAMBER: LootTable = LootTable {
                         },
                     ],
                     functions: &[],
+                    random_sequence: None,
                 }),
                 weight: 1i32,
                 quality: 0i32,
@@ -60391,6 +61780,7 @@ pub static EQUIPMENT_TRIAL_CHAMBER: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:equipment/trial_chamber"),
 };
 pub static EQUIPMENT_TRIAL_CHAMBER_MELEE: LootTable = LootTable {
     pools: &[
@@ -60457,6 +61847,7 @@ pub static EQUIPMENT_TRIAL_CHAMBER_MELEE: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:equipment/trial_chamber_melee"),
 };
 pub static EQUIPMENT_TRIAL_CHAMBER_RANGED: LootTable = LootTable {
     pools: &[
@@ -60516,6 +61907,7 @@ pub static EQUIPMENT_TRIAL_CHAMBER_RANGED: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:equipment/trial_chamber_ranged"),
 };
 pub static GAMEPLAY_ARMADILLO_SHED: LootTable = LootTable {
     pools: &[LootPool {
@@ -60532,6 +61924,7 @@ pub static GAMEPLAY_ARMADILLO_SHED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/armadillo_shed"),
 };
 pub static GAMEPLAY_CAT_MORNING_GIFT: LootTable = LootTable {
     pools: &[LootPool {
@@ -60592,6 +61985,7 @@ pub static GAMEPLAY_CAT_MORNING_GIFT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/cat_morning_gift"),
 };
 pub static GAMEPLAY_CHICKEN_LAY: LootTable = LootTable {
     pools: &[LootPool {
@@ -60639,6 +62033,7 @@ pub static GAMEPLAY_CHICKEN_LAY: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/chicken_lay"),
 };
 pub static GAMEPLAY_FISHING: LootTable = LootTable {
     pools: &[LootPool {
@@ -60674,6 +62069,7 @@ pub static GAMEPLAY_FISHING: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/fishing"),
 };
 pub static GAMEPLAY_FISHING_FISH: LootTable = LootTable {
     pools: &[LootPool {
@@ -60713,6 +62109,7 @@ pub static GAMEPLAY_FISHING_FISH: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/fishing/fish"),
 };
 pub static GAMEPLAY_FISHING_JUNK: LootTable = LootTable {
     pools: &[LootPool {
@@ -60843,6 +62240,7 @@ pub static GAMEPLAY_FISHING_JUNK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/fishing/junk"),
 };
 pub static GAMEPLAY_FISHING_TREASURE: LootTable = LootTable {
     pools: &[LootPool {
@@ -60932,6 +62330,7 @@ pub static GAMEPLAY_FISHING_TREASURE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/fishing/treasure"),
 };
 pub static GAMEPLAY_HERO_OF_THE_VILLAGE_ARMORER_GIFT: LootTable = LootTable {
     pools: &[LootPool {
@@ -60971,6 +62370,7 @@ pub static GAMEPLAY_HERO_OF_THE_VILLAGE_ARMORER_GIFT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/hero_of_the_village/armorer_gift"),
 };
 pub static GAMEPLAY_HERO_OF_THE_VILLAGE_BABY_GIFT: LootTable = LootTable {
     pools: &[LootPool {
@@ -60987,6 +62387,7 @@ pub static GAMEPLAY_HERO_OF_THE_VILLAGE_BABY_GIFT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/hero_of_the_village/baby_gift"),
 };
 pub static GAMEPLAY_HERO_OF_THE_VILLAGE_BUTCHER_GIFT: LootTable = LootTable {
     pools: &[LootPool {
@@ -61033,6 +62434,7 @@ pub static GAMEPLAY_HERO_OF_THE_VILLAGE_BUTCHER_GIFT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/hero_of_the_village/butcher_gift"),
 };
 pub static GAMEPLAY_HERO_OF_THE_VILLAGE_CARTOGRAPHER_GIFT: LootTable = LootTable {
     pools: &[LootPool {
@@ -61058,6 +62460,7 @@ pub static GAMEPLAY_HERO_OF_THE_VILLAGE_CARTOGRAPHER_GIFT: LootTable = LootTable
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/hero_of_the_village/cartographer_gift"),
 };
 pub static GAMEPLAY_HERO_OF_THE_VILLAGE_CLERIC_GIFT: LootTable = LootTable {
     pools: &[LootPool {
@@ -61083,6 +62486,7 @@ pub static GAMEPLAY_HERO_OF_THE_VILLAGE_CLERIC_GIFT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/hero_of_the_village/cleric_gift"),
 };
 pub static GAMEPLAY_HERO_OF_THE_VILLAGE_FARMER_GIFT: LootTable = LootTable {
     pools: &[LootPool {
@@ -61115,6 +62519,7 @@ pub static GAMEPLAY_HERO_OF_THE_VILLAGE_FARMER_GIFT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/hero_of_the_village/farmer_gift"),
 };
 pub static GAMEPLAY_HERO_OF_THE_VILLAGE_FISHERMAN_GIFT: LootTable = LootTable {
     pools: &[LootPool {
@@ -61140,6 +62545,7 @@ pub static GAMEPLAY_HERO_OF_THE_VILLAGE_FISHERMAN_GIFT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/hero_of_the_village/fisherman_gift"),
 };
 pub static GAMEPLAY_HERO_OF_THE_VILLAGE_FLETCHER_GIFT: LootTable = LootTable {
     pools: &[LootPool {
@@ -61496,6 +62902,7 @@ pub static GAMEPLAY_HERO_OF_THE_VILLAGE_FLETCHER_GIFT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/hero_of_the_village/fletcher_gift"),
 };
 pub static GAMEPLAY_HERO_OF_THE_VILLAGE_LEATHERWORKER_GIFT: LootTable = LootTable {
     pools: &[LootPool {
@@ -61512,6 +62919,7 @@ pub static GAMEPLAY_HERO_OF_THE_VILLAGE_LEATHERWORKER_GIFT: LootTable = LootTabl
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/hero_of_the_village/leatherworker_gift"),
 };
 pub static GAMEPLAY_HERO_OF_THE_VILLAGE_LIBRARIAN_GIFT: LootTable = LootTable {
     pools: &[LootPool {
@@ -61528,6 +62936,7 @@ pub static GAMEPLAY_HERO_OF_THE_VILLAGE_LIBRARIAN_GIFT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/hero_of_the_village/librarian_gift"),
 };
 pub static GAMEPLAY_HERO_OF_THE_VILLAGE_MASON_GIFT: LootTable = LootTable {
     pools: &[LootPool {
@@ -61544,6 +62953,7 @@ pub static GAMEPLAY_HERO_OF_THE_VILLAGE_MASON_GIFT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/hero_of_the_village/mason_gift"),
 };
 pub static GAMEPLAY_HERO_OF_THE_VILLAGE_SHEPHERD_GIFT: LootTable = LootTable {
     pools: &[LootPool {
@@ -61667,6 +63077,7 @@ pub static GAMEPLAY_HERO_OF_THE_VILLAGE_SHEPHERD_GIFT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/hero_of_the_village/shepherd_gift"),
 };
 pub static GAMEPLAY_HERO_OF_THE_VILLAGE_TOOLSMITH_GIFT: LootTable = LootTable {
     pools: &[LootPool {
@@ -61706,6 +63117,7 @@ pub static GAMEPLAY_HERO_OF_THE_VILLAGE_TOOLSMITH_GIFT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/hero_of_the_village/toolsmith_gift"),
 };
 pub static GAMEPLAY_HERO_OF_THE_VILLAGE_UNEMPLOYED_GIFT: LootTable = LootTable {
     pools: &[LootPool {
@@ -61722,6 +63134,7 @@ pub static GAMEPLAY_HERO_OF_THE_VILLAGE_UNEMPLOYED_GIFT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/hero_of_the_village/unemployed_gift"),
 };
 pub static GAMEPLAY_HERO_OF_THE_VILLAGE_WEAPONSMITH_GIFT: LootTable = LootTable {
     pools: &[LootPool {
@@ -61754,6 +63167,7 @@ pub static GAMEPLAY_HERO_OF_THE_VILLAGE_WEAPONSMITH_GIFT: LootTable = LootTable 
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/hero_of_the_village/weaponsmith_gift"),
 };
 pub static GAMEPLAY_PANDA_SNEEZE: LootTable = LootTable {
     pools: &[LootPool {
@@ -61779,6 +63193,7 @@ pub static GAMEPLAY_PANDA_SNEEZE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/panda_sneeze"),
 };
 pub static GAMEPLAY_PIGLIN_BARTERING: LootTable = LootTable {
     pools: &[LootPool {
@@ -62070,6 +63485,7 @@ pub static GAMEPLAY_PIGLIN_BARTERING: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/piglin_bartering"),
 };
 pub static GAMEPLAY_SNIFFER_DIGGING: LootTable = LootTable {
     pools: &[LootPool {
@@ -62095,6 +63511,7 @@ pub static GAMEPLAY_SNIFFER_DIGGING: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/sniffer_digging"),
 };
 pub static GAMEPLAY_TURTLE_GROW: LootTable = LootTable {
     pools: &[LootPool {
@@ -62111,6 +63528,7 @@ pub static GAMEPLAY_TURTLE_GROW: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:gameplay/turtle_grow"),
 };
 pub static HARVEST_BEEHIVE: LootTable = LootTable {
     pools: &[LootPool {
@@ -62134,6 +63552,7 @@ pub static HARVEST_BEEHIVE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:harvest/beehive"),
 };
 pub static HARVEST_CAVE_VINE: LootTable = LootTable {
     pools: &[LootPool {
@@ -62150,6 +63569,7 @@ pub static HARVEST_CAVE_VINE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:harvest/cave_vine"),
 };
 pub static HARVEST_SWEET_BERRY_BUSH: LootTable = LootTable {
     pools: &[
@@ -62198,6 +63618,7 @@ pub static HARVEST_SWEET_BERRY_BUSH: LootTable = LootTable {
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:harvest/sweet_berry_bush"),
 };
 pub static POTS_TRIAL_CHAMBERS_CORRIDOR: LootTable = LootTable {
     pools: &[LootPool {
@@ -62326,6 +63747,7 @@ pub static POTS_TRIAL_CHAMBERS_CORRIDOR: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:pots/trial_chambers/corridor"),
 };
 pub static SHEARING_BOGGED: LootTable = LootTable {
     pools: &[LootPool {
@@ -62365,6 +63787,7 @@ pub static SHEARING_BOGGED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/bogged"),
 };
 pub static SHEARING_MOOSHROOM: LootTable = LootTable {
     pools: &[LootPool {
@@ -62402,6 +63825,7 @@ pub static SHEARING_MOOSHROOM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/mooshroom"),
 };
 pub static SHEARING_MOOSHROOM_BROWN: LootTable = LootTable {
     pools: &[LootPool {
@@ -62418,6 +63842,7 @@ pub static SHEARING_MOOSHROOM_BROWN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/mooshroom/brown"),
 };
 pub static SHEARING_MOOSHROOM_RED: LootTable = LootTable {
     pools: &[LootPool {
@@ -62434,6 +63859,7 @@ pub static SHEARING_MOOSHROOM_RED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/mooshroom/red"),
 };
 pub static SHEARING_SHEEP: LootTable = LootTable {
     pools: &[LootPool {
@@ -62611,6 +64037,7 @@ pub static SHEARING_SHEEP: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/sheep"),
 };
 pub static SHEARING_SHEEP_BLACK: LootTable = LootTable {
     pools: &[LootPool {
@@ -62630,6 +64057,7 @@ pub static SHEARING_SHEEP_BLACK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/sheep/black"),
 };
 pub static SHEARING_SHEEP_BLUE: LootTable = LootTable {
     pools: &[LootPool {
@@ -62649,6 +64077,7 @@ pub static SHEARING_SHEEP_BLUE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/sheep/blue"),
 };
 pub static SHEARING_SHEEP_BROWN: LootTable = LootTable {
     pools: &[LootPool {
@@ -62668,6 +64097,7 @@ pub static SHEARING_SHEEP_BROWN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/sheep/brown"),
 };
 pub static SHEARING_SHEEP_CYAN: LootTable = LootTable {
     pools: &[LootPool {
@@ -62687,6 +64117,7 @@ pub static SHEARING_SHEEP_CYAN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/sheep/cyan"),
 };
 pub static SHEARING_SHEEP_GRAY: LootTable = LootTable {
     pools: &[LootPool {
@@ -62706,6 +64137,7 @@ pub static SHEARING_SHEEP_GRAY: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/sheep/gray"),
 };
 pub static SHEARING_SHEEP_GREEN: LootTable = LootTable {
     pools: &[LootPool {
@@ -62725,6 +64157,7 @@ pub static SHEARING_SHEEP_GREEN: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/sheep/green"),
 };
 pub static SHEARING_SHEEP_LIGHT_BLUE: LootTable = LootTable {
     pools: &[LootPool {
@@ -62744,6 +64177,7 @@ pub static SHEARING_SHEEP_LIGHT_BLUE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/sheep/light_blue"),
 };
 pub static SHEARING_SHEEP_LIGHT_GRAY: LootTable = LootTable {
     pools: &[LootPool {
@@ -62763,6 +64197,7 @@ pub static SHEARING_SHEEP_LIGHT_GRAY: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/sheep/light_gray"),
 };
 pub static SHEARING_SHEEP_LIME: LootTable = LootTable {
     pools: &[LootPool {
@@ -62782,6 +64217,7 @@ pub static SHEARING_SHEEP_LIME: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/sheep/lime"),
 };
 pub static SHEARING_SHEEP_MAGENTA: LootTable = LootTable {
     pools: &[LootPool {
@@ -62801,6 +64237,7 @@ pub static SHEARING_SHEEP_MAGENTA: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/sheep/magenta"),
 };
 pub static SHEARING_SHEEP_ORANGE: LootTable = LootTable {
     pools: &[LootPool {
@@ -62820,6 +64257,7 @@ pub static SHEARING_SHEEP_ORANGE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/sheep/orange"),
 };
 pub static SHEARING_SHEEP_PINK: LootTable = LootTable {
     pools: &[LootPool {
@@ -62839,6 +64277,7 @@ pub static SHEARING_SHEEP_PINK: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/sheep/pink"),
 };
 pub static SHEARING_SHEEP_PURPLE: LootTable = LootTable {
     pools: &[LootPool {
@@ -62858,6 +64297,7 @@ pub static SHEARING_SHEEP_PURPLE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/sheep/purple"),
 };
 pub static SHEARING_SHEEP_RED: LootTable = LootTable {
     pools: &[LootPool {
@@ -62877,6 +64317,7 @@ pub static SHEARING_SHEEP_RED: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/sheep/red"),
 };
 pub static SHEARING_SHEEP_WHITE: LootTable = LootTable {
     pools: &[LootPool {
@@ -62896,6 +64337,7 @@ pub static SHEARING_SHEEP_WHITE: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/sheep/white"),
 };
 pub static SHEARING_SHEEP_YELLOW: LootTable = LootTable {
     pools: &[LootPool {
@@ -62915,6 +64357,7 @@ pub static SHEARING_SHEEP_YELLOW: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/sheep/yellow"),
 };
 pub static SHEARING_SNOW_GOLEM: LootTable = LootTable {
     pools: &[LootPool {
@@ -62931,6 +64374,7 @@ pub static SHEARING_SNOW_GOLEM: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:shearing/snow_golem"),
 };
 pub static SPAWNERS_OMINOUS_TRIAL_CHAMBER_CONSUMABLES: LootTable = LootTable {
     pools: &[LootPool {
@@ -63039,6 +64483,7 @@ pub static SPAWNERS_OMINOUS_TRIAL_CHAMBER_CONSUMABLES: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:spawners/ominous/trial_chamber/consumables"),
 };
 pub static SPAWNERS_OMINOUS_TRIAL_CHAMBER_KEY: LootTable = LootTable {
     pools: &[LootPool {
@@ -63055,6 +64500,7 @@ pub static SPAWNERS_OMINOUS_TRIAL_CHAMBER_KEY: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:spawners/ominous/trial_chamber/key"),
 };
 pub static SPAWNERS_TRIAL_CHAMBER_CONSUMABLES: LootTable = LootTable {
     pools: &[LootPool {
@@ -63160,6 +64606,7 @@ pub static SPAWNERS_TRIAL_CHAMBER_CONSUMABLES: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:spawners/trial_chamber/consumables"),
 };
 pub static SPAWNERS_TRIAL_CHAMBER_ITEMS_TO_DROP_WHEN_OMINOUS: LootTable = LootTable {
     pools: &[
@@ -63436,6 +64883,7 @@ pub static SPAWNERS_TRIAL_CHAMBER_ITEMS_TO_DROP_WHEN_OMINOUS: LootTable = LootTa
         },
     ],
     functions: &[],
+    random_sequence: Some("minecraft:spawners/trial_chamber/items_to_drop_when_ominous"),
 };
 pub static SPAWNERS_TRIAL_CHAMBER_KEY: LootTable = LootTable {
     pools: &[LootPool {
@@ -63452,6 +64900,7 @@ pub static SPAWNERS_TRIAL_CHAMBER_KEY: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:spawners/trial_chamber/key"),
 };
 pub static TILL_ROOTED_DIRT: LootTable = LootTable {
     pools: &[LootPool {
@@ -63475,6 +64924,7 @@ pub static TILL_ROOTED_DIRT: LootTable = LootTable {
         functions: &[],
     }],
     functions: &[],
+    random_sequence: Some("minecraft:till/rooted_dirt"),
 };
 static LOOT_NAMED_PREDICATE_0: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
