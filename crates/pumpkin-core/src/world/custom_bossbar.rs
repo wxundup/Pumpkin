@@ -1,10 +1,15 @@
 use crate::entity::player::Player;
 use crate::server::Server;
-use crate::world::bossbar::{Bossbar, BossbarColor, BossbarDivisions};
+use crate::world::bossbar::{Bossbar, BossbarColor, BossbarDivisions, BossbarFlags};
+use pumpkin_nbt::compound::NbtCompound;
+use pumpkin_nbt::tag::NbtTag;
+use pumpkin_util::math::{java_hash_map_bucket, java_string_hash};
 use pumpkin_util::text::TextComponent;
+use pumpkin_util::version::JavaMinecraftVersion;
 use rustc_hash::FxHashMap;
 use std::sync::Arc;
 use thiserror::Error;
+use tracing::warn;
 use uuid::Uuid;
 
 #[derive(Debug, Error)]
@@ -39,7 +44,83 @@ impl CustomBossbar {
             players: vec![],
         }
     }
+
+    /// Vanilla `CustomBossEvent.Packed.CODEC`, which leaves out fields at their default.
+    fn to_nbt(&self) -> NbtCompound {
+        let data = &self.bossbar_data;
+        let mut nbt = NbtCompound::new();
+        nbt.put(
+            "Name",
+            data.title
+                .to_nbt_tag_for_version(&JavaMinecraftVersion::V_26_3),
+        );
+        if self.visible {
+            nbt.put_bool("Visible", true);
+        }
+        if self.value != 0 {
+            nbt.put_int("Value", self.value);
+        }
+        if self.max != 100 {
+            nbt.put_int("Max", self.max);
+        }
+        if data.color != BossbarColor::White {
+            nbt.put_string("Color", data.color.name().to_string());
+        }
+        if data.division != BossbarDivisions::NoDivision {
+            nbt.put_string("Overlay", data.division.name().to_string());
+        }
+        for (flag, key) in FLAG_KEYS {
+            if data.flags.contains(flag) {
+                nbt.put_bool(key, true);
+            }
+        }
+        if !self.players.is_empty() {
+            nbt.put(
+                "Players",
+                NbtTag::List(self.players.iter().copied().map(NbtTag::uuid).collect()),
+            );
+        }
+        nbt
+    }
+
+    /// Vanilla `CustomBossEvent.load`, which gives the bar a fresh random UUID.
+    /// Like DFU's partial results, a broken optional field falls back to its default.
+    fn from_nbt(id: String, nbt: &NbtCompound) -> Option<Self> {
+        let mut bossbar = Bossbar::new(TextComponent::from_nbt(nbt.get("Name")?));
+        bossbar.color = nbt
+            .get_string("Color")
+            .and_then(BossbarColor::from_name)
+            .unwrap_or(BossbarColor::White);
+        bossbar.division = nbt
+            .get_string("Overlay")
+            .and_then(BossbarDivisions::from_name)
+            .unwrap_or(BossbarDivisions::NoDivision);
+        for (flag, key) in FLAG_KEYS {
+            bossbar.flags.set(flag, nbt.get_bool(key).unwrap_or(false));
+        }
+        let value = nbt.get_int("Value").unwrap_or(0);
+        let max = nbt.get_int("Max").unwrap_or(100);
+        bossbar.health = (value as f32 / max as f32).clamp(0.0, 1.0);
+        let players = nbt
+            .get_list("Players")
+            .map(|list| list.iter().filter_map(NbtTag::extract_uuid).collect())
+            .unwrap_or_default();
+        Some(Self {
+            namespace: id,
+            bossbar_data: bossbar,
+            max,
+            value,
+            visible: nbt.get_bool("Visible").unwrap_or(false),
+            players,
+        })
+    }
 }
+
+const FLAG_KEYS: [(BossbarFlags, &str); 3] = [
+    (BossbarFlags::DARKEN_SKY, "DarkenScreen"),
+    (BossbarFlags::DRAGON_BAR, "PlayBossMusic"),
+    (BossbarFlags::CREATE_FOG, "CreateWorldFog"),
+];
 
 pub struct CustomBossbars {
     pub custom_bossbars: FxHashMap<String, CustomBossbar>,
@@ -57,6 +138,34 @@ impl CustomBossbars {
         Self {
             custom_bossbars: FxHashMap::default(),
         }
+    }
+
+    /// Vanilla `CustomBossEvents.CODEC`.
+    #[must_use]
+    pub fn to_nbt(&self) -> NbtCompound {
+        self.custom_bossbars
+            .iter()
+            .map(|(id, bossbar)| (id.clone(), NbtTag::Compound(bossbar.to_nbt())))
+            .collect()
+    }
+
+    /// Skips bars without a valid `Name`, as vanilla keeps only the map entries that decode.
+    #[must_use]
+    pub fn from_nbt(data: &NbtCompound) -> Self {
+        let custom_bossbars = data
+            .child_tags
+            .iter()
+            .filter_map(|(id, tag)| {
+                let bossbar = tag
+                    .extract_compound()
+                    .and_then(|nbt| CustomBossbar::from_nbt(id.to_string(), nbt));
+                if bossbar.is_none() {
+                    warn!("Skipping invalid custom boss event {id}");
+                }
+                Some((id.to_string(), bossbar?))
+            })
+            .collect();
+        Self { custom_bossbars }
     }
 
     #[must_use]
@@ -84,12 +193,18 @@ impl CustomBossbars {
         self.custom_bossbars.insert(resource_location, bossbar_data);
     }
 
+    /// The bars in the order vanilla's `HashMap<Identifier, CustomBossEvent>` iterates them.
     #[must_use]
     pub fn get_all_bossbars(&self) -> Vec<CustomBossbar> {
-        let mut bossbars: Vec<CustomBossbar> = Vec::new();
-        for bossbar in self.custom_bossbars.clone() {
-            bossbars.push(bossbar.1);
-        }
+        let len = self.custom_bossbars.len();
+        let mut bossbars: Vec<CustomBossbar> = self.custom_bossbars.values().cloned().collect();
+        bossbars.sort_by_cached_key(|bossbar| {
+            let (namespace, path) = bossbar.namespace.split_once(':').unwrap_or_default();
+            let hash = java_string_hash(namespace)
+                .wrapping_mul(31)
+                .wrapping_add(java_string_hash(path));
+            (java_hash_map_bucket(hash, len), bossbar.namespace.clone())
+        });
         bossbars
     }
 

@@ -515,6 +515,18 @@ fn java_array_hash(data: &[u8]) -> i32 {
     hash
 }
 
+/// The bucket Java's `HashMap` puts a key with `hashCode` `hash` in, at the default capacity grown for `len` entries.
+/// Iteration walks buckets in order; keys in one bucket stay in insertion order.
+#[must_use]
+pub const fn java_hash_map_bucket(hash: i32, len: usize) -> usize {
+    let mut capacity = 16;
+    while len > capacity / 4 * 3 {
+        capacity *= 2;
+    }
+    let hash = hash.cast_unsigned();
+    (hash ^ (hash >> 16)) as usize & (capacity - 1)
+}
+
 #[must_use]
 pub fn java_string_hash(string: &str) -> i32 {
     let mut result = 0i32;

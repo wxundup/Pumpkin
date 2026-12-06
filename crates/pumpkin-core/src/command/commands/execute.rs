@@ -897,7 +897,7 @@ fn check_data_matches(
     } else {
         let id = context.get_argument::<Identifier>("id")?;
         let server = context.server().clone();
-        let accessor = StorageDataAccessor::new(id.to_string(), server);
+        let accessor = StorageDataAccessor::new(id.clone(), server);
         let data = accessor.get_data()?;
         path.get(&NbtTag::Compound(data))
     };

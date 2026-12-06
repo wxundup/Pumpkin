@@ -208,6 +208,16 @@ impl Style {
         Self::deserialize(super::nbt_de::TagDeserializer(tag)).map_err(|e| e.to_string())
     }
 
+    /// Writes this style as NBT, as vanilla's `Style.Serializer.CODEC` does.
+    #[must_use]
+    pub fn to_nbt(&self) -> pumpkin_nbt::NbtCompound {
+        let mut component = super::TextComponent::empty();
+        *component.0.style = self.clone();
+        let mut nbt = component.0.to_nbt_compound();
+        nbt.child_tags.remove("text");
+        nbt
+    }
+
     /// Sets the font resource location for rendering.
     ///
     /// Allows changing the font face of the text. Default fonts include:

@@ -16,7 +16,9 @@ use std::sync::Arc;
 use pumpkin_data::translation;
 use pumpkin_nbt::compound::{NbtCompound, is_simple_key, quote_and_escape};
 use pumpkin_nbt::tag::NbtTag;
+use pumpkin_nbt::{java_number_to_string, without_negative_zero};
 use pumpkin_util::PermissionLvl;
+use pumpkin_util::identifier::Identifier;
 use pumpkin_util::math::position::BlockPos;
 use pumpkin_util::permission::{Permission, PermissionDefault, PermissionRegistry};
 use pumpkin_util::text::TextComponent;
@@ -360,13 +362,13 @@ impl DataAccessor for BlockDataAccessor {
 }
 
 pub struct StorageDataAccessor {
-    id: String,
+    id: Identifier,
     server: Arc<Server>,
 }
 
 impl StorageDataAccessor {
     #[must_use]
-    pub fn new(id: String, server: Arc<Server>) -> Self {
+    pub const fn new(id: Identifier, server: Arc<Server>) -> Self {
         Self { id, server }
     }
 }
@@ -378,7 +380,12 @@ impl DataAccessor for StorageDataAccessor {
             .command_storage
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
-        storage.insert(self.id.clone(), tag.clone());
+        let container = storage.entry(self.id.namespace().to_string()).or_default();
+        if tag.is_empty() {
+            container.remove(self.id.path());
+        } else {
+            container.insert(self.id.path().to_string(), tag.clone());
+        }
         Ok(())
     }
 
@@ -388,14 +395,18 @@ impl DataAccessor for StorageDataAccessor {
             .command_storage
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
-        Ok(storage.get(&self.id).cloned().unwrap_or_default())
+        Ok(storage
+            .get(self.id.namespace())
+            .and_then(|container| container.get(self.id.path()))
+            .cloned()
+            .unwrap_or_default())
     }
 
     fn get_modified_success(&self) -> TextComponent {
         TextComponent::translate_cross(
             translation::java::COMMANDS_DATA_STORAGE_MODIFIED,
             translation::java::COMMANDS_DATA_STORAGE_MODIFIED,
-            [TextComponent::text(self.id.clone())],
+            [TextComponent::text(self.id.to_string())],
         )
     }
 
@@ -404,7 +415,7 @@ impl DataAccessor for StorageDataAccessor {
             translation::java::COMMANDS_DATA_STORAGE_QUERY,
             translation::java::COMMANDS_DATA_STORAGE_QUERY,
             [
-                TextComponent::text(self.id.clone()),
+                TextComponent::text(self.id.to_string()),
                 snbt_colorful_display(data, 0),
             ],
         )
@@ -416,7 +427,7 @@ impl DataAccessor for StorageDataAccessor {
             translation::java::COMMANDS_DATA_STORAGE_GET,
             [
                 TextComponent::text(path.as_str().to_string()),
-                TextComponent::text(self.id.clone()),
+                TextComponent::text(self.id.to_string()),
                 TextComponent::text(format!("{scale:.2}")),
                 TextComponent::text(value.to_string()),
             ],
@@ -506,9 +517,9 @@ impl TargetKind {
                 Ok(Box::new(accessor))
             }
             Self::Storage => {
-                let id = context.get_argument::<pumpkin_util::identifier::Identifier>(prefix)?;
+                let id = context.get_argument::<Identifier>(prefix)?;
                 let server = context.server().clone();
-                Ok(Box::new(StorageDataAccessor::new(id.to_string(), server)))
+                Ok(Box::new(StorageDataAccessor::new(id.clone(), server)))
             }
         }
     }

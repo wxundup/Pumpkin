@@ -934,25 +934,6 @@ pub fn write_wandering_trader(
         .map_err(|e| WorldInfoError::SerializationError(e.to_string()))
 }
 
-pub fn write_custom_boss_events_stub(
-    level_folder: &Path,
-    data_version: i32,
-) -> Result<(), WorldInfoError> {
-    let dir = ensure_minecraft_data_dir(level_folder)?;
-    let path = dir.join("custom_boss_events.dat");
-    if path.exists() {
-        return Ok(());
-    }
-
-    let mut root = NbtCompound::new();
-    root.put_int("DataVersion", data_version);
-    root.put_compound("data", NbtCompound::new());
-
-    let file = File::create(&path)?;
-    pumpkin_nbt::nbt_compress::write_gzip_compound_tag(root, file)
-        .map_err(|e| WorldInfoError::SerializationError(e.to_string()))
-}
-
 /// Creates an empty root scheduled-events file only when neither supported layout has one.
 ///
 /// Preserves imported events without loading or executing them. A path inspection error
@@ -1004,20 +985,49 @@ pub fn write_random_sequences_stub(
         .map_err(|e| WorldInfoError::SerializationError(e.to_string()))
 }
 
-pub fn write_scoreboard_stub(level_folder: &Path, data_version: i32) -> Result<(), WorldInfoError> {
-    let dir = ensure_minecraft_data_dir(level_folder)?;
-    let path = dir.join("scoreboard.dat");
-    if path.exists() {
-        return Ok(());
+/// Reads the `data` compound of the root `data/<namespace>/<name>.dat` saved data file, or `None` when it is missing or unreadable.
+pub fn read_saved_data(level_folder: &Path, namespace: &str, name: &str) -> Option<NbtCompound> {
+    let file = format!("{name}.dat");
+    let path = if namespace == "minecraft" {
+        find_overworld_data_file(level_folder, &file)?
+    } else {
+        level_folder.join("data").join(namespace).join(&file)
+    };
+    match read_ticket_storage(&path) {
+        Ok(root) => root?.get_compound("data").cloned(),
+        Err(error) => {
+            warn!("Failed to read {}, starting empty: {error}", path.display());
+            None
+        }
     }
+}
 
+pub fn write_saved_data(
+    level_folder: &Path,
+    namespace: &str,
+    name: &str,
+    data: NbtCompound,
+) -> Result<(), WorldInfoError> {
+    // Vanilla `SavedDataStorage.getDataFile` refuses ids that resolve outside the data folder.
+    if matches!(namespace, "." | "..") {
+        return Err(WorldInfoError::SerializationError(format!(
+            "{namespace}:{name} escapes the data folder"
+        )));
+    }
+    let directory = level_folder.join("data").join(namespace);
+    fs::create_dir_all(&directory)?;
     let mut root = NbtCompound::new();
-    root.put_int("DataVersion", data_version);
-    root.put_compound("data", NbtCompound::new());
+    root.put_int("DataVersion", MAXIMUM_SUPPORTED_WORLD_DATA_VERSION);
+    root.put_compound("data", data);
 
-    let file = File::create(&path)?;
-    pumpkin_nbt::nbt_compress::write_gzip_compound_tag(root, file)
-        .map_err(|e| WorldInfoError::SerializationError(e.to_string()))
+    let temporary = directory.join(format!("{name}.dat.tmp"));
+    let mut writer = BufWriter::new(File::create(&temporary)?);
+    pumpkin_nbt::nbt_compress::write_gzip_compound_tag(root, &mut writer)
+        .map_err(|e| WorldInfoError::SerializationError(e.to_string()))?;
+    writer.flush()?;
+    drop(writer);
+    fs::rename(temporary, directory.join(format!("{name}.dat")))?;
+    Ok(())
 }
 
 pub fn write_stopwatches_stub(

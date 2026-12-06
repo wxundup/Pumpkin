@@ -83,32 +83,6 @@ const STYLES: [&str; 5] = [
     "progress",
 ];
 
-/// `BossEvent.BossBarColor` by its name.
-fn parse_color(name: &str) -> Option<BossbarColor> {
-    Some(match name {
-        "blue" => BossbarColor::Blue,
-        "green" => BossbarColor::Green,
-        "pink" => BossbarColor::Pink,
-        "purple" => BossbarColor::Purple,
-        "red" => BossbarColor::Red,
-        "white" => BossbarColor::White,
-        "yellow" => BossbarColor::Yellow,
-        _ => return None,
-    })
-}
-
-/// `BossEvent.BossBarOverlay` by its name.
-fn parse_style(name: &str) -> Option<BossbarDivisions> {
-    Some(match name {
-        "notched_10" => BossbarDivisions::Notches10,
-        "notched_12" => BossbarDivisions::Notches12,
-        "notched_20" => BossbarDivisions::Notches20,
-        "notched_6" => BossbarDivisions::Notches6,
-        "progress" => BossbarDivisions::NoDivision,
-        _ => return None,
-    })
-}
-
 fn bossbar_prefix(title: TextComponent, namespace: String) -> TextComponent {
     TextComponent::text("[")
         .add_child(title)
@@ -634,7 +608,7 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
         argument("id", BossbarIdArgumentType)
             // Vanilla lists each colour and style as a literal.
             .then(COLORS.iter().fold(literal("color"), |node, &name| {
-                let color = parse_color(name).expect("listed colour");
+                let color = BossbarColor::from_name(name).expect("listed colour");
                 node.then(literal(name).executes(SetExecutor(CommandValueSet::Color(color))))
             }))
             .then(
@@ -658,7 +632,7 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
                     ),
             )
             .then(STYLES.iter().fold(literal("style"), |node, &name| {
-                let style = parse_style(name).expect("listed style");
+                let style = BossbarDivisions::from_name(name).expect("listed style");
                 node.then(literal(name).executes(SetExecutor(CommandValueSet::Style(style))))
             }))
             .then(
