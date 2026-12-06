@@ -397,18 +397,80 @@ impl From<NbtCompound> for NbtTag {
     }
 }
 
+impl NbtCompound {
+    /// Entries in the order vanilla's `CompoundTag`, a Java `HashMap`, iterates them.
+    #[must_use]
+    pub fn java_ordered_entries(&self) -> Vec<(&str, &NbtTag)> {
+        let mut capacity = 16;
+        while self.child_tags.len() > capacity / 4 * 3 {
+            capacity *= 2;
+        }
+        let mut entries: Vec<_> = self
+            .child_tags
+            .iter()
+            .map(|(key, value)| (&**key, value))
+            .collect();
+        entries.sort_by_key(|(key, _)| (java_hash_map_bucket(key, capacity), *key));
+        entries
+    }
+}
+
+/// Whether vanilla prints `key` unquoted (`TextComponentTagVisitor.SIMPLE_VALUE`).
+#[must_use]
+pub fn is_simple_key(key: &str) -> bool {
+    !key.is_empty()
+        && key
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '+' | '-'))
+}
+
 /// SNBT display implementation for `NbtCompound`
 impl Display for NbtCompound {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         f.write_str("{")?;
-        for (i, (key, value)) in self.child_tags.iter().enumerate() {
+        for (i, (key, value)) in self.java_ordered_entries().into_iter().enumerate() {
             if i > 0 {
                 f.write_str(", ")?;
             }
-            write!(f, "{key}: {value}")?;
+            if is_simple_key(key) {
+                f.write_str(key)?;
+            } else {
+                quote_and_escape(key, f)?;
+            }
+            write!(f, ": {value}")?;
         }
         f.write_str("}")
     }
+}
+
+fn java_hash_map_bucket(key: &str, capacity: usize) -> usize {
+    let hash = key
+        .encode_utf16()
+        .fold(0i32, |h, c| h.wrapping_mul(31).wrapping_add(i32::from(c))) as u32;
+    (hash ^ (hash >> 16)) as usize & (capacity - 1)
+}
+
+/// Vanilla `StringTag.quoteAndEscape`.
+pub fn quote_and_escape(input: &str, f: &mut impl std::fmt::Write) -> std::fmt::Result {
+    let quote = input
+        .chars()
+        .find(|c| matches!(c, '"' | '\''))
+        .map_or('"', |c| if c == '"' { '\'' } else { '"' });
+    write!(f, "{quote}")?;
+    for c in input.chars() {
+        match c {
+            '\\' => f.write_str("\\\\")?,
+            '\u{8}' => f.write_str("\\b")?,
+            '\t' => f.write_str("\\t")?,
+            '\n' => f.write_str("\\n")?,
+            '\u{c}' => f.write_str("\\f")?,
+            '\r' => f.write_str("\\r")?,
+            c if c < ' ' => write!(f, "\\x{:02x}", c as u8)?,
+            c if c == quote => write!(f, "\\{c}")?,
+            c => write!(f, "{c}")?,
+        }
+    }
+    write!(f, "{quote}")
 }
 
 impl Display for NbtTag {
@@ -419,9 +481,9 @@ impl Display for NbtTag {
             Self::Short(v) => write!(f, "{v}s"),
             Self::Int(v) => write!(f, "{v}"),
             Self::Long(v) => write!(f, "{v}L"),
-            Self::Float(v) => write!(f, "{v}f"),
-            Self::Double(v) => write!(f, "{v}d"),
-            Self::String(v) => write!(f, "\"{v}\""), // TODO: Proper escaping needed for robust SNBT
+            Self::Float(v) => write!(f, "{v:?}f"),
+            Self::Double(v) => write!(f, "{v:?}d"),
+            Self::String(v) => quote_and_escape(v, f),
             Self::Compound(v) => write!(f, "{v}"),
             Self::ByteArray(v) => {
                 f.write_str("[B;")?;
