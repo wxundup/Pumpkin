@@ -6,6 +6,7 @@ use pumpkin_protocol::PositionFlag;
 use pumpkin_util::PermissionLvl;
 use pumpkin_util::math::position::BlockPos;
 use pumpkin_util::math::vector3::{Axis, Vector3};
+use pumpkin_util::math::wrap_degrees;
 use pumpkin_util::permission::{Permission, PermissionDefault, PermissionRegistry};
 use pumpkin_util::text::TextComponent;
 
@@ -17,11 +18,12 @@ use crate::command::argument_types::entity::EntityArgumentType;
 use crate::command::argument_types::entity_anchor::{
     EntityAnchor, EntityAnchorArgumentType, EntityAnchorExt,
 };
+use crate::command::commands::rotate::{absolute_rotation, look_at_rotation};
 use crate::command::context::command_context::CommandContext;
 use crate::command::errors::error_types::CommandErrorType;
 use crate::command::node::dispatcher::CommandDispatcher;
 use crate::command::node::{CommandExecutor, CommandExecutorResult};
-use crate::entity::EntityBase;
+use crate::entity::{Entity, EntityBase};
 use crate::world::World;
 
 const DESCRIPTION: &str = "Teleports entities, including players.";
@@ -37,19 +39,12 @@ fn format_double(value: f64) -> TextComponent {
     TextComponent::text(format!("{value:.6}"))
 }
 
-fn yaw_pitch_facing_position(
-    looking_from: &Vector3<f64>,
-    looking_towards: &Vector3<f64>,
-) -> (f32, f32) {
-    let direction_vector = (looking_towards.sub(looking_from)).normalize();
-
-    let yaw_radians = -direction_vector.x.atan2(direction_vector.z);
-    let pitch_radians = (-direction_vector.y).asin();
-
-    let yaw_degrees = yaw_radians.to_degrees();
-    let pitch_degrees = pitch_radians.to_degrees();
-
-    (yaw_degrees as f32, pitch_degrees as f32)
+/// Vanilla `TeleportCommand.teleportToEntity` passes the destination's rotation as absolute.
+fn destination_rotation(entity: &Entity) -> (f32, f32) {
+    (
+        0.0 + wrap_degrees(entity.yaw.load()),
+        (0.0 + wrap_degrees(entity.pitch.load())).clamp(-90.0, 90.0),
+    )
 }
 
 fn success_key_and_arg(
@@ -148,8 +143,7 @@ impl CommandExecutor for SelfToEntityExecutor {
         let destination = EntityArgumentType::get_entity(context, "destination")?;
         let destination_entity = destination.get_entity();
         let pos = destination_entity.pos.load();
-        let yaw = destination_entity.yaw.load();
-        let pitch = destination_entity.pitch.load();
+        let (yaw, pitch) = destination_rotation(destination_entity);
         let world = destination_entity.world.load_full();
 
         if !World::is_valid(BlockPos(pos.floor_to_i32())) {
@@ -183,8 +177,7 @@ impl CommandExecutor for EntitiesToEntityExecutor {
         let destination = EntityArgumentType::get_entity(context, "destination")?;
         let destination_entity = destination.get_entity();
         let pos = destination_entity.pos.load();
-        let yaw = destination_entity.yaw.load();
-        let pitch = destination_entity.pitch.load();
+        let (yaw, pitch) = destination_rotation(destination_entity);
         let world = destination_entity.world.load_full();
 
         if !World::is_valid(BlockPos(pos.floor_to_i32())) {
@@ -265,12 +258,12 @@ impl CommandExecutor for EntitiesToPosWithRotationExecutor {
             return Err(ERROR_INVALID_POSITION.create_without_context());
         }
 
-        let rot = RotationArgumentType::get(context, "rotation")?.rotation(&context.source);
-        let yaw = rot.y;
-        let pitch = rot.x;
+        let rotation = RotationArgumentType::get(context, "rotation")?;
+        let rot = rotation.rotation(&context.source);
         let world = context.source.world();
 
         for target in &targets {
+            let (yaw, pitch) = absolute_rotation(target.as_ref(), &rotation, rot, wrap_degrees);
             target.teleport(pos, Some(yaw), Some(pitch), world.clone());
             finish_teleport(target.as_ref());
         }
@@ -319,7 +312,7 @@ impl CommandExecutor for EntitiesToPosFacingPosExecutor {
                 EntityAnchor::Eyes => target.get_entity().get_eye_height(),
             };
             let looking_from = Vector3::new(pos.x, pos.y + eye_offset, pos.z);
-            let (yaw, pitch) = yaw_pitch_facing_position(&looking_from, &facing_pos);
+            let (yaw, pitch) = look_at_rotation(&looking_from, &facing_pos);
             target.teleport(pos, Some(yaw), Some(pitch), world.clone());
             finish_teleport(target.as_ref());
         }
@@ -376,7 +369,7 @@ impl CommandExecutor for EntitiesToPosFacingEntityExecutor {
                 EntityAnchor::Eyes => target.get_entity().get_eye_height(),
             };
             let looking_from = Vector3::new(pos.x, pos.y + eye_offset, pos.z);
-            let (yaw, pitch) = yaw_pitch_facing_position(&looking_from, &facing_pos);
+            let (yaw, pitch) = look_at_rotation(&looking_from, &facing_pos);
             target.teleport(pos, Some(yaw), Some(pitch), world.clone());
             finish_teleport(target.as_ref());
         }
