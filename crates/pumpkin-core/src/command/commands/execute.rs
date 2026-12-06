@@ -818,37 +818,50 @@ fn execute_unless_blocks_masked_modifier(
     }
 }
 
+/// Vanilla `ExecuteCommand.checkMatchingData`: `NbtPath.countMatching` yields 0 instead of failing.
 fn check_data_matches(
     context: &CommandContext,
     is_block: bool,
     is_entity: bool,
-) -> Result<bool, CommandSyntaxError> {
+) -> Result<i32, CommandSyntaxError> {
     let path = context.get_argument::<NbtPath>("path")?;
     let tags = if is_block {
         let pos = BlockPosArgumentType::get_block_pos(context, "pos")?;
         let world = context.source.world().clone();
         let accessor = BlockDataAccessor::new(pos, world)?;
         let data = accessor.get_data()?;
-        path.get(&NbtTag::Compound(data))?
+        path.get(&NbtTag::Compound(data))
     } else if is_entity {
         let entity = EntityArgumentType::get_entity(context, "target")?;
         let accessor = EntityDataAccessor::new(entity);
         let data = accessor.get_data()?;
-        path.get(&NbtTag::Compound(data))?
+        path.get(&NbtTag::Compound(data))
     } else {
         let id = context.get_argument::<Identifier>("id")?;
         let server = context.server().clone();
         let accessor = StorageDataAccessor::new(id.to_string(), server);
         let data = accessor.get_data()?;
-        path.get(&NbtTag::Compound(data))?
+        path.get(&NbtTag::Compound(data))
     };
-    Ok(!tags.is_empty())
+    Ok(tags.map_or(0, |tags| tags.len() as i32))
+}
+
+fn data_block_count(context: &CommandContext) -> Result<Option<i32>, CommandSyntaxError> {
+    Ok(Some(check_data_matches(context, true, false)?).filter(|count| *count > 0))
+}
+
+fn data_entity_count(context: &CommandContext) -> Result<Option<i32>, CommandSyntaxError> {
+    Ok(Some(check_data_matches(context, false, true)?).filter(|count| *count > 0))
+}
+
+fn data_storage_count(context: &CommandContext) -> Result<Option<i32>, CommandSyntaxError> {
+    Ok(Some(check_data_matches(context, false, false)?).filter(|count| *count > 0))
 }
 
 fn execute_if_data_block_modifier(
     context: &CommandContext,
 ) -> crate::command::node::RedirectModifierResult {
-    if check_data_matches(context, true, false)? {
+    if check_data_matches(context, true, false)? > 0 {
         Ok(vec![context.source.clone()])
     } else {
         Ok(vec![])
@@ -858,7 +871,7 @@ fn execute_if_data_block_modifier(
 fn execute_if_data_entity_modifier(
     context: &CommandContext,
 ) -> crate::command::node::RedirectModifierResult {
-    if check_data_matches(context, false, true)? {
+    if check_data_matches(context, false, true)? > 0 {
         Ok(vec![context.source.clone()])
     } else {
         Ok(vec![])
@@ -868,7 +881,7 @@ fn execute_if_data_entity_modifier(
 fn execute_if_data_storage_modifier(
     context: &CommandContext,
 ) -> crate::command::node::RedirectModifierResult {
-    if check_data_matches(context, false, false)? {
+    if check_data_matches(context, false, false)? > 0 {
         Ok(vec![context.source.clone()])
     } else {
         Ok(vec![])
@@ -878,7 +891,7 @@ fn execute_if_data_storage_modifier(
 fn execute_unless_data_block_modifier(
     context: &CommandContext,
 ) -> crate::command::node::RedirectModifierResult {
-    if !check_data_matches(context, true, false)? {
+    if check_data_matches(context, true, false)? == 0 {
         Ok(vec![context.source.clone()])
     } else {
         Ok(vec![])
@@ -888,7 +901,7 @@ fn execute_unless_data_block_modifier(
 fn execute_unless_data_entity_modifier(
     context: &CommandContext,
 ) -> crate::command::node::RedirectModifierResult {
-    if !check_data_matches(context, false, true)? {
+    if check_data_matches(context, false, true)? == 0 {
         Ok(vec![context.source.clone()])
     } else {
         Ok(vec![])
@@ -898,7 +911,7 @@ fn execute_unless_data_entity_modifier(
 fn execute_unless_data_storage_modifier(
     context: &CommandContext,
 ) -> crate::command::node::RedirectModifierResult {
-    if !check_data_matches(context, false, false)? {
+    if check_data_matches(context, false, false)? == 0 {
         Ok(vec![context.source.clone()])
     } else {
         Ok(vec![])
@@ -1606,9 +1619,10 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
                                                 execute_if_data_block_modifier,
                                             )),
                                         )
-                                        .executes(ConditionalExecutor(
-                                            execute_if_data_block_modifier,
-                                        )),
+                                        .executes(NumericConditionalExecutor {
+                                            expected: true,
+                                            count: data_block_count,
+                                        }),
                                 ),
                             ),
                         )
@@ -1622,9 +1636,10 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
                                                 execute_if_data_entity_modifier,
                                             )),
                                         )
-                                        .executes(ConditionalExecutor(
-                                            execute_if_data_entity_modifier,
-                                        )),
+                                        .executes(NumericConditionalExecutor {
+                                            expected: true,
+                                            count: data_entity_count,
+                                        }),
                                 ),
                             ),
                         )
@@ -1638,9 +1653,10 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
                                                 execute_if_data_storage_modifier,
                                             )),
                                         )
-                                        .executes(ConditionalExecutor(
-                                            execute_if_data_storage_modifier,
-                                        )),
+                                        .executes(NumericConditionalExecutor {
+                                            expected: true,
+                                            count: data_storage_count,
+                                        }),
                                 ),
                             ),
                         ),
@@ -1823,9 +1839,10 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
                                                 execute_unless_data_block_modifier,
                                             )),
                                         )
-                                        .executes(ConditionalExecutor(
-                                            execute_unless_data_block_modifier,
-                                        )),
+                                        .executes(NumericConditionalExecutor {
+                                            expected: false,
+                                            count: data_block_count,
+                                        }),
                                 ),
                             ),
                         )
@@ -1839,9 +1856,10 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
                                                 execute_unless_data_entity_modifier,
                                             )),
                                         )
-                                        .executes(ConditionalExecutor(
-                                            execute_unless_data_entity_modifier,
-                                        )),
+                                        .executes(NumericConditionalExecutor {
+                                            expected: false,
+                                            count: data_entity_count,
+                                        }),
                                 ),
                             ),
                         )
@@ -1855,9 +1873,10 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
                                                 execute_unless_data_storage_modifier,
                                             )),
                                         )
-                                        .executes(ConditionalExecutor(
-                                            execute_unless_data_storage_modifier,
-                                        )),
+                                        .executes(NumericConditionalExecutor {
+                                            expected: false,
+                                            count: data_storage_count,
+                                        }),
                                 ),
                             ),
                         ),
