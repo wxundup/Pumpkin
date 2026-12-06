@@ -23,6 +23,7 @@ use crate::command::argument_types::coordinates::block_pos::BlockPosArgumentType
 use crate::command::argument_types::core::integer::IntegerArgumentType;
 use crate::command::argument_types::entity::EntityArgumentType;
 use crate::command::argument_types::item::ItemStackArgumentType;
+use crate::command::argument_types::item_predicate::ItemPredicateArgumentType;
 use crate::command::context::command_context::CommandContext;
 use crate::command::errors::command_syntax_error::CommandSyntaxError;
 use crate::command::errors::error_types::CommandErrorType;
@@ -71,12 +72,12 @@ const ERROR_NO_SUCH_ELEMENT: CommandErrorType<2> = CommandErrorType::new(
 
 /// The slot range form of vanilla `SlotSourceArgument`.
 #[derive(Clone)]
-struct SlotSource {
+pub struct SlotSource {
     slots: &'static [usize],
     name: String,
 }
 
-struct SlotSourceArgumentType;
+pub struct SlotSourceArgumentType;
 
 impl ArgumentType<CommandSource> for SlotSourceArgumentType {
     type Item = SlotSource;
@@ -358,7 +359,7 @@ fn container(
 }
 
 #[derive(Clone, Copy)]
-enum Kind {
+pub enum Kind {
     Entity,
     Block,
 }
@@ -398,6 +399,40 @@ fn get_items(
             .create_without_context(TextComponent::text(source.name.clone())));
     }
     Ok(slots.iter().map(SlotAccess::get).collect())
+}
+
+/// Vanilla `ItemAccessor.getSlots` as used by `execute if items` and `execute if slots`.
+fn condition_slots(
+    context: &CommandContext,
+    kind: Kind,
+) -> Result<Vec<SlotAccess>, CommandSyntaxError> {
+    let source = context.get_argument::<SlotSource>("slots")?;
+    Ok(match Accessor::access(context, kind, "source")? {
+        Accessor::Block(pos) => container_slots(
+            &container(context, &pos, &ERROR_SOURCE_NOT_A_CONTAINER)?,
+            source.slots,
+        ),
+        Accessor::Entities(entities) => entities
+            .iter()
+            .flat_map(|entity| entity_slots(entity, source.slots))
+            .collect(),
+    })
+}
+
+/// Vanilla `ExecuteCommand.countItems`.
+pub fn count_items(context: &CommandContext, kind: Kind) -> Result<i32, CommandSyntaxError> {
+    let predicate = ItemPredicateArgumentType::get(context, "item_predicate")?;
+    Ok(condition_slots(context, kind)?
+        .iter()
+        .map(SlotAccess::get)
+        .filter(|stack| predicate.test(stack))
+        .map(|stack| i32::from(stack.item_count))
+        .sum())
+}
+
+/// Vanilla `ExecuteCommand.countSlots`.
+pub fn count_slots(context: &CommandContext, kind: Kind) -> Result<i32, CommandSyntaxError> {
+    Ok(condition_slots(context, kind)?.len() as i32)
 }
 
 /// Vanilla `SlotCollection.replaceSlotItems` with a tracking `SlotSelector.ANY_SLOT`.
@@ -630,7 +665,11 @@ impl CommandExecutor for FromExecutor {
 const KINDS: [Kind; 2] = [Kind::Entity, Kind::Block];
 
 /// Vanilla `ArgProvider.wrap` for `EntityItemAccessor` and `BlockItemAccessor`.
-fn wrap(kind: Kind, arg: &'static str, child: RequiredArgumentBuilder) -> LiteralArgumentBuilder {
+pub fn wrap(
+    kind: Kind,
+    arg: &'static str,
+    child: RequiredArgumentBuilder,
+) -> LiteralArgumentBuilder {
     match kind {
         Kind::Entity => {
             literal("entity").then(argument(arg, EntityArgumentType::Entities).then(child))

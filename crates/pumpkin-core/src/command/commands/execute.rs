@@ -28,6 +28,7 @@ use crate::command::argument_types::core::string::StringArgumentType;
 use crate::command::argument_types::entity::EntityArgumentType;
 use crate::command::argument_types::entity_anchor::{EntityAnchorArgumentType, EntityAnchorExt};
 use crate::command::argument_types::identifier::IdentifierArgumentType;
+use crate::command::argument_types::item_predicate::ItemPredicateArgumentType;
 use crate::command::argument_types::nbt_path::{NbtPath, NbtPathArgumentType};
 use crate::command::argument_types::objective::ObjectiveArgumentType;
 use crate::command::argument_types::range::{FloatRangeArgumentType, IntRangeArgumentType};
@@ -42,6 +43,7 @@ use crate::command::commands::data::{
     BlockDataAccessor, DataAccessor, EntityDataAccessor, StorageDataAccessor, TargetKind,
     make_target_arg,
 };
+use crate::command::commands::item;
 use crate::command::context::command_context::CommandContext;
 use crate::command::context::command_source::{
     ResultValueTaker, ReturnValue, ReturnValueCallable, ReturnValueCallback,
@@ -507,6 +509,62 @@ impl CommandExecutor for NumericConditionalExecutor {
             (true, None) => Err(ERROR_CONDITIONAL_FAILED.create_without_context()),
         }
     }
+}
+
+type ConditionalCount = fn(&CommandContext) -> Result<Option<i32>, CommandSyntaxError>;
+
+fn numeric_conditional(
+    builder: RequiredArgumentBuilder,
+    expected: bool,
+    count: ConditionalCount,
+) -> RequiredArgumentBuilder {
+    builder
+        .fork(
+            Redirection::Root,
+            RedirectModifier::Custom(Arc::new(move |context: &CommandContext| {
+                Ok(if count(context)?.is_some() == expected {
+                    vec![context.source.clone()]
+                } else {
+                    vec![]
+                })
+            })),
+        )
+        .executes(NumericConditionalExecutor { expected, count })
+}
+
+fn positive(count: i32) -> Option<i32> {
+    (count > 0).then_some(count)
+}
+
+/// Vanilla `ExecuteCommand.addItemsConditional`: `items` with a predicate, or bare `slots`.
+fn item_conditional(expected: bool, with_predicate: bool) -> LiteralArgumentBuilder {
+    let counts: [(item::Kind, ConditionalCount, ConditionalCount); 2] = [
+        (
+            item::Kind::Entity,
+            |context| Ok(positive(item::count_items(context, item::Kind::Entity)?)),
+            |context| Ok(positive(item::count_slots(context, item::Kind::Entity)?)),
+        ),
+        (
+            item::Kind::Block,
+            |context| Ok(positive(item::count_items(context, item::Kind::Block)?)),
+            |context| Ok(positive(item::count_slots(context, item::Kind::Block)?)),
+        ),
+    ];
+    let mut node = literal(if with_predicate { "items" } else { "slots" });
+    for (kind, count_items, count_slots) in counts {
+        let slots = argument("slots", item::SlotSourceArgumentType);
+        let child = if with_predicate {
+            slots.then(numeric_conditional(
+                argument("item_predicate", ItemPredicateArgumentType),
+                expected,
+                count_items,
+            ))
+        } else {
+            numeric_conditional(slots, expected, count_slots)
+        };
+        node = node.then(item::wrap(kind, "source", child));
+    }
+    node
 }
 
 fn add_conditional(
@@ -1661,6 +1719,8 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
                             ),
                         ),
                 )
+                .then(item_conditional(true, true))
+                .then(item_conditional(true, false))
                 .then(
                     literal("stopwatch").then(
                         argument("id", IdentifierArgumentType).then(
@@ -1881,6 +1941,8 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
                             ),
                         ),
                 )
+                .then(item_conditional(false, true))
+                .then(item_conditional(false, false))
                 .then(
                     literal("stopwatch").then(
                         argument("id", IdentifierArgumentType).then(
