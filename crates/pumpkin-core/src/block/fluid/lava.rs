@@ -251,6 +251,11 @@ impl FlowingFluid for FlowingLava {
         &Fluid::FLOWING_LAVA
     }
 
+    /// Vanilla `LavaFluid.beforeDestroyingBlock` only fizzes; the block drops nothing.
+    fn before_destroying_block(&self, world: &Arc<World>, pos: &BlockPos) {
+        world.sync_world_event(WorldEvent::LavaFizz, *pos, 0);
+    }
+
     /// Determines if lava can convert to source blocks based on game rules.
     fn can_convert_to_source(&self, world: &Arc<World>) -> bool {
         world.level_info.load().game_rules.lava_source_conversion

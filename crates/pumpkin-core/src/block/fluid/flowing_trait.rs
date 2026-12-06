@@ -26,6 +26,18 @@ pub trait FlowingFluid: Send + Sync {
         self.flow(world).tick_delay
     }
 
+    /// Drops the replaced block's loot, like vanilla `WaterFluid.beforeDestroyingBlock`.
+    fn before_destroying_block(&self, world: &Arc<World>, pos: &BlockPos) {
+        let (block, state) = world.get_block_and_state(pos);
+        let params = crate::world::loot::LootContextParameters {
+            world: Some(world),
+            block_state: Some(state),
+            position: Some(pos.to_f64()),
+            ..Default::default()
+        };
+        crate::block::drop_loot(world, block, pos, true, &params);
+    }
+
     fn get_source(&self, falling: bool) -> FlowingFluidProperties {
         self.get_flowing(Level::L8, falling)
     }
@@ -307,7 +319,9 @@ pub trait FlowingFluid: Send + Sync {
     ) {
         let state_id = new_props.to_state_id(fluid);
         let current_state_id = world.get_block_state_id(pos);
-        if let Some(current_props) = self.get_effective_props(fluid, current_state_id) {
+        let current_props = self.get_effective_props(fluid, current_state_id);
+        let replaces_block = current_props.is_none() && world.get_block(pos).id != Block::AIR.id;
+        if let Some(current_props) = current_props {
             let current_level = i32::from(current_props.level.to_index()) + 1;
             let new_level = i32::from(new_props.level.to_index()) + 1;
             let current_is_source =
@@ -342,12 +356,6 @@ pub trait FlowingFluid: Send + Sync {
                     return;
                 }
             }
-        } else {
-            // Replace non-fluid blocks
-            let block = world.get_block(pos);
-            if block.id != Block::AIR.id {
-                world.break_block(pos, None, BlockFlags::NOTIFY_ALL);
-            }
         }
 
         let mut event = crate::plugin::api::events::block::block_from_to::BlockFromToEvent::new(
@@ -362,6 +370,9 @@ pub trait FlowingFluid: Send + Sync {
             return;
         }
 
+        if replaces_block {
+            self.before_destroying_block(world, pos);
+        }
         world.set_block_state(pos, state_id, BlockFlags::NOTIFY_ALL);
 
         // Check for infinite source formation after placing new fluid
