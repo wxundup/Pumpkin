@@ -1,4 +1,5 @@
 use std::borrow::Cow;
+use std::time::Instant;
 
 use pumpkin_data::biome::Biome;
 use pumpkin_data::structures::{StructureKeys, StructurePlacementType, StructureSet};
@@ -174,6 +175,10 @@ fn absolute_distance(origin: &BlockPos, target: &BlockPos) -> i32 {
     (dx * dx + dy * dy + dz * dz).sqrt().floor().max(0.0) as i32
 }
 
+#[expect(
+    clippy::too_many_arguments,
+    reason = "mirrors vanilla `LocateCommand.showLocateResult`"
+)]
 fn send_success(
     context: &CommandContext<'_>,
     java_key: &'static str,
@@ -182,7 +187,9 @@ fn send_success(
     target: &BlockPos,
     absolute_y: bool,
     distance: i32,
+    started: Instant,
 ) {
+    let found_name = name.clone();
     context.source.send_feedback(
         TextComponent::translate_cross(
             java_key,
@@ -195,12 +202,17 @@ fn send_success(
         ),
         false,
     );
+    tracing::info!(
+        "Locating element {found_name} took {} ms",
+        started.elapsed().as_millis()
+    );
 }
 
 struct LocateStructureExecutor;
 
 impl CommandExecutor for LocateStructureExecutor {
     fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
+        let started = Instant::now();
         let searched = context.get_argument::<ResourceOrTag>(ARG_STRUCTURE)?;
 
         let Some(wanted) = wanted_structures(searched) else {
@@ -296,6 +308,7 @@ impl CommandExecutor for LocateStructureExecutor {
             &target,
             false,
             distance,
+            started,
         );
 
         Ok(distance)
@@ -306,6 +319,7 @@ struct LocateBiomeExecutor;
 
 impl CommandExecutor for LocateBiomeExecutor {
     fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
+        let started = Instant::now();
         let searched = context.get_argument::<ResourceOrTag>(ARG_BIOME)?.clone();
 
         let targets: FxHashSet<u8> = match &searched {
@@ -357,6 +371,7 @@ impl CommandExecutor for LocateBiomeExecutor {
             &target,
             true,
             distance,
+            started,
         );
 
         Ok(distance)
@@ -367,6 +382,7 @@ struct LocatePoiExecutor;
 
 impl CommandExecutor for LocatePoiExecutor {
     fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
+        let started = Instant::now();
         let searched = context.get_argument::<ResourceOrTag>(ARG_POI)?;
 
         // POI entries store namespaced type ids, tag data uses bare
@@ -415,6 +431,7 @@ impl CommandExecutor for LocatePoiExecutor {
             &target,
             false,
             distance,
+            started,
         );
 
         Ok(distance)
