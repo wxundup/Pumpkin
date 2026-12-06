@@ -94,7 +94,7 @@ impl CommandExecutor for GetExecutor {
                     [
                         TextComponent::translate(attribute_translation_key(&attribute), []),
                         target.get_name(),
-                        TextComponent::text(base_value.to_string()),
+                        TextComponent::text(format!("{base_value:?}")),
                     ],
                 ),
                 false,
@@ -112,7 +112,7 @@ impl CommandExecutor for GetExecutor {
                     [
                         TextComponent::translate(attribute_translation_key(&attribute), []),
                         target.get_name(),
-                        TextComponent::text(value.to_string()),
+                        TextComponent::text(format!("{value:?}")),
                     ],
                 ),
                 false,
@@ -160,10 +160,10 @@ impl CommandExecutor for BaseSetExecutor {
                 [
                     TextComponent::translate(attribute_translation_key(&attribute), []),
                     target.get_name(),
-                    TextComponent::text(value.to_string()),
+                    TextComponent::text(format!("{value:?}")),
                 ],
             ),
-            true,
+            false,
         );
 
         Ok(value as i32)
@@ -207,10 +207,10 @@ impl CommandExecutor for BaseResetExecutor {
                 [
                     TextComponent::translate(attribute_translation_key(&attribute), []),
                     target.get_name(),
-                    TextComponent::text(default_val.to_string()),
+                    TextComponent::text(format!("{default_val:?}")),
                 ],
             ),
-            true,
+            false,
         );
 
         Ok(default_val as i32)
@@ -276,7 +276,7 @@ impl CommandExecutor for ModifierAddExecutor {
                     target.get_name(),
                 ],
             ),
-            true,
+            false,
         );
 
         Ok(1)
@@ -338,7 +338,7 @@ impl CommandExecutor for ModifierRemoveExecutor {
                     target.get_name(),
                 ],
             ),
-            true,
+            false,
         );
 
         Ok(1)
@@ -395,7 +395,7 @@ impl CommandExecutor for ModifierGetExecutor {
                     TextComponent::text(modifier_id),
                     TextComponent::translate(attribute_translation_key(&attribute), []),
                     target.get_name(),
-                    TextComponent::text(val.to_string()),
+                    TextComponent::text(format!("{val:?}")),
                 ],
             ),
             false,

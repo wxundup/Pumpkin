@@ -32,6 +32,11 @@ const ERROR_INVALID_POSITION: CommandErrorType<0> = CommandErrorType::new(
     translation::java::COMMANDS_TELEPORT_INVALIDPOSITION,
 );
 
+/// Vanilla `TeleportCommand.formatDouble`: Java `%f`.
+fn format_double(value: f64) -> TextComponent {
+    TextComponent::text(format!("{value:.6}"))
+}
+
 fn yaw_pitch_facing_position(
     looking_from: &Vector3<f64>,
     looking_towards: &Vector3<f64>,
@@ -122,9 +127,9 @@ impl CommandExecutor for SelfToPosExecutor {
                 translation::bedrock::COMMANDS_TP_SUCCESS_COORDINATES,
                 [
                     entity.get_display_name(),
-                    TextComponent::text(pos.x.to_string()),
-                    TextComponent::text(pos.y.to_string()),
-                    TextComponent::text(pos.z.to_string()),
+                    format_double(pos.x),
+                    format_double(pos.y),
+                    format_double(pos.z),
                 ],
             ),
             true,
@@ -237,9 +242,9 @@ impl CommandExecutor for EntitiesToPosExecutor {
                 translation::bedrock::COMMANDS_TP_SUCCESS_COORDINATES,
                 [
                     target_arg,
-                    TextComponent::text(pos.x.to_string()),
-                    TextComponent::text(pos.y.to_string()),
-                    TextComponent::text(pos.z.to_string()),
+                    format_double(pos.x),
+                    format_double(pos.y),
+                    format_double(pos.z),
                 ],
             ),
             true,
@@ -281,9 +286,9 @@ impl CommandExecutor for EntitiesToPosWithRotationExecutor {
                 translation::bedrock::COMMANDS_TP_SUCCESS_COORDINATES,
                 [
                     target_arg,
-                    TextComponent::text(pos.x.to_string()),
-                    TextComponent::text(pos.y.to_string()),
-                    TextComponent::text(pos.z.to_string()),
+                    format_double(pos.x),
+                    format_double(pos.y),
+                    format_double(pos.z),
                 ],
             ),
             true,
@@ -330,9 +335,9 @@ impl CommandExecutor for EntitiesToPosFacingPosExecutor {
                 translation::bedrock::COMMANDS_TP_SUCCESS_COORDINATES,
                 [
                     target_arg,
-                    TextComponent::text(pos.x.to_string()),
-                    TextComponent::text(pos.y.to_string()),
-                    TextComponent::text(pos.z.to_string()),
+                    format_double(pos.x),
+                    format_double(pos.y),
+                    format_double(pos.z),
                 ],
             ),
             true,
@@ -387,9 +392,9 @@ impl CommandExecutor for EntitiesToPosFacingEntityExecutor {
                 translation::bedrock::COMMANDS_TP_SUCCESS_COORDINATES,
                 [
                     target_arg,
-                    TextComponent::text(pos.x.to_string()),
-                    TextComponent::text(pos.y.to_string()),
-                    TextComponent::text(pos.z.to_string()),
+                    format_double(pos.x),
+                    format_double(pos.y),
+                    format_double(pos.z),
                 ],
             ),
             true,
