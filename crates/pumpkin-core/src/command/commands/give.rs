@@ -5,7 +5,6 @@ use pumpkin_data::translation;
 use pumpkin_util::PermissionLvl;
 use pumpkin_util::permission::{Permission, PermissionDefault, PermissionRegistry};
 use pumpkin_util::text::TextComponent;
-use pumpkin_util::text::hover::HoverEvent;
 
 use crate::command::argument_builder::{ArgumentBuilder, argument, command};
 use crate::command::argument_types::core::integer::IntegerArgumentType;
@@ -33,7 +32,6 @@ impl CommandExecutor for GiveExecutor {
     fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
         let targets = EntityArgumentType::get_players(context, "targets")?;
         let parsed_stack = ItemStackArgumentType::get(context, "item")?;
-        let item = parsed_stack.item;
 
         let item_count = if self.has_count {
             IntegerArgumentType::get(context, "count")?
@@ -45,7 +43,7 @@ impl CommandExecutor for GiveExecutor {
         if item_count > max_stack * 100 {
             return Err(ERROR_TOO_MANY_ITEMS.create_without_context(
                 TextComponent::text((max_stack * 100).to_string()),
-                item.translated_name(),
+                parsed_stack.display_name(),
             ));
         }
         for target in &targets {
@@ -74,21 +72,13 @@ impl CommandExecutor for GiveExecutor {
             }
         }
 
-        let item_name = item.registry_key;
         let msg = if targets.len() == 1 {
             TextComponent::translate_cross(
                 pumpkin_data::translation::java::COMMANDS_GIVE_SUCCESS_SINGLE,
                 pumpkin_data::translation::bedrock::COMMANDS_GIVE_SUCCESS,
                 [
                     TextComponent::text(item_count.to_string()),
-                    TextComponent::text("[")
-                        .add_child(item.translated_name())
-                        .add_child(TextComponent::text("]"))
-                        .hover_event(HoverEvent::ShowItem {
-                            id: item_name.to_string().into(),
-                            count: Some(item_count.min(99)),
-                            components: None,
-                        }),
+                    parsed_stack.display_name(),
                     targets[0].as_ref().get_display_name(),
                 ],
             )
@@ -98,14 +88,7 @@ impl CommandExecutor for GiveExecutor {
                 pumpkin_data::translation::bedrock::COMMANDS_GIVE_SUCCESS,
                 [
                     TextComponent::text(item_count.to_string()),
-                    TextComponent::text("[")
-                        .add_child(item.translated_name())
-                        .add_child(TextComponent::text("]"))
-                        .hover_event(HoverEvent::ShowItem {
-                            id: item_name.to_string().into(),
-                            count: Some(item_count.min(99)),
-                            components: None,
-                        }),
+                    parsed_stack.display_name(),
                     TextComponent::text(targets.len().to_string()),
                 ],
             )

@@ -6,6 +6,7 @@ use pumpkin_nbt::compound::NbtCompound;
 use pumpkin_nbt::tag::NbtTag;
 use pumpkin_util::text::TextComponent;
 use std::borrow::Cow;
+use std::hash::{Hash, Hasher};
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct CustomDataImpl {
@@ -133,33 +134,51 @@ impl DataComponentImpl for CustomNameImpl {
     default_impl!(CustomName);
 }
 
-#[derive(Clone, Debug, Hash, PartialEq, Eq)]
-pub struct ItemNameImpl {
-    pub name: Cow<'static, str>,
+/// Vanilla `DataComponents.ITEM_NAME`, a text component.
+#[derive(Clone, Debug)]
+pub enum ItemNameImpl {
+    /// An item's default name, `Component.translatable(descriptionId)`.
+    Translate(&'static str),
+    Component(TextComponent),
 }
 impl ItemNameImpl {
+    #[must_use]
+    #[expect(
+        deprecated,
+        reason = "default item names come from generated description ids"
+    )]
+    pub fn name(&self) -> TextComponent {
+        match self {
+            Self::Translate(key) => TextComponent::translate(*key, []),
+            Self::Component(name) => name.clone(),
+        }
+    }
+
     pub fn read_data(data: &NbtTag) -> Option<Self> {
-        let name = match data {
-            NbtTag::String(name) => name.to_string(),
-            NbtTag::Compound(component) => component
-                .get_string("translate")
-                .or_else(|| component.get_string("text"))?
-                .to_owned(),
-            _ => return None,
-        };
-        Some(Self {
-            name: Cow::Owned(name),
-        })
+        CustomNameImpl::read_data(data).map(|custom| Self::Component(custom.name))
+    }
+}
+impl PartialEq for ItemNameImpl {
+    fn eq(&self, other: &Self) -> bool {
+        self.name() == other.name()
+    }
+}
+impl Eq for ItemNameImpl {}
+impl Hash for ItemNameImpl {
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        self.name().hash(state);
     }
 }
 impl DataComponentImpl for ItemNameImpl {
     fn write_data(&self) -> NbtTag {
-        let mut component = NbtCompound::new();
-        component.put_string("translate", self.name.to_string());
-        NbtTag::Compound(component)
+        self.name()
+            .to_nbt_tag_for_version(&pumpkin_util::version::JavaMinecraftVersion::V_26_2)
     }
     fn get_hash(&self) -> i32 {
-        get_str_hash(&self.name) as i32
+        match self {
+            Self::Translate(key) => get_str_hash(key) as i32,
+            Self::Component(name) => get_str_hash(name.clone().get_text().as_str()) as i32,
+        }
     }
     default_impl!(ItemName);
 }

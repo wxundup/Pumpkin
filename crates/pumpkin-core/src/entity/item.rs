@@ -4,7 +4,7 @@ use crate::server::Server;
 use crate::world::World;
 use core::f32;
 use pumpkin_data::damage::DamageType;
-use pumpkin_data::data_component_impl::{BundleContentsImpl, ContainerImpl, ItemNameImpl};
+use pumpkin_data::data_component_impl::{BundleContentsImpl, ContainerImpl};
 use pumpkin_data::entity::EntityType;
 use pumpkin_data::game_event::GameEvent;
 use pumpkin_data::item_stack::ItemStack;
@@ -615,10 +615,7 @@ impl EntityBase for ItemEntity {
             .item_stack
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
-        stack.get_data_component::<ItemNameImpl>().map_or_else(
-            || stack.item.translated_name(),
-            |item_name| TextComponent::translate(item_name.name.to_string(), []),
-        )
+        stack.item_name()
     }
 
     fn dampens_vibrations(&self) -> bool {

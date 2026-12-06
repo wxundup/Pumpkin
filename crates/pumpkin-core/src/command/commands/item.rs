@@ -1,7 +1,7 @@
 use std::sync::{Arc, Mutex};
 
 use pumpkin_command::argument_types::FromStringReader;
-use pumpkin_data::data_component_impl::{EquipmentSlot, Rarity};
+use pumpkin_data::data_component_impl::EquipmentSlot;
 use pumpkin_data::item_stack::ItemStack;
 use pumpkin_data::slot_ranges::{SLOT_RANGE_ALL_NAMES, get_slot_range};
 use pumpkin_data::translation;
@@ -11,8 +11,6 @@ use pumpkin_util::identifier::Identifier;
 use pumpkin_util::math::position::BlockPos;
 use pumpkin_util::permission::{Permission, PermissionDefault, PermissionRegistry};
 use pumpkin_util::text::TextComponent;
-use pumpkin_util::text::color::NamedColor;
-use pumpkin_util::text::hover::HoverEvent;
 
 use crate::command::CommandSource;
 use crate::command::argument_builder::{
@@ -455,29 +453,6 @@ fn replace_slot_items(
     count
 }
 
-/// Vanilla `ItemStack.getDisplayName`.
-fn item_display_name(stack: &ItemStack) -> TextComponent {
-    let name = stack.get_custom_name().map_or_else(
-        || stack.item.translated_name(),
-        |custom| TextComponent::text("").add_child(custom.clone()).italic(),
-    );
-    let name = name.wrap_in_square_brackets();
-    if stack.is_empty() {
-        return name;
-    }
-    let color = match stack.get_rarity() {
-        Rarity::Common => NamedColor::White,
-        Rarity::Uncommon => NamedColor::Yellow,
-        Rarity::Rare => NamedColor::Aqua,
-        Rarity::Epic => NamedColor::LightPurple,
-    };
-    name.color_named(color).hover_event(HoverEvent::ShowItem {
-        id: stack.item.registry_key.to_string().into(),
-        count: Some(i32::from(stack.item_count)),
-        components: None,
-    })
-}
-
 /// Vanilla `ItemCommands.setItems` and the accessors' `getReplaceSuccess`.
 fn set_items(
     context: &CommandContext,
@@ -548,7 +523,7 @@ fn set_items(
         total,
         changed_targets,
         only_changed,
-        known_item.map(item_display_name),
+        known_item.map(ItemStack::display_name),
     );
     context.source.send_feedback(message, true);
     Ok(total)

@@ -96,9 +96,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.abandoned_camp_map"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.abandoned_camp_map"),
             ),
             (
                 AttributeModifiers,
@@ -166,9 +164,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.acacia_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.acacia_boat"),
             ),
             (
                 AttributeModifiers,
@@ -246,9 +242,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.acacia_button"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.acacia_button"),
             ),
             (
                 AttributeModifiers,
@@ -326,9 +320,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.acacia_chest_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.acacia_chest_boat"),
             ),
             (
                 AttributeModifiers,
@@ -406,9 +398,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.acacia_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.acacia_door"),
             ),
             (
                 AttributeModifiers,
@@ -486,9 +476,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.acacia_fence"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.acacia_fence"),
             ),
             (
                 AttributeModifiers,
@@ -566,9 +554,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.acacia_fence_gate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.acacia_fence_gate"),
             ),
             (
                 AttributeModifiers,
@@ -646,9 +632,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.acacia_hanging_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.acacia_hanging_sign"),
             ),
             (
                 AttributeModifiers,
@@ -754,9 +738,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.acacia_leaves"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.acacia_leaves"),
             ),
             (
                 AttributeModifiers,
@@ -824,9 +806,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.acacia_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.acacia_log"),
             ),
             (
                 AttributeModifiers,
@@ -904,9 +884,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.acacia_planks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.acacia_planks"),
             ),
             (
                 AttributeModifiers,
@@ -984,9 +962,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.acacia_pressure_plate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.acacia_pressure_plate"),
             ),
             (
                 AttributeModifiers,
@@ -1064,9 +1040,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.acacia_sapling"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.acacia_sapling"),
             ),
             (
                 AttributeModifiers,
@@ -1145,9 +1119,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.acacia_shelf"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.acacia_shelf"),
             ),
             (
                 AttributeModifiers,
@@ -1226,9 +1198,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.acacia_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.acacia_sign"),
             ),
             (
                 AttributeModifiers,
@@ -1334,9 +1304,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.acacia_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.acacia_slab"),
             ),
             (
                 AttributeModifiers,
@@ -1414,9 +1382,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.acacia_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.acacia_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -1494,9 +1460,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.acacia_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.acacia_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -1574,9 +1538,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.acacia_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.acacia_wood"),
             ),
             (
                 AttributeModifiers,
@@ -1654,9 +1616,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.activator_rail"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.activator_rail"),
             ),
             (
                 AttributeModifiers,
@@ -1723,9 +1683,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.air"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.air"),
             ),
             (
                 AttributeModifiers,
@@ -1792,9 +1750,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.allay_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.allay_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -1868,9 +1824,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.allium"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.allium"),
             ),
             (
                 AttributeModifiers,
@@ -1938,9 +1892,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.amethyst_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.amethyst_block"),
             ),
             (
                 AttributeModifiers,
@@ -2007,9 +1959,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.amethyst_cluster"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.amethyst_cluster"),
             ),
             (
                 AttributeModifiers,
@@ -2076,9 +2026,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.amethyst_shard"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.amethyst_shard"),
             ),
             (
                 AttributeModifiers,
@@ -2151,9 +2099,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.ancient_debris"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.ancient_debris"),
             ),
             (
                 AttributeModifiers,
@@ -2226,9 +2172,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.andesite"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.andesite"),
             ),
             (
                 AttributeModifiers,
@@ -2295,9 +2239,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.andesite_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.andesite_slab"),
             ),
             (
                 AttributeModifiers,
@@ -2364,9 +2306,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.andesite_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.andesite_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -2433,9 +2373,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.andesite_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.andesite_wall"),
             ),
             (
                 AttributeModifiers,
@@ -2502,9 +2440,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.angler_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.angler_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -2577,9 +2513,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.anvil"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.anvil"),
             ),
             (
                 AttributeModifiers,
@@ -2646,9 +2580,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.apple"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.apple"),
             ),
             (
                 AttributeModifiers,
@@ -2734,9 +2666,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.archer_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.archer_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -2809,9 +2739,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.armadillo_scute"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.armadillo_scute"),
             ),
             (
                 AttributeModifiers,
@@ -2878,9 +2806,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.armadillo_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.armadillo_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -2954,9 +2880,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.armor_stand"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.armor_stand"),
             ),
             (
                 AttributeModifiers,
@@ -3023,9 +2947,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.arms_up_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.arms_up_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -3098,9 +3020,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.arrow"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.arrow"),
             ),
             (
                 AttributeModifiers,
@@ -3167,9 +3087,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.axolotl_bucket"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.axolotl_bucket"),
             ),
             (
                 AttributeModifiers,
@@ -3237,9 +3155,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.axolotl_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.axolotl_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -3313,9 +3229,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.azalea"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.azalea"),
             ),
             (
                 AttributeModifiers,
@@ -3394,9 +3308,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.azalea_leaves"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.azalea_leaves"),
             ),
             (
                 AttributeModifiers,
@@ -3464,9 +3376,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.azure_bluet"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.azure_bluet"),
             ),
             (
                 AttributeModifiers,
@@ -3534,9 +3444,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.baked_potato"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.baked_potato"),
             ),
             (
                 AttributeModifiers,
@@ -3622,9 +3530,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bamboo"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bamboo"),
             ),
             (
                 AttributeModifiers,
@@ -3702,9 +3608,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bamboo_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bamboo_block"),
             ),
             (
                 AttributeModifiers,
@@ -3782,9 +3686,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bamboo_button"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bamboo_button"),
             ),
             (
                 AttributeModifiers,
@@ -3862,9 +3764,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.bamboo_chest_raft"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.bamboo_chest_raft"),
             ),
             (
                 AttributeModifiers,
@@ -3942,9 +3842,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bamboo_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bamboo_door"),
             ),
             (
                 AttributeModifiers,
@@ -4022,9 +3920,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bamboo_fence"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bamboo_fence"),
             ),
             (
                 AttributeModifiers,
@@ -4102,9 +3998,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bamboo_fence_gate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bamboo_fence_gate"),
             ),
             (
                 AttributeModifiers,
@@ -4182,9 +4076,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bamboo_hanging_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bamboo_hanging_sign"),
             ),
             (
                 AttributeModifiers,
@@ -4290,9 +4182,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bamboo_mosaic"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bamboo_mosaic"),
             ),
             (
                 AttributeModifiers,
@@ -4370,9 +4260,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bamboo_mosaic_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bamboo_mosaic_slab"),
             ),
             (
                 AttributeModifiers,
@@ -4450,9 +4338,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bamboo_mosaic_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bamboo_mosaic_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -4530,9 +4416,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bamboo_planks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bamboo_planks"),
             ),
             (
                 AttributeModifiers,
@@ -4610,9 +4494,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bamboo_pressure_plate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bamboo_pressure_plate"),
             ),
             (
                 AttributeModifiers,
@@ -4690,9 +4572,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.bamboo_raft"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.bamboo_raft"),
             ),
             (
                 AttributeModifiers,
@@ -4770,9 +4650,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bamboo_shelf"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bamboo_shelf"),
             ),
             (
                 AttributeModifiers,
@@ -4851,9 +4729,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bamboo_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bamboo_sign"),
             ),
             (
                 AttributeModifiers,
@@ -4959,9 +4835,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bamboo_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bamboo_slab"),
             ),
             (
                 AttributeModifiers,
@@ -5039,9 +4913,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bamboo_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bamboo_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -5119,9 +4991,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bamboo_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bamboo_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -5199,9 +5069,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.barrel"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.barrel"),
             ),
             (
                 AttributeModifiers,
@@ -5280,9 +5148,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.barrier"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.barrier"),
             ),
             (
                 AttributeModifiers,
@@ -5349,9 +5215,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.basalt"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.basalt"),
             ),
             (
                 AttributeModifiers,
@@ -5418,9 +5282,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.bat_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.bat_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -5494,9 +5356,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.beacon"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.beacon"),
             ),
             (
                 AttributeModifiers,
@@ -5563,9 +5423,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bedrock"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bedrock"),
             ),
             (
                 AttributeModifiers,
@@ -5632,9 +5490,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bee_nest"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bee_nest"),
             ),
             (
                 AttributeModifiers,
@@ -5711,9 +5567,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.bee_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.bee_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -5787,9 +5641,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.beef"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.beef"),
             ),
             (
                 AttributeModifiers,
@@ -5874,9 +5726,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.beehive"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.beehive"),
             ),
             (
                 AttributeModifiers,
@@ -5953,9 +5803,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.beetroot"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.beetroot"),
             ),
             (
                 AttributeModifiers,
@@ -6042,9 +5890,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.beetroot_seeds"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.beetroot_seeds"),
             ),
             (
                 AttributeModifiers,
@@ -6112,9 +5958,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.beetroot_soup"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.beetroot_soup"),
             ),
             (
                 AttributeModifiers,
@@ -6208,9 +6052,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bell"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bell"),
             ),
             (
                 AttributeModifiers,
@@ -6277,9 +6119,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.big_dripleaf"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.big_dripleaf"),
             ),
             (
                 AttributeModifiers,
@@ -6347,9 +6187,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.birch_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.birch_boat"),
             ),
             (
                 AttributeModifiers,
@@ -6427,9 +6265,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.birch_button"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.birch_button"),
             ),
             (
                 AttributeModifiers,
@@ -6507,9 +6343,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.birch_chest_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.birch_chest_boat"),
             ),
             (
                 AttributeModifiers,
@@ -6587,9 +6421,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.birch_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.birch_door"),
             ),
             (
                 AttributeModifiers,
@@ -6667,9 +6499,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.birch_fence"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.birch_fence"),
             ),
             (
                 AttributeModifiers,
@@ -6747,9 +6577,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.birch_fence_gate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.birch_fence_gate"),
             ),
             (
                 AttributeModifiers,
@@ -6827,9 +6655,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.birch_hanging_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.birch_hanging_sign"),
             ),
             (
                 AttributeModifiers,
@@ -6935,9 +6761,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.birch_leaves"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.birch_leaves"),
             ),
             (
                 AttributeModifiers,
@@ -7005,9 +6829,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.birch_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.birch_log"),
             ),
             (
                 AttributeModifiers,
@@ -7085,9 +6907,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.birch_planks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.birch_planks"),
             ),
             (
                 AttributeModifiers,
@@ -7165,9 +6985,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.birch_pressure_plate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.birch_pressure_plate"),
             ),
             (
                 AttributeModifiers,
@@ -7245,9 +7063,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.birch_sapling"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.birch_sapling"),
             ),
             (
                 AttributeModifiers,
@@ -7326,9 +7142,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.birch_shelf"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.birch_shelf"),
             ),
             (
                 AttributeModifiers,
@@ -7407,9 +7221,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.birch_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.birch_sign"),
             ),
             (
                 AttributeModifiers,
@@ -7515,9 +7327,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.birch_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.birch_slab"),
             ),
             (
                 AttributeModifiers,
@@ -7595,9 +7405,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.birch_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.birch_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -7675,9 +7483,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.birch_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.birch_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -7755,9 +7561,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.birch_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.birch_wood"),
             ),
             (
                 AttributeModifiers,
@@ -7835,9 +7639,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.black_banner"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.black_banner"),
             ),
             (
                 AttributeModifiers,
@@ -7916,9 +7718,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.black_bed"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.black_bed"),
             ),
             (
                 AttributeModifiers,
@@ -7985,9 +7785,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.black_bundle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.black_bundle"),
             ),
             (
                 AttributeModifiers,
@@ -8055,9 +7853,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.black_candle"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.black_candle"),
             ),
             (
                 AttributeModifiers,
@@ -8124,9 +7920,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.black_carpet"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.black_carpet"),
             ),
             (
                 AttributeModifiers,
@@ -8223,9 +8017,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.black_concrete"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.black_concrete"),
             ),
             (
                 AttributeModifiers,
@@ -8292,9 +8084,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.black_concrete_powder"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.black_concrete_powder"),
             ),
             (
                 AttributeModifiers,
@@ -8361,9 +8151,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.black_concrete_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.black_concrete_slab"),
             ),
             (
                 AttributeModifiers,
@@ -8430,9 +8218,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.black_concrete_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.black_concrete_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -8499,9 +8285,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.black_cushion"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.black_cushion"),
             ),
             (
                 AttributeModifiers,
@@ -8585,9 +8369,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.black_dye"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.black_dye"),
             ),
             (
                 AttributeModifiers,
@@ -8660,9 +8442,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.black_glazed_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.black_glazed_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -8729,9 +8509,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.black_harness"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.black_harness"),
             ),
             (
                 AttributeModifiers,
@@ -8814,9 +8592,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.black_shulker_box"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.black_shulker_box"),
             ),
             (
                 AttributeModifiers,
@@ -8884,9 +8660,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.black_stained_glass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.black_stained_glass"),
             ),
             (
                 AttributeModifiers,
@@ -8953,9 +8727,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.black_stained_glass_pane"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.black_stained_glass_pane"),
             ),
             (
                 AttributeModifiers,
@@ -9022,9 +8794,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.black_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.black_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -9091,9 +8861,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.black_wool"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.black_wool"),
             ),
             (
                 AttributeModifiers,
@@ -9171,9 +8939,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.black_wool_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.black_wool_slab"),
             ),
             (
                 AttributeModifiers,
@@ -9251,9 +9017,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.black_wool_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.black_wool_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -9331,9 +9095,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blackstone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blackstone"),
             ),
             (
                 AttributeModifiers,
@@ -9400,9 +9162,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blackstone_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blackstone_slab"),
             ),
             (
                 AttributeModifiers,
@@ -9469,9 +9229,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blackstone_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blackstone_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -9538,9 +9296,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blackstone_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blackstone_wall"),
             ),
             (
                 AttributeModifiers,
@@ -9607,9 +9363,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.blade_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.blade_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -9682,9 +9436,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blast_furnace"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blast_furnace"),
             ),
             (
                 AttributeModifiers,
@@ -9752,9 +9504,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.blaze_powder"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.blaze_powder"),
             ),
             (
                 AttributeModifiers,
@@ -9832,9 +9582,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.blaze_rod"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.blaze_rod"),
             ),
             (
                 AttributeModifiers,
@@ -9912,9 +9660,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.blaze_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.blaze_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -9988,9 +9734,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blue_banner"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blue_banner"),
             ),
             (
                 AttributeModifiers,
@@ -10069,9 +9813,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blue_bed"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blue_bed"),
             ),
             (
                 AttributeModifiers,
@@ -10138,9 +9880,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.blue_bundle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.blue_bundle"),
             ),
             (
                 AttributeModifiers,
@@ -10208,9 +9948,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blue_candle"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blue_candle"),
             ),
             (
                 AttributeModifiers,
@@ -10277,9 +10015,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blue_carpet"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blue_carpet"),
             ),
             (
                 AttributeModifiers,
@@ -10376,9 +10112,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blue_concrete"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blue_concrete"),
             ),
             (
                 AttributeModifiers,
@@ -10445,9 +10179,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blue_concrete_powder"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blue_concrete_powder"),
             ),
             (
                 AttributeModifiers,
@@ -10514,9 +10246,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blue_concrete_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blue_concrete_slab"),
             ),
             (
                 AttributeModifiers,
@@ -10583,9 +10313,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blue_concrete_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blue_concrete_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -10652,9 +10380,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.blue_cushion"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.blue_cushion"),
             ),
             (
                 AttributeModifiers,
@@ -10738,9 +10464,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.blue_dye"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.blue_dye"),
             ),
             (
                 AttributeModifiers,
@@ -10813,9 +10537,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.blue_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.blue_egg"),
             ),
             (
                 AttributeModifiers,
@@ -10888,9 +10610,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blue_glazed_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blue_glazed_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -10957,9 +10677,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.blue_harness"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.blue_harness"),
             ),
             (
                 AttributeModifiers,
@@ -11042,9 +10760,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blue_ice"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blue_ice"),
             ),
             (
                 AttributeModifiers,
@@ -11111,9 +10827,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blue_orchid"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blue_orchid"),
             ),
             (
                 AttributeModifiers,
@@ -11181,9 +10895,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blue_shulker_box"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blue_shulker_box"),
             ),
             (
                 AttributeModifiers,
@@ -11251,9 +10963,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blue_stained_glass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blue_stained_glass"),
             ),
             (
                 AttributeModifiers,
@@ -11320,9 +11030,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blue_stained_glass_pane"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blue_stained_glass_pane"),
             ),
             (
                 AttributeModifiers,
@@ -11389,9 +11097,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blue_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blue_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -11458,9 +11164,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blue_wool"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blue_wool"),
             ),
             (
                 AttributeModifiers,
@@ -11538,9 +11242,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blue_wool_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blue_wool_slab"),
             ),
             (
                 AttributeModifiers,
@@ -11618,9 +11320,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.blue_wool_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.blue_wool_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -11698,9 +11398,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.bogged_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.bogged_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -11774,9 +11472,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.bolt_armor_trim_smithing_template"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.bolt_armor_trim_smithing_template"),
             ),
             (
                 AttributeModifiers,
@@ -11843,9 +11539,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.bone"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.bone"),
             ),
             (
                 AttributeModifiers,
@@ -11912,9 +11606,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bone_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bone_block"),
             ),
             (
                 AttributeModifiers,
@@ -11981,9 +11673,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.bone_meal"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.bone_meal"),
             ),
             (
                 AttributeModifiers,
@@ -12050,9 +11740,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.book"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.book"),
             ),
             (
                 AttributeModifiers,
@@ -12120,9 +11808,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bookshelf"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bookshelf"),
             ),
             (
                 AttributeModifiers,
@@ -12200,9 +11886,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.bordure_indented_banner_pattern"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.bordure_indented_banner_pattern"),
             ),
             (
                 AttributeModifiers,
@@ -12275,9 +11959,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.bow"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.bow"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 384 }),
@@ -12358,9 +12040,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.bowl"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.bowl"),
             ),
             (
                 AttributeModifiers,
@@ -12438,9 +12118,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brain_coral"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brain_coral"),
             ),
             (
                 AttributeModifiers,
@@ -12507,9 +12185,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brain_coral_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brain_coral_block"),
             ),
             (
                 AttributeModifiers,
@@ -12576,9 +12252,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brain_coral_fan"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brain_coral_fan"),
             ),
             (
                 AttributeModifiers,
@@ -12645,9 +12319,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.bread"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.bread"),
             ),
             (
                 AttributeModifiers,
@@ -12734,9 +12406,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.breeze_rod"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.breeze_rod"),
             ),
             (
                 AttributeModifiers,
@@ -12803,9 +12473,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.breeze_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.breeze_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -12879,9 +12547,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.brewer_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.brewer_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -12954,9 +12620,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brewing_stand"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brewing_stand"),
             ),
             (
                 AttributeModifiers,
@@ -13024,9 +12688,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.brick"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.brick"),
             ),
             (
                 AttributeModifiers,
@@ -13093,9 +12755,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brick_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brick_slab"),
             ),
             (
                 AttributeModifiers,
@@ -13162,9 +12822,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brick_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brick_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -13231,9 +12889,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brick_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brick_wall"),
             ),
             (
                 AttributeModifiers,
@@ -13300,9 +12956,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bricks"),
             ),
             (
                 AttributeModifiers,
@@ -13369,9 +13023,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brown_banner"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brown_banner"),
             ),
             (
                 AttributeModifiers,
@@ -13450,9 +13102,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brown_bed"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brown_bed"),
             ),
             (
                 AttributeModifiers,
@@ -13519,9 +13169,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.brown_bundle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.brown_bundle"),
             ),
             (
                 AttributeModifiers,
@@ -13589,9 +13237,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brown_candle"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brown_candle"),
             ),
             (
                 AttributeModifiers,
@@ -13658,9 +13304,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brown_carpet"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brown_carpet"),
             ),
             (
                 AttributeModifiers,
@@ -13757,9 +13401,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brown_concrete"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brown_concrete"),
             ),
             (
                 AttributeModifiers,
@@ -13826,9 +13468,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brown_concrete_powder"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brown_concrete_powder"),
             ),
             (
                 AttributeModifiers,
@@ -13895,9 +13535,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brown_concrete_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brown_concrete_slab"),
             ),
             (
                 AttributeModifiers,
@@ -13964,9 +13602,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brown_concrete_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brown_concrete_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -14033,9 +13669,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.brown_cushion"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.brown_cushion"),
             ),
             (
                 AttributeModifiers,
@@ -14119,9 +13753,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.brown_dye"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.brown_dye"),
             ),
             (
                 AttributeModifiers,
@@ -14194,9 +13826,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.brown_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.brown_egg"),
             ),
             (
                 AttributeModifiers,
@@ -14269,9 +13899,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brown_glazed_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brown_glazed_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -14338,9 +13966,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.brown_harness"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.brown_harness"),
             ),
             (
                 AttributeModifiers,
@@ -14423,9 +14049,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brown_mushroom"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brown_mushroom"),
             ),
             (
                 AttributeModifiers,
@@ -14493,9 +14117,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brown_mushroom_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brown_mushroom_block"),
             ),
             (
                 AttributeModifiers,
@@ -14563,9 +14185,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brown_shulker_box"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brown_shulker_box"),
             ),
             (
                 AttributeModifiers,
@@ -14633,9 +14253,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brown_stained_glass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brown_stained_glass"),
             ),
             (
                 AttributeModifiers,
@@ -14702,9 +14320,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brown_stained_glass_pane"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brown_stained_glass_pane"),
             ),
             (
                 AttributeModifiers,
@@ -14771,9 +14387,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brown_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brown_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -14840,9 +14454,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brown_wool"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brown_wool"),
             ),
             (
                 AttributeModifiers,
@@ -14920,9 +14532,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brown_wool_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brown_wool_slab"),
             ),
             (
                 AttributeModifiers,
@@ -15000,9 +14610,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.brown_wool_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.brown_wool_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -15080,9 +14688,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.brush"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.brush"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 64 }),
@@ -15151,9 +14757,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bubble_coral"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bubble_coral"),
             ),
             (
                 AttributeModifiers,
@@ -15220,9 +14824,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bubble_coral_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bubble_coral_block"),
             ),
             (
                 AttributeModifiers,
@@ -15289,9 +14891,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bubble_coral_fan"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bubble_coral_fan"),
             ),
             (
                 AttributeModifiers,
@@ -15358,9 +14958,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.bucket"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.bucket"),
             ),
             (
                 AttributeModifiers,
@@ -15427,9 +15025,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.budding_amethyst"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.budding_amethyst"),
             ),
             (
                 AttributeModifiers,
@@ -15496,9 +15092,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.bundle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.bundle"),
             ),
             (
                 AttributeModifiers,
@@ -15566,9 +15160,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.buried_ancient_city_map"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.buried_ancient_city_map"),
             ),
             (
                 AttributeModifiers,
@@ -15636,9 +15228,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.buried_mineshaft_map"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.buried_mineshaft_map"),
             ),
             (
                 AttributeModifiers,
@@ -15706,9 +15296,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.buried_treasure_map"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.buried_treasure_map"),
             ),
             (
                 AttributeModifiers,
@@ -15776,9 +15364,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.buried_trial_chambers_map"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.buried_trial_chambers_map"),
             ),
             (
                 AttributeModifiers,
@@ -15846,9 +15432,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.burn_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.burn_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -15921,9 +15505,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.bush"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.bush"),
             ),
             (
                 AttributeModifiers,
@@ -15991,9 +15573,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cactus"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cactus"),
             ),
             (
                 AttributeModifiers,
@@ -16061,9 +15641,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cactus_flower"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cactus_flower"),
             ),
             (
                 AttributeModifiers,
@@ -16131,9 +15709,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cake"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cake"),
             ),
             (
                 AttributeModifiers,
@@ -16201,9 +15777,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.calcite"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.calcite"),
             ),
             (
                 AttributeModifiers,
@@ -16270,9 +15844,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.calibrated_sculk_sensor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.calibrated_sculk_sensor"),
             ),
             (
                 AttributeModifiers,
@@ -16339,9 +15911,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.camel_husk_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.camel_husk_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -16415,9 +15985,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.camel_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.camel_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -16491,9 +16059,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.campfire"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.campfire"),
             ),
             (
                 AttributeModifiers,
@@ -16561,9 +16127,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.candle"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.candle"),
             ),
             (
                 AttributeModifiers,
@@ -16630,9 +16194,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.carrot"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.carrot"),
             ),
             (
                 AttributeModifiers,
@@ -16719,9 +16281,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.carrot_on_a_stick"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.carrot_on_a_stick"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 25 }),
@@ -16790,9 +16350,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cartography_table"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cartography_table"),
             ),
             (
                 AttributeModifiers,
@@ -16870,9 +16428,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.carved_pumpkin"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.carved_pumpkin"),
             ),
             (
                 AttributeModifiers,
@@ -16963,9 +16519,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cat_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cat_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -17039,9 +16593,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cauldron"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cauldron"),
             ),
             (
                 AttributeModifiers,
@@ -17108,9 +16660,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cave_spider_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cave_spider_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -17184,9 +16734,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.chain_command_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.chain_command_block"),
             ),
             (
                 AttributeModifiers,
@@ -17253,9 +16801,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.chainmail_boots"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.chainmail_boots"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 195 }),
@@ -17364,9 +16910,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.chainmail_chestplate"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.chainmail_chestplate"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 240 }),
@@ -17475,9 +17019,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.chainmail_helmet"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.chainmail_helmet"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 165 }),
@@ -17586,9 +17128,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.chainmail_leggings"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.chainmail_leggings"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 225 }),
@@ -17697,9 +17237,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.charcoal"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.charcoal"),
             ),
             (
                 AttributeModifiers,
@@ -17777,9 +17315,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cherry_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cherry_boat"),
             ),
             (
                 AttributeModifiers,
@@ -17857,9 +17393,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cherry_button"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cherry_button"),
             ),
             (
                 AttributeModifiers,
@@ -17937,9 +17471,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cherry_chest_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cherry_chest_boat"),
             ),
             (
                 AttributeModifiers,
@@ -18017,9 +17549,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cherry_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cherry_door"),
             ),
             (
                 AttributeModifiers,
@@ -18097,9 +17627,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cherry_fence"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cherry_fence"),
             ),
             (
                 AttributeModifiers,
@@ -18177,9 +17705,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cherry_fence_gate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cherry_fence_gate"),
             ),
             (
                 AttributeModifiers,
@@ -18257,9 +17783,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cherry_hanging_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cherry_hanging_sign"),
             ),
             (
                 AttributeModifiers,
@@ -18365,9 +17889,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cherry_leaves"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cherry_leaves"),
             ),
             (
                 AttributeModifiers,
@@ -18435,9 +17957,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cherry_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cherry_log"),
             ),
             (
                 AttributeModifiers,
@@ -18515,9 +18035,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cherry_planks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cherry_planks"),
             ),
             (
                 AttributeModifiers,
@@ -18595,9 +18113,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cherry_pressure_plate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cherry_pressure_plate"),
             ),
             (
                 AttributeModifiers,
@@ -18675,9 +18191,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cherry_sapling"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cherry_sapling"),
             ),
             (
                 AttributeModifiers,
@@ -18756,9 +18270,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cherry_shelf"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cherry_shelf"),
             ),
             (
                 AttributeModifiers,
@@ -18837,9 +18349,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cherry_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cherry_sign"),
             ),
             (
                 AttributeModifiers,
@@ -18945,9 +18455,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cherry_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cherry_slab"),
             ),
             (
                 AttributeModifiers,
@@ -19025,9 +18533,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cherry_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cherry_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -19105,9 +18611,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cherry_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cherry_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -19185,9 +18689,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cherry_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cherry_wood"),
             ),
             (
                 AttributeModifiers,
@@ -19265,9 +18767,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.chest"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.chest"),
             ),
             (
                 AttributeModifiers,
@@ -19346,9 +18846,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.chest_minecart"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.chest_minecart"),
             ),
             (
                 AttributeModifiers,
@@ -19415,9 +18913,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.chicken"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.chicken"),
             ),
             (
                 AttributeModifiers,
@@ -19512,9 +19008,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.chicken_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.chicken_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -19588,9 +19082,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.chipped_anvil"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.chipped_anvil"),
             ),
             (
                 AttributeModifiers,
@@ -19657,9 +19149,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.chiseled_bookshelf"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.chiseled_bookshelf"),
             ),
             (
                 AttributeModifiers,
@@ -19738,9 +19228,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.chiseled_cinnabar"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.chiseled_cinnabar"),
             ),
             (
                 AttributeModifiers,
@@ -19807,9 +19295,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.chiseled_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.chiseled_copper"),
             ),
             (
                 AttributeModifiers,
@@ -19876,9 +19362,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.chiseled_deepslate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.chiseled_deepslate"),
             ),
             (
                 AttributeModifiers,
@@ -19945,9 +19429,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.chiseled_nether_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.chiseled_nether_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -20014,9 +19496,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.chiseled_polished_blackstone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.chiseled_polished_blackstone"),
             ),
             (
                 AttributeModifiers,
@@ -20083,9 +19563,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.chiseled_quartz_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.chiseled_quartz_block"),
             ),
             (
                 AttributeModifiers,
@@ -20152,9 +19630,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.chiseled_red_sandstone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.chiseled_red_sandstone"),
             ),
             (
                 AttributeModifiers,
@@ -20221,9 +19697,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.chiseled_resin_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.chiseled_resin_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -20290,9 +19764,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.chiseled_sandstone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.chiseled_sandstone"),
             ),
             (
                 AttributeModifiers,
@@ -20359,9 +19831,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.chiseled_stone_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.chiseled_stone_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -20428,9 +19898,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.chiseled_sulfur"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.chiseled_sulfur"),
             ),
             (
                 AttributeModifiers,
@@ -20497,9 +19965,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.chiseled_tuff"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.chiseled_tuff"),
             ),
             (
                 AttributeModifiers,
@@ -20566,9 +20032,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.chiseled_tuff_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.chiseled_tuff_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -20635,9 +20099,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.chorus_flower"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.chorus_flower"),
             ),
             (
                 AttributeModifiers,
@@ -20711,9 +20173,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.chorus_fruit"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.chorus_fruit"),
             ),
             (
                 AttributeModifiers,
@@ -20798,9 +20258,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.chorus_plant"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.chorus_plant"),
             ),
             (
                 AttributeModifiers,
@@ -20867,9 +20325,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cinnabar"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cinnabar"),
             ),
             (
                 AttributeModifiers,
@@ -20936,9 +20392,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cinnabar_brick_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cinnabar_brick_slab"),
             ),
             (
                 AttributeModifiers,
@@ -21005,9 +20459,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cinnabar_brick_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cinnabar_brick_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -21074,9 +20526,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cinnabar_brick_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cinnabar_brick_wall"),
             ),
             (
                 AttributeModifiers,
@@ -21143,9 +20593,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cinnabar_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cinnabar_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -21212,9 +20660,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cinnabar_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cinnabar_slab"),
             ),
             (
                 AttributeModifiers,
@@ -21281,9 +20727,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cinnabar_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cinnabar_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -21350,9 +20794,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cinnabar_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cinnabar_wall"),
             ),
             (
                 AttributeModifiers,
@@ -21419,9 +20861,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.clay"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.clay"),
             ),
             (
                 AttributeModifiers,
@@ -21488,9 +20928,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.clay_ball"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.clay_ball"),
             ),
             (
                 AttributeModifiers,
@@ -21557,9 +20995,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.clock"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.clock"),
             ),
             (
                 AttributeModifiers,
@@ -21626,9 +21062,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.closed_eyeblossom"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.closed_eyeblossom"),
             ),
             (
                 AttributeModifiers,
@@ -21696,9 +21130,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.coal"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.coal"),
             ),
             (
                 AttributeModifiers,
@@ -21776,9 +21208,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.coal_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.coal_block"),
             ),
             (
                 AttributeModifiers,
@@ -21856,9 +21286,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.coal_ore"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.coal_ore"),
             ),
             (
                 AttributeModifiers,
@@ -21925,9 +21353,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.coarse_dirt"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.coarse_dirt"),
             ),
             (
                 AttributeModifiers,
@@ -21994,9 +21420,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.coast_armor_trim_smithing_template"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.coast_armor_trim_smithing_template"),
             ),
             (
                 AttributeModifiers,
@@ -22063,9 +21487,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cobbled_deepslate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cobbled_deepslate"),
             ),
             (
                 AttributeModifiers,
@@ -22132,9 +21554,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cobbled_deepslate_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cobbled_deepslate_slab"),
             ),
             (
                 AttributeModifiers,
@@ -22201,9 +21621,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cobbled_deepslate_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cobbled_deepslate_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -22270,9 +21688,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cobbled_deepslate_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cobbled_deepslate_wall"),
             ),
             (
                 AttributeModifiers,
@@ -22339,9 +21755,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cobblestone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cobblestone"),
             ),
             (
                 AttributeModifiers,
@@ -22408,9 +21822,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cobblestone_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cobblestone_slab"),
             ),
             (
                 AttributeModifiers,
@@ -22477,9 +21889,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cobblestone_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cobblestone_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -22546,9 +21956,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cobblestone_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cobblestone_wall"),
             ),
             (
                 AttributeModifiers,
@@ -22615,9 +22023,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cobweb"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cobweb"),
             ),
             (
                 AttributeModifiers,
@@ -22684,9 +22090,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cocoa_beans"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cocoa_beans"),
             ),
             (
                 AttributeModifiers,
@@ -22754,9 +22158,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cod"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cod"),
             ),
             (
                 AttributeModifiers,
@@ -22841,9 +22243,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cod_bucket"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cod_bucket"),
             ),
             (
                 AttributeModifiers,
@@ -22919,9 +22319,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cod_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cod_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -22995,9 +22393,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.command_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.command_block"),
             ),
             (
                 AttributeModifiers,
@@ -23064,9 +22460,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.command_block_minecart"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.command_block_minecart"),
             ),
             (
                 AttributeModifiers,
@@ -23133,9 +22527,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.comparator"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.comparator"),
             ),
             (
                 AttributeModifiers,
@@ -23202,9 +22594,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.compass"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.compass"),
             ),
             (
                 AttributeModifiers,
@@ -23271,9 +22661,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.composter"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.composter"),
             ),
             (
                 AttributeModifiers,
@@ -23351,9 +22739,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.conduit"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.conduit"),
             ),
             (
                 AttributeModifiers,
@@ -23420,9 +22806,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cooked_beef"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cooked_beef"),
             ),
             (
                 AttributeModifiers,
@@ -23507,9 +22891,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cooked_chicken"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cooked_chicken"),
             ),
             (
                 AttributeModifiers,
@@ -23594,9 +22976,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cooked_cod"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cooked_cod"),
             ),
             (
                 AttributeModifiers,
@@ -23681,9 +23061,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cooked_mutton"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cooked_mutton"),
             ),
             (
                 AttributeModifiers,
@@ -23768,9 +23146,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cooked_porkchop"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cooked_porkchop"),
             ),
             (
                 AttributeModifiers,
@@ -23855,9 +23231,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cooked_rabbit"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cooked_rabbit"),
             ),
             (
                 AttributeModifiers,
@@ -23942,9 +23316,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cooked_salmon"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cooked_salmon"),
             ),
             (
                 AttributeModifiers,
@@ -24029,9 +23401,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cookie"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cookie"),
             ),
             (
                 AttributeModifiers,
@@ -24117,9 +23487,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.copper_axe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.copper_axe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 190 }),
@@ -24245,9 +23613,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.copper_bars"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.copper_bars"),
             ),
             (
                 AttributeModifiers,
@@ -24314,9 +23680,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.copper_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.copper_block"),
             ),
             (
                 AttributeModifiers,
@@ -24383,9 +23747,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.copper_boots"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.copper_boots"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 143 }),
@@ -24494,9 +23856,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.copper_bulb"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.copper_bulb"),
             ),
             (
                 AttributeModifiers,
@@ -24563,9 +23923,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.copper_chain"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.copper_chain"),
             ),
             (
                 AttributeModifiers,
@@ -24632,9 +23990,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.copper_chest"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.copper_chest"),
             ),
             (
                 AttributeModifiers,
@@ -24701,9 +24057,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.copper_chestplate"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.copper_chestplate"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 176 }),
@@ -24812,9 +24166,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.copper_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.copper_door"),
             ),
             (
                 AttributeModifiers,
@@ -24881,9 +24233,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.copper_golem_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.copper_golem_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -24957,9 +24307,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.copper_golem_statue"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.copper_golem_statue"),
             ),
             (
                 AttributeModifiers,
@@ -25035,9 +24383,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.copper_grate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.copper_grate"),
             ),
             (
                 AttributeModifiers,
@@ -25104,9 +24450,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.copper_helmet"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.copper_helmet"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 121 }),
@@ -25215,9 +24559,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.copper_hoe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.copper_hoe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 190 }),
@@ -25343,9 +24685,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.copper_horse_armor"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.copper_horse_armor"),
             ),
             (
                 AttributeModifiers,
@@ -25445,9 +24785,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.copper_ingot"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.copper_ingot"),
             ),
             (
                 AttributeModifiers,
@@ -25520,9 +24858,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.copper_lantern"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.copper_lantern"),
             ),
             (
                 AttributeModifiers,
@@ -25589,9 +24925,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.copper_leggings"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.copper_leggings"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 165 }),
@@ -25700,9 +25034,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.copper_nautilus_armor"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.copper_nautilus_armor"),
             ),
             (
                 AttributeModifiers,
@@ -25802,9 +25134,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.copper_nugget"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.copper_nugget"),
             ),
             (
                 AttributeModifiers,
@@ -25871,9 +25201,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.copper_ore"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.copper_ore"),
             ),
             (
                 AttributeModifiers,
@@ -25940,9 +25268,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.copper_pickaxe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.copper_pickaxe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 190 }),
@@ -26062,9 +25388,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.copper_shovel"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.copper_shovel"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 190 }),
@@ -26190,9 +25514,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.copper_spear"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.copper_spear"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 190 }),
@@ -26348,9 +25670,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.copper_sword"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.copper_sword"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 190 }),
@@ -26475,9 +25795,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.copper_torch"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.copper_torch"),
             ),
             (
                 AttributeModifiers,
@@ -26544,9 +25862,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.copper_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.copper_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -26613,9 +25929,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cornflower"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cornflower"),
             ),
             (
                 AttributeModifiers,
@@ -26683,9 +25997,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cow_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cow_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -26759,9 +26071,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cracked_deepslate_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cracked_deepslate_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -26828,9 +26138,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cracked_deepslate_tiles"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cracked_deepslate_tiles"),
             ),
             (
                 AttributeModifiers,
@@ -26897,9 +26205,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cracked_nether_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cracked_nether_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -26966,9 +26272,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cracked_polished_blackstone_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cracked_polished_blackstone_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -27035,9 +26339,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cracked_stone_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cracked_stone_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -27104,9 +26406,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crafter"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crafter"),
             ),
             (
                 AttributeModifiers,
@@ -27174,9 +26474,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crafting_table"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crafting_table"),
             ),
             (
                 AttributeModifiers,
@@ -27254,9 +26552,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.creaking_heart"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.creaking_heart"),
             ),
             (
                 AttributeModifiers,
@@ -27323,9 +26619,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.creaking_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.creaking_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -27399,9 +26693,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.creeper_banner_pattern"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.creeper_banner_pattern"),
             ),
             (
                 AttributeModifiers,
@@ -27474,9 +26766,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.creeper_head"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.creeper_head"),
             ),
             (
                 AttributeModifiers,
@@ -27575,9 +26865,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.creeper_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.creeper_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -27651,9 +26939,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crimson_button"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crimson_button"),
             ),
             (
                 AttributeModifiers,
@@ -27720,9 +27006,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crimson_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crimson_door"),
             ),
             (
                 AttributeModifiers,
@@ -27789,9 +27073,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crimson_fence"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crimson_fence"),
             ),
             (
                 AttributeModifiers,
@@ -27858,9 +27140,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crimson_fence_gate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crimson_fence_gate"),
             ),
             (
                 AttributeModifiers,
@@ -27927,9 +27207,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crimson_fungus"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crimson_fungus"),
             ),
             (
                 AttributeModifiers,
@@ -27997,9 +27275,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crimson_hanging_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crimson_hanging_sign"),
             ),
             (
                 AttributeModifiers,
@@ -28094,9 +27370,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crimson_hyphae"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crimson_hyphae"),
             ),
             (
                 AttributeModifiers,
@@ -28163,9 +27437,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crimson_nylium"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crimson_nylium"),
             ),
             (
                 AttributeModifiers,
@@ -28232,9 +27504,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crimson_planks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crimson_planks"),
             ),
             (
                 AttributeModifiers,
@@ -28301,9 +27571,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crimson_pressure_plate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crimson_pressure_plate"),
             ),
             (
                 AttributeModifiers,
@@ -28370,9 +27638,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crimson_roots"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crimson_roots"),
             ),
             (
                 AttributeModifiers,
@@ -28440,9 +27706,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crimson_shelf"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crimson_shelf"),
             ),
             (
                 AttributeModifiers,
@@ -28510,9 +27774,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crimson_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crimson_sign"),
             ),
             (
                 AttributeModifiers,
@@ -28607,9 +27869,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crimson_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crimson_slab"),
             ),
             (
                 AttributeModifiers,
@@ -28676,9 +27936,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crimson_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crimson_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -28745,9 +28003,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crimson_stem"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crimson_stem"),
             ),
             (
                 AttributeModifiers,
@@ -28814,9 +28070,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crimson_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crimson_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -28883,9 +28137,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.crossbow"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.crossbow"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 465 }),
@@ -28972,9 +28224,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.crying_obsidian"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.crying_obsidian"),
             ),
             (
                 AttributeModifiers,
@@ -29041,9 +28291,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cut_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cut_copper"),
             ),
             (
                 AttributeModifiers,
@@ -29110,9 +28358,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cut_copper_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cut_copper_slab"),
             ),
             (
                 AttributeModifiers,
@@ -29179,9 +28425,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cut_copper_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cut_copper_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -29248,9 +28492,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cut_red_sandstone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cut_red_sandstone"),
             ),
             (
                 AttributeModifiers,
@@ -29317,9 +28559,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cut_red_sandstone_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cut_red_sandstone_slab"),
             ),
             (
                 AttributeModifiers,
@@ -29386,9 +28626,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cut_sandstone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cut_sandstone"),
             ),
             (
                 AttributeModifiers,
@@ -29455,9 +28693,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cut_sandstone_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cut_sandstone_slab"),
             ),
             (
                 AttributeModifiers,
@@ -29524,9 +28760,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cyan_banner"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cyan_banner"),
             ),
             (
                 AttributeModifiers,
@@ -29605,9 +28839,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cyan_bed"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cyan_bed"),
             ),
             (
                 AttributeModifiers,
@@ -29674,9 +28906,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cyan_bundle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cyan_bundle"),
             ),
             (
                 AttributeModifiers,
@@ -29744,9 +28974,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cyan_candle"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cyan_candle"),
             ),
             (
                 AttributeModifiers,
@@ -29813,9 +29041,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cyan_carpet"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cyan_carpet"),
             ),
             (
                 AttributeModifiers,
@@ -29912,9 +29138,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cyan_concrete"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cyan_concrete"),
             ),
             (
                 AttributeModifiers,
@@ -29981,9 +29205,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cyan_concrete_powder"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cyan_concrete_powder"),
             ),
             (
                 AttributeModifiers,
@@ -30050,9 +29272,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cyan_concrete_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cyan_concrete_slab"),
             ),
             (
                 AttributeModifiers,
@@ -30119,9 +29339,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cyan_concrete_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cyan_concrete_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -30188,9 +29406,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cyan_cushion"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cyan_cushion"),
             ),
             (
                 AttributeModifiers,
@@ -30274,9 +29490,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cyan_dye"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cyan_dye"),
             ),
             (
                 AttributeModifiers,
@@ -30349,9 +29563,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cyan_glazed_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cyan_glazed_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -30418,9 +29630,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.cyan_harness"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.cyan_harness"),
             ),
             (
                 AttributeModifiers,
@@ -30503,9 +29713,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cyan_shulker_box"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cyan_shulker_box"),
             ),
             (
                 AttributeModifiers,
@@ -30573,9 +29781,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cyan_stained_glass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cyan_stained_glass"),
             ),
             (
                 AttributeModifiers,
@@ -30642,9 +29848,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cyan_stained_glass_pane"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cyan_stained_glass_pane"),
             ),
             (
                 AttributeModifiers,
@@ -30711,9 +29915,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cyan_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cyan_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -30780,9 +29982,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cyan_wool"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cyan_wool"),
             ),
             (
                 AttributeModifiers,
@@ -30860,9 +30060,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cyan_wool_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cyan_wool_slab"),
             ),
             (
                 AttributeModifiers,
@@ -30940,9 +30138,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.cyan_wool_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.cyan_wool_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -31020,9 +30216,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.damaged_anvil"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.damaged_anvil"),
             ),
             (
                 AttributeModifiers,
@@ -31089,9 +30283,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dandelion"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dandelion"),
             ),
             (
                 AttributeModifiers,
@@ -31159,9 +30351,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.danger_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.danger_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -31234,9 +30424,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.dark_oak_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.dark_oak_boat"),
             ),
             (
                 AttributeModifiers,
@@ -31314,9 +30502,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dark_oak_button"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dark_oak_button"),
             ),
             (
                 AttributeModifiers,
@@ -31394,9 +30580,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.dark_oak_chest_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.dark_oak_chest_boat"),
             ),
             (
                 AttributeModifiers,
@@ -31474,9 +30658,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dark_oak_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dark_oak_door"),
             ),
             (
                 AttributeModifiers,
@@ -31554,9 +30736,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dark_oak_fence"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dark_oak_fence"),
             ),
             (
                 AttributeModifiers,
@@ -31634,9 +30814,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dark_oak_fence_gate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dark_oak_fence_gate"),
             ),
             (
                 AttributeModifiers,
@@ -31714,9 +30892,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dark_oak_hanging_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dark_oak_hanging_sign"),
             ),
             (
                 AttributeModifiers,
@@ -31822,9 +30998,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dark_oak_leaves"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dark_oak_leaves"),
             ),
             (
                 AttributeModifiers,
@@ -31892,9 +31066,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dark_oak_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dark_oak_log"),
             ),
             (
                 AttributeModifiers,
@@ -31972,9 +31144,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dark_oak_planks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dark_oak_planks"),
             ),
             (
                 AttributeModifiers,
@@ -32052,9 +31222,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dark_oak_pressure_plate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dark_oak_pressure_plate"),
             ),
             (
                 AttributeModifiers,
@@ -32132,9 +31300,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dark_oak_sapling"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dark_oak_sapling"),
             ),
             (
                 AttributeModifiers,
@@ -32213,9 +31379,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dark_oak_shelf"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dark_oak_shelf"),
             ),
             (
                 AttributeModifiers,
@@ -32294,9 +31458,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dark_oak_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dark_oak_sign"),
             ),
             (
                 AttributeModifiers,
@@ -32402,9 +31564,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dark_oak_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dark_oak_slab"),
             ),
             (
                 AttributeModifiers,
@@ -32482,9 +31642,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dark_oak_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dark_oak_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -32562,9 +31720,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dark_oak_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dark_oak_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -32642,9 +31798,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dark_oak_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dark_oak_wood"),
             ),
             (
                 AttributeModifiers,
@@ -32722,9 +31876,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dark_prismarine"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dark_prismarine"),
             ),
             (
                 AttributeModifiers,
@@ -32791,9 +31943,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dark_prismarine_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dark_prismarine_slab"),
             ),
             (
                 AttributeModifiers,
@@ -32860,9 +32010,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dark_prismarine_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dark_prismarine_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -32929,9 +32077,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.daylight_detector"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.daylight_detector"),
             ),
             (
                 AttributeModifiers,
@@ -33009,9 +32155,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dead_brain_coral"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dead_brain_coral"),
             ),
             (
                 AttributeModifiers,
@@ -33078,9 +32222,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dead_brain_coral_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dead_brain_coral_block"),
             ),
             (
                 AttributeModifiers,
@@ -33147,9 +32289,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dead_brain_coral_fan"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dead_brain_coral_fan"),
             ),
             (
                 AttributeModifiers,
@@ -33216,9 +32356,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dead_bubble_coral"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dead_bubble_coral"),
             ),
             (
                 AttributeModifiers,
@@ -33285,9 +32423,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dead_bubble_coral_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dead_bubble_coral_block"),
             ),
             (
                 AttributeModifiers,
@@ -33354,9 +32490,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dead_bubble_coral_fan"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dead_bubble_coral_fan"),
             ),
             (
                 AttributeModifiers,
@@ -33423,9 +32557,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dead_bush"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dead_bush"),
             ),
             (
                 AttributeModifiers,
@@ -33503,9 +32635,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dead_fire_coral"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dead_fire_coral"),
             ),
             (
                 AttributeModifiers,
@@ -33572,9 +32702,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dead_fire_coral_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dead_fire_coral_block"),
             ),
             (
                 AttributeModifiers,
@@ -33641,9 +32769,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dead_fire_coral_fan"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dead_fire_coral_fan"),
             ),
             (
                 AttributeModifiers,
@@ -33710,9 +32836,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dead_horn_coral"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dead_horn_coral"),
             ),
             (
                 AttributeModifiers,
@@ -33779,9 +32903,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dead_horn_coral_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dead_horn_coral_block"),
             ),
             (
                 AttributeModifiers,
@@ -33848,9 +32970,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dead_horn_coral_fan"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dead_horn_coral_fan"),
             ),
             (
                 AttributeModifiers,
@@ -33917,9 +33037,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dead_tube_coral"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dead_tube_coral"),
             ),
             (
                 AttributeModifiers,
@@ -33986,9 +33104,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dead_tube_coral_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dead_tube_coral_block"),
             ),
             (
                 AttributeModifiers,
@@ -34055,9 +33171,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dead_tube_coral_fan"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dead_tube_coral_fan"),
             ),
             (
                 AttributeModifiers,
@@ -34124,9 +33238,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.debug_stick"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.debug_stick"),
             ),
             (
                 AttributeModifiers,
@@ -34198,9 +33310,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.decorated_pot"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.decorated_pot"),
             ),
             (
                 AttributeModifiers,
@@ -34289,9 +33399,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.deepslate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.deepslate"),
             ),
             (
                 AttributeModifiers,
@@ -34358,9 +33466,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.deepslate_brick_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.deepslate_brick_slab"),
             ),
             (
                 AttributeModifiers,
@@ -34427,9 +33533,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.deepslate_brick_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.deepslate_brick_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -34496,9 +33600,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.deepslate_brick_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.deepslate_brick_wall"),
             ),
             (
                 AttributeModifiers,
@@ -34565,9 +33667,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.deepslate_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.deepslate_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -34634,9 +33734,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.deepslate_coal_ore"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.deepslate_coal_ore"),
             ),
             (
                 AttributeModifiers,
@@ -34703,9 +33801,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.deepslate_copper_ore"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.deepslate_copper_ore"),
             ),
             (
                 AttributeModifiers,
@@ -34772,9 +33868,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.deepslate_diamond_ore"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.deepslate_diamond_ore"),
             ),
             (
                 AttributeModifiers,
@@ -34841,9 +33935,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.deepslate_emerald_ore"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.deepslate_emerald_ore"),
             ),
             (
                 AttributeModifiers,
@@ -34910,9 +34002,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.deepslate_gold_ore"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.deepslate_gold_ore"),
             ),
             (
                 AttributeModifiers,
@@ -34979,9 +34069,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.deepslate_iron_ore"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.deepslate_iron_ore"),
             ),
             (
                 AttributeModifiers,
@@ -35048,9 +34136,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.deepslate_lapis_ore"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.deepslate_lapis_ore"),
             ),
             (
                 AttributeModifiers,
@@ -35117,9 +34203,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.deepslate_redstone_ore"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.deepslate_redstone_ore"),
             ),
             (
                 AttributeModifiers,
@@ -35186,9 +34270,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.deepslate_tile_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.deepslate_tile_slab"),
             ),
             (
                 AttributeModifiers,
@@ -35255,9 +34337,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.deepslate_tile_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.deepslate_tile_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -35324,9 +34404,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.deepslate_tile_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.deepslate_tile_wall"),
             ),
             (
                 AttributeModifiers,
@@ -35393,9 +34471,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.deepslate_tiles"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.deepslate_tiles"),
             ),
             (
                 AttributeModifiers,
@@ -35462,9 +34538,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.desert_pyramid_map"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.desert_pyramid_map"),
             ),
             (
                 AttributeModifiers,
@@ -35532,9 +34606,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.desert_village_map"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.desert_village_map"),
             ),
             (
                 AttributeModifiers,
@@ -35602,9 +34674,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.detector_rail"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.detector_rail"),
             ),
             (
                 AttributeModifiers,
@@ -35671,9 +34741,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.diamond"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.diamond"),
             ),
             (
                 AttributeModifiers,
@@ -35746,9 +34814,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.diamond_axe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.diamond_axe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 1561 }),
@@ -35874,9 +34940,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.diamond_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.diamond_block"),
             ),
             (
                 AttributeModifiers,
@@ -35943,9 +35007,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.diamond_boots"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.diamond_boots"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 429 }),
@@ -36054,9 +35116,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.diamond_chestplate"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.diamond_chestplate"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 528 }),
@@ -36165,9 +35225,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.diamond_helmet"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.diamond_helmet"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 363 }),
@@ -36276,9 +35334,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.diamond_hoe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.diamond_hoe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 1561 }),
@@ -36404,9 +35460,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.diamond_horse_armor"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.diamond_horse_armor"),
             ),
             (
                 AttributeModifiers,
@@ -36506,9 +35560,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.diamond_leggings"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.diamond_leggings"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 495 }),
@@ -36617,9 +35669,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.diamond_nautilus_armor"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.diamond_nautilus_armor"),
             ),
             (
                 AttributeModifiers,
@@ -36719,9 +35769,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.diamond_ore"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.diamond_ore"),
             ),
             (
                 AttributeModifiers,
@@ -36788,9 +35836,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.diamond_pickaxe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.diamond_pickaxe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 1561 }),
@@ -36910,9 +35956,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.diamond_shovel"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.diamond_shovel"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 1561 }),
@@ -37038,9 +36082,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.diamond_spear"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.diamond_spear"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 1561 }),
@@ -37196,9 +36238,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.diamond_sword"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.diamond_sword"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 1561 }),
@@ -37323,9 +36363,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.diorite"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.diorite"),
             ),
             (
                 AttributeModifiers,
@@ -37392,9 +36430,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.diorite_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.diorite_slab"),
             ),
             (
                 AttributeModifiers,
@@ -37461,9 +36497,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.diorite_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.diorite_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -37530,9 +36564,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.diorite_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.diorite_wall"),
             ),
             (
                 AttributeModifiers,
@@ -37599,9 +36631,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dirt"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dirt"),
             ),
             (
                 AttributeModifiers,
@@ -37668,9 +36698,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dirt_path"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dirt_path"),
             ),
             (
                 AttributeModifiers,
@@ -37737,9 +36765,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.disc_fragment_5"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.disc_fragment_5"),
             ),
             (
                 AttributeModifiers,
@@ -37806,9 +36832,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dispenser"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dispenser"),
             ),
             (
                 AttributeModifiers,
@@ -37876,9 +36900,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.dolphin_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.dolphin_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -37952,9 +36974,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.donkey_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.donkey_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -38028,9 +37048,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.dragon_breath"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.dragon_breath"),
             ),
             (
                 AttributeModifiers,
@@ -38097,9 +37115,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dragon_egg"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dragon_egg"),
             ),
             (
                 AttributeModifiers,
@@ -38166,9 +37182,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dragon_head"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dragon_head"),
             ),
             (
                 AttributeModifiers,
@@ -38258,9 +37272,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dried_ghast"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dried_ghast"),
             ),
             (
                 AttributeModifiers,
@@ -38327,9 +37339,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.dried_kelp"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.dried_kelp"),
             ),
             (
                 AttributeModifiers,
@@ -38415,9 +37425,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dried_kelp_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dried_kelp_block"),
             ),
             (
                 AttributeModifiers,
@@ -38496,9 +37504,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dripstone_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dripstone_block"),
             ),
             (
                 AttributeModifiers,
@@ -38565,9 +37571,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.dropper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.dropper"),
             ),
             (
                 AttributeModifiers,
@@ -38635,9 +37639,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.drowned_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.drowned_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -38711,9 +37713,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.dune_armor_trim_smithing_template"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.dune_armor_trim_smithing_template"),
             ),
             (
                 AttributeModifiers,
@@ -38780,9 +37780,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.echo_shard"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.echo_shard"),
             ),
             (
                 AttributeModifiers,
@@ -38849,9 +37847,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.egg"),
             ),
             (
                 AttributeModifiers,
@@ -38924,9 +37920,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.elder_guardian_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.elder_guardian_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -39000,9 +37994,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.elytra"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.elytra"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 432 }),
@@ -39094,9 +38086,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.emerald"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.emerald"),
             ),
             (
                 AttributeModifiers,
@@ -39169,9 +38159,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.emerald_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.emerald_block"),
             ),
             (
                 AttributeModifiers,
@@ -39238,9 +38226,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.emerald_ore"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.emerald_ore"),
             ),
             (
                 AttributeModifiers,
@@ -39307,9 +38293,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.enchanted_book"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.enchanted_book"),
             ),
             (
                 AttributeModifiers,
@@ -39386,9 +38370,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.enchanted_golden_apple"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.enchanted_golden_apple"),
             ),
             (
                 AttributeModifiers,
@@ -39513,9 +38495,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.enchanting_table"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.enchanting_table"),
             ),
             (
                 AttributeModifiers,
@@ -39582,9 +38562,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.end_crystal"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.end_crystal"),
             ),
             (
                 AttributeModifiers,
@@ -39655,9 +38633,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.end_portal_frame"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.end_portal_frame"),
             ),
             (
                 AttributeModifiers,
@@ -39724,9 +38700,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.end_rod"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.end_rod"),
             ),
             (
                 AttributeModifiers,
@@ -39793,9 +38767,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.end_stone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.end_stone"),
             ),
             (
                 AttributeModifiers,
@@ -39862,9 +38834,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.end_stone_brick_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.end_stone_brick_slab"),
             ),
             (
                 AttributeModifiers,
@@ -39931,9 +38901,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.end_stone_brick_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.end_stone_brick_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -40000,9 +38968,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.end_stone_brick_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.end_stone_brick_wall"),
             ),
             (
                 AttributeModifiers,
@@ -40069,9 +39035,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.end_stone_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.end_stone_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -40138,9 +39102,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.ender_chest"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.ender_chest"),
             ),
             (
                 AttributeModifiers,
@@ -40207,9 +39169,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.ender_dragon_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.ender_dragon_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -40283,9 +39243,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.ender_eye"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.ender_eye"),
             ),
             (
                 AttributeModifiers,
@@ -40359,9 +39317,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.ender_pearl"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.ender_pearl"),
             ),
             (
                 AttributeModifiers,
@@ -40428,9 +39384,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.enderman_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.enderman_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -40504,9 +39458,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.endermite_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.endermite_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -40580,9 +39532,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.evoker_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.evoker_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -40656,9 +39606,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.experience_bottle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.experience_bottle"),
             ),
             (
                 AttributeModifiers,
@@ -40729,9 +39677,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.explorer_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.explorer_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -40804,9 +39750,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.exposed_chiseled_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.exposed_chiseled_copper"),
             ),
             (
                 AttributeModifiers,
@@ -40873,9 +39817,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.exposed_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.exposed_copper"),
             ),
             (
                 AttributeModifiers,
@@ -40942,9 +39884,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.exposed_copper_bars"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.exposed_copper_bars"),
             ),
             (
                 AttributeModifiers,
@@ -41011,9 +39951,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.exposed_copper_bulb"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.exposed_copper_bulb"),
             ),
             (
                 AttributeModifiers,
@@ -41080,9 +40018,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.exposed_copper_chain"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.exposed_copper_chain"),
             ),
             (
                 AttributeModifiers,
@@ -41149,9 +40085,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.exposed_copper_chest"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.exposed_copper_chest"),
             ),
             (
                 AttributeModifiers,
@@ -41218,9 +40152,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.exposed_copper_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.exposed_copper_door"),
             ),
             (
                 AttributeModifiers,
@@ -41287,9 +40219,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.exposed_copper_golem_statue"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.exposed_copper_golem_statue"),
             ),
             (
                 AttributeModifiers,
@@ -41365,9 +40295,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.exposed_copper_grate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.exposed_copper_grate"),
             ),
             (
                 AttributeModifiers,
@@ -41434,9 +40362,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.exposed_copper_lantern"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.exposed_copper_lantern"),
             ),
             (
                 AttributeModifiers,
@@ -41503,9 +40429,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.exposed_copper_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.exposed_copper_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -41572,9 +40496,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.exposed_cut_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.exposed_cut_copper"),
             ),
             (
                 AttributeModifiers,
@@ -41641,9 +40563,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.exposed_cut_copper_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.exposed_cut_copper_slab"),
             ),
             (
                 AttributeModifiers,
@@ -41710,9 +40630,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.exposed_cut_copper_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.exposed_cut_copper_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -41779,9 +40697,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.exposed_lightning_rod"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.exposed_lightning_rod"),
             ),
             (
                 AttributeModifiers,
@@ -41848,9 +40764,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.eye_armor_trim_smithing_template"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.eye_armor_trim_smithing_template"),
             ),
             (
                 AttributeModifiers,
@@ -41917,9 +40831,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.farmland"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.farmland"),
             ),
             (
                 AttributeModifiers,
@@ -41986,9 +40898,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.feather"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.feather"),
             ),
             (
                 AttributeModifiers,
@@ -42055,9 +40965,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.fermented_spider_eye"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.fermented_spider_eye"),
             ),
             (
                 AttributeModifiers,
@@ -42124,9 +41032,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.fern"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.fern"),
             ),
             (
                 AttributeModifiers,
@@ -42194,9 +41100,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.field_masoned_banner_pattern"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.field_masoned_banner_pattern"),
             ),
             (
                 AttributeModifiers,
@@ -42269,9 +41173,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.filled_map"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.filled_map"),
             ),
             (
                 AttributeModifiers,
@@ -42339,9 +41241,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.fire_charge"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.fire_charge"),
             ),
             (
                 AttributeModifiers,
@@ -42408,9 +41308,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.fire_coral"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.fire_coral"),
             ),
             (
                 AttributeModifiers,
@@ -42477,9 +41375,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.fire_coral_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.fire_coral_block"),
             ),
             (
                 AttributeModifiers,
@@ -42546,9 +41442,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.fire_coral_fan"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.fire_coral_fan"),
             ),
             (
                 AttributeModifiers,
@@ -42615,9 +41509,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.firefly_bush"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.firefly_bush"),
             ),
             (
                 AttributeModifiers,
@@ -42685,9 +41577,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.firework_rocket"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.firework_rocket"),
             ),
             (
                 AttributeModifiers,
@@ -42761,9 +41651,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.firework_star"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.firework_star"),
             ),
             (
                 AttributeModifiers,
@@ -42830,9 +41718,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.fishing_rod"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.fishing_rod"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 64 }),
@@ -42913,9 +41799,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.fletching_table"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.fletching_table"),
             ),
             (
                 AttributeModifiers,
@@ -42993,9 +41877,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.flint"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.flint"),
             ),
             (
                 AttributeModifiers,
@@ -43062,9 +41944,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.flint_and_steel"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.flint_and_steel"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 64 }),
@@ -43133,9 +42013,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.flow_armor_trim_smithing_template"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.flow_armor_trim_smithing_template"),
             ),
             (
                 AttributeModifiers,
@@ -43202,9 +42080,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.flow_banner_pattern"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.flow_banner_pattern"),
             ),
             (
                 AttributeModifiers,
@@ -43277,9 +42153,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.flow_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.flow_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -43352,9 +42226,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.flower_banner_pattern"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.flower_banner_pattern"),
             ),
             (
                 AttributeModifiers,
@@ -43427,9 +42299,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.flower_pot"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.flower_pot"),
             ),
             (
                 AttributeModifiers,
@@ -43496,9 +42366,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.flowering_azalea"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.flowering_azalea"),
             ),
             (
                 AttributeModifiers,
@@ -43577,9 +42445,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.flowering_azalea_leaves"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.flowering_azalea_leaves"),
             ),
             (
                 AttributeModifiers,
@@ -43647,9 +42513,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.fox_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.fox_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -43723,9 +42587,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.friend_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.friend_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -43798,9 +42660,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.frog_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.frog_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -43874,9 +42734,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.frogspawn"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.frogspawn"),
             ),
             (
                 AttributeModifiers,
@@ -43943,9 +42801,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.furnace"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.furnace"),
             ),
             (
                 AttributeModifiers,
@@ -44013,9 +42869,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.furnace_minecart"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.furnace_minecart"),
             ),
             (
                 AttributeModifiers,
@@ -44082,9 +42936,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.ghast_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.ghast_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -44158,9 +43010,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.ghast_tear"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.ghast_tear"),
             ),
             (
                 AttributeModifiers,
@@ -44227,9 +43077,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gilded_blackstone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gilded_blackstone"),
             ),
             (
                 AttributeModifiers,
@@ -44296,9 +43144,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.glass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.glass"),
             ),
             (
                 AttributeModifiers,
@@ -44365,9 +43211,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.glass_bottle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.glass_bottle"),
             ),
             (
                 AttributeModifiers,
@@ -44434,9 +43278,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.glass_pane"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.glass_pane"),
             ),
             (
                 AttributeModifiers,
@@ -44503,9 +43345,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.glistering_melon_slice"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.glistering_melon_slice"),
             ),
             (
                 AttributeModifiers,
@@ -44572,9 +43412,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.globe_banner_pattern"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.globe_banner_pattern"),
             ),
             (
                 AttributeModifiers,
@@ -44647,9 +43485,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.glow_berries"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.glow_berries"),
             ),
             (
                 AttributeModifiers,
@@ -44735,9 +43571,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.glow_ink_sac"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.glow_ink_sac"),
             ),
             (
                 AttributeModifiers,
@@ -44804,9 +43638,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.glow_item_frame"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.glow_item_frame"),
             ),
             (
                 AttributeModifiers,
@@ -44873,9 +43705,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.glow_lichen"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.glow_lichen"),
             ),
             (
                 AttributeModifiers,
@@ -44943,9 +43773,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.glow_squid_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.glow_squid_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -45019,9 +43847,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.glowstone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.glowstone"),
             ),
             (
                 AttributeModifiers,
@@ -45088,9 +43914,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.glowstone_dust"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.glowstone_dust"),
             ),
             (
                 AttributeModifiers,
@@ -45157,9 +43981,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.goat_horn"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.goat_horn"),
             ),
             (
                 AttributeModifiers,
@@ -45232,9 +44054,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.goat_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.goat_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -45308,9 +44128,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gold_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gold_block"),
             ),
             (
                 AttributeModifiers,
@@ -45377,9 +44195,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.gold_ingot"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.gold_ingot"),
             ),
             (
                 AttributeModifiers,
@@ -45452,9 +44268,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.gold_nugget"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.gold_nugget"),
             ),
             (
                 AttributeModifiers,
@@ -45521,9 +44335,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gold_ore"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gold_ore"),
             ),
             (
                 AttributeModifiers,
@@ -45590,9 +44402,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.golden_apple"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.golden_apple"),
             ),
             (
                 AttributeModifiers,
@@ -45697,9 +44507,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.golden_axe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.golden_axe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 32 }),
@@ -45825,9 +44633,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.golden_boots"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.golden_boots"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 91 }),
@@ -45936,9 +44742,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.golden_carrot"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.golden_carrot"),
             ),
             (
                 AttributeModifiers,
@@ -46023,9 +44827,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.golden_chestplate"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.golden_chestplate"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 112 }),
@@ -46134,9 +44936,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.golden_dandelion"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.golden_dandelion"),
             ),
             (
                 AttributeModifiers,
@@ -46203,9 +45003,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.golden_helmet"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.golden_helmet"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 77 }),
@@ -46314,9 +45112,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.golden_hoe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.golden_hoe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 32 }),
@@ -46442,9 +45238,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.golden_horse_armor"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.golden_horse_armor"),
             ),
             (
                 AttributeModifiers,
@@ -46544,9 +45338,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.golden_leggings"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.golden_leggings"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 105 }),
@@ -46655,9 +45447,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.golden_nautilus_armor"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.golden_nautilus_armor"),
             ),
             (
                 AttributeModifiers,
@@ -46757,9 +45547,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.golden_pickaxe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.golden_pickaxe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 32 }),
@@ -46879,9 +45667,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.golden_shovel"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.golden_shovel"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 32 }),
@@ -47007,9 +45793,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.golden_spear"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.golden_spear"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 32 }),
@@ -47165,9 +45949,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.golden_sword"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.golden_sword"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 32 }),
@@ -47292,9 +46074,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.granite"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.granite"),
             ),
             (
                 AttributeModifiers,
@@ -47361,9 +46141,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.granite_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.granite_slab"),
             ),
             (
                 AttributeModifiers,
@@ -47430,9 +46208,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.granite_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.granite_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -47499,9 +46275,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.granite_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.granite_wall"),
             ),
             (
                 AttributeModifiers,
@@ -47568,9 +46342,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.grass_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.grass_block"),
             ),
             (
                 AttributeModifiers,
@@ -47637,9 +46409,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gravel"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gravel"),
             ),
             (
                 AttributeModifiers,
@@ -47706,9 +46476,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gray_banner"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gray_banner"),
             ),
             (
                 AttributeModifiers,
@@ -47787,9 +46555,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gray_bed"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gray_bed"),
             ),
             (
                 AttributeModifiers,
@@ -47856,9 +46622,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.gray_bundle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.gray_bundle"),
             ),
             (
                 AttributeModifiers,
@@ -47926,9 +46690,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gray_candle"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gray_candle"),
             ),
             (
                 AttributeModifiers,
@@ -47995,9 +46757,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gray_carpet"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gray_carpet"),
             ),
             (
                 AttributeModifiers,
@@ -48094,9 +46854,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gray_concrete"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gray_concrete"),
             ),
             (
                 AttributeModifiers,
@@ -48163,9 +46921,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gray_concrete_powder"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gray_concrete_powder"),
             ),
             (
                 AttributeModifiers,
@@ -48232,9 +46988,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gray_concrete_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gray_concrete_slab"),
             ),
             (
                 AttributeModifiers,
@@ -48301,9 +47055,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gray_concrete_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gray_concrete_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -48370,9 +47122,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.gray_cushion"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.gray_cushion"),
             ),
             (
                 AttributeModifiers,
@@ -48456,9 +47206,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.gray_dye"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.gray_dye"),
             ),
             (
                 AttributeModifiers,
@@ -48531,9 +47279,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gray_glazed_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gray_glazed_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -48600,9 +47346,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.gray_harness"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.gray_harness"),
             ),
             (
                 AttributeModifiers,
@@ -48685,9 +47429,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gray_shulker_box"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gray_shulker_box"),
             ),
             (
                 AttributeModifiers,
@@ -48755,9 +47497,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gray_stained_glass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gray_stained_glass"),
             ),
             (
                 AttributeModifiers,
@@ -48824,9 +47564,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gray_stained_glass_pane"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gray_stained_glass_pane"),
             ),
             (
                 AttributeModifiers,
@@ -48893,9 +47631,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gray_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gray_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -48962,9 +47698,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gray_wool"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gray_wool"),
             ),
             (
                 AttributeModifiers,
@@ -49042,9 +47776,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gray_wool_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gray_wool_slab"),
             ),
             (
                 AttributeModifiers,
@@ -49122,9 +47854,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.gray_wool_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.gray_wool_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -49202,9 +47932,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.green_banner"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.green_banner"),
             ),
             (
                 AttributeModifiers,
@@ -49283,9 +48011,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.green_bed"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.green_bed"),
             ),
             (
                 AttributeModifiers,
@@ -49352,9 +48078,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.green_bundle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.green_bundle"),
             ),
             (
                 AttributeModifiers,
@@ -49422,9 +48146,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.green_candle"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.green_candle"),
             ),
             (
                 AttributeModifiers,
@@ -49491,9 +48213,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.green_carpet"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.green_carpet"),
             ),
             (
                 AttributeModifiers,
@@ -49590,9 +48310,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.green_concrete"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.green_concrete"),
             ),
             (
                 AttributeModifiers,
@@ -49659,9 +48377,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.green_concrete_powder"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.green_concrete_powder"),
             ),
             (
                 AttributeModifiers,
@@ -49728,9 +48444,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.green_concrete_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.green_concrete_slab"),
             ),
             (
                 AttributeModifiers,
@@ -49797,9 +48511,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.green_concrete_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.green_concrete_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -49866,9 +48578,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.green_cushion"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.green_cushion"),
             ),
             (
                 AttributeModifiers,
@@ -49952,9 +48662,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.green_dye"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.green_dye"),
             ),
             (
                 AttributeModifiers,
@@ -50027,9 +48735,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.green_glazed_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.green_glazed_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -50096,9 +48802,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.green_harness"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.green_harness"),
             ),
             (
                 AttributeModifiers,
@@ -50181,9 +48885,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.green_shulker_box"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.green_shulker_box"),
             ),
             (
                 AttributeModifiers,
@@ -50251,9 +48953,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.green_stained_glass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.green_stained_glass"),
             ),
             (
                 AttributeModifiers,
@@ -50320,9 +49020,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.green_stained_glass_pane"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.green_stained_glass_pane"),
             ),
             (
                 AttributeModifiers,
@@ -50389,9 +49087,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.green_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.green_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -50458,9 +49154,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.green_wool"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.green_wool"),
             ),
             (
                 AttributeModifiers,
@@ -50538,9 +49232,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.green_wool_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.green_wool_slab"),
             ),
             (
                 AttributeModifiers,
@@ -50618,9 +49310,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.green_wool_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.green_wool_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -50698,9 +49388,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.grindstone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.grindstone"),
             ),
             (
                 AttributeModifiers,
@@ -50767,9 +49455,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.guardian_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.guardian_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -50843,9 +49529,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.gunpowder"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.gunpowder"),
             ),
             (
                 AttributeModifiers,
@@ -50912,9 +49596,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.guster_banner_pattern"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.guster_banner_pattern"),
             ),
             (
                 AttributeModifiers,
@@ -50987,9 +49669,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.guster_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.guster_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -51062,9 +49742,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.hanging_roots"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.hanging_roots"),
             ),
             (
                 AttributeModifiers,
@@ -51132,9 +49810,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.happy_ghast_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.happy_ghast_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -51208,9 +49884,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.hay_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.hay_block"),
             ),
             (
                 AttributeModifiers,
@@ -51278,9 +49952,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.heart_of_the_sea"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.heart_of_the_sea"),
             ),
             (
                 AttributeModifiers,
@@ -51347,9 +50019,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.heart_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.heart_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -51422,9 +50092,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.heartbreak_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.heartbreak_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -51497,9 +50165,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.heavy_core"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.heavy_core"),
             ),
             (
                 AttributeModifiers,
@@ -51566,9 +50232,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.heavy_weighted_pressure_plate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.heavy_weighted_pressure_plate"),
             ),
             (
                 AttributeModifiers,
@@ -51635,9 +50299,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.hoglin_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.hoglin_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -51711,9 +50373,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.honey_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.honey_block"),
             ),
             (
                 AttributeModifiers,
@@ -51780,9 +50440,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.honey_bottle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.honey_bottle"),
             ),
             (
                 AttributeModifiers,
@@ -51878,9 +50536,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.honeycomb"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.honeycomb"),
             ),
             (
                 AttributeModifiers,
@@ -51947,9 +50603,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.honeycomb_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.honeycomb_block"),
             ),
             (
                 AttributeModifiers,
@@ -52016,9 +50670,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.hopper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.hopper"),
             ),
             (
                 AttributeModifiers,
@@ -52086,9 +50738,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.hopper_minecart"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.hopper_minecart"),
             ),
             (
                 AttributeModifiers,
@@ -52155,9 +50805,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.horn_coral"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.horn_coral"),
             ),
             (
                 AttributeModifiers,
@@ -52224,9 +50872,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.horn_coral_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.horn_coral_block"),
             ),
             (
                 AttributeModifiers,
@@ -52293,9 +50939,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.horn_coral_fan"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.horn_coral_fan"),
             ),
             (
                 AttributeModifiers,
@@ -52362,9 +51006,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.horse_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.horse_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -52438,9 +51080,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.host_armor_trim_smithing_template"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.host_armor_trim_smithing_template"),
             ),
             (
                 AttributeModifiers,
@@ -52507,9 +51147,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.howl_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.howl_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -52582,9 +51220,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.husk_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.husk_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -52658,9 +51294,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.ice"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.ice"),
             ),
             (
                 AttributeModifiers,
@@ -52727,9 +51361,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.infested_chiseled_stone_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.infested_chiseled_stone_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -52796,9 +51428,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.infested_cobblestone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.infested_cobblestone"),
             ),
             (
                 AttributeModifiers,
@@ -52865,9 +51495,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.infested_cracked_stone_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.infested_cracked_stone_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -52934,9 +51562,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.infested_deepslate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.infested_deepslate"),
             ),
             (
                 AttributeModifiers,
@@ -53003,9 +51629,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.infested_mossy_stone_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.infested_mossy_stone_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -53072,9 +51696,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.infested_stone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.infested_stone"),
             ),
             (
                 AttributeModifiers,
@@ -53141,9 +51763,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.infested_stone_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.infested_stone_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -53210,9 +51830,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.ink_sac"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.ink_sac"),
             ),
             (
                 AttributeModifiers,
@@ -53279,9 +51897,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.iron_axe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.iron_axe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 250 }),
@@ -53407,9 +52023,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.iron_bars"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.iron_bars"),
             ),
             (
                 AttributeModifiers,
@@ -53476,9 +52090,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.iron_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.iron_block"),
             ),
             (
                 AttributeModifiers,
@@ -53545,9 +52157,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.iron_boots"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.iron_boots"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 195 }),
@@ -53656,9 +52266,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.iron_chain"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.iron_chain"),
             ),
             (
                 AttributeModifiers,
@@ -53725,9 +52333,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.iron_chestplate"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.iron_chestplate"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 240 }),
@@ -53836,9 +52442,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.iron_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.iron_door"),
             ),
             (
                 AttributeModifiers,
@@ -53905,9 +52509,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.iron_golem_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.iron_golem_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -53981,9 +52583,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.iron_helmet"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.iron_helmet"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 165 }),
@@ -54092,9 +52692,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.iron_hoe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.iron_hoe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 250 }),
@@ -54220,9 +52818,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.iron_horse_armor"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.iron_horse_armor"),
             ),
             (
                 AttributeModifiers,
@@ -54322,9 +52918,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.iron_ingot"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.iron_ingot"),
             ),
             (
                 AttributeModifiers,
@@ -54397,9 +52991,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.iron_leggings"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.iron_leggings"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 225 }),
@@ -54508,9 +53100,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.iron_nautilus_armor"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.iron_nautilus_armor"),
             ),
             (
                 AttributeModifiers,
@@ -54610,9 +53200,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.iron_nugget"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.iron_nugget"),
             ),
             (
                 AttributeModifiers,
@@ -54679,9 +53267,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.iron_ore"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.iron_ore"),
             ),
             (
                 AttributeModifiers,
@@ -54748,9 +53334,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.iron_pickaxe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.iron_pickaxe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 250 }),
@@ -54870,9 +53454,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.iron_shovel"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.iron_shovel"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 250 }),
@@ -54998,9 +53580,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.iron_spear"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.iron_spear"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 250 }),
@@ -55156,9 +53736,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.iron_sword"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.iron_sword"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 250 }),
@@ -55283,9 +53861,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.iron_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.iron_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -55352,9 +53928,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.item_frame"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.item_frame"),
             ),
             (
                 AttributeModifiers,
@@ -55421,9 +53995,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.jack_o_lantern"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.jack_o_lantern"),
             ),
             (
                 AttributeModifiers,
@@ -55490,9 +54062,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.jigsaw"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.jigsaw"),
             ),
             (
                 AttributeModifiers,
@@ -55559,9 +54129,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.jukebox"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.jukebox"),
             ),
             (
                 AttributeModifiers,
@@ -55639,9 +54207,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.jungle_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.jungle_boat"),
             ),
             (
                 AttributeModifiers,
@@ -55719,9 +54285,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.jungle_button"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.jungle_button"),
             ),
             (
                 AttributeModifiers,
@@ -55799,9 +54363,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.jungle_chest_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.jungle_chest_boat"),
             ),
             (
                 AttributeModifiers,
@@ -55879,9 +54441,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.jungle_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.jungle_door"),
             ),
             (
                 AttributeModifiers,
@@ -55959,9 +54519,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.jungle_fence"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.jungle_fence"),
             ),
             (
                 AttributeModifiers,
@@ -56039,9 +54597,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.jungle_fence_gate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.jungle_fence_gate"),
             ),
             (
                 AttributeModifiers,
@@ -56119,9 +54675,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.jungle_hanging_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.jungle_hanging_sign"),
             ),
             (
                 AttributeModifiers,
@@ -56227,9 +54781,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.jungle_leaves"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.jungle_leaves"),
             ),
             (
                 AttributeModifiers,
@@ -56297,9 +54849,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.jungle_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.jungle_log"),
             ),
             (
                 AttributeModifiers,
@@ -56377,9 +54927,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.jungle_planks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.jungle_planks"),
             ),
             (
                 AttributeModifiers,
@@ -56457,9 +55005,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.jungle_pressure_plate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.jungle_pressure_plate"),
             ),
             (
                 AttributeModifiers,
@@ -56537,9 +55083,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.jungle_pyramid_map"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.jungle_pyramid_map"),
             ),
             (
                 AttributeModifiers,
@@ -56607,9 +55151,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.jungle_sapling"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.jungle_sapling"),
             ),
             (
                 AttributeModifiers,
@@ -56688,9 +55230,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.jungle_shelf"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.jungle_shelf"),
             ),
             (
                 AttributeModifiers,
@@ -56769,9 +55309,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.jungle_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.jungle_sign"),
             ),
             (
                 AttributeModifiers,
@@ -56877,9 +55415,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.jungle_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.jungle_slab"),
             ),
             (
                 AttributeModifiers,
@@ -56957,9 +55493,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.jungle_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.jungle_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -57037,9 +55571,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.jungle_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.jungle_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -57117,9 +55649,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.jungle_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.jungle_wood"),
             ),
             (
                 AttributeModifiers,
@@ -57197,9 +55727,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.kelp"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.kelp"),
             ),
             (
                 AttributeModifiers,
@@ -57267,9 +55795,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.knowledge_book"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.knowledge_book"),
             ),
             (
                 AttributeModifiers,
@@ -57342,9 +55868,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.ladder"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.ladder"),
             ),
             (
                 AttributeModifiers,
@@ -57422,9 +55946,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lantern"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lantern"),
             ),
             (
                 AttributeModifiers,
@@ -57491,9 +56013,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lapis_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lapis_block"),
             ),
             (
                 AttributeModifiers,
@@ -57560,9 +56080,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.lapis_lazuli"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.lapis_lazuli"),
             ),
             (
                 AttributeModifiers,
@@ -57635,9 +56153,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lapis_ore"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lapis_ore"),
             ),
             (
                 AttributeModifiers,
@@ -57704,9 +56220,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.large_amethyst_bud"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.large_amethyst_bud"),
             ),
             (
                 AttributeModifiers,
@@ -57773,9 +56287,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.large_fern"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.large_fern"),
             ),
             (
                 AttributeModifiers,
@@ -57843,9 +56355,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.lava_bucket"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.lava_bucket"),
             ),
             (
                 AttributeModifiers,
@@ -57923,9 +56433,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.lead"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.lead"),
             ),
             (
                 AttributeModifiers,
@@ -57992,9 +56500,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.leaf_litter"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.leaf_litter"),
             ),
             (
                 AttributeModifiers,
@@ -58073,9 +56579,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.leather"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.leather"),
             ),
             (
                 AttributeModifiers,
@@ -58142,9 +56646,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.leather_boots"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.leather_boots"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 65 }),
@@ -58253,9 +56755,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.leather_chestplate"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.leather_chestplate"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 80 }),
@@ -58364,9 +56864,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.leather_helmet"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.leather_helmet"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 55 }),
@@ -58475,9 +56973,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.leather_horse_armor"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.leather_horse_armor"),
             ),
             (
                 AttributeModifiers,
@@ -58577,9 +57073,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.leather_leggings"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.leather_leggings"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 75 }),
@@ -58688,9 +57182,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lectern"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lectern"),
             ),
             (
                 AttributeModifiers,
@@ -58768,9 +57260,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lever"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lever"),
             ),
             (
                 AttributeModifiers,
@@ -58837,9 +57327,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light"),
             ),
             (
                 AttributeModifiers,
@@ -58912,9 +57400,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_blue_banner"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_blue_banner"),
             ),
             (
                 AttributeModifiers,
@@ -58993,9 +57479,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_blue_bed"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_blue_bed"),
             ),
             (
                 AttributeModifiers,
@@ -59062,9 +57546,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.light_blue_bundle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.light_blue_bundle"),
             ),
             (
                 AttributeModifiers,
@@ -59132,9 +57614,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_blue_candle"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_blue_candle"),
             ),
             (
                 AttributeModifiers,
@@ -59201,9 +57681,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_blue_carpet"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_blue_carpet"),
             ),
             (
                 AttributeModifiers,
@@ -59300,9 +57778,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_blue_concrete"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_blue_concrete"),
             ),
             (
                 AttributeModifiers,
@@ -59369,9 +57845,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_blue_concrete_powder"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_blue_concrete_powder"),
             ),
             (
                 AttributeModifiers,
@@ -59438,9 +57912,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_blue_concrete_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_blue_concrete_slab"),
             ),
             (
                 AttributeModifiers,
@@ -59507,9 +57979,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_blue_concrete_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_blue_concrete_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -59576,9 +58046,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.light_blue_cushion"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.light_blue_cushion"),
             ),
             (
                 AttributeModifiers,
@@ -59662,9 +58130,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.light_blue_dye"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.light_blue_dye"),
             ),
             (
                 AttributeModifiers,
@@ -59737,9 +58203,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_blue_glazed_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_blue_glazed_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -59806,9 +58270,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.light_blue_harness"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.light_blue_harness"),
             ),
             (
                 AttributeModifiers,
@@ -59891,9 +58353,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_blue_shulker_box"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_blue_shulker_box"),
             ),
             (
                 AttributeModifiers,
@@ -59961,9 +58421,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_blue_stained_glass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_blue_stained_glass"),
             ),
             (
                 AttributeModifiers,
@@ -60030,9 +58488,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_blue_stained_glass_pane"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_blue_stained_glass_pane"),
             ),
             (
                 AttributeModifiers,
@@ -60099,9 +58555,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_blue_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_blue_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -60168,9 +58622,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_blue_wool"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_blue_wool"),
             ),
             (
                 AttributeModifiers,
@@ -60248,9 +58700,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_blue_wool_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_blue_wool_slab"),
             ),
             (
                 AttributeModifiers,
@@ -60328,9 +58778,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_blue_wool_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_blue_wool_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -60408,9 +58856,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_gray_banner"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_gray_banner"),
             ),
             (
                 AttributeModifiers,
@@ -60489,9 +58935,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_gray_bed"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_gray_bed"),
             ),
             (
                 AttributeModifiers,
@@ -60558,9 +59002,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.light_gray_bundle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.light_gray_bundle"),
             ),
             (
                 AttributeModifiers,
@@ -60628,9 +59070,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_gray_candle"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_gray_candle"),
             ),
             (
                 AttributeModifiers,
@@ -60697,9 +59137,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_gray_carpet"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_gray_carpet"),
             ),
             (
                 AttributeModifiers,
@@ -60796,9 +59234,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_gray_concrete"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_gray_concrete"),
             ),
             (
                 AttributeModifiers,
@@ -60865,9 +59301,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_gray_concrete_powder"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_gray_concrete_powder"),
             ),
             (
                 AttributeModifiers,
@@ -60934,9 +59368,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_gray_concrete_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_gray_concrete_slab"),
             ),
             (
                 AttributeModifiers,
@@ -61003,9 +59435,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_gray_concrete_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_gray_concrete_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -61072,9 +59502,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.light_gray_cushion"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.light_gray_cushion"),
             ),
             (
                 AttributeModifiers,
@@ -61158,9 +59586,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.light_gray_dye"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.light_gray_dye"),
             ),
             (
                 AttributeModifiers,
@@ -61233,9 +59659,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_gray_glazed_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_gray_glazed_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -61302,9 +59726,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.light_gray_harness"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.light_gray_harness"),
             ),
             (
                 AttributeModifiers,
@@ -61387,9 +59809,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_gray_shulker_box"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_gray_shulker_box"),
             ),
             (
                 AttributeModifiers,
@@ -61457,9 +59877,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_gray_stained_glass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_gray_stained_glass"),
             ),
             (
                 AttributeModifiers,
@@ -61526,9 +59944,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_gray_stained_glass_pane"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_gray_stained_glass_pane"),
             ),
             (
                 AttributeModifiers,
@@ -61595,9 +60011,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_gray_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_gray_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -61664,9 +60078,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_gray_wool"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_gray_wool"),
             ),
             (
                 AttributeModifiers,
@@ -61744,9 +60156,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_gray_wool_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_gray_wool_slab"),
             ),
             (
                 AttributeModifiers,
@@ -61824,9 +60234,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_gray_wool_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_gray_wool_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -61904,9 +60312,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.light_weighted_pressure_plate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.light_weighted_pressure_plate"),
             ),
             (
                 AttributeModifiers,
@@ -61973,9 +60379,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lightning_rod"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lightning_rod"),
             ),
             (
                 AttributeModifiers,
@@ -62042,9 +60446,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lilac"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lilac"),
             ),
             (
                 AttributeModifiers,
@@ -62112,9 +60514,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lily_of_the_valley"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lily_of_the_valley"),
             ),
             (
                 AttributeModifiers,
@@ -62182,9 +60582,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lily_pad"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lily_pad"),
             ),
             (
                 AttributeModifiers,
@@ -62252,9 +60650,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lime_banner"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lime_banner"),
             ),
             (
                 AttributeModifiers,
@@ -62333,9 +60729,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lime_bed"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lime_bed"),
             ),
             (
                 AttributeModifiers,
@@ -62402,9 +60796,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.lime_bundle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.lime_bundle"),
             ),
             (
                 AttributeModifiers,
@@ -62472,9 +60864,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lime_candle"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lime_candle"),
             ),
             (
                 AttributeModifiers,
@@ -62541,9 +60931,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lime_carpet"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lime_carpet"),
             ),
             (
                 AttributeModifiers,
@@ -62640,9 +61028,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lime_concrete"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lime_concrete"),
             ),
             (
                 AttributeModifiers,
@@ -62709,9 +61095,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lime_concrete_powder"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lime_concrete_powder"),
             ),
             (
                 AttributeModifiers,
@@ -62778,9 +61162,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lime_concrete_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lime_concrete_slab"),
             ),
             (
                 AttributeModifiers,
@@ -62847,9 +61229,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lime_concrete_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lime_concrete_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -62916,9 +61296,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.lime_cushion"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.lime_cushion"),
             ),
             (
                 AttributeModifiers,
@@ -63002,9 +61380,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.lime_dye"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.lime_dye"),
             ),
             (
                 AttributeModifiers,
@@ -63077,9 +61453,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lime_glazed_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lime_glazed_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -63146,9 +61520,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.lime_harness"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.lime_harness"),
             ),
             (
                 AttributeModifiers,
@@ -63231,9 +61603,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lime_shulker_box"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lime_shulker_box"),
             ),
             (
                 AttributeModifiers,
@@ -63301,9 +61671,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lime_stained_glass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lime_stained_glass"),
             ),
             (
                 AttributeModifiers,
@@ -63370,9 +61738,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lime_stained_glass_pane"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lime_stained_glass_pane"),
             ),
             (
                 AttributeModifiers,
@@ -63439,9 +61805,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lime_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lime_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -63508,9 +61872,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lime_wool"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lime_wool"),
             ),
             (
                 AttributeModifiers,
@@ -63588,9 +61950,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lime_wool_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lime_wool_slab"),
             ),
             (
                 AttributeModifiers,
@@ -63668,9 +62028,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lime_wool_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lime_wool_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -63748,9 +62106,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.lingering_potion"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.lingering_potion"),
             ),
             (
                 AttributeModifiers,
@@ -63830,9 +62186,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.llama_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.llama_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -63906,9 +62260,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.lodestone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.lodestone"),
             ),
             (
                 AttributeModifiers,
@@ -63975,9 +62327,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.loom"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.loom"),
             ),
             (
                 AttributeModifiers,
@@ -64055,9 +62405,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.mace"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.mace"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 500 }),
@@ -64166,9 +62514,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.magenta_banner"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.magenta_banner"),
             ),
             (
                 AttributeModifiers,
@@ -64247,9 +62593,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.magenta_bed"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.magenta_bed"),
             ),
             (
                 AttributeModifiers,
@@ -64316,9 +62660,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.magenta_bundle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.magenta_bundle"),
             ),
             (
                 AttributeModifiers,
@@ -64386,9 +62728,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.magenta_candle"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.magenta_candle"),
             ),
             (
                 AttributeModifiers,
@@ -64455,9 +62795,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.magenta_carpet"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.magenta_carpet"),
             ),
             (
                 AttributeModifiers,
@@ -64554,9 +62892,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.magenta_concrete"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.magenta_concrete"),
             ),
             (
                 AttributeModifiers,
@@ -64623,9 +62959,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.magenta_concrete_powder"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.magenta_concrete_powder"),
             ),
             (
                 AttributeModifiers,
@@ -64692,9 +63026,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.magenta_concrete_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.magenta_concrete_slab"),
             ),
             (
                 AttributeModifiers,
@@ -64761,9 +63093,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.magenta_concrete_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.magenta_concrete_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -64830,9 +63160,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.magenta_cushion"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.magenta_cushion"),
             ),
             (
                 AttributeModifiers,
@@ -64916,9 +63244,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.magenta_dye"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.magenta_dye"),
             ),
             (
                 AttributeModifiers,
@@ -64991,9 +63317,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.magenta_glazed_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.magenta_glazed_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -65060,9 +63384,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.magenta_harness"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.magenta_harness"),
             ),
             (
                 AttributeModifiers,
@@ -65145,9 +63467,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.magenta_shulker_box"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.magenta_shulker_box"),
             ),
             (
                 AttributeModifiers,
@@ -65215,9 +63535,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.magenta_stained_glass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.magenta_stained_glass"),
             ),
             (
                 AttributeModifiers,
@@ -65284,9 +63602,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.magenta_stained_glass_pane"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.magenta_stained_glass_pane"),
             ),
             (
                 AttributeModifiers,
@@ -65353,9 +63669,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.magenta_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.magenta_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -65422,9 +63736,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.magenta_wool"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.magenta_wool"),
             ),
             (
                 AttributeModifiers,
@@ -65502,9 +63814,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.magenta_wool_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.magenta_wool_slab"),
             ),
             (
                 AttributeModifiers,
@@ -65582,9 +63892,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.magenta_wool_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.magenta_wool_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -65662,9 +63970,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.magma_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.magma_block"),
             ),
             (
                 AttributeModifiers,
@@ -65731,9 +64037,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.magma_cream"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.magma_cream"),
             ),
             (
                 AttributeModifiers,
@@ -65800,9 +64104,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.magma_cube_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.magma_cube_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -65876,9 +64178,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.mangrove_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.mangrove_boat"),
             ),
             (
                 AttributeModifiers,
@@ -65956,9 +64256,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mangrove_button"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mangrove_button"),
             ),
             (
                 AttributeModifiers,
@@ -66036,9 +64334,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.mangrove_chest_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.mangrove_chest_boat"),
             ),
             (
                 AttributeModifiers,
@@ -66116,9 +64412,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mangrove_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mangrove_door"),
             ),
             (
                 AttributeModifiers,
@@ -66196,9 +64490,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mangrove_fence"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mangrove_fence"),
             ),
             (
                 AttributeModifiers,
@@ -66276,9 +64568,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mangrove_fence_gate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mangrove_fence_gate"),
             ),
             (
                 AttributeModifiers,
@@ -66356,9 +64646,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mangrove_hanging_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mangrove_hanging_sign"),
             ),
             (
                 AttributeModifiers,
@@ -66464,9 +64752,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mangrove_leaves"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mangrove_leaves"),
             ),
             (
                 AttributeModifiers,
@@ -66534,9 +64820,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mangrove_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mangrove_log"),
             ),
             (
                 AttributeModifiers,
@@ -66614,9 +64898,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mangrove_planks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mangrove_planks"),
             ),
             (
                 AttributeModifiers,
@@ -66694,9 +64976,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mangrove_pressure_plate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mangrove_pressure_plate"),
             ),
             (
                 AttributeModifiers,
@@ -66774,9 +65054,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mangrove_propagule"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mangrove_propagule"),
             ),
             (
                 AttributeModifiers,
@@ -66855,9 +65133,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mangrove_roots"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mangrove_roots"),
             ),
             (
                 AttributeModifiers,
@@ -66936,9 +65212,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mangrove_shelf"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mangrove_shelf"),
             ),
             (
                 AttributeModifiers,
@@ -67017,9 +65291,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mangrove_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mangrove_sign"),
             ),
             (
                 AttributeModifiers,
@@ -67125,9 +65397,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mangrove_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mangrove_slab"),
             ),
             (
                 AttributeModifiers,
@@ -67205,9 +65475,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mangrove_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mangrove_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -67285,9 +65553,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mangrove_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mangrove_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -67365,9 +65631,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mangrove_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mangrove_wood"),
             ),
             (
                 AttributeModifiers,
@@ -67445,9 +65709,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.map"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.map"),
             ),
             (
                 AttributeModifiers,
@@ -67514,9 +65776,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.medium_amethyst_bud"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.medium_amethyst_bud"),
             ),
             (
                 AttributeModifiers,
@@ -67583,9 +65843,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.melon"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.melon"),
             ),
             (
                 AttributeModifiers,
@@ -67653,9 +65911,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.melon_seeds"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.melon_seeds"),
             ),
             (
                 AttributeModifiers,
@@ -67723,9 +65979,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.melon_slice"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.melon_slice"),
             ),
             (
                 AttributeModifiers,
@@ -67811,9 +66065,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.milk_bucket"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.milk_bucket"),
             ),
             (
                 AttributeModifiers,
@@ -67899,9 +66151,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.minecart"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.minecart"),
             ),
             (
                 AttributeModifiers,
@@ -67968,9 +66218,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.miner_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.miner_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -68043,9 +66291,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.mojang_banner_pattern"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.mojang_banner_pattern"),
             ),
             (
                 AttributeModifiers,
@@ -68118,9 +66364,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.mooshroom_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.mooshroom_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -68194,9 +66438,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.moss_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.moss_block"),
             ),
             (
                 AttributeModifiers,
@@ -68264,9 +66506,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.moss_carpet"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.moss_carpet"),
             ),
             (
                 AttributeModifiers,
@@ -68334,9 +66574,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mossy_cobblestone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mossy_cobblestone"),
             ),
             (
                 AttributeModifiers,
@@ -68403,9 +66641,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mossy_cobblestone_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mossy_cobblestone_slab"),
             ),
             (
                 AttributeModifiers,
@@ -68472,9 +66708,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mossy_cobblestone_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mossy_cobblestone_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -68541,9 +66775,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mossy_cobblestone_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mossy_cobblestone_wall"),
             ),
             (
                 AttributeModifiers,
@@ -68610,9 +66842,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mossy_stone_brick_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mossy_stone_brick_slab"),
             ),
             (
                 AttributeModifiers,
@@ -68679,9 +66909,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mossy_stone_brick_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mossy_stone_brick_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -68748,9 +66976,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mossy_stone_brick_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mossy_stone_brick_wall"),
             ),
             (
                 AttributeModifiers,
@@ -68817,9 +67043,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mossy_stone_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mossy_stone_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -68886,9 +67110,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.mourner_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.mourner_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -68961,9 +67183,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mud"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mud"),
             ),
             (
                 AttributeModifiers,
@@ -69030,9 +67250,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mud_brick_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mud_brick_slab"),
             ),
             (
                 AttributeModifiers,
@@ -69099,9 +67317,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mud_brick_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mud_brick_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -69168,9 +67384,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mud_brick_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mud_brick_wall"),
             ),
             (
                 AttributeModifiers,
@@ -69237,9 +67451,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mud_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mud_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -69306,9 +67518,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.muddy_mangrove_roots"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.muddy_mangrove_roots"),
             ),
             (
                 AttributeModifiers,
@@ -69375,9 +67585,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.mule_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.mule_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -69451,9 +67659,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mushroom_stem"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mushroom_stem"),
             ),
             (
                 AttributeModifiers,
@@ -69521,9 +67727,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.mushroom_stew"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.mushroom_stew"),
             ),
             (
                 AttributeModifiers,
@@ -69623,9 +67827,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_11"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_11"),
             ),
             (
                 AttributeModifiers,
@@ -69698,9 +67900,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_13"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_13"),
             ),
             (
                 AttributeModifiers,
@@ -69773,9 +67973,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_5"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_5"),
             ),
             (
                 AttributeModifiers,
@@ -69848,9 +68046,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_blocks"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_blocks"),
             ),
             (
                 AttributeModifiers,
@@ -69923,9 +68119,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_bounce"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_bounce"),
             ),
             (
                 AttributeModifiers,
@@ -69998,9 +68192,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_cat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_cat"),
             ),
             (
                 AttributeModifiers,
@@ -70073,9 +68265,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_chirp"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_chirp"),
             ),
             (
                 AttributeModifiers,
@@ -70148,9 +68338,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_creator"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_creator"),
             ),
             (
                 AttributeModifiers,
@@ -70223,9 +68411,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_creator_music_box"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_creator_music_box"),
             ),
             (
                 AttributeModifiers,
@@ -70298,9 +68484,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_far"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_far"),
             ),
             (
                 AttributeModifiers,
@@ -70373,9 +68557,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_lava_chicken"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_lava_chicken"),
             ),
             (
                 AttributeModifiers,
@@ -70448,9 +68630,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_mall"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_mall"),
             ),
             (
                 AttributeModifiers,
@@ -70523,9 +68703,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_mellohi"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_mellohi"),
             ),
             (
                 AttributeModifiers,
@@ -70598,9 +68776,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_otherside"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_otherside"),
             ),
             (
                 AttributeModifiers,
@@ -70673,9 +68849,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_pigstep"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_pigstep"),
             ),
             (
                 AttributeModifiers,
@@ -70748,9 +68922,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_precipice"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_precipice"),
             ),
             (
                 AttributeModifiers,
@@ -70823,9 +68995,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_relic"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_relic"),
             ),
             (
                 AttributeModifiers,
@@ -70898,9 +69068,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_stal"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_stal"),
             ),
             (
                 AttributeModifiers,
@@ -70973,9 +69141,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_strad"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_strad"),
             ),
             (
                 AttributeModifiers,
@@ -71048,9 +69214,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_tears"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_tears"),
             ),
             (
                 AttributeModifiers,
@@ -71123,9 +69287,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_wait"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_wait"),
             ),
             (
                 AttributeModifiers,
@@ -71198,9 +69360,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.music_disc_ward"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.music_disc_ward"),
             ),
             (
                 AttributeModifiers,
@@ -71267,9 +69427,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.mutton"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.mutton"),
             ),
             (
                 AttributeModifiers,
@@ -71354,9 +69512,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.mycelium"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.mycelium"),
             ),
             (
                 AttributeModifiers,
@@ -71423,9 +69579,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.name_tag"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.name_tag"),
             ),
             (
                 AttributeModifiers,
@@ -71492,9 +69646,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.nautilus_shell"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.nautilus_shell"),
             ),
             (
                 AttributeModifiers,
@@ -71561,9 +69713,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.nautilus_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.nautilus_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -71637,9 +69787,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.nether_brick"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.nether_brick"),
             ),
             (
                 AttributeModifiers,
@@ -71706,9 +69854,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.nether_brick_fence"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.nether_brick_fence"),
             ),
             (
                 AttributeModifiers,
@@ -71775,9 +69921,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.nether_brick_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.nether_brick_slab"),
             ),
             (
                 AttributeModifiers,
@@ -71844,9 +69988,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.nether_brick_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.nether_brick_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -71913,9 +70055,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.nether_brick_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.nether_brick_wall"),
             ),
             (
                 AttributeModifiers,
@@ -71982,9 +70122,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.nether_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.nether_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -72051,9 +70189,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.nether_gold_ore"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.nether_gold_ore"),
             ),
             (
                 AttributeModifiers,
@@ -72120,9 +70256,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.nether_quartz_ore"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.nether_quartz_ore"),
             ),
             (
                 AttributeModifiers,
@@ -72189,9 +70323,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.nether_sprouts"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.nether_sprouts"),
             ),
             (
                 AttributeModifiers,
@@ -72259,9 +70391,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.nether_star"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.nether_star"),
             ),
             (
                 AttributeModifiers,
@@ -72338,9 +70468,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.nether_wart"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.nether_wart"),
             ),
             (
                 AttributeModifiers,
@@ -72408,9 +70536,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.nether_wart_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.nether_wart_block"),
             ),
             (
                 AttributeModifiers,
@@ -72478,9 +70604,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.netherite_axe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.netherite_axe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 2031 }),
@@ -72612,9 +70736,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.netherite_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.netherite_block"),
             ),
             (
                 AttributeModifiers,
@@ -72687,9 +70809,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.netherite_boots"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.netherite_boots"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 481 }),
@@ -72812,9 +70932,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.netherite_chestplate"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.netherite_chestplate"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 592 }),
@@ -72937,9 +71055,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.netherite_helmet"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.netherite_helmet"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 407 }),
@@ -73062,9 +71178,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.netherite_hoe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.netherite_hoe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 2031 }),
@@ -73196,9 +71310,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.netherite_horse_armor"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.netherite_horse_armor"),
             ),
             (
                 AttributeModifiers,
@@ -73312,9 +71424,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.netherite_ingot"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.netherite_ingot"),
             ),
             (
                 AttributeModifiers,
@@ -73393,9 +71503,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.netherite_leggings"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.netherite_leggings"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 555 }),
@@ -73518,9 +71626,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.netherite_nautilus_armor"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.netherite_nautilus_armor"),
             ),
             (
                 AttributeModifiers,
@@ -73634,9 +71740,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.netherite_pickaxe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.netherite_pickaxe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 2031 }),
@@ -73762,9 +71866,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.netherite_scrap"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.netherite_scrap"),
             ),
             (
                 AttributeModifiers,
@@ -73837,9 +71939,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.netherite_shovel"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.netherite_shovel"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 2031 }),
@@ -73971,9 +72071,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.netherite_spear"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.netherite_spear"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 2031 }),
@@ -74135,9 +72233,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.netherite_sword"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.netherite_sword"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 2031 }),
@@ -74268,9 +72364,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.netherite_upgrade_smithing_template"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.netherite_upgrade_smithing_template"),
             ),
             (
                 AttributeModifiers,
@@ -74337,9 +72431,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.netherrack"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.netherrack"),
             ),
             (
                 AttributeModifiers,
@@ -74406,9 +72498,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.note_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.note_block"),
             ),
             (
                 AttributeModifiers,
@@ -74486,9 +72576,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.oak_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.oak_boat"),
             ),
             (
                 AttributeModifiers,
@@ -74566,9 +72654,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oak_button"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oak_button"),
             ),
             (
                 AttributeModifiers,
@@ -74646,9 +72732,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.oak_chest_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.oak_chest_boat"),
             ),
             (
                 AttributeModifiers,
@@ -74726,9 +72810,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oak_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oak_door"),
             ),
             (
                 AttributeModifiers,
@@ -74806,9 +72888,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oak_fence"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oak_fence"),
             ),
             (
                 AttributeModifiers,
@@ -74886,9 +72966,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oak_fence_gate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oak_fence_gate"),
             ),
             (
                 AttributeModifiers,
@@ -74966,9 +73044,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oak_hanging_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oak_hanging_sign"),
             ),
             (
                 AttributeModifiers,
@@ -75074,9 +73150,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oak_leaves"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oak_leaves"),
             ),
             (
                 AttributeModifiers,
@@ -75144,9 +73218,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oak_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oak_log"),
             ),
             (
                 AttributeModifiers,
@@ -75224,9 +73296,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oak_planks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oak_planks"),
             ),
             (
                 AttributeModifiers,
@@ -75304,9 +73374,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oak_pressure_plate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oak_pressure_plate"),
             ),
             (
                 AttributeModifiers,
@@ -75384,9 +73452,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oak_sapling"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oak_sapling"),
             ),
             (
                 AttributeModifiers,
@@ -75465,9 +73531,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oak_shelf"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oak_shelf"),
             ),
             (
                 AttributeModifiers,
@@ -75546,9 +73610,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oak_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oak_sign"),
             ),
             (
                 AttributeModifiers,
@@ -75654,9 +73716,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oak_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oak_slab"),
             ),
             (
                 AttributeModifiers,
@@ -75734,9 +73794,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oak_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oak_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -75814,9 +73872,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oak_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oak_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -75894,9 +73950,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oak_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oak_wood"),
             ),
             (
                 AttributeModifiers,
@@ -75974,9 +74028,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.observer"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.observer"),
             ),
             (
                 AttributeModifiers,
@@ -76043,9 +74095,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.obsidian"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.obsidian"),
             ),
             (
                 AttributeModifiers,
@@ -76112,9 +74162,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.ocean_monument_map"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.ocean_monument_map"),
             ),
             (
                 AttributeModifiers,
@@ -76182,9 +74230,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.ocelot_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.ocelot_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -76258,9 +74304,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.ochre_froglight"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.ochre_froglight"),
             ),
             (
                 AttributeModifiers,
@@ -76327,9 +74371,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.ominous_bottle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.ominous_bottle"),
             ),
             (
                 AttributeModifiers,
@@ -76412,9 +74454,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.ominous_trial_key"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.ominous_trial_key"),
             ),
             (
                 AttributeModifiers,
@@ -76481,9 +74521,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.open_eyeblossom"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.open_eyeblossom"),
             ),
             (
                 AttributeModifiers,
@@ -76551,9 +74589,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.orange_banner"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.orange_banner"),
             ),
             (
                 AttributeModifiers,
@@ -76632,9 +74668,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.orange_bed"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.orange_bed"),
             ),
             (
                 AttributeModifiers,
@@ -76701,9 +74735,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.orange_bundle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.orange_bundle"),
             ),
             (
                 AttributeModifiers,
@@ -76771,9 +74803,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.orange_candle"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.orange_candle"),
             ),
             (
                 AttributeModifiers,
@@ -76840,9 +74870,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.orange_carpet"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.orange_carpet"),
             ),
             (
                 AttributeModifiers,
@@ -76939,9 +74967,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.orange_concrete"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.orange_concrete"),
             ),
             (
                 AttributeModifiers,
@@ -77008,9 +75034,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.orange_concrete_powder"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.orange_concrete_powder"),
             ),
             (
                 AttributeModifiers,
@@ -77077,9 +75101,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.orange_concrete_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.orange_concrete_slab"),
             ),
             (
                 AttributeModifiers,
@@ -77146,9 +75168,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.orange_concrete_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.orange_concrete_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -77215,9 +75235,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.orange_cushion"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.orange_cushion"),
             ),
             (
                 AttributeModifiers,
@@ -77301,9 +75319,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.orange_dye"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.orange_dye"),
             ),
             (
                 AttributeModifiers,
@@ -77376,9 +75392,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.orange_glazed_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.orange_glazed_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -77445,9 +75459,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.orange_harness"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.orange_harness"),
             ),
             (
                 AttributeModifiers,
@@ -77530,9 +75542,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.orange_poplar_leaves"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.orange_poplar_leaves"),
             ),
             (
                 AttributeModifiers,
@@ -77600,9 +75610,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.orange_shulker_box"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.orange_shulker_box"),
             ),
             (
                 AttributeModifiers,
@@ -77670,9 +75678,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.orange_stained_glass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.orange_stained_glass"),
             ),
             (
                 AttributeModifiers,
@@ -77739,9 +75745,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.orange_stained_glass_pane"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.orange_stained_glass_pane"),
             ),
             (
                 AttributeModifiers,
@@ -77808,9 +75812,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.orange_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.orange_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -77877,9 +75879,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.orange_tulip"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.orange_tulip"),
             ),
             (
                 AttributeModifiers,
@@ -77947,9 +75947,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.orange_wool"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.orange_wool"),
             ),
             (
                 AttributeModifiers,
@@ -78027,9 +76025,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.orange_wool_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.orange_wool_slab"),
             ),
             (
                 AttributeModifiers,
@@ -78107,9 +76103,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.orange_wool_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.orange_wool_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -78187,9 +76181,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oxeye_daisy"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oxeye_daisy"),
             ),
             (
                 AttributeModifiers,
@@ -78257,9 +76249,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oxidized_chiseled_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oxidized_chiseled_copper"),
             ),
             (
                 AttributeModifiers,
@@ -78326,9 +76316,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oxidized_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oxidized_copper"),
             ),
             (
                 AttributeModifiers,
@@ -78395,9 +76383,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oxidized_copper_bars"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oxidized_copper_bars"),
             ),
             (
                 AttributeModifiers,
@@ -78464,9 +76450,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oxidized_copper_bulb"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oxidized_copper_bulb"),
             ),
             (
                 AttributeModifiers,
@@ -78533,9 +76517,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oxidized_copper_chain"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oxidized_copper_chain"),
             ),
             (
                 AttributeModifiers,
@@ -78602,9 +76584,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oxidized_copper_chest"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oxidized_copper_chest"),
             ),
             (
                 AttributeModifiers,
@@ -78671,9 +76651,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oxidized_copper_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oxidized_copper_door"),
             ),
             (
                 AttributeModifiers,
@@ -78740,9 +76718,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oxidized_copper_golem_statue"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oxidized_copper_golem_statue"),
             ),
             (
                 AttributeModifiers,
@@ -78818,9 +76794,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oxidized_copper_grate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oxidized_copper_grate"),
             ),
             (
                 AttributeModifiers,
@@ -78887,9 +76861,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oxidized_copper_lantern"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oxidized_copper_lantern"),
             ),
             (
                 AttributeModifiers,
@@ -78956,9 +76928,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oxidized_copper_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oxidized_copper_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -79025,9 +76995,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oxidized_cut_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oxidized_cut_copper"),
             ),
             (
                 AttributeModifiers,
@@ -79094,9 +77062,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oxidized_cut_copper_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oxidized_cut_copper_slab"),
             ),
             (
                 AttributeModifiers,
@@ -79163,9 +77129,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oxidized_cut_copper_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oxidized_cut_copper_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -79232,9 +77196,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.oxidized_lightning_rod"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.oxidized_lightning_rod"),
             ),
             (
                 AttributeModifiers,
@@ -79301,9 +77263,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.packed_ice"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.packed_ice"),
             ),
             (
                 AttributeModifiers,
@@ -79370,9 +77330,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.packed_mud"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.packed_mud"),
             ),
             (
                 AttributeModifiers,
@@ -79439,9 +77397,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.painting"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.painting"),
             ),
             (
                 AttributeModifiers,
@@ -79508,9 +77464,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pale_hanging_moss"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pale_hanging_moss"),
             ),
             (
                 AttributeModifiers,
@@ -79578,9 +77532,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pale_moss_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pale_moss_block"),
             ),
             (
                 AttributeModifiers,
@@ -79648,9 +77600,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pale_moss_carpet"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pale_moss_carpet"),
             ),
             (
                 AttributeModifiers,
@@ -79718,9 +77668,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.pale_oak_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.pale_oak_boat"),
             ),
             (
                 AttributeModifiers,
@@ -79798,9 +77746,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pale_oak_button"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pale_oak_button"),
             ),
             (
                 AttributeModifiers,
@@ -79878,9 +77824,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.pale_oak_chest_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.pale_oak_chest_boat"),
             ),
             (
                 AttributeModifiers,
@@ -79958,9 +77902,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pale_oak_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pale_oak_door"),
             ),
             (
                 AttributeModifiers,
@@ -80038,9 +77980,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pale_oak_fence"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pale_oak_fence"),
             ),
             (
                 AttributeModifiers,
@@ -80118,9 +78058,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pale_oak_fence_gate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pale_oak_fence_gate"),
             ),
             (
                 AttributeModifiers,
@@ -80198,9 +78136,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pale_oak_hanging_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pale_oak_hanging_sign"),
             ),
             (
                 AttributeModifiers,
@@ -80306,9 +78242,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pale_oak_leaves"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pale_oak_leaves"),
             ),
             (
                 AttributeModifiers,
@@ -80376,9 +78310,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pale_oak_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pale_oak_log"),
             ),
             (
                 AttributeModifiers,
@@ -80456,9 +78388,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pale_oak_planks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pale_oak_planks"),
             ),
             (
                 AttributeModifiers,
@@ -80536,9 +78466,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pale_oak_pressure_plate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pale_oak_pressure_plate"),
             ),
             (
                 AttributeModifiers,
@@ -80616,9 +78544,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pale_oak_sapling"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pale_oak_sapling"),
             ),
             (
                 AttributeModifiers,
@@ -80697,9 +78623,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pale_oak_shelf"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pale_oak_shelf"),
             ),
             (
                 AttributeModifiers,
@@ -80778,9 +78702,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pale_oak_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pale_oak_sign"),
             ),
             (
                 AttributeModifiers,
@@ -80886,9 +78808,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pale_oak_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pale_oak_slab"),
             ),
             (
                 AttributeModifiers,
@@ -80966,9 +78886,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pale_oak_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pale_oak_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -81046,9 +78964,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pale_oak_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pale_oak_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -81126,9 +79042,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pale_oak_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pale_oak_wood"),
             ),
             (
                 AttributeModifiers,
@@ -81206,9 +79120,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.panda_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.panda_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -81282,9 +79194,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.paper"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.paper"),
             ),
             (
                 AttributeModifiers,
@@ -81351,9 +79261,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.parched_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.parched_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -81427,9 +79335,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.parrot_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.parrot_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -81503,9 +79409,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pearlescent_froglight"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pearlescent_froglight"),
             ),
             (
                 AttributeModifiers,
@@ -81572,9 +79476,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.peony"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.peony"),
             ),
             (
                 AttributeModifiers,
@@ -81642,9 +79544,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.petrified_oak_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.petrified_oak_slab"),
             ),
             (
                 AttributeModifiers,
@@ -81711,9 +79611,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.phantom_membrane"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.phantom_membrane"),
             ),
             (
                 AttributeModifiers,
@@ -81780,9 +79678,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.phantom_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.phantom_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -81856,9 +79752,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.pig_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.pig_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -81932,9 +79826,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.piglin_banner_pattern"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.piglin_banner_pattern"),
             ),
             (
                 AttributeModifiers,
@@ -82007,9 +79899,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.piglin_brute_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.piglin_brute_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -82083,9 +79973,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.piglin_head"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.piglin_head"),
             ),
             (
                 AttributeModifiers,
@@ -82185,9 +80073,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.piglin_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.piglin_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -82261,9 +80147,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.pillager_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.pillager_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -82337,9 +80221,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pink_banner"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pink_banner"),
             ),
             (
                 AttributeModifiers,
@@ -82418,9 +80300,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pink_bed"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pink_bed"),
             ),
             (
                 AttributeModifiers,
@@ -82487,9 +80367,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.pink_bundle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.pink_bundle"),
             ),
             (
                 AttributeModifiers,
@@ -82557,9 +80435,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pink_candle"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pink_candle"),
             ),
             (
                 AttributeModifiers,
@@ -82626,9 +80502,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pink_carpet"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pink_carpet"),
             ),
             (
                 AttributeModifiers,
@@ -82725,9 +80599,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pink_concrete"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pink_concrete"),
             ),
             (
                 AttributeModifiers,
@@ -82794,9 +80666,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pink_concrete_powder"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pink_concrete_powder"),
             ),
             (
                 AttributeModifiers,
@@ -82863,9 +80733,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pink_concrete_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pink_concrete_slab"),
             ),
             (
                 AttributeModifiers,
@@ -82932,9 +80800,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pink_concrete_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pink_concrete_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -83001,9 +80867,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.pink_cushion"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.pink_cushion"),
             ),
             (
                 AttributeModifiers,
@@ -83087,9 +80951,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.pink_dye"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.pink_dye"),
             ),
             (
                 AttributeModifiers,
@@ -83162,9 +81024,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pink_glazed_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pink_glazed_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -83231,9 +81091,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.pink_harness"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.pink_harness"),
             ),
             (
                 AttributeModifiers,
@@ -83316,9 +81174,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pink_petals"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pink_petals"),
             ),
             (
                 AttributeModifiers,
@@ -83386,9 +81242,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pink_shulker_box"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pink_shulker_box"),
             ),
             (
                 AttributeModifiers,
@@ -83456,9 +81310,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pink_stained_glass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pink_stained_glass"),
             ),
             (
                 AttributeModifiers,
@@ -83525,9 +81377,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pink_stained_glass_pane"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pink_stained_glass_pane"),
             ),
             (
                 AttributeModifiers,
@@ -83594,9 +81444,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pink_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pink_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -83663,9 +81511,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pink_tulip"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pink_tulip"),
             ),
             (
                 AttributeModifiers,
@@ -83733,9 +81579,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pink_wool"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pink_wool"),
             ),
             (
                 AttributeModifiers,
@@ -83813,9 +81657,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pink_wool_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pink_wool_slab"),
             ),
             (
                 AttributeModifiers,
@@ -83893,9 +81735,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pink_wool_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pink_wool_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -83973,9 +81813,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.piston"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.piston"),
             ),
             (
                 AttributeModifiers,
@@ -84042,9 +81880,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pitcher_plant"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pitcher_plant"),
             ),
             (
                 AttributeModifiers,
@@ -84112,9 +81948,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.pitcher_pod"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.pitcher_pod"),
             ),
             (
                 AttributeModifiers,
@@ -84182,9 +82016,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.plains_village_map"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.plains_village_map"),
             ),
             (
                 AttributeModifiers,
@@ -84252,9 +82084,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.player_head"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.player_head"),
             ),
             (
                 AttributeModifiers,
@@ -84344,9 +82174,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.plenty_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.plenty_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -84419,9 +82247,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.podzol"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.podzol"),
             ),
             (
                 AttributeModifiers,
@@ -84488,9 +82314,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pointed_dripstone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pointed_dripstone"),
             ),
             (
                 AttributeModifiers,
@@ -84557,9 +82381,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.poisonous_potato"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.poisonous_potato"),
             ),
             (
                 AttributeModifiers,
@@ -84654,9 +82476,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.polar_bear_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.polar_bear_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -84730,9 +82550,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_andesite"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_andesite"),
             ),
             (
                 AttributeModifiers,
@@ -84799,9 +82617,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_andesite_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_andesite_slab"),
             ),
             (
                 AttributeModifiers,
@@ -84868,9 +82684,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_andesite_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_andesite_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -84937,9 +82751,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_basalt"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_basalt"),
             ),
             (
                 AttributeModifiers,
@@ -85006,9 +82818,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_blackstone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_blackstone"),
             ),
             (
                 AttributeModifiers,
@@ -85075,9 +82885,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_blackstone_brick_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_blackstone_brick_slab"),
             ),
             (
                 AttributeModifiers,
@@ -85144,9 +82952,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_blackstone_brick_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_blackstone_brick_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -85213,9 +83019,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_blackstone_brick_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_blackstone_brick_wall"),
             ),
             (
                 AttributeModifiers,
@@ -85282,9 +83086,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_blackstone_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_blackstone_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -85351,9 +83153,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_blackstone_button"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_blackstone_button"),
             ),
             (
                 AttributeModifiers,
@@ -85420,9 +83220,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_blackstone_pressure_plate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_blackstone_pressure_plate"),
             ),
             (
                 AttributeModifiers,
@@ -85489,9 +83287,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_blackstone_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_blackstone_slab"),
             ),
             (
                 AttributeModifiers,
@@ -85558,9 +83354,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_blackstone_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_blackstone_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -85627,9 +83421,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_blackstone_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_blackstone_wall"),
             ),
             (
                 AttributeModifiers,
@@ -85696,9 +83488,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_cinnabar"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_cinnabar"),
             ),
             (
                 AttributeModifiers,
@@ -85765,9 +83555,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_cinnabar_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_cinnabar_slab"),
             ),
             (
                 AttributeModifiers,
@@ -85834,9 +83622,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_cinnabar_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_cinnabar_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -85903,9 +83689,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_cinnabar_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_cinnabar_wall"),
             ),
             (
                 AttributeModifiers,
@@ -85972,9 +83756,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_deepslate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_deepslate"),
             ),
             (
                 AttributeModifiers,
@@ -86041,9 +83823,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_deepslate_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_deepslate_slab"),
             ),
             (
                 AttributeModifiers,
@@ -86110,9 +83890,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_deepslate_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_deepslate_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -86179,9 +83957,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_deepslate_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_deepslate_wall"),
             ),
             (
                 AttributeModifiers,
@@ -86248,9 +84024,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_diorite"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_diorite"),
             ),
             (
                 AttributeModifiers,
@@ -86317,9 +84091,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_diorite_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_diorite_slab"),
             ),
             (
                 AttributeModifiers,
@@ -86386,9 +84158,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_diorite_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_diorite_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -86455,9 +84225,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_granite"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_granite"),
             ),
             (
                 AttributeModifiers,
@@ -86524,9 +84292,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_granite_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_granite_slab"),
             ),
             (
                 AttributeModifiers,
@@ -86593,9 +84359,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_granite_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_granite_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -86662,9 +84426,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_sulfur"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_sulfur"),
             ),
             (
                 AttributeModifiers,
@@ -86731,9 +84493,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_sulfur_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_sulfur_slab"),
             ),
             (
                 AttributeModifiers,
@@ -86800,9 +84560,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_sulfur_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_sulfur_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -86869,9 +84627,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_sulfur_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_sulfur_wall"),
             ),
             (
                 AttributeModifiers,
@@ -86938,9 +84694,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_tuff"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_tuff"),
             ),
             (
                 AttributeModifiers,
@@ -87007,9 +84761,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_tuff_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_tuff_slab"),
             ),
             (
                 AttributeModifiers,
@@ -87076,9 +84828,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_tuff_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_tuff_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -87145,9 +84895,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.polished_tuff_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.polished_tuff_wall"),
             ),
             (
                 AttributeModifiers,
@@ -87214,9 +84962,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.poplar_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.poplar_boat"),
             ),
             (
                 AttributeModifiers,
@@ -87294,9 +85040,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.poplar_button"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.poplar_button"),
             ),
             (
                 AttributeModifiers,
@@ -87374,9 +85118,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.poplar_chest_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.poplar_chest_boat"),
             ),
             (
                 AttributeModifiers,
@@ -87454,9 +85196,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.poplar_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.poplar_door"),
             ),
             (
                 AttributeModifiers,
@@ -87534,9 +85274,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.poplar_fence"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.poplar_fence"),
             ),
             (
                 AttributeModifiers,
@@ -87614,9 +85352,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.poplar_fence_gate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.poplar_fence_gate"),
             ),
             (
                 AttributeModifiers,
@@ -87694,9 +85430,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.poplar_hanging_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.poplar_hanging_sign"),
             ),
             (
                 AttributeModifiers,
@@ -87802,9 +85536,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.poplar_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.poplar_log"),
             ),
             (
                 AttributeModifiers,
@@ -87882,9 +85614,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.poplar_planks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.poplar_planks"),
             ),
             (
                 AttributeModifiers,
@@ -87962,9 +85692,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.poplar_pressure_plate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.poplar_pressure_plate"),
             ),
             (
                 AttributeModifiers,
@@ -88042,9 +85770,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.poplar_sapling"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.poplar_sapling"),
             ),
             (
                 AttributeModifiers,
@@ -88123,9 +85849,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.poplar_shelf"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.poplar_shelf"),
             ),
             (
                 AttributeModifiers,
@@ -88204,9 +85928,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.poplar_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.poplar_sign"),
             ),
             (
                 AttributeModifiers,
@@ -88312,9 +86034,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.poplar_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.poplar_slab"),
             ),
             (
                 AttributeModifiers,
@@ -88392,9 +86112,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.poplar_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.poplar_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -88472,9 +86190,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.poplar_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.poplar_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -88552,9 +86268,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.poplar_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.poplar_wood"),
             ),
             (
                 AttributeModifiers,
@@ -88632,9 +86346,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.popped_chorus_fruit"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.popped_chorus_fruit"),
             ),
             (
                 AttributeModifiers,
@@ -88701,9 +86413,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.poppy"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.poppy"),
             ),
             (
                 AttributeModifiers,
@@ -88771,9 +86481,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.porkchop"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.porkchop"),
             ),
             (
                 AttributeModifiers,
@@ -88858,9 +86566,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.potato"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.potato"),
             ),
             (
                 AttributeModifiers,
@@ -88947,9 +86653,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.potent_sulfur"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.potent_sulfur"),
             ),
             (
                 AttributeModifiers,
@@ -89016,9 +86720,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.potion"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.potion"),
             ),
             (
                 AttributeModifiers,
@@ -89113,9 +86815,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.powder_snow_bucket"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.powder_snow_bucket"),
             ),
             (
                 AttributeModifiers,
@@ -89182,9 +86882,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.powered_rail"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.powered_rail"),
             ),
             (
                 AttributeModifiers,
@@ -89251,9 +86949,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.prismarine"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.prismarine"),
             ),
             (
                 AttributeModifiers,
@@ -89320,9 +87016,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.prismarine_brick_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.prismarine_brick_slab"),
             ),
             (
                 AttributeModifiers,
@@ -89389,9 +87083,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.prismarine_brick_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.prismarine_brick_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -89458,9 +87150,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.prismarine_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.prismarine_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -89527,9 +87217,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.prismarine_crystals"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.prismarine_crystals"),
             ),
             (
                 AttributeModifiers,
@@ -89596,9 +87284,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.prismarine_shard"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.prismarine_shard"),
             ),
             (
                 AttributeModifiers,
@@ -89665,9 +87351,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.prismarine_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.prismarine_slab"),
             ),
             (
                 AttributeModifiers,
@@ -89734,9 +87418,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.prismarine_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.prismarine_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -89803,9 +87485,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.prismarine_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.prismarine_wall"),
             ),
             (
                 AttributeModifiers,
@@ -89872,9 +87552,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.prize_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.prize_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -89947,9 +87625,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.pufferfish"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.pufferfish"),
             ),
             (
                 AttributeModifiers,
@@ -90062,9 +87738,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.pufferfish_bucket"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.pufferfish_bucket"),
             ),
             (
                 AttributeModifiers,
@@ -90140,9 +87814,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.pufferfish_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.pufferfish_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -90216,9 +87888,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.pumpkin"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.pumpkin"),
             ),
             (
                 AttributeModifiers,
@@ -90286,9 +87956,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.pumpkin_pie"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.pumpkin_pie"),
             ),
             (
                 AttributeModifiers,
@@ -90374,9 +88042,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.pumpkin_seeds"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.pumpkin_seeds"),
             ),
             (
                 AttributeModifiers,
@@ -90444,9 +88110,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purple_banner"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purple_banner"),
             ),
             (
                 AttributeModifiers,
@@ -90525,9 +88189,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purple_bed"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purple_bed"),
             ),
             (
                 AttributeModifiers,
@@ -90594,9 +88256,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.purple_bundle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.purple_bundle"),
             ),
             (
                 AttributeModifiers,
@@ -90664,9 +88324,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purple_candle"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purple_candle"),
             ),
             (
                 AttributeModifiers,
@@ -90733,9 +88391,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purple_carpet"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purple_carpet"),
             ),
             (
                 AttributeModifiers,
@@ -90832,9 +88488,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purple_concrete"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purple_concrete"),
             ),
             (
                 AttributeModifiers,
@@ -90901,9 +88555,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purple_concrete_powder"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purple_concrete_powder"),
             ),
             (
                 AttributeModifiers,
@@ -90970,9 +88622,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purple_concrete_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purple_concrete_slab"),
             ),
             (
                 AttributeModifiers,
@@ -91039,9 +88689,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purple_concrete_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purple_concrete_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -91108,9 +88756,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.purple_cushion"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.purple_cushion"),
             ),
             (
                 AttributeModifiers,
@@ -91194,9 +88840,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.purple_dye"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.purple_dye"),
             ),
             (
                 AttributeModifiers,
@@ -91269,9 +88913,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purple_glazed_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purple_glazed_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -91338,9 +88980,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.purple_harness"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.purple_harness"),
             ),
             (
                 AttributeModifiers,
@@ -91423,9 +89063,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purple_shulker_box"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purple_shulker_box"),
             ),
             (
                 AttributeModifiers,
@@ -91493,9 +89131,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purple_stained_glass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purple_stained_glass"),
             ),
             (
                 AttributeModifiers,
@@ -91562,9 +89198,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purple_stained_glass_pane"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purple_stained_glass_pane"),
             ),
             (
                 AttributeModifiers,
@@ -91631,9 +89265,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purple_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purple_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -91700,9 +89332,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purple_wool"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purple_wool"),
             ),
             (
                 AttributeModifiers,
@@ -91780,9 +89410,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purple_wool_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purple_wool_slab"),
             ),
             (
                 AttributeModifiers,
@@ -91860,9 +89488,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purple_wool_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purple_wool_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -91940,9 +89566,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purpur_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purpur_block"),
             ),
             (
                 AttributeModifiers,
@@ -92009,9 +89633,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purpur_pillar"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purpur_pillar"),
             ),
             (
                 AttributeModifiers,
@@ -92078,9 +89700,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purpur_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purpur_slab"),
             ),
             (
                 AttributeModifiers,
@@ -92147,9 +89767,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.purpur_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.purpur_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -92216,9 +89834,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.quartz"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.quartz"),
             ),
             (
                 AttributeModifiers,
@@ -92291,9 +89907,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.quartz_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.quartz_block"),
             ),
             (
                 AttributeModifiers,
@@ -92360,9 +89974,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.quartz_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.quartz_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -92429,9 +90041,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.quartz_pillar"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.quartz_pillar"),
             ),
             (
                 AttributeModifiers,
@@ -92498,9 +90108,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.quartz_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.quartz_slab"),
             ),
             (
                 AttributeModifiers,
@@ -92567,9 +90175,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.quartz_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.quartz_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -92636,9 +90242,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.rabbit"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.rabbit"),
             ),
             (
                 AttributeModifiers,
@@ -92723,9 +90327,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.rabbit_foot"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.rabbit_foot"),
             ),
             (
                 AttributeModifiers,
@@ -92792,9 +90394,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.rabbit_hide"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.rabbit_hide"),
             ),
             (
                 AttributeModifiers,
@@ -92861,9 +90461,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.rabbit_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.rabbit_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -92937,9 +90535,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.rabbit_stew"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.rabbit_stew"),
             ),
             (
                 AttributeModifiers,
@@ -93033,9 +90629,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.rail"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.rail"),
             ),
             (
                 AttributeModifiers,
@@ -93102,9 +90696,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.raiser_armor_trim_smithing_template"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.raiser_armor_trim_smithing_template"),
             ),
             (
                 AttributeModifiers,
@@ -93171,9 +90763,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.ravager_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.ravager_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -93247,9 +90837,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.raw_copper"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.raw_copper"),
             ),
             (
                 AttributeModifiers,
@@ -93316,9 +90904,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.raw_copper_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.raw_copper_block"),
             ),
             (
                 AttributeModifiers,
@@ -93385,9 +90971,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.raw_gold"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.raw_gold"),
             ),
             (
                 AttributeModifiers,
@@ -93454,9 +91038,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.raw_gold_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.raw_gold_block"),
             ),
             (
                 AttributeModifiers,
@@ -93523,9 +91105,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.raw_iron"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.raw_iron"),
             ),
             (
                 AttributeModifiers,
@@ -93592,9 +91172,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.raw_iron_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.raw_iron_block"),
             ),
             (
                 AttributeModifiers,
@@ -93661,9 +91239,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.recovery_compass"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.recovery_compass"),
             ),
             (
                 AttributeModifiers,
@@ -93730,9 +91306,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_banner"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_banner"),
             ),
             (
                 AttributeModifiers,
@@ -93811,9 +91385,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_bed"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_bed"),
             ),
             (
                 AttributeModifiers,
@@ -93880,9 +91452,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.red_bundle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.red_bundle"),
             ),
             (
                 AttributeModifiers,
@@ -93950,9 +91520,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_candle"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_candle"),
             ),
             (
                 AttributeModifiers,
@@ -94019,9 +91587,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_carpet"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_carpet"),
             ),
             (
                 AttributeModifiers,
@@ -94118,9 +91684,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_concrete"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_concrete"),
             ),
             (
                 AttributeModifiers,
@@ -94187,9 +91751,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_concrete_powder"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_concrete_powder"),
             ),
             (
                 AttributeModifiers,
@@ -94256,9 +91818,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_concrete_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_concrete_slab"),
             ),
             (
                 AttributeModifiers,
@@ -94325,9 +91885,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_concrete_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_concrete_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -94394,9 +91952,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.red_cushion"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.red_cushion"),
             ),
             (
                 AttributeModifiers,
@@ -94480,9 +92036,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.red_dye"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.red_dye"),
             ),
             (
                 AttributeModifiers,
@@ -94555,9 +92109,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_glazed_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_glazed_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -94624,9 +92176,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.red_harness"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.red_harness"),
             ),
             (
                 AttributeModifiers,
@@ -94709,9 +92259,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_mushroom"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_mushroom"),
             ),
             (
                 AttributeModifiers,
@@ -94779,9 +92327,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_mushroom_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_mushroom_block"),
             ),
             (
                 AttributeModifiers,
@@ -94849,9 +92395,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_nether_brick_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_nether_brick_slab"),
             ),
             (
                 AttributeModifiers,
@@ -94918,9 +92462,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_nether_brick_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_nether_brick_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -94987,9 +92529,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_nether_brick_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_nether_brick_wall"),
             ),
             (
                 AttributeModifiers,
@@ -95056,9 +92596,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_nether_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_nether_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -95125,9 +92663,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_poplar_leaves"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_poplar_leaves"),
             ),
             (
                 AttributeModifiers,
@@ -95195,9 +92731,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_sand"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_sand"),
             ),
             (
                 AttributeModifiers,
@@ -95264,9 +92798,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_sandstone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_sandstone"),
             ),
             (
                 AttributeModifiers,
@@ -95333,9 +92865,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_sandstone_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_sandstone_slab"),
             ),
             (
                 AttributeModifiers,
@@ -95402,9 +92932,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_sandstone_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_sandstone_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -95471,9 +92999,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_sandstone_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_sandstone_wall"),
             ),
             (
                 AttributeModifiers,
@@ -95540,9 +93066,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_shrub"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_shrub"),
             ),
             (
                 AttributeModifiers,
@@ -95610,9 +93134,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_shulker_box"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_shulker_box"),
             ),
             (
                 AttributeModifiers,
@@ -95680,9 +93202,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_stained_glass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_stained_glass"),
             ),
             (
                 AttributeModifiers,
@@ -95749,9 +93269,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_stained_glass_pane"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_stained_glass_pane"),
             ),
             (
                 AttributeModifiers,
@@ -95818,9 +93336,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -95887,9 +93403,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_tulip"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_tulip"),
             ),
             (
                 AttributeModifiers,
@@ -95957,9 +93471,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_wool"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_wool"),
             ),
             (
                 AttributeModifiers,
@@ -96037,9 +93549,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_wool_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_wool_slab"),
             ),
             (
                 AttributeModifiers,
@@ -96117,9 +93627,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.red_wool_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.red_wool_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -96197,9 +93705,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.redstone"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.redstone"),
             ),
             (
                 AttributeModifiers,
@@ -96272,9 +93778,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.redstone_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.redstone_block"),
             ),
             (
                 AttributeModifiers,
@@ -96341,9 +93845,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.redstone_lamp"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.redstone_lamp"),
             ),
             (
                 AttributeModifiers,
@@ -96410,9 +93912,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.redstone_ore"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.redstone_ore"),
             ),
             (
                 AttributeModifiers,
@@ -96479,9 +93979,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.redstone_torch"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.redstone_torch"),
             ),
             (
                 AttributeModifiers,
@@ -96548,9 +94046,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.reinforced_deepslate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.reinforced_deepslate"),
             ),
             (
                 AttributeModifiers,
@@ -96617,9 +94113,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.repeater"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.repeater"),
             ),
             (
                 AttributeModifiers,
@@ -96686,9 +94180,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.repeating_command_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.repeating_command_block"),
             ),
             (
                 AttributeModifiers,
@@ -96755,9 +94247,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.resin_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.resin_block"),
             ),
             (
                 AttributeModifiers,
@@ -96824,9 +94314,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.resin_brick"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.resin_brick"),
             ),
             (
                 AttributeModifiers,
@@ -96899,9 +94387,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.resin_brick_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.resin_brick_slab"),
             ),
             (
                 AttributeModifiers,
@@ -96968,9 +94454,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.resin_brick_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.resin_brick_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -97037,9 +94521,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.resin_brick_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.resin_brick_wall"),
             ),
             (
                 AttributeModifiers,
@@ -97106,9 +94588,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.resin_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.resin_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -97175,9 +94655,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.resin_clump"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.resin_clump"),
             ),
             (
                 AttributeModifiers,
@@ -97244,9 +94722,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.respawn_anchor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.respawn_anchor"),
             ),
             (
                 AttributeModifiers,
@@ -97313,9 +94789,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.rib_armor_trim_smithing_template"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.rib_armor_trim_smithing_template"),
             ),
             (
                 AttributeModifiers,
@@ -97382,9 +94856,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.rooted_dirt"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.rooted_dirt"),
             ),
             (
                 AttributeModifiers,
@@ -97451,9 +94923,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.rose_bush"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.rose_bush"),
             ),
             (
                 AttributeModifiers,
@@ -97521,9 +94991,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.rotten_flesh"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.rotten_flesh"),
             ),
             (
                 AttributeModifiers,
@@ -97618,9 +95086,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.saddle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.saddle"),
             ),
             (
                 AttributeModifiers,
@@ -97703,9 +95169,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.salmon"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.salmon"),
             ),
             (
                 AttributeModifiers,
@@ -97790,9 +95254,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.salmon_bucket"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.salmon_bucket"),
             ),
             (
                 AttributeModifiers,
@@ -97868,9 +95330,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.salmon_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.salmon_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -97944,9 +95404,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sand"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sand"),
             ),
             (
                 AttributeModifiers,
@@ -98013,9 +95471,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sandstone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sandstone"),
             ),
             (
                 AttributeModifiers,
@@ -98082,9 +95538,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sandstone_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sandstone_slab"),
             ),
             (
                 AttributeModifiers,
@@ -98151,9 +95605,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sandstone_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sandstone_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -98220,9 +95672,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sandstone_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sandstone_wall"),
             ),
             (
                 AttributeModifiers,
@@ -98289,9 +95739,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.savanna_village_map"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.savanna_village_map"),
             ),
             (
                 AttributeModifiers,
@@ -98359,9 +95807,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.scaffolding"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.scaffolding"),
             ),
             (
                 AttributeModifiers,
@@ -98439,9 +95885,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.scrape_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.scrape_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -98514,9 +95958,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sculk"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sculk"),
             ),
             (
                 AttributeModifiers,
@@ -98583,9 +96025,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sculk_catalyst"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sculk_catalyst"),
             ),
             (
                 AttributeModifiers,
@@ -98652,9 +96092,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sculk_sensor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sculk_sensor"),
             ),
             (
                 AttributeModifiers,
@@ -98721,9 +96159,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sculk_shrieker"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sculk_shrieker"),
             ),
             (
                 AttributeModifiers,
@@ -98790,9 +96226,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sculk_vein"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sculk_vein"),
             ),
             (
                 AttributeModifiers,
@@ -98859,9 +96293,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sea_lantern"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sea_lantern"),
             ),
             (
                 AttributeModifiers,
@@ -98928,9 +96360,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sea_pickle"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sea_pickle"),
             ),
             (
                 AttributeModifiers,
@@ -98998,9 +96428,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.seagrass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.seagrass"),
             ),
             (
                 AttributeModifiers,
@@ -99068,9 +96496,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.sentry_armor_trim_smithing_template"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.sentry_armor_trim_smithing_template"),
             ),
             (
                 AttributeModifiers,
@@ -99137,9 +96563,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.shaper_armor_trim_smithing_template"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.shaper_armor_trim_smithing_template"),
             ),
             (
                 AttributeModifiers,
@@ -99206,9 +96630,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.sheaf_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.sheaf_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -99281,9 +96703,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.shears"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.shears"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 238 }),
@@ -99382,9 +96802,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.sheep_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.sheep_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -99458,9 +96876,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.shelf_mushroom"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.shelf_mushroom"),
             ),
             (
                 AttributeModifiers,
@@ -99528,9 +96944,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.shelter_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.shelter_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -99603,9 +97017,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.shield"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.shield"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 336 }),
@@ -99713,9 +97125,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.short_dry_grass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.short_dry_grass"),
             ),
             (
                 AttributeModifiers,
@@ -99794,9 +97204,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.short_grass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.short_grass"),
             ),
             (
                 AttributeModifiers,
@@ -99864,9 +97272,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.shroomlight"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.shroomlight"),
             ),
             (
                 AttributeModifiers,
@@ -99934,9 +97340,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.shulker_box"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.shulker_box"),
             ),
             (
                 AttributeModifiers,
@@ -100004,9 +97408,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.shulker_shell"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.shulker_shell"),
             ),
             (
                 AttributeModifiers,
@@ -100073,9 +97475,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.shulker_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.shulker_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -100149,9 +97549,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.silence_armor_trim_smithing_template"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.silence_armor_trim_smithing_template"),
             ),
             (
                 AttributeModifiers,
@@ -100218,9 +97616,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.silverfish_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.silverfish_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -100294,9 +97690,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.skeleton_horse_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.skeleton_horse_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -100370,9 +97764,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.skeleton_skull"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.skeleton_skull"),
             ),
             (
                 AttributeModifiers,
@@ -100471,9 +97863,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.skeleton_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.skeleton_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -100547,9 +97937,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.skull_banner_pattern"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.skull_banner_pattern"),
             ),
             (
                 AttributeModifiers,
@@ -100622,9 +98010,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.skull_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.skull_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -100697,9 +98083,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.slime_ball"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.slime_ball"),
             ),
             (
                 AttributeModifiers,
@@ -100766,9 +98150,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.slime_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.slime_block"),
             ),
             (
                 AttributeModifiers,
@@ -100835,9 +98217,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.slime_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.slime_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -100911,9 +98291,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.small_amethyst_bud"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.small_amethyst_bud"),
             ),
             (
                 AttributeModifiers,
@@ -100980,9 +98358,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.small_dripleaf"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.small_dripleaf"),
             ),
             (
                 AttributeModifiers,
@@ -101050,9 +98426,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.smithing_table"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.smithing_table"),
             ),
             (
                 AttributeModifiers,
@@ -101130,9 +98504,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.smoker"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.smoker"),
             ),
             (
                 AttributeModifiers,
@@ -101200,9 +98572,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.smooth_basalt"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.smooth_basalt"),
             ),
             (
                 AttributeModifiers,
@@ -101269,9 +98639,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.smooth_quartz"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.smooth_quartz"),
             ),
             (
                 AttributeModifiers,
@@ -101338,9 +98706,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.smooth_quartz_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.smooth_quartz_slab"),
             ),
             (
                 AttributeModifiers,
@@ -101407,9 +98773,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.smooth_quartz_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.smooth_quartz_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -101476,9 +98840,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.smooth_red_sandstone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.smooth_red_sandstone"),
             ),
             (
                 AttributeModifiers,
@@ -101545,9 +98907,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.smooth_red_sandstone_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.smooth_red_sandstone_slab"),
             ),
             (
                 AttributeModifiers,
@@ -101614,9 +98974,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.smooth_red_sandstone_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.smooth_red_sandstone_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -101683,9 +99041,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.smooth_sandstone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.smooth_sandstone"),
             ),
             (
                 AttributeModifiers,
@@ -101752,9 +99108,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.smooth_sandstone_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.smooth_sandstone_slab"),
             ),
             (
                 AttributeModifiers,
@@ -101821,9 +99175,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.smooth_sandstone_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.smooth_sandstone_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -101890,9 +99242,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.smooth_stone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.smooth_stone"),
             ),
             (
                 AttributeModifiers,
@@ -101959,9 +99309,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.smooth_stone_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.smooth_stone_slab"),
             ),
             (
                 AttributeModifiers,
@@ -102028,9 +99376,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sniffer_egg"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sniffer_egg"),
             ),
             (
                 AttributeModifiers,
@@ -102097,9 +99443,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.sniffer_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.sniffer_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -102173,9 +99517,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.snort_pottery_sherd"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.snort_pottery_sherd"),
             ),
             (
                 AttributeModifiers,
@@ -102248,9 +99590,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.snout_armor_trim_smithing_template"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.snout_armor_trim_smithing_template"),
             ),
             (
                 AttributeModifiers,
@@ -102317,9 +99657,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.snow"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.snow"),
             ),
             (
                 AttributeModifiers,
@@ -102386,9 +99724,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.snow_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.snow_block"),
             ),
             (
                 AttributeModifiers,
@@ -102455,9 +99791,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.snow_golem_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.snow_golem_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -102531,9 +99865,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.snowball"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.snowball"),
             ),
             (
                 AttributeModifiers,
@@ -102600,9 +99932,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.snowy_village_map"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.snowy_village_map"),
             ),
             (
                 AttributeModifiers,
@@ -102670,9 +100000,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.soul_campfire"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.soul_campfire"),
             ),
             (
                 AttributeModifiers,
@@ -102740,9 +100068,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.soul_lantern"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.soul_lantern"),
             ),
             (
                 AttributeModifiers,
@@ -102809,9 +100135,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.soul_sand"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.soul_sand"),
             ),
             (
                 AttributeModifiers,
@@ -102878,9 +100202,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.soul_soil"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.soul_soil"),
             ),
             (
                 AttributeModifiers,
@@ -102947,9 +100269,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.soul_torch"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.soul_torch"),
             ),
             (
                 AttributeModifiers,
@@ -103016,9 +100336,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.spawner"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.spawner"),
             ),
             (
                 AttributeModifiers,
@@ -103085,9 +100403,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.spectral_arrow"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.spectral_arrow"),
             ),
             (
                 AttributeModifiers,
@@ -103154,9 +100470,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.spider_eye"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.spider_eye"),
             ),
             (
                 AttributeModifiers,
@@ -103251,9 +100565,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.spider_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.spider_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -103327,9 +100639,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.spire_armor_trim_smithing_template"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.spire_armor_trim_smithing_template"),
             ),
             (
                 AttributeModifiers,
@@ -103396,9 +100706,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.splash_potion"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.splash_potion"),
             ),
             (
                 AttributeModifiers,
@@ -103474,9 +100782,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sponge"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sponge"),
             ),
             (
                 AttributeModifiers,
@@ -103543,9 +100849,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.spore_blossom"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.spore_blossom"),
             ),
             (
                 AttributeModifiers,
@@ -103613,9 +100917,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.spruce_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.spruce_boat"),
             ),
             (
                 AttributeModifiers,
@@ -103693,9 +100995,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.spruce_button"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.spruce_button"),
             ),
             (
                 AttributeModifiers,
@@ -103773,9 +101073,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.spruce_chest_boat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.spruce_chest_boat"),
             ),
             (
                 AttributeModifiers,
@@ -103853,9 +101151,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.spruce_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.spruce_door"),
             ),
             (
                 AttributeModifiers,
@@ -103933,9 +101229,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.spruce_fence"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.spruce_fence"),
             ),
             (
                 AttributeModifiers,
@@ -104013,9 +101307,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.spruce_fence_gate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.spruce_fence_gate"),
             ),
             (
                 AttributeModifiers,
@@ -104093,9 +101385,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.spruce_hanging_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.spruce_hanging_sign"),
             ),
             (
                 AttributeModifiers,
@@ -104201,9 +101491,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.spruce_leaves"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.spruce_leaves"),
             ),
             (
                 AttributeModifiers,
@@ -104271,9 +101559,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.spruce_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.spruce_log"),
             ),
             (
                 AttributeModifiers,
@@ -104351,9 +101637,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.spruce_planks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.spruce_planks"),
             ),
             (
                 AttributeModifiers,
@@ -104431,9 +101715,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.spruce_pressure_plate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.spruce_pressure_plate"),
             ),
             (
                 AttributeModifiers,
@@ -104511,9 +101793,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.spruce_sapling"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.spruce_sapling"),
             ),
             (
                 AttributeModifiers,
@@ -104592,9 +101872,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.spruce_shelf"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.spruce_shelf"),
             ),
             (
                 AttributeModifiers,
@@ -104673,9 +101951,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.spruce_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.spruce_sign"),
             ),
             (
                 AttributeModifiers,
@@ -104781,9 +102057,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.spruce_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.spruce_slab"),
             ),
             (
                 AttributeModifiers,
@@ -104861,9 +102135,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.spruce_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.spruce_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -104941,9 +102213,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.spruce_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.spruce_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -105021,9 +102291,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.spruce_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.spruce_wood"),
             ),
             (
                 AttributeModifiers,
@@ -105101,9 +102369,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.spyglass"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.spyglass"),
             ),
             (
                 AttributeModifiers,
@@ -105170,9 +102436,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.squid_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.squid_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -105246,9 +102510,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.stick"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.stick"),
             ),
             (
                 AttributeModifiers,
@@ -105326,9 +102588,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sticky_piston"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sticky_piston"),
             ),
             (
                 AttributeModifiers,
@@ -105395,9 +102655,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stone"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stone"),
             ),
             (
                 AttributeModifiers,
@@ -105464,9 +102722,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.stone_axe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.stone_axe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 131 }),
@@ -105592,9 +102848,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stone_brick_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stone_brick_slab"),
             ),
             (
                 AttributeModifiers,
@@ -105661,9 +102915,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stone_brick_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stone_brick_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -105730,9 +102982,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stone_brick_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stone_brick_wall"),
             ),
             (
                 AttributeModifiers,
@@ -105799,9 +103049,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stone_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stone_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -105868,9 +103116,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stone_button"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stone_button"),
             ),
             (
                 AttributeModifiers,
@@ -105937,9 +103183,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.stone_hoe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.stone_hoe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 131 }),
@@ -106065,9 +103309,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.stone_pickaxe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.stone_pickaxe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 131 }),
@@ -106187,9 +103429,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stone_pressure_plate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stone_pressure_plate"),
             ),
             (
                 AttributeModifiers,
@@ -106256,9 +103496,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.stone_shovel"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.stone_shovel"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 131 }),
@@ -106384,9 +103622,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stone_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stone_slab"),
             ),
             (
                 AttributeModifiers,
@@ -106453,9 +103689,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.stone_spear"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.stone_spear"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 131 }),
@@ -106611,9 +103845,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stone_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stone_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -106680,9 +103912,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.stone_sword"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.stone_sword"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 131 }),
@@ -106807,9 +104037,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stonecutter"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stonecutter"),
             ),
             (
                 AttributeModifiers,
@@ -106876,9 +104104,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.straw_bed"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.straw_bed"),
             ),
             (
                 AttributeModifiers,
@@ -106946,9 +104172,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.stray_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.stray_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -107022,9 +104246,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.strider_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.strider_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -107098,9 +104320,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.string"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.string"),
             ),
             (
                 AttributeModifiers,
@@ -107167,9 +104387,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_acacia_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_acacia_log"),
             ),
             (
                 AttributeModifiers,
@@ -107247,9 +104465,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_acacia_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_acacia_wood"),
             ),
             (
                 AttributeModifiers,
@@ -107327,9 +104543,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_bamboo_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_bamboo_block"),
             ),
             (
                 AttributeModifiers,
@@ -107407,9 +104621,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_birch_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_birch_log"),
             ),
             (
                 AttributeModifiers,
@@ -107487,9 +104699,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_birch_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_birch_wood"),
             ),
             (
                 AttributeModifiers,
@@ -107567,9 +104777,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_cherry_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_cherry_log"),
             ),
             (
                 AttributeModifiers,
@@ -107647,9 +104855,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_cherry_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_cherry_wood"),
             ),
             (
                 AttributeModifiers,
@@ -107727,9 +104933,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_crimson_hyphae"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_crimson_hyphae"),
             ),
             (
                 AttributeModifiers,
@@ -107796,9 +105000,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_crimson_stem"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_crimson_stem"),
             ),
             (
                 AttributeModifiers,
@@ -107865,9 +105067,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_dark_oak_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_dark_oak_log"),
             ),
             (
                 AttributeModifiers,
@@ -107945,9 +105145,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_dark_oak_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_dark_oak_wood"),
             ),
             (
                 AttributeModifiers,
@@ -108025,9 +105223,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_jungle_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_jungle_log"),
             ),
             (
                 AttributeModifiers,
@@ -108105,9 +105301,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_jungle_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_jungle_wood"),
             ),
             (
                 AttributeModifiers,
@@ -108185,9 +105379,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_mangrove_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_mangrove_log"),
             ),
             (
                 AttributeModifiers,
@@ -108265,9 +105457,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_mangrove_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_mangrove_wood"),
             ),
             (
                 AttributeModifiers,
@@ -108345,9 +105535,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_oak_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_oak_log"),
             ),
             (
                 AttributeModifiers,
@@ -108425,9 +105613,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_oak_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_oak_wood"),
             ),
             (
                 AttributeModifiers,
@@ -108505,9 +105691,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_pale_oak_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_pale_oak_log"),
             ),
             (
                 AttributeModifiers,
@@ -108585,9 +105769,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_pale_oak_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_pale_oak_wood"),
             ),
             (
                 AttributeModifiers,
@@ -108665,9 +105847,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_poplar_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_poplar_log"),
             ),
             (
                 AttributeModifiers,
@@ -108745,9 +105925,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_poplar_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_poplar_wood"),
             ),
             (
                 AttributeModifiers,
@@ -108825,9 +106003,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_spruce_log"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_spruce_log"),
             ),
             (
                 AttributeModifiers,
@@ -108905,9 +106081,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_spruce_wood"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_spruce_wood"),
             ),
             (
                 AttributeModifiers,
@@ -108985,9 +106159,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_warped_hyphae"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_warped_hyphae"),
             ),
             (
                 AttributeModifiers,
@@ -109054,9 +106226,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.stripped_warped_stem"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.stripped_warped_stem"),
             ),
             (
                 AttributeModifiers,
@@ -109123,9 +106293,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.structure_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.structure_block"),
             ),
             (
                 AttributeModifiers,
@@ -109192,9 +106360,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.structure_void"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.structure_void"),
             ),
             (
                 AttributeModifiers,
@@ -109261,9 +106427,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.sugar"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.sugar"),
             ),
             (
                 AttributeModifiers,
@@ -109330,9 +106494,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sugar_cane"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sugar_cane"),
             ),
             (
                 AttributeModifiers,
@@ -109400,9 +106562,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sulfur"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sulfur"),
             ),
             (
                 AttributeModifiers,
@@ -109469,9 +106629,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sulfur_brick_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sulfur_brick_slab"),
             ),
             (
                 AttributeModifiers,
@@ -109538,9 +106696,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sulfur_brick_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sulfur_brick_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -109607,9 +106763,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sulfur_brick_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sulfur_brick_wall"),
             ),
             (
                 AttributeModifiers,
@@ -109676,9 +106830,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sulfur_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sulfur_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -109745,9 +106897,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.sulfur_cube_bucket"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.sulfur_cube_bucket"),
             ),
             (
                 AttributeModifiers,
@@ -109815,9 +106965,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.sulfur_cube_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.sulfur_cube_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -109891,9 +107039,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sulfur_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sulfur_slab"),
             ),
             (
                 AttributeModifiers,
@@ -109960,9 +107106,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sulfur_spike"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sulfur_spike"),
             ),
             (
                 AttributeModifiers,
@@ -110029,9 +107173,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sulfur_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sulfur_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -110098,9 +107240,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sulfur_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sulfur_wall"),
             ),
             (
                 AttributeModifiers,
@@ -110167,9 +107307,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.sunflower"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.sunflower"),
             ),
             (
                 AttributeModifiers,
@@ -110237,9 +107375,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.suspicious_gravel"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.suspicious_gravel"),
             ),
             (
                 AttributeModifiers,
@@ -110306,9 +107442,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.suspicious_sand"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.suspicious_sand"),
             ),
             (
                 AttributeModifiers,
@@ -110375,9 +107509,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.suspicious_stew"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.suspicious_stew"),
             ),
             (
                 AttributeModifiers,
@@ -110472,9 +107604,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.swamp_hut_map"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.swamp_hut_map"),
             ),
             (
                 AttributeModifiers,
@@ -110542,9 +107672,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.sweet_berries"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.sweet_berries"),
             ),
             (
                 AttributeModifiers,
@@ -110630,9 +107758,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.tadpole_bucket"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.tadpole_bucket"),
             ),
             (
                 AttributeModifiers,
@@ -110700,9 +107826,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.tadpole_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.tadpole_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -110776,9 +107900,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.taiga_village_map"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.taiga_village_map"),
             ),
             (
                 AttributeModifiers,
@@ -110846,9 +107968,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.tall_dry_grass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.tall_dry_grass"),
             ),
             (
                 AttributeModifiers,
@@ -110927,9 +108047,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.tall_grass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.tall_grass"),
             ),
             (
                 AttributeModifiers,
@@ -110997,9 +108115,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.target"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.target"),
             ),
             (
                 AttributeModifiers,
@@ -111066,9 +108182,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -111135,9 +108249,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.test_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.test_block"),
             ),
             (
                 AttributeModifiers,
@@ -111210,9 +108322,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.test_instance_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.test_instance_block"),
             ),
             (
                 AttributeModifiers,
@@ -111279,9 +108389,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.tide_armor_trim_smithing_template"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.tide_armor_trim_smithing_template"),
             ),
             (
                 AttributeModifiers,
@@ -111348,9 +108456,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.tinted_glass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.tinted_glass"),
             ),
             (
                 AttributeModifiers,
@@ -111417,9 +108523,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.tipped_arrow"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.tipped_arrow"),
             ),
             (
                 AttributeModifiers,
@@ -111499,9 +108603,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.tnt"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.tnt"),
             ),
             (
                 AttributeModifiers,
@@ -111568,9 +108670,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.tnt_minecart"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.tnt_minecart"),
             ),
             (
                 AttributeModifiers,
@@ -111637,9 +108737,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.torch"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.torch"),
             ),
             (
                 AttributeModifiers,
@@ -111706,9 +108804,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.torchflower"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.torchflower"),
             ),
             (
                 AttributeModifiers,
@@ -111776,9 +108872,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.torchflower_seeds"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.torchflower_seeds"),
             ),
             (
                 AttributeModifiers,
@@ -111846,9 +108940,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.totem_of_undying"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.totem_of_undying"),
             ),
             (
                 AttributeModifiers,
@@ -111952,9 +109044,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.trader_llama_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.trader_llama_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -112028,9 +109118,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.trapped_chest"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.trapped_chest"),
             ),
             (
                 AttributeModifiers,
@@ -112109,9 +109197,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.trial_key"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.trial_key"),
             ),
             (
                 AttributeModifiers,
@@ -112178,9 +109264,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.trial_spawner"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.trial_spawner"),
             ),
             (
                 AttributeModifiers,
@@ -112247,9 +109331,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.trident"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.trident"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 250 }),
@@ -112352,9 +109434,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.tripwire_hook"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.tripwire_hook"),
             ),
             (
                 AttributeModifiers,
@@ -112421,9 +109501,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.tropical_fish"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.tropical_fish"),
             ),
             (
                 AttributeModifiers,
@@ -112508,9 +109586,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.tropical_fish_bucket"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.tropical_fish_bucket"),
             ),
             (
                 AttributeModifiers,
@@ -112586,9 +109662,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.tropical_fish_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.tropical_fish_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -112662,9 +109736,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.tube_coral"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.tube_coral"),
             ),
             (
                 AttributeModifiers,
@@ -112731,9 +109803,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.tube_coral_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.tube_coral_block"),
             ),
             (
                 AttributeModifiers,
@@ -112800,9 +109870,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.tube_coral_fan"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.tube_coral_fan"),
             ),
             (
                 AttributeModifiers,
@@ -112869,9 +109937,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.tuff"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.tuff"),
             ),
             (
                 AttributeModifiers,
@@ -112938,9 +110004,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.tuff_brick_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.tuff_brick_slab"),
             ),
             (
                 AttributeModifiers,
@@ -113007,9 +110071,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.tuff_brick_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.tuff_brick_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -113076,9 +110138,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.tuff_brick_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.tuff_brick_wall"),
             ),
             (
                 AttributeModifiers,
@@ -113145,9 +110205,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.tuff_bricks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.tuff_bricks"),
             ),
             (
                 AttributeModifiers,
@@ -113214,9 +110272,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.tuff_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.tuff_slab"),
             ),
             (
                 AttributeModifiers,
@@ -113283,9 +110339,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.tuff_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.tuff_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -113352,9 +110406,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.tuff_wall"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.tuff_wall"),
             ),
             (
                 AttributeModifiers,
@@ -113421,9 +110473,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.turtle_egg"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.turtle_egg"),
             ),
             (
                 AttributeModifiers,
@@ -113490,9 +110540,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.turtle_helmet"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.turtle_helmet"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 275 }),
@@ -113601,9 +110649,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.turtle_scute"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.turtle_scute"),
             ),
             (
                 AttributeModifiers,
@@ -113670,9 +110716,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.turtle_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.turtle_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -113746,9 +110790,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.twisting_vines"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.twisting_vines"),
             ),
             (
                 AttributeModifiers,
@@ -113816,9 +110858,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.vault"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.vault"),
             ),
             (
                 AttributeModifiers,
@@ -113885,9 +110925,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.verdant_froglight"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.verdant_froglight"),
             ),
             (
                 AttributeModifiers,
@@ -113954,9 +110992,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.vex_armor_trim_smithing_template"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.vex_armor_trim_smithing_template"),
             ),
             (
                 AttributeModifiers,
@@ -114023,9 +111059,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.vex_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.vex_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -114099,9 +111133,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.villager_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.villager_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -114175,9 +111207,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.vindicator_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.vindicator_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -114251,9 +111281,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.vine"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.vine"),
             ),
             (
                 AttributeModifiers,
@@ -114321,9 +111349,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.wandering_trader_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.wandering_trader_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -114397,9 +111423,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.ward_armor_trim_smithing_template"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.ward_armor_trim_smithing_template"),
             ),
             (
                 AttributeModifiers,
@@ -114466,9 +111490,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.warden_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.warden_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -114542,9 +111564,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.warm_ocean_ruins_map"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.warm_ocean_ruins_map"),
             ),
             (
                 AttributeModifiers,
@@ -114612,9 +111632,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.warped_button"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.warped_button"),
             ),
             (
                 AttributeModifiers,
@@ -114681,9 +111699,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.warped_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.warped_door"),
             ),
             (
                 AttributeModifiers,
@@ -114750,9 +111766,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.warped_fence"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.warped_fence"),
             ),
             (
                 AttributeModifiers,
@@ -114819,9 +111833,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.warped_fence_gate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.warped_fence_gate"),
             ),
             (
                 AttributeModifiers,
@@ -114888,9 +111900,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.warped_fungus"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.warped_fungus"),
             ),
             (
                 AttributeModifiers,
@@ -114958,9 +111968,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.warped_fungus_on_a_stick"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.warped_fungus_on_a_stick"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 100 }),
@@ -115029,9 +112037,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.warped_hanging_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.warped_hanging_sign"),
             ),
             (
                 AttributeModifiers,
@@ -115126,9 +112132,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.warped_hyphae"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.warped_hyphae"),
             ),
             (
                 AttributeModifiers,
@@ -115195,9 +112199,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.warped_nylium"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.warped_nylium"),
             ),
             (
                 AttributeModifiers,
@@ -115264,9 +112266,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.warped_planks"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.warped_planks"),
             ),
             (
                 AttributeModifiers,
@@ -115333,9 +112333,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.warped_pressure_plate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.warped_pressure_plate"),
             ),
             (
                 AttributeModifiers,
@@ -115402,9 +112400,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.warped_roots"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.warped_roots"),
             ),
             (
                 AttributeModifiers,
@@ -115472,9 +112468,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.warped_shelf"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.warped_shelf"),
             ),
             (
                 AttributeModifiers,
@@ -115542,9 +112536,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.warped_sign"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.warped_sign"),
             ),
             (
                 AttributeModifiers,
@@ -115639,9 +112631,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.warped_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.warped_slab"),
             ),
             (
                 AttributeModifiers,
@@ -115708,9 +112698,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.warped_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.warped_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -115777,9 +112765,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.warped_stem"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.warped_stem"),
             ),
             (
                 AttributeModifiers,
@@ -115846,9 +112832,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.warped_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.warped_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -115915,9 +112899,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.warped_wart_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.warped_wart_block"),
             ),
             (
                 AttributeModifiers,
@@ -115985,9 +112967,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.water_bucket"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.water_bucket"),
             ),
             (
                 AttributeModifiers,
@@ -116054,9 +113034,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_chiseled_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_chiseled_copper"),
             ),
             (
                 AttributeModifiers,
@@ -116123,9 +113101,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_copper_bars"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_copper_bars"),
             ),
             (
                 AttributeModifiers,
@@ -116192,9 +113168,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_copper_block"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_copper_block"),
             ),
             (
                 AttributeModifiers,
@@ -116261,9 +113235,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_copper_bulb"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_copper_bulb"),
             ),
             (
                 AttributeModifiers,
@@ -116330,9 +113302,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_copper_chain"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_copper_chain"),
             ),
             (
                 AttributeModifiers,
@@ -116399,9 +113369,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_copper_chest"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_copper_chest"),
             ),
             (
                 AttributeModifiers,
@@ -116468,9 +113436,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_copper_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_copper_door"),
             ),
             (
                 AttributeModifiers,
@@ -116537,9 +113503,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_copper_golem_statue"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_copper_golem_statue"),
             ),
             (
                 AttributeModifiers,
@@ -116615,9 +113579,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_copper_grate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_copper_grate"),
             ),
             (
                 AttributeModifiers,
@@ -116684,9 +113646,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_copper_lantern"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_copper_lantern"),
             ),
             (
                 AttributeModifiers,
@@ -116753,9 +113713,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_copper_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_copper_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -116822,9 +113780,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_cut_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_cut_copper"),
             ),
             (
                 AttributeModifiers,
@@ -116891,9 +113847,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_cut_copper_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_cut_copper_slab"),
             ),
             (
                 AttributeModifiers,
@@ -116960,9 +113914,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_cut_copper_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_cut_copper_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -117029,9 +113981,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_exposed_chiseled_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_exposed_chiseled_copper"),
             ),
             (
                 AttributeModifiers,
@@ -117098,9 +114048,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_exposed_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_exposed_copper"),
             ),
             (
                 AttributeModifiers,
@@ -117167,9 +114115,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_exposed_copper_bars"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_exposed_copper_bars"),
             ),
             (
                 AttributeModifiers,
@@ -117236,9 +114182,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_exposed_copper_bulb"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_exposed_copper_bulb"),
             ),
             (
                 AttributeModifiers,
@@ -117305,9 +114249,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_exposed_copper_chain"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_exposed_copper_chain"),
             ),
             (
                 AttributeModifiers,
@@ -117374,9 +114316,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_exposed_copper_chest"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_exposed_copper_chest"),
             ),
             (
                 AttributeModifiers,
@@ -117443,9 +114383,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_exposed_copper_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_exposed_copper_door"),
             ),
             (
                 AttributeModifiers,
@@ -117512,9 +114450,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_exposed_copper_golem_statue"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_exposed_copper_golem_statue"),
             ),
             (
                 AttributeModifiers,
@@ -117590,9 +114526,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_exposed_copper_grate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_exposed_copper_grate"),
             ),
             (
                 AttributeModifiers,
@@ -117659,9 +114593,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_exposed_copper_lantern"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_exposed_copper_lantern"),
             ),
             (
                 AttributeModifiers,
@@ -117728,9 +114660,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_exposed_copper_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_exposed_copper_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -117797,9 +114727,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_exposed_cut_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_exposed_cut_copper"),
             ),
             (
                 AttributeModifiers,
@@ -117866,9 +114794,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_exposed_cut_copper_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_exposed_cut_copper_slab"),
             ),
             (
                 AttributeModifiers,
@@ -117935,9 +114861,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_exposed_cut_copper_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_exposed_cut_copper_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -118004,9 +114928,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_exposed_lightning_rod"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_exposed_lightning_rod"),
             ),
             (
                 AttributeModifiers,
@@ -118073,9 +114995,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_lightning_rod"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_lightning_rod"),
             ),
             (
                 AttributeModifiers,
@@ -118142,9 +115062,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_oxidized_chiseled_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_oxidized_chiseled_copper"),
             ),
             (
                 AttributeModifiers,
@@ -118211,9 +115129,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_oxidized_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_oxidized_copper"),
             ),
             (
                 AttributeModifiers,
@@ -118280,9 +115196,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_oxidized_copper_bars"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_oxidized_copper_bars"),
             ),
             (
                 AttributeModifiers,
@@ -118349,9 +115263,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_oxidized_copper_bulb"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_oxidized_copper_bulb"),
             ),
             (
                 AttributeModifiers,
@@ -118418,9 +115330,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_oxidized_copper_chain"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_oxidized_copper_chain"),
             ),
             (
                 AttributeModifiers,
@@ -118487,9 +115397,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_oxidized_copper_chest"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_oxidized_copper_chest"),
             ),
             (
                 AttributeModifiers,
@@ -118556,9 +115464,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_oxidized_copper_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_oxidized_copper_door"),
             ),
             (
                 AttributeModifiers,
@@ -118625,9 +115531,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_oxidized_copper_golem_statue"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_oxidized_copper_golem_statue"),
             ),
             (
                 AttributeModifiers,
@@ -118703,9 +115607,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_oxidized_copper_grate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_oxidized_copper_grate"),
             ),
             (
                 AttributeModifiers,
@@ -118772,9 +115674,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_oxidized_copper_lantern"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_oxidized_copper_lantern"),
             ),
             (
                 AttributeModifiers,
@@ -118841,9 +115741,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_oxidized_copper_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_oxidized_copper_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -118910,9 +115808,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_oxidized_cut_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_oxidized_cut_copper"),
             ),
             (
                 AttributeModifiers,
@@ -118979,9 +115875,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_oxidized_cut_copper_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_oxidized_cut_copper_slab"),
             ),
             (
                 AttributeModifiers,
@@ -119048,9 +115942,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_oxidized_cut_copper_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_oxidized_cut_copper_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -119117,9 +116009,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_oxidized_lightning_rod"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_oxidized_lightning_rod"),
             ),
             (
                 AttributeModifiers,
@@ -119186,9 +116076,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_weathered_chiseled_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_weathered_chiseled_copper"),
             ),
             (
                 AttributeModifiers,
@@ -119255,9 +116143,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_weathered_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_weathered_copper"),
             ),
             (
                 AttributeModifiers,
@@ -119324,9 +116210,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_weathered_copper_bars"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_weathered_copper_bars"),
             ),
             (
                 AttributeModifiers,
@@ -119393,9 +116277,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_weathered_copper_bulb"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_weathered_copper_bulb"),
             ),
             (
                 AttributeModifiers,
@@ -119462,9 +116344,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_weathered_copper_chain"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_weathered_copper_chain"),
             ),
             (
                 AttributeModifiers,
@@ -119531,9 +116411,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_weathered_copper_chest"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_weathered_copper_chest"),
             ),
             (
                 AttributeModifiers,
@@ -119600,9 +116478,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_weathered_copper_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_weathered_copper_door"),
             ),
             (
                 AttributeModifiers,
@@ -119669,9 +116545,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_weathered_copper_golem_statue"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_weathered_copper_golem_statue"),
             ),
             (
                 AttributeModifiers,
@@ -119747,9 +116621,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_weathered_copper_grate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_weathered_copper_grate"),
             ),
             (
                 AttributeModifiers,
@@ -119816,9 +116688,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_weathered_copper_lantern"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_weathered_copper_lantern"),
             ),
             (
                 AttributeModifiers,
@@ -119885,9 +116755,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_weathered_copper_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_weathered_copper_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -119954,9 +116822,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_weathered_cut_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_weathered_cut_copper"),
             ),
             (
                 AttributeModifiers,
@@ -120023,9 +116889,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_weathered_cut_copper_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_weathered_cut_copper_slab"),
             ),
             (
                 AttributeModifiers,
@@ -120092,9 +116956,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_weathered_cut_copper_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_weathered_cut_copper_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -120161,9 +117023,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.waxed_weathered_lightning_rod"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.waxed_weathered_lightning_rod"),
             ),
             (
                 AttributeModifiers,
@@ -120230,9 +117090,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.wayfinder_armor_trim_smithing_template"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.wayfinder_armor_trim_smithing_template"),
             ),
             (
                 AttributeModifiers,
@@ -120299,9 +117157,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.weathered_chiseled_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.weathered_chiseled_copper"),
             ),
             (
                 AttributeModifiers,
@@ -120368,9 +117224,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.weathered_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.weathered_copper"),
             ),
             (
                 AttributeModifiers,
@@ -120437,9 +117291,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.weathered_copper_bars"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.weathered_copper_bars"),
             ),
             (
                 AttributeModifiers,
@@ -120506,9 +117358,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.weathered_copper_bulb"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.weathered_copper_bulb"),
             ),
             (
                 AttributeModifiers,
@@ -120575,9 +117425,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.weathered_copper_chain"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.weathered_copper_chain"),
             ),
             (
                 AttributeModifiers,
@@ -120644,9 +117492,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.weathered_copper_chest"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.weathered_copper_chest"),
             ),
             (
                 AttributeModifiers,
@@ -120713,9 +117559,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.weathered_copper_door"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.weathered_copper_door"),
             ),
             (
                 AttributeModifiers,
@@ -120782,9 +117626,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.weathered_copper_golem_statue"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.weathered_copper_golem_statue"),
             ),
             (
                 AttributeModifiers,
@@ -120860,9 +117702,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.weathered_copper_grate"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.weathered_copper_grate"),
             ),
             (
                 AttributeModifiers,
@@ -120929,9 +117769,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.weathered_copper_lantern"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.weathered_copper_lantern"),
             ),
             (
                 AttributeModifiers,
@@ -120998,9 +117836,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.weathered_copper_trapdoor"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.weathered_copper_trapdoor"),
             ),
             (
                 AttributeModifiers,
@@ -121067,9 +117903,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.weathered_cut_copper"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.weathered_cut_copper"),
             ),
             (
                 AttributeModifiers,
@@ -121136,9 +117970,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.weathered_cut_copper_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.weathered_cut_copper_slab"),
             ),
             (
                 AttributeModifiers,
@@ -121205,9 +118037,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.weathered_cut_copper_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.weathered_cut_copper_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -121274,9 +118104,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.weathered_lightning_rod"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.weathered_lightning_rod"),
             ),
             (
                 AttributeModifiers,
@@ -121343,9 +118171,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.weeping_vines"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.weeping_vines"),
             ),
             (
                 AttributeModifiers,
@@ -121413,9 +118239,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.wet_sponge"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.wet_sponge"),
             ),
             (
                 AttributeModifiers,
@@ -121482,9 +118306,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.wheat"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.wheat"),
             ),
             (
                 AttributeModifiers,
@@ -121552,9 +118374,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.wheat_seeds"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.wheat_seeds"),
             ),
             (
                 AttributeModifiers,
@@ -121622,9 +118442,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.white_banner"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.white_banner"),
             ),
             (
                 AttributeModifiers,
@@ -121703,9 +118521,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.white_bed"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.white_bed"),
             ),
             (
                 AttributeModifiers,
@@ -121772,9 +118588,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.white_bundle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.white_bundle"),
             ),
             (
                 AttributeModifiers,
@@ -121842,9 +118656,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.white_candle"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.white_candle"),
             ),
             (
                 AttributeModifiers,
@@ -121911,9 +118723,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.white_carpet"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.white_carpet"),
             ),
             (
                 AttributeModifiers,
@@ -122010,9 +118820,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.white_concrete"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.white_concrete"),
             ),
             (
                 AttributeModifiers,
@@ -122079,9 +118887,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.white_concrete_powder"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.white_concrete_powder"),
             ),
             (
                 AttributeModifiers,
@@ -122148,9 +118954,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.white_concrete_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.white_concrete_slab"),
             ),
             (
                 AttributeModifiers,
@@ -122217,9 +119021,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.white_concrete_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.white_concrete_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -122286,9 +119088,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.white_cushion"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.white_cushion"),
             ),
             (
                 AttributeModifiers,
@@ -122372,9 +119172,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.white_dye"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.white_dye"),
             ),
             (
                 AttributeModifiers,
@@ -122447,9 +119245,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.white_glazed_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.white_glazed_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -122516,9 +119312,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.white_harness"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.white_harness"),
             ),
             (
                 AttributeModifiers,
@@ -122601,9 +119395,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.white_shulker_box"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.white_shulker_box"),
             ),
             (
                 AttributeModifiers,
@@ -122671,9 +119463,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.white_stained_glass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.white_stained_glass"),
             ),
             (
                 AttributeModifiers,
@@ -122740,9 +119530,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.white_stained_glass_pane"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.white_stained_glass_pane"),
             ),
             (
                 AttributeModifiers,
@@ -122809,9 +119597,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.white_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.white_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -122878,9 +119664,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.white_tulip"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.white_tulip"),
             ),
             (
                 AttributeModifiers,
@@ -122948,9 +119732,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.white_wool"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.white_wool"),
             ),
             (
                 AttributeModifiers,
@@ -123028,9 +119810,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.white_wool_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.white_wool_slab"),
             ),
             (
                 AttributeModifiers,
@@ -123108,9 +119888,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.white_wool_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.white_wool_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -123188,9 +119966,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.wild_armor_trim_smithing_template"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.wild_armor_trim_smithing_template"),
             ),
             (
                 AttributeModifiers,
@@ -123257,9 +120033,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.wildflowers"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.wildflowers"),
             ),
             (
                 AttributeModifiers,
@@ -123334,9 +120108,7 @@ impl Item {
             ),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.wind_charge"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.wind_charge"),
             ),
             (
                 AttributeModifiers,
@@ -123403,9 +120175,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.witch_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.witch_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -123479,9 +120249,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.wither_rose"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.wither_rose"),
             ),
             (
                 AttributeModifiers,
@@ -123549,9 +120317,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.wither_skeleton_skull"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.wither_skeleton_skull"),
             ),
             (
                 AttributeModifiers,
@@ -123641,9 +120407,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.wither_skeleton_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.wither_skeleton_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -123717,9 +120481,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.wither_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.wither_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -123793,9 +120555,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.wolf_armor"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.wolf_armor"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 64 }),
@@ -123905,9 +120665,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.wolf_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.wolf_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -123981,9 +120739,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.wooden_axe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.wooden_axe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 59 }),
@@ -124120,9 +120876,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.wooden_hoe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.wooden_hoe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 59 }),
@@ -124259,9 +121013,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.wooden_pickaxe"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.wooden_pickaxe"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 59 }),
@@ -124392,9 +121144,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.wooden_shovel"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.wooden_shovel"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 59 }),
@@ -124531,9 +121281,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.wooden_spear"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.wooden_spear"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 59 }),
@@ -124700,9 +121448,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.wooden_sword"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.wooden_sword"),
             ),
             (Damage, &DamageImpl { damage: 0 }),
             (MaxDamage, &MaxDamageImpl { max_damage: 59 }),
@@ -124838,9 +121584,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.woodland_mansion_map"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.woodland_mansion_map"),
             ),
             (
                 AttributeModifiers,
@@ -124908,9 +121652,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.writable_book"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.writable_book"),
             ),
             (
                 AttributeModifiers,
@@ -124981,9 +121723,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.written_book"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.written_book"),
             ),
             (
                 AttributeModifiers,
@@ -125054,9 +121794,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.yellow_banner"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.yellow_banner"),
             ),
             (
                 AttributeModifiers,
@@ -125135,9 +121873,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.yellow_bed"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.yellow_bed"),
             ),
             (
                 AttributeModifiers,
@@ -125204,9 +121940,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.yellow_bundle"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.yellow_bundle"),
             ),
             (
                 AttributeModifiers,
@@ -125274,9 +122008,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.yellow_candle"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.yellow_candle"),
             ),
             (
                 AttributeModifiers,
@@ -125343,9 +122075,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.yellow_carpet"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.yellow_carpet"),
             ),
             (
                 AttributeModifiers,
@@ -125442,9 +122172,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.yellow_concrete"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.yellow_concrete"),
             ),
             (
                 AttributeModifiers,
@@ -125511,9 +122239,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.yellow_concrete_powder"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.yellow_concrete_powder"),
             ),
             (
                 AttributeModifiers,
@@ -125580,9 +122306,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.yellow_concrete_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.yellow_concrete_slab"),
             ),
             (
                 AttributeModifiers,
@@ -125649,9 +122373,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.yellow_concrete_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.yellow_concrete_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -125718,9 +122440,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 16 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.yellow_cushion"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.yellow_cushion"),
             ),
             (
                 AttributeModifiers,
@@ -125804,9 +122524,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.yellow_dye"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.yellow_dye"),
             ),
             (
                 AttributeModifiers,
@@ -125879,9 +122597,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.yellow_glazed_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.yellow_glazed_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -125948,9 +122664,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.yellow_harness"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.yellow_harness"),
             ),
             (
                 AttributeModifiers,
@@ -126033,9 +122747,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.yellow_poplar_leaves"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.yellow_poplar_leaves"),
             ),
             (
                 AttributeModifiers,
@@ -126103,9 +122815,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 1 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.yellow_shulker_box"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.yellow_shulker_box"),
             ),
             (
                 AttributeModifiers,
@@ -126173,9 +122883,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.yellow_stained_glass"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.yellow_stained_glass"),
             ),
             (
                 AttributeModifiers,
@@ -126242,9 +122950,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.yellow_stained_glass_pane"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.yellow_stained_glass_pane"),
             ),
             (
                 AttributeModifiers,
@@ -126311,9 +123017,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.yellow_terracotta"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.yellow_terracotta"),
             ),
             (
                 AttributeModifiers,
@@ -126380,9 +123084,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.yellow_wool"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.yellow_wool"),
             ),
             (
                 AttributeModifiers,
@@ -126460,9 +123162,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.yellow_wool_slab"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.yellow_wool_slab"),
             ),
             (
                 AttributeModifiers,
@@ -126540,9 +123240,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.yellow_wool_stairs"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.yellow_wool_stairs"),
             ),
             (
                 AttributeModifiers,
@@ -126620,9 +123318,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.zoglin_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.zoglin_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -126696,9 +123392,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("block.minecraft.zombie_head"),
-                },
+                &ItemNameImpl::Translate("block.minecraft.zombie_head"),
             ),
             (
                 AttributeModifiers,
@@ -126797,9 +123491,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.zombie_horse_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.zombie_horse_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -126873,9 +123565,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.zombie_nautilus_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.zombie_nautilus_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -126949,9 +123639,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.zombie_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.zombie_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -127025,9 +123713,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.zombie_villager_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.zombie_villager_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -127101,9 +123787,7 @@ impl Item {
             (MaxStackSize, &MaxStackSizeImpl { size: 64 }),
             (
                 ItemName,
-                &ItemNameImpl {
-                    name: Cow::Borrowed("item.minecraft.zombified_piglin_spawn_egg"),
-                },
+                &ItemNameImpl::Translate("item.minecraft.zombified_piglin_spawn_egg"),
             ),
             (
                 AttributeModifiers,
@@ -127172,20 +123856,18 @@ impl Item {
     #[must_use]
     #[allow(deprecated)]
     pub fn translated_name(&self) -> TextComponent {
-        let name = self
-            .components
+        self.components
             .iter()
             .find_map(|(id, data)| {
                 if id == &ItemName {
                     data.as_any()
                         .downcast_ref::<ItemNameImpl>()
-                        .map(|name| name.name.as_ref())
+                        .map(ItemNameImpl::name)
                 } else {
                     None
                 }
             })
-            .unwrap_or(self.registry_key);
-        TextComponent::translate(name, &[])
+            .unwrap_or_else(|| TextComponent::translate(self.registry_key, &[]))
     }
     #[doc = "Try to parse an item from a resource location string."]
     #[must_use]
