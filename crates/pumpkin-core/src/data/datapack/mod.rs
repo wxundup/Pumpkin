@@ -1110,6 +1110,22 @@ impl DatapackManager {
         ))
     }
 
+    /// The `pack.source.*` key vanilla `PackSource.decorate` appends to a pack's name.
+    #[must_use]
+    pub fn pack_source_key(pack: &str) -> &'static str {
+        let source = if pack.starts_with("file/") {
+            PackSource::World
+        } else if feature_packs()
+            .iter()
+            .any(|feature_pack| feature_pack.id == pack)
+        {
+            PackSource::Feature
+        } else {
+            PackSource::BuiltIn
+        };
+        source.translation_key()
+    }
+
     /// Vanilla `DataPackCommand.getPack`: a feature pack that requests flags can't be disabled.
     #[must_use]
     pub fn is_feature_pack(pack: &str) -> bool {
@@ -1517,6 +1533,28 @@ impl DatapackManager {
             })
             .map(|pack| pack.id)
             .collect()
+    }
+
+    /// Vanilla `ReloadCommand.discoverNewPacks` and `PackRepository.setSelected`.
+    pub fn discover_new_packs(server: &Server) {
+        let world_path = server.basic_config.get_world_path();
+        let available = available_packs(&world_path, false);
+        server.level_info.rcu(|level_info| {
+            let mut new_info = (**level_info).clone();
+            let packs = &mut new_info.data_packs;
+            for pack in &available {
+                if !packs.disabled.contains(&pack.id) && !packs.enabled.contains(&pack.id) {
+                    packs.enabled.push(pack.id.clone());
+                }
+            }
+            packs.enabled.retain(|id| {
+                available.iter().any(|pack| pack.id == *id)
+                    || is_world_archive_pack(&world_path, id)
+            });
+            packs.disabled =
+                disabled_packs(&world_path, &available, &packs.enabled, &packs.disabled);
+            new_info
+        });
     }
 
     pub fn find_pack_name(server: &Server, input: &str) -> Option<String> {
@@ -2027,7 +2065,7 @@ fn load_enabled_packs(
         };
 
         let (description, pack_format, known_packs) = read_pack_mcmeta(&pack_path);
-        let counts = load_pack_contents(&pack_path, acc);
+        let counts = load_pack_contents(id, &pack_path, acc);
         info!(
             "Loaded {kind} '{name}': {} recipe(s), {} function(s), {} test instance(s), {} damage type(s), {} int provider(s), {} float provider(s), {} loot table(s), {} structure(s), {} template pool(s), {} processor list(s), {} dynamic registry entry/entries, {} trade set(s), {} trade(s), {} advancement(s), {} predicate(s), {} tag(s)",
             counts.recipes,
@@ -2064,6 +2102,7 @@ fn load_enabled_packs(
 /// and loot tables from a single datapack directory, returning per-pack counts as [`PackContentCounts`].
 #[allow(clippy::too_many_lines)]
 fn load_pack_contents(
+    pack_id: &str,
     pack_path: &Path,
     acc: &mut PackContentAccumulators<'_>,
 ) -> PackContentCounts {
@@ -2107,6 +2146,7 @@ fn load_pack_contents(
             let tags_dir = ns_path.join("tags");
             if tags_dir.is_dir() {
                 function_loader::load_function_tags_from_dir(
+                    pack_id,
                     &namespace,
                     &tags_dir,
                     acc.function_tags,
@@ -2376,6 +2416,14 @@ enum PackSource {
 impl PackSource {
     const fn should_add_automatically(self) -> bool {
         !matches!(self, Self::Feature)
+    }
+
+    const fn translation_key(self) -> &'static str {
+        match self {
+            Self::BuiltIn => pumpkin_data::translation::java::PACK_SOURCE_BUILTIN,
+            Self::Feature => pumpkin_data::translation::java::PACK_SOURCE_FEATURE,
+            Self::World => pumpkin_data::translation::java::PACK_SOURCE_WORLD,
+        }
     }
 }
 
@@ -3487,7 +3535,7 @@ mod tests {
             tags: &mut tags,
         };
 
-        let counts = super::load_pack_contents(&datapack_path, &mut acc);
+        let counts = super::load_pack_contents("vanilla", &datapack_path, &mut acc);
         assert_eq!(counts.recipes, 2042, "all vanilla recipes must load");
         assert_eq!(
             counts.loot_tables, 1447,
@@ -3572,7 +3620,7 @@ mod tests {
                 tags: &mut tags,
             };
 
-            let counts = super::load_pack_contents(&pack_path, &mut acc);
+            let counts = super::load_pack_contents("trade_rebalance", &pack_path, &mut acc);
             assert!(counts.trades > 0, "trade rebalance must load trades");
             assert!(
                 counts.trade_tags > 0,

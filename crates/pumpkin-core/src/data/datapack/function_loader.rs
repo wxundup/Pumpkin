@@ -289,6 +289,7 @@ pub struct TagEntry {
     id: String,
     tag: bool,
     required: bool,
+    source: String,
 }
 
 impl std::fmt::Display for TagEntry {
@@ -300,7 +301,7 @@ impl std::fmt::Display for TagEntry {
 }
 
 impl TagEntry {
-    fn parse(value: &serde_json::Value) -> Option<Self> {
+    fn parse(value: &serde_json::Value, source: &str) -> Option<Self> {
         let (raw, required) = match value {
             serde_json::Value::String(raw) => (raw.as_str(), true),
             serde_json::Value::Object(entry) => (
@@ -316,11 +317,17 @@ impl TagEntry {
             .strip_prefix('#')
             .map_or((false, raw), |raw| (true, raw));
         let id = Identifier::try_from(raw).ok()?.to_string();
-        Some(Self { id, tag, required })
+        Some(Self {
+            id,
+            tag,
+            required,
+            source: source.to_owned(),
+        })
     }
 }
 
 pub fn load_function_tags_from_dir<S: std::hash::BuildHasher>(
+    pack_id: &str,
     namespace: &str,
     tags_dir: &Path,
     function_tags: &mut HashMap<String, Vec<TagEntry>, S>,
@@ -329,12 +336,13 @@ pub fn load_function_tags_from_dir<S: std::hash::BuildHasher>(
     let function_tags_dir_plural = tags_dir.join("functions");
     for dir in [&function_tags_dir, &function_tags_dir_plural] {
         if dir.is_dir() {
-            load_tags_recursive(namespace, dir, dir, function_tags);
+            load_tags_recursive(pack_id, namespace, dir, dir, function_tags);
         }
     }
 }
 
 fn load_tags_recursive<S: std::hash::BuildHasher>(
+    pack_id: &str,
     namespace: &str,
     base_dir: &Path,
     current_dir: &Path,
@@ -346,7 +354,7 @@ fn load_tags_recursive<S: std::hash::BuildHasher>(
     for entry in entries.flatten() {
         let path = entry.path();
         if path.is_dir() {
-            load_tags_recursive(namespace, base_dir, &path, tags);
+            load_tags_recursive(pack_id, namespace, base_dir, &path, tags);
         } else if path
             .extension()
             .is_some_and(|ext| ext.eq_ignore_ascii_case("json"))
@@ -370,12 +378,15 @@ fn load_tags_recursive<S: std::hash::BuildHasher>(
                         .get("values")?
                         .as_array()?
                         .iter()
-                        .map(TagEntry::parse)
+                        .map(|value| TagEntry::parse(value, pack_id))
                         .collect::<Option<Vec<_>>>()?;
                     Some((replace, values))
                 })
             else {
-                tracing::error!("Couldn't read tag list {tag_id} from {}", path.display());
+                tracing::error!(
+                    "Couldn't read tag list {tag_id} from {namespace}:tags/{}/{stem_path}.json in data pack {pack_id}",
+                    base_dir.file_name().unwrap_or_default().to_string_lossy()
+                );
                 continue;
             };
             let contents = tags.entry(tag_id).or_default();
@@ -425,7 +436,9 @@ pub fn build_function_tags<S: std::hash::BuildHasher, T>(
                         }
                     }
                 }
-                None if entry.required => missing.push(entry.to_string()),
+                None if entry.required => {
+                    missing.push(format!("{entry} (from {})", entry.source));
+                }
                 None => {}
             }
         }

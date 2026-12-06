@@ -15,8 +15,10 @@ use crate::command::errors::command_syntax_error::CommandSyntaxError;
 use crate::command::errors::error_types::CommandErrorType;
 use crate::command::node::dispatcher::CommandDispatcher;
 use crate::command::node::{CommandExecutor, CommandExecutorResult};
+use crate::command::string_reader::StringReader;
 use crate::command::suggestion::provider::{SuggestionProvider, SuggestionProviderResult};
 use crate::command::suggestion::suggestions::SuggestionsBuilder;
+use crate::data::datapack::DatapackManager;
 use crate::server::Server;
 
 const DESCRIPTION: &str = "Controls loaded data packs.";
@@ -102,8 +104,49 @@ fn check_flags(server: &Server, pack: &str, enabling: bool) -> Result<(), Comman
     ]))
 }
 
-fn format_pack(name: &str) -> TextComponent {
-    TextComponent::text(format!("[{name}]")).color_named(NamedColor::Green)
+/// Vanilla `PackLocationInfo.createChatLink`, without the hover text.
+fn format_pack(name: &str, enabled: bool) -> TextComponent {
+    let source = DatapackManager::pack_source_key(name);
+    let decorated = TextComponent::translate_cross(
+        translation::java::PACK_NAMEANDSOURCE,
+        translation::java::PACK_NAMEANDSOURCE,
+        [
+            TextComponent::text(name.to_owned()),
+            TextComponent::translate_cross(source, source, []),
+        ],
+    )
+    .color_named(NamedColor::Gray);
+    TextComponent::translate_cross(
+        translation::java::CHAT_SQUARE_BRACKETS,
+        translation::java::CHAT_SQUARE_BRACKETS,
+        [decorated],
+    )
+    .color_named(if enabled {
+        NamedColor::Green
+    } else {
+        NamedColor::Red
+    })
+    .insertion(escape_if_required(name))
+}
+
+/// Brigadier `StringArgumentType.escapeIfRequired`.
+fn escape_if_required(input: &str) -> String {
+    if input
+        .chars()
+        .all(StringReader::is_allowed_in_unquoted_string)
+    {
+        return input.to_owned();
+    }
+    let mut escaped = String::with_capacity(input.len() + 2);
+    escaped.push('"');
+    for c in input.chars() {
+        if matches!(c, '\\' | '"') {
+            escaped.push('\\');
+        }
+        escaped.push(c);
+    }
+    escaped.push('"');
+    escaped
 }
 
 struct AvailablePackSuggestionProvider;
@@ -116,18 +159,7 @@ impl SuggestionProvider for AvailablePackSuggestionProvider {
     ) -> SuggestionProviderResult {
         let server = context.server();
         for pack in get_available_packs(server) {
-            if pack.contains(' ') || pack.contains('/') {
-                builder = builder.suggest(format!("\"{pack}\""));
-            } else {
-                builder = builder.suggest(pack.clone());
-            }
-            if let Some(short) = pack.strip_prefix("file/") {
-                if short.contains(' ') {
-                    builder = builder.suggest(format!("\"{short}\""));
-                } else {
-                    builder = builder.suggest(short.to_string());
-                }
-            }
+            builder = builder.suggest(escape_if_required(&pack));
         }
         builder.build()
     }
@@ -143,18 +175,7 @@ impl SuggestionProvider for EnabledPackSuggestionProvider {
     ) -> SuggestionProviderResult {
         let server = context.server();
         for pack in get_enabled_packs(server) {
-            if pack.contains(' ') || pack.contains('/') {
-                builder = builder.suggest(format!("\"{pack}\""));
-            } else {
-                builder = builder.suggest(pack.clone());
-            }
-            if let Some(short) = pack.strip_prefix("file/") {
-                if short.contains(' ') {
-                    builder = builder.suggest(format!("\"{short}\""));
-                } else {
-                    builder = builder.suggest(short.to_string());
-                }
-            }
+            builder = builder.suggest(escape_if_required(&pack));
         }
         builder.build()
     }
@@ -205,7 +226,7 @@ fn send_enabled_list(context: &CommandContext<'_>, enabled: &[String]) {
         );
     } else {
         let packs_component =
-            TextComponent::join_with_comma(enabled.iter().map(|p| format_pack(p)).collect());
+            TextComponent::join_with_comma(enabled.iter().map(|p| format_pack(p, true)).collect());
         context.source.send_feedback(
             TextComponent::translate_cross(
                 translation::java::COMMANDS_DATAPACK_LIST_ENABLED_SUCCESS,
@@ -231,8 +252,9 @@ fn send_available_list(context: &CommandContext<'_>, available: &[String]) {
             false,
         );
     } else {
-        let packs_component =
-            TextComponent::join_with_comma(available.iter().map(|p| format_pack(p)).collect());
+        let packs_component = TextComponent::join_with_comma(
+            available.iter().map(|p| format_pack(p, false)).collect(),
+        );
         context.source.send_feedback(
             TextComponent::translate_cross(
                 translation::java::COMMANDS_DATAPACK_LIST_AVAILABLE_SUCCESS,
@@ -294,16 +316,16 @@ impl CommandExecutor for DatapackEnableExecutor {
             error!("Failed to save world info: {err}");
         }
 
-        server.reload_datapacks(server);
-
         context.source.send_feedback(
             TextComponent::translate_cross(
                 translation::java::COMMANDS_DATAPACK_MODIFY_ENABLE,
                 translation::java::COMMANDS_DATAPACK_MODIFY_ENABLE,
-                [format_pack(&resolved_name)],
+                [format_pack(&resolved_name, true)],
             ),
             true,
         );
+
+        server.reload_datapacks(server);
 
         Ok(server.level_info.load().data_packs.enabled.len() as i32)
     }
@@ -380,16 +402,16 @@ impl CommandExecutor for DatapackEnableExistingExecutor {
             error!("Failed to save world info: {err}");
         }
 
-        server.reload_datapacks(server);
-
         context.source.send_feedback(
             TextComponent::translate_cross(
                 translation::java::COMMANDS_DATAPACK_MODIFY_ENABLE,
                 translation::java::COMMANDS_DATAPACK_MODIFY_ENABLE,
-                [format_pack(&target_pack)],
+                [format_pack(&target_pack, true)],
             ),
             true,
         );
+
+        server.reload_datapacks(server);
 
         Ok(server.level_info.load().data_packs.enabled.len() as i32)
     }
@@ -437,16 +459,16 @@ impl CommandExecutor for DatapackDisableExecutor {
             error!("Failed to save world info: {err}");
         }
 
-        server.reload_datapacks(server);
-
         context.source.send_feedback(
             TextComponent::translate_cross(
                 translation::java::COMMANDS_DATAPACK_MODIFY_DISABLE,
                 translation::java::COMMANDS_DATAPACK_MODIFY_DISABLE,
-                [format_pack(&target_pack)],
+                [format_pack(&target_pack, true)],
             ),
             true,
         );
+
+        server.reload_datapacks(server);
 
         Ok(server.level_info.load().data_packs.enabled.len() as i32)
     }
@@ -603,8 +625,12 @@ mod tests {
 
     #[test]
     fn format_pack_brackets() {
-        let formatted = format_pack("vanilla");
-        assert!(formatted.to_pretty_console().contains("[vanilla]"));
+        let formatted = format_pack("vanilla", true);
+        assert!(
+            formatted
+                .to_pretty_console()
+                .contains("[vanilla (built-in)]")
+        );
     }
 
     #[test]
