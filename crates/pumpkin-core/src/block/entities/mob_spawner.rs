@@ -10,6 +10,7 @@ use pumpkin_util::Difficulty;
 use pumpkin_util::math::boundingbox::BoundingBox;
 use pumpkin_util::math::{position::BlockPos, vector3::Vector3};
 use rand::RngExt;
+use rand::rngs::ThreadRng;
 
 use super::trial_spawner::{SpawnData, WeightedSpawnData};
 use crate::block::entities::BlockEntity;
@@ -44,7 +45,7 @@ fn read_light_limit(tag: &NbtTag) -> Option<(i32, i32)> {
 }
 
 /// Vanilla `SpawnData.CustomSpawnRules.isValidPosition`.
-fn custom_spawn_rules_allow(rules: &NbtCompound, world: &World, pos: &BlockPos) -> bool {
+pub(super) fn custom_spawn_rules_allow(rules: &NbtCompound, world: &World, pos: &BlockPos) -> bool {
     let limit = |name: &str| {
         rules
             .get(name)
@@ -61,6 +62,51 @@ fn custom_spawn_rules_allow(rules: &NbtCompound, world: &World, pos: &BlockPos) 
 fn read_spawn_data(nbt: &NbtCompound) -> Option<SpawnData> {
     nbt.get_compound("entity")?;
     Some(SpawnData::from_nbt(nbt))
+}
+
+/// The entity tag's `Pos`, else a random spot around the spawner like vanilla `BaseSpawner` and `TrialSpawner`.
+pub(super) fn spawn_position(
+    entity_tag: &NbtCompound,
+    pos: BlockPos,
+    spawn_range: i32,
+    rng: &mut ThreadRng,
+) -> Vector3<f64> {
+    match entity_tag.get_list("Pos") {
+        Some([x, y, z]) => x
+            .extract_double()
+            .zip(y.extract_double())
+            .zip(z.extract_double())
+            .map(|((x, y), z)| Vector3::new(x, y, z)),
+        _ => None,
+    }
+    .unwrap_or_else(|| {
+        let range = f64::from(spawn_range);
+        Vector3::new(
+            f64::from(pos.0.x) + (rng.random::<f64>() - rng.random::<f64>()) * range + 0.5,
+            f64::from(pos.0.y + rng.random_range(0..3) - 1),
+            f64::from(pos.0.z) + (rng.random::<f64>() - rng.random::<f64>()) * range + 0.5,
+        )
+    })
+}
+
+/// Vanilla `ServerLevel.tryAddFreshEntityWithPassengers`.
+pub(super) fn try_add_fresh_entity_with_passengers(
+    world: &Arc<World>,
+    entity: &Arc<dyn EntityBase>,
+) -> bool {
+    let entities = crate::entity::r#type::self_and_passengers(entity);
+    let loaded = world.entities.load();
+    if entities.iter().any(|new| {
+        loaded
+            .iter()
+            .any(|old| old.get_entity().entity_uuid == new.get_entity().entity_uuid)
+    }) {
+        return false;
+    }
+    for new in entities {
+        world.spawn_entity(new);
+    }
+    true
 }
 
 /// Vanilla `Level.hasNearbyAlivePlayer`.
@@ -235,22 +281,7 @@ impl BaseSpawner {
                 self.delay();
                 return true;
             };
-            let spawn_pos = match entity_tag.get_list("Pos") {
-                Some([x, y, z]) => x
-                    .extract_double()
-                    .zip(y.extract_double())
-                    .zip(z.extract_double())
-                    .map(|((x, y), z)| Vector3::new(x, y, z)),
-                _ => None,
-            }
-            .unwrap_or_else(|| {
-                let range = f64::from(self.spawn_range);
-                Vector3::new(
-                    f64::from(pos.0.x) + (rng.random::<f64>() - rng.random::<f64>()) * range + 0.5,
-                    f64::from(pos.0.y + rng.random_range(0..3) - 1),
-                    f64::from(pos.0.z) + (rng.random::<f64>() - rng.random::<f64>()) * range + 0.5,
-                )
-            });
+            let spawn_pos = spawn_position(&entity_tag, pos, self.spawn_range, &mut rng);
             if !world.is_space_empty(entity_type.get_spawn_bounding_box(
                 spawn_pos.x,
                 spawn_pos.y,
@@ -342,18 +373,9 @@ impl BaseSpawner {
                 continue;
             }
 
-            let entities = crate::entity::r#type::self_and_passengers(&entity);
-            let loaded = world.entities.load();
-            if entities.iter().any(|new| {
-                loaded
-                    .iter()
-                    .any(|old| old.get_entity().entity_uuid == new.get_entity().entity_uuid)
-            }) {
+            if !try_add_fresh_entity_with_passengers(world, &entity) {
                 self.delay();
                 return true;
-            }
-            for new in entities {
-                world.spawn_entity(new);
             }
 
             world.sync_world_event(WorldEvent::ParticlesMobblockSpawn, pos, 0);
