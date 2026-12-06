@@ -107,7 +107,7 @@ impl CommandExecutor for QueryExecutor {
                 translation::java::COMMANDS_STOPWATCH_QUERY,
                 [
                     TextComponent::text(id_str),
-                    TextComponent::text(format!("{elapsed_seconds:.2}")),
+                    TextComponent::text(format!("{elapsed_seconds:?}")),
                 ],
             ),
             true,

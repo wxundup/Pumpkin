@@ -31,6 +31,11 @@ pub const ERROR_CANT_REMOVE: CommandErrorType<1> = CommandErrorType::new(
     translation::java::COMMANDS_SCHEDULE_CLEARED_FAILURE,
 );
 
+static ERROR_UNKNOWN_FUNCTION: CommandErrorType<1> = CommandErrorType::new(
+    translation::java::ARGUMENTS_FUNCTION_UNKNOWN,
+    translation::java::ARGUMENTS_FUNCTION_UNKNOWN,
+);
+
 #[expect(dead_code)]
 pub const ERROR_MACRO: CommandErrorType<0> = CommandErrorType::new(
     translation::java::COMMANDS_SCHEDULE_MACRO,
@@ -79,9 +84,19 @@ fn execute_schedule(context: &CommandContext, replace: bool) -> Result<i32, Comm
     }
 
     let server = context.server();
+    let is_tag = function_name.starts_with('#');
+    if !is_tag
+        && !server
+            .datapack_manager
+            .get_function_names()
+            .contains(&function_name)
+    {
+        return Err(
+            ERROR_UNKNOWN_FUNCTION.create_without_context(TextComponent::text(function_name))
+        );
+    }
     let current_tick = server.tick_count.load(Ordering::Relaxed) as u64;
     let tick_time = current_tick + (time as u64);
-    let is_tag = function_name.starts_with('#');
 
     server.scheduled_functions.schedule(
         function_name.clone(),
@@ -97,7 +112,7 @@ fn execute_schedule(context: &CommandContext, replace: bool) -> Result<i32, Comm
                 translation::java::COMMANDS_SCHEDULE_CREATED_TAG,
                 translation::java::COMMANDS_SCHEDULE_CREATED_TAG,
                 [
-                    TextComponent::text(function_name),
+                    TextComponent::text(function_name.trim_start_matches('#').to_string()),
                     TextComponent::text(time.to_string()),
                     TextComponent::text(tick_time.to_string()),
                 ],
