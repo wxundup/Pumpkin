@@ -1238,6 +1238,7 @@ where
         let (ready_sender, ready) = oneshot::channel();
         let policy_name = P::NAME;
         let task_guard = DriverTaskGuard::new(Arc::clone(&lifecycle), accepting);
+        let reentry = Arc::clone(&shared.reentry);
 
         tracing::debug!(
             wasm_plugin_policy = policy_name,
@@ -1256,6 +1257,7 @@ where
                     ready_sender,
                     policy_name,
                     mode,
+                    reentry,
                 )
                 .await;
                 task_guard.disarm();
@@ -1460,6 +1462,7 @@ async fn run_driver<T>(
     ready: oneshot::Sender<()>,
     policy_name: &'static str,
     mode: StoreMode,
+    reentry: Arc<ReentryState<T>>,
 ) where
     T: Send + 'static,
 {
@@ -1473,6 +1476,7 @@ async fn run_driver<T>(
                 lifecycle,
                 ready,
                 policy_name,
+                reentry,
             )
             .await;
         }
@@ -1632,6 +1636,10 @@ async fn run_shutdown_with_accessor<T: Send + 'static>(
 }
 
 #[allow(clippy::too_many_lines)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "internal driver entrypoint forwards store channels and lifecycle handles"
+)]
 async fn run_concurrent_driver<T>(
     mut store: Store<T>,
     mut receiver: mpsc::Receiver<StoreMessage<T>>,
@@ -1640,12 +1648,12 @@ async fn run_concurrent_driver<T>(
     lifecycle: Arc<Lifecycle>,
     ready: oneshot::Sender<()>,
     policy_name: &'static str,
+    reentry: Arc<ReentryState<T>>,
 ) where
     T: Send + 'static,
 {
     let loop_lifecycle = Arc::clone(&lifecycle);
-    let result = store
-        .run_concurrent(async move |accessor| -> wasmtime::Result<()> {
+    let mut driver = Box::pin(store.run_concurrent(async move |accessor| -> wasmtime::Result<()> {
             loop_lifecycle.transition(DriverState::Accepting);
             let _ = ready.send(());
             let mut active_calls = FuturesUnordered::new();
@@ -1739,8 +1747,18 @@ async fn run_concurrent_driver<T>(
                     }
                 }
             }
-        })
-        .await;
+        }));
+    // Wasmtime runs synchronous host imports in this poll, outside the guest call's task-local
+    // scope. Events they fire must join the call's chain, or a handler sharing its root
+    // admission waits on the call that waits for it.
+    let result = poll_fn(
+        |cx| match reentry.current_context().map(ReentryContext::child) {
+            Some(Ok(context)) => sync_scope(context, || driver.as_mut().poll(cx)),
+            _ => driver.as_mut().poll(cx),
+        },
+    )
+    .await;
+    drop(driver);
     drop(store);
 
     match result {
@@ -1813,7 +1831,7 @@ mod tests {
     };
     use wasmtime::{Config, Engine, Store};
 
-    use super::{ControlMessage, DriverState, Lifecycle, StoreMode, run_driver};
+    use super::{ControlMessage, DriverState, Lifecycle, ReentryState, StoreMode, run_driver};
 
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
     async fn submission_close_waits_for_owner_control() {
@@ -1845,6 +1863,7 @@ mod tests {
             ready_sender,
             "test",
             mode,
+            Arc::new(ReentryState::new()),
         ));
 
         timeout(Duration::from_secs(10), async {
