@@ -473,7 +473,7 @@ impl Scoreboard {
             options: team.options,
             nametag_visibility: team.nametag_visibility.to_str(),
             collision_rule: team.collision_rule.to_str(),
-            color: team.color as i32,
+            color: team.color.map_or(-1, |color| color as i32),
             player_prefix: &team.player_prefix,
             player_suffix: &team.player_suffix,
         };
@@ -503,7 +503,7 @@ impl Scoreboard {
             options: team.options,
             nametag_visibility: team.nametag_visibility.to_str(),
             collision_rule: team.collision_rule.to_str(),
-            color: team.color as i32,
+            color: team.color.map_or(-1, |color| color as i32),
             player_prefix: &team.player_prefix,
             player_suffix: &team.player_suffix,
         };
@@ -683,7 +683,7 @@ impl Scoreboard {
                 options: team.options,
                 nametag_visibility: team.nametag_visibility.to_str(),
                 collision_rule: team.collision_rule.to_str(),
-                color: team.color as i32,
+                color: team.color.map_or(-1, |color| color as i32),
                 player_prefix: &team.player_prefix,
                 player_suffix: &team.player_suffix,
             };
@@ -816,13 +816,30 @@ pub struct Team {
     pub options: i8,
     pub nametag_visibility: NameTagVisibility,
     pub collision_rule: CollisionRule,
-    pub color: NamedColor,
+    pub color: Option<NamedColor>,
     pub player_prefix: TextComponent,
     pub player_suffix: TextComponent,
     pub players: Vec<String>,
 }
 
 impl Team {
+    /// Vanilla `PlayerTeam.getFormattedDisplayName`.
+    #[must_use]
+    pub fn formatted_display_name(&self) -> TextComponent {
+        let bracketed = self
+            .display_name
+            .clone()
+            .insertion(self.name.clone())
+            .hover_event(HoverEvent::show_text(TextComponent::text(
+                self.name.clone(),
+            )))
+            .wrap_in_square_brackets();
+        match self.color {
+            Some(color) => bracketed.color_named(color),
+            None => bracketed,
+        }
+    }
+
     pub(crate) const ALLOW_FRIENDLY_FIRE: i8 = 0x01;
     pub(crate) const SEE_FRIENDLY_INVISIBLES: i8 = 0x02;
 
