@@ -1,6 +1,7 @@
 use pumpkin_data::translation;
 use pumpkin_util::PermissionLvl;
 use pumpkin_util::math::vector2::Vector2;
+use pumpkin_util::math::{java_format_fixed, java_number_to_string};
 use pumpkin_util::permission::{Permission, PermissionDefault, PermissionRegistry};
 use pumpkin_util::text::TextComponent;
 
@@ -16,6 +17,7 @@ use crate::command::errors::command_syntax_error::CommandSyntaxError;
 use crate::command::errors::error_types::CommandErrorType;
 use crate::command::node::dispatcher::CommandDispatcher;
 use crate::command::node::{CommandExecutor, CommandExecutorResult};
+use crate::world::border::{MAX_CENTER_COORDINATE, MAX_SIZE};
 
 const DESCRIPTION: &str = "Manages the world border.";
 const PERMISSION: &str = "minecraft:command.worldborder";
@@ -32,15 +34,10 @@ const ERROR_TOO_SMALL: CommandErrorType<0> = CommandErrorType::new(
     translation::java::COMMANDS_WORLDBORDER_SET_FAILED_SMALL,
     translation::java::COMMANDS_WORLDBORDER_SET_FAILED_SMALL,
 );
-const MAX_SIZE: f64 = 5.999_997e7;
-
 const ERROR_TOO_BIG: CommandErrorType<1> = CommandErrorType::new(
     translation::java::COMMANDS_WORLDBORDER_SET_FAILED_BIG,
     translation::java::COMMANDS_WORLDBORDER_SET_FAILED_BIG,
 );
-/// Vanilla `WorldBorder.MAX_CENTER_COORDINATE`.
-const MAX_CENTER_COORDINATE: f64 = 2.999_998_4e7;
-
 const ERROR_TOO_FAR_OUT: CommandErrorType<1> = CommandErrorType::new(
     translation::java::COMMANDS_WORLDBORDER_SET_FAILED_FAR,
     translation::java::COMMANDS_WORLDBORDER_SET_FAILED_FAR,
@@ -62,65 +59,53 @@ const ERROR_SAME_DAMAGE_AMOUNT: CommandErrorType<0> = CommandErrorType::new(
     translation::java::COMMANDS_WORLDBORDER_DAMAGE_AMOUNT_FAILED,
 );
 
-fn set_size(
-    source: &CommandSource,
-    distance: f64,
-    time_in_ticks: i64,
-) -> Result<i32, CommandSyntaxError> {
+fn set_size(source: &CommandSource, distance: f64, ticks: i64) -> Result<i32, CommandSyntaxError> {
     let world = source.world().clone();
-    let (current, diff) = {
+    let current = {
         let mut border = world
             .worldborder
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
-        let current = border.new_diameter;
+        let current = border.size();
 
-        if (current - distance).abs() < f64::EPSILON {
+        if current == distance {
             return Err(ERROR_SAME_SIZE.create_without_context());
         }
         if distance < 1.0 {
             return Err(ERROR_TOO_SMALL.create_without_context());
         }
         if distance > MAX_SIZE {
-            return Err(
-                ERROR_TOO_BIG.create_without_context(TextComponent::text(format!("{MAX_SIZE:.0}")))
-            );
+            return Err(ERROR_TOO_BIG.create_without_context(TextComponent::text(
+                java_number_to_string(MAX_SIZE as f32),
+            )));
         }
 
-        let speed = (time_in_ticks > 0).then(|| time_in_ticks * 50); // ticks to milliseconds
-
-        border.set_diameter(&world, distance, speed);
-        (current, (distance - current) as i32)
+        if ticks > 0 {
+            border.lerp_size_between(&world, current, distance, ticks);
+        } else {
+            border.set_size(&world, distance);
+        }
+        current
     };
 
-    let formatted_distance = format!("{distance:.1}");
-    if time_in_ticks > 0 {
-        let seconds_str = format!("{:.2}", time_in_ticks as f64 / 20.0);
-        if distance > current {
-            source.send_feedback(
-                TextComponent::translate_cross(
-                    translation::java::COMMANDS_WORLDBORDER_SET_GROW,
-                    translation::java::COMMANDS_WORLDBORDER_SET_GROW,
-                    [
-                        TextComponent::text(formatted_distance),
-                        TextComponent::text(seconds_str),
-                    ],
-                ),
-                true,
-            );
+    let formatted_distance = java_format_fixed(distance, 1);
+    if ticks > 0 {
+        let key = if distance > current {
+            translation::java::COMMANDS_WORLDBORDER_SET_GROW
         } else {
-            source.send_feedback(
-                TextComponent::translate_cross(
-                    translation::java::COMMANDS_WORLDBORDER_SET_SHRINK,
-                    translation::java::COMMANDS_WORLDBORDER_SET_SHRINK,
-                    [
-                        TextComponent::text(formatted_distance),
-                        TextComponent::text(seconds_str),
-                    ],
-                ),
-                true,
-            );
-        }
+            translation::java::COMMANDS_WORLDBORDER_SET_SHRINK
+        };
+        source.send_feedback(
+            TextComponent::translate_cross(
+                key,
+                key,
+                [
+                    TextComponent::text(formatted_distance),
+                    TextComponent::text(format_ticks_to_seconds(ticks)),
+                ],
+            ),
+            true,
+        );
     } else {
         source.send_feedback(
             TextComponent::translate_cross(
@@ -132,36 +117,45 @@ fn set_size(
         );
     }
 
-    Ok(diff)
+    Ok((distance - current) as i32)
+}
+
+/// Vanilla `WorldBorderCommand.formatTicksToSeconds`.
+fn format_ticks_to_seconds(ticks: i64) -> String {
+    java_format_fixed(ticks as f64 / 20.0, 2)
 }
 
 fn set_center(source: &CommandSource, center: Vector2<f64>) -> Result<i32, CommandSyntaxError> {
+    // Vanilla `Vec2Argument.getVec2` narrows the position to floats
+    let x = f64::from(center.x as f32);
+    let z = f64::from(center.y as f32);
     let world = source.world().clone();
     let mut border = world
         .worldborder
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
 
-    if (border.center_x - center.x).abs() < f64::EPSILON
-        && (border.center_z - center.y).abs() < f64::EPSILON
-    {
+    if border.center_x == x && border.center_z == z {
         return Err(ERROR_SAME_CENTER.create_without_context());
     }
 
-    if center.x.abs() > MAX_CENTER_COORDINATE || center.y.abs() > MAX_CENTER_COORDINATE {
-        return Err(ERROR_TOO_FAR_OUT
-            .create_without_context(TextComponent::text(format!("{MAX_CENTER_COORDINATE:.0}"))));
+    if x.abs() > MAX_CENTER_COORDINATE || z.abs() > MAX_CENTER_COORDINATE {
+        return Err(
+            ERROR_TOO_FAR_OUT.create_without_context(TextComponent::text(java_number_to_string(
+                MAX_CENTER_COORDINATE,
+            ))),
+        );
     }
 
-    border.set_center(&world, center.x, center.y);
+    border.set_center(&world, x, z);
 
     source.send_feedback(
         TextComponent::translate_cross(
             translation::java::COMMANDS_WORLDBORDER_CENTER_SUCCESS,
             translation::java::COMMANDS_WORLDBORDER_CENTER_SUCCESS,
             [
-                TextComponent::text(format!("{:.2}", center.x)),
-                TextComponent::text(format!("{:.2}", center.y)),
+                TextComponent::text(java_format_fixed(x, 2)),
+                TextComponent::text(java_format_fixed(z, 2)),
             ],
         ),
         true,
@@ -177,13 +171,13 @@ fn get_size(source: &CommandSource) -> Result<i32, CommandSyntaxError> {
         .worldborder
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner)
-        .new_diameter;
+        .size();
 
     source.send_feedback(
         TextComponent::translate_cross(
             translation::java::COMMANDS_WORLDBORDER_GET,
             translation::java::COMMANDS_WORLDBORDER_GET,
-            [TextComponent::text(format!("{size:.0}"))],
+            [TextComponent::text(java_format_fixed(size, 0))],
         ),
         false,
     );
@@ -201,17 +195,20 @@ fn set_damage_amount(
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
 
-    if (border.damage_per_block - damage_per_block).abs() < f32::EPSILON {
+    if border.damage_per_block == f64::from(damage_per_block) {
         return Err(ERROR_SAME_DAMAGE_AMOUNT.create_without_context());
     }
 
-    border.set_damage_per_block(damage_per_block);
+    border.damage_per_block = f64::from(damage_per_block);
 
     source.send_feedback(
         TextComponent::translate_cross(
             translation::java::COMMANDS_WORLDBORDER_DAMAGE_AMOUNT_SUCCESS,
             translation::java::COMMANDS_WORLDBORDER_DAMAGE_AMOUNT_SUCCESS,
-            [TextComponent::text(format!("{damage_per_block:.2}"))],
+            [TextComponent::text(java_format_fixed(
+                f64::from(damage_per_block),
+                2,
+            ))],
         ),
         true,
     );
@@ -226,17 +223,20 @@ fn set_damage_buffer(source: &CommandSource, distance: f32) -> Result<i32, Comma
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
 
-    if (border.buffer - distance).abs() < f32::EPSILON {
+    if border.safe_zone == f64::from(distance) {
         return Err(ERROR_SAME_DAMAGE_BUFFER.create_without_context());
     }
 
-    border.set_damage_buffer(distance);
+    border.safe_zone = f64::from(distance);
 
     source.send_feedback(
         TextComponent::translate_cross(
             translation::java::COMMANDS_WORLDBORDER_DAMAGE_BUFFER_SUCCESS,
             translation::java::COMMANDS_WORLDBORDER_DAMAGE_BUFFER_SUCCESS,
-            [TextComponent::text(format!("{distance:.2}"))],
+            [TextComponent::text(java_format_fixed(
+                f64::from(distance),
+                2,
+            ))],
         ),
         true,
     );
@@ -255,7 +255,7 @@ fn set_warning_distance(source: &CommandSource, distance: i32) -> Result<i32, Co
         return Err(ERROR_SAME_WARNING_DISTANCE.create_without_context());
     }
 
-    border.set_warning_distance(&world, distance);
+    border.set_warning_blocks(&world, distance);
 
     source.send_feedback(
         TextComponent::translate_cross(
@@ -280,13 +280,15 @@ fn set_warning_time(source: &CommandSource, ticks: i32) -> Result<i32, CommandSy
         return Err(ERROR_SAME_WARNING_TIME.create_without_context());
     }
 
-    border.set_warning_delay(&world, ticks);
+    border.set_warning_time(&world, ticks);
 
     source.send_feedback(
         TextComponent::translate_cross(
             translation::java::COMMANDS_WORLDBORDER_WARNING_TIME_SUCCESS,
             translation::java::COMMANDS_WORLDBORDER_WARNING_TIME_SUCCESS,
-            [TextComponent::text(format!("{:.2}", ticks as f64 / 20.0))],
+            [TextComponent::text(format_ticks_to_seconds(i64::from(
+                ticks,
+            )))],
         ),
         true,
     );
@@ -308,20 +310,25 @@ impl CommandExecutor for SetSizeExecutor {
             0
         };
 
-        let target_distance = if self.is_add {
-            let current = context
+        // Vanilla `add` grows from the current size and adds the remaining lerp time to `time`
+        let (distance, time) = if self.is_add {
+            let border = context
                 .source
                 .world()
                 .worldborder
                 .lock()
-                .unwrap_or_else(std::sync::PoisonError::into_inner)
-                .new_diameter;
-            current + distance
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            let time = if self.has_time {
+                border.lerp_time() + time
+            } else {
+                0
+            };
+            (border.size() + distance, time)
         } else {
-            distance
+            (distance, time)
         };
 
-        set_size(&context.source, target_distance, time)
+        set_size(&context.source, distance, time)
     }
 }
 
@@ -390,38 +397,32 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
             .requires(PERMISSION)
             .then(
                 literal("add").then(
-                    argument(
-                        "distance",
-                        DoubleArgumentType::new(-5.999_997e7, 5.999_997e7),
-                    )
-                    .executes(SetSizeExecutor {
-                        is_add: true,
-                        has_time: false,
-                    })
-                    .then(
-                        argument("time", TimeArgumentType::new(0)).executes(SetSizeExecutor {
+                    argument("distance", DoubleArgumentType::new(-MAX_SIZE, MAX_SIZE))
+                        .executes(SetSizeExecutor {
                             is_add: true,
-                            has_time: true,
-                        }),
-                    ),
+                            has_time: false,
+                        })
+                        .then(argument("time", TimeArgumentType::new(0)).executes(
+                            SetSizeExecutor {
+                                is_add: true,
+                                has_time: true,
+                            },
+                        )),
                 ),
             )
             .then(
                 literal("set").then(
-                    argument(
-                        "distance",
-                        DoubleArgumentType::new(-5.999_997e7, 5.999_997e7),
-                    )
-                    .executes(SetSizeExecutor {
-                        is_add: false,
-                        has_time: false,
-                    })
-                    .then(
-                        argument("time", TimeArgumentType::new(0)).executes(SetSizeExecutor {
+                    argument("distance", DoubleArgumentType::new(-MAX_SIZE, MAX_SIZE))
+                        .executes(SetSizeExecutor {
                             is_add: false,
-                            has_time: true,
-                        }),
-                    ),
+                            has_time: false,
+                        })
+                        .then(argument("time", TimeArgumentType::new(0)).executes(
+                            SetSizeExecutor {
+                                is_add: false,
+                                has_time: true,
+                            },
+                        )),
                 ),
             )
             .then(

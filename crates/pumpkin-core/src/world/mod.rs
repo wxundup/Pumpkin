@@ -481,6 +481,10 @@ impl World {
             let _ = level.rt_handle.set(server_arc.runtime.clone());
         }
 
+        let worldborder =
+            Worldborder::new(&pumpkin_world::world_info::data_files::read_world_border(
+                &level.level_folder.dim_folder,
+            ));
         let forced_chunks: FxHashSet<_> =
             pumpkin_world::world_info::data_files::read_forced_chunks(
                 &level.level_folder.dim_folder,
@@ -506,14 +510,7 @@ impl World {
             entity_index: Arc::default(),
             island_schedule: std::sync::Mutex::default(),
             scoreboard: std::sync::Mutex::new(Scoreboard::default()),
-            worldborder: std::sync::Mutex::new(Worldborder::new(
-                0.0,
-                0.0,
-                5.999_996_8E7,
-                0,
-                5,
-                300,
-            )),
+            worldborder: std::sync::Mutex::new(worldborder),
             level_time: std::sync::Mutex::new(LevelTime::new()),
             dimension,
             weather: std::sync::Mutex::new(Weather::new()),
@@ -819,6 +816,7 @@ impl World {
 
     pub async fn shutdown(&self) {
         self.save_forced_chunks().await;
+        self.save_world_border().await;
         let entities = self.entities.load_full();
         self.save_entities_by_chunk(&entities, self.level.live_entity_chunk_positions(), false)
             .await;
@@ -1865,6 +1863,13 @@ impl World {
             }
         }
         self.update_active_chunks();
+        // Vanilla `ServerLevel.tick`: the border moves before weather and time
+        if server.tick_rate_manager.runs_normally() {
+            self.worldborder
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .tick();
+        }
         self.tick_environment();
         let mut raids = {
             let mut guard = self
@@ -8460,8 +8465,27 @@ impl World {
         }
     }
 
+    async fn save_world_border(&self) {
+        let settings = self
+            .worldborder
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .settings();
+        let folder = self.level.level_folder.dim_folder.clone();
+        match tokio::task::spawn_blocking(move || {
+            pumpkin_world::world_info::data_files::write_world_border(&folder, &settings)
+        })
+        .await
+        {
+            Ok(Ok(())) => {}
+            Ok(Err(error)) => warn!("Failed to save the world border: {error}"),
+            Err(error) => warn!("Failed to save the world border: {error}"),
+        }
+    }
+
     pub async fn save(&self) {
         self.save_forced_chunks().await;
+        self.save_world_border().await;
         let entities = self.entities.load_full();
         self.save_entities_by_chunk(&entities, self.level.live_entity_chunk_positions(), false)
             .await;

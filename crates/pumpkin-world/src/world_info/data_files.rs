@@ -371,6 +371,111 @@ pub fn write_forced_chunks(
     Ok(())
 }
 
+/// Vanilla `WorldBorder.MAX_SIZE`.
+pub const WORLD_BORDER_MAX_SIZE: f64 = 5.999_997E7f32 as f64;
+/// Vanilla `WorldBorder.MAX_CENTER_COORDINATE`.
+pub const WORLD_BORDER_MAX_CENTER_COORDINATE: f64 = 2.999_998_4E7;
+const WORLD_BORDER_FILE: &str = "world_border.dat";
+
+/// Vanilla `WorldBorder.Settings`, saved per dimension in `world_border.dat`.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub struct WorldBorderData {
+    pub center_x: f64,
+    pub center_z: f64,
+    pub damage_per_block: f64,
+    pub safe_zone: f64,
+    pub warning_blocks: i32,
+    pub warning_time: i32,
+    pub size: f64,
+    pub lerp_time: i64,
+    pub lerp_target: f64,
+}
+
+impl Default for WorldBorderData {
+    /// Vanilla `WorldBorder.Settings.DEFAULT`.
+    fn default() -> Self {
+        Self {
+            center_x: 0.0,
+            center_z: 0.0,
+            damage_per_block: 0.2,
+            safe_zone: 5.0,
+            warning_blocks: 5,
+            warning_time: 300,
+            size: WORLD_BORDER_MAX_SIZE,
+            lerp_time: 0,
+            lerp_target: 0.0,
+        }
+    }
+}
+
+impl WorldBorderData {
+    fn from_nbt(data: &NbtCompound) -> Option<Self> {
+        let center = |name| {
+            data.get_numeric_double(name)
+                .filter(|value| value.abs() <= WORLD_BORDER_MAX_CENTER_COORDINATE)
+        };
+        Some(Self {
+            center_x: center("center_x")?,
+            center_z: center("center_z")?,
+            damage_per_block: data.get_numeric_double("damage_per_block")?,
+            safe_zone: data.get_numeric_double("safe_zone")?,
+            warning_blocks: data.get_int("warning_blocks")?,
+            warning_time: data.get_int("warning_time")?,
+            size: data.get_numeric_double("size")?,
+            lerp_time: data.get_long("lerp_time")?,
+            lerp_target: data.get_numeric_double("lerp_target")?,
+        })
+    }
+}
+
+/// Reads a dimension's world border, or the default when the file is missing or invalid.
+pub fn read_world_border(dimension_folder: &Path) -> WorldBorderData {
+    let path = minecraft_data_dir(dimension_folder).join(WORLD_BORDER_FILE);
+    match read_ticket_storage(&path) {
+        Ok(None) => WorldBorderData::default(),
+        Ok(Some(root)) => root
+            .get_compound("data")
+            .and_then(WorldBorderData::from_nbt)
+            .unwrap_or_else(|| {
+                warn!("world_border.dat is invalid, using the default border");
+                WorldBorderData::default()
+            }),
+        Err(error) => {
+            warn!("Failed to read world_border.dat, using the default border: {error}");
+            WorldBorderData::default()
+        }
+    }
+}
+
+pub fn write_world_border(
+    dimension_folder: &Path,
+    border: &WorldBorderData,
+) -> Result<(), WorldInfoError> {
+    let directory = ensure_minecraft_data_dir(dimension_folder)?;
+    let mut data = NbtCompound::new();
+    data.put_double("center_x", border.center_x);
+    data.put_double("center_z", border.center_z);
+    data.put_double("damage_per_block", border.damage_per_block);
+    data.put_double("safe_zone", border.safe_zone);
+    data.put_int("warning_blocks", border.warning_blocks);
+    data.put_int("warning_time", border.warning_time);
+    data.put_double("size", border.size);
+    data.put_long("lerp_time", border.lerp_time);
+    data.put_double("lerp_target", border.lerp_target);
+    let mut root = NbtCompound::new();
+    root.put_int("DataVersion", MAXIMUM_SUPPORTED_WORLD_DATA_VERSION);
+    root.put_compound("data", data);
+
+    let temporary = directory.join("world_border.dat.tmp");
+    let mut writer = BufWriter::new(File::create(&temporary)?);
+    pumpkin_nbt::nbt_compress::write_gzip_compound_tag(root, &mut writer)
+        .map_err(|e| WorldInfoError::SerializationError(e.to_string()))?;
+    writer.flush()?;
+    drop(writer);
+    fs::rename(temporary, directory.join(WORLD_BORDER_FILE))?;
+    Ok(())
+}
+
 #[must_use]
 pub fn json_to_nbt_tag(val: &serde_json::Value) -> NbtTag {
     match val {

@@ -2500,6 +2500,7 @@ impl Entity {
         }
         let (mut colliders, _) = self.world.load().get_block_collisions(step_up_box, caller);
         colliders.extend(entity_colliders.iter().copied());
+        colliders.extend(self.border_colliders(&step_up_box).into_iter().flatten());
 
         for step_height in Self::candidate_step_up_heights(
             &grounded_box,
@@ -2666,6 +2667,16 @@ impl Entity {
         collision.movement
     }
 
+    /// Vanilla `Entity.collectColliders` world border part.
+    fn border_colliders(&self, query: &BoundingBox) -> Option<[BoundingBox; 4]> {
+        self.world
+            .load()
+            .worldborder
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .border_collision(self, query)
+    }
+
     pub(crate) fn get_entity_collisions(
         &self,
         test_area: &BoundingBox,
@@ -2705,12 +2716,12 @@ impl Entity {
     ) -> Collision {
         let bounding_box = self.bounding_box.load();
 
-        let (mut collisions, block_positions) = self
-            .world
-            .load()
-            .get_block_collisions(bounding_box.stretch(movement), caller);
+        let query = bounding_box.stretch(movement);
+        let (mut collisions, block_positions) =
+            self.world.load().get_block_collisions(query, caller);
 
         collisions.extend(entity_colliders.iter().copied());
+        collisions.extend(self.border_colliders(&query).into_iter().flatten());
 
         if collisions.is_empty() {
             return Collision::free(movement);

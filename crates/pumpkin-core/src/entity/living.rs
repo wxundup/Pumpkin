@@ -2227,6 +2227,22 @@ impl LivingEntity {
         }
     }
 
+    /// Vanilla `LivingEntity.baseTick` world border damage.
+    fn outside_border_damage(&self) -> Option<f32> {
+        let world = self.entity.world.load();
+        let border = world
+            .worldborder
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        if border.is_within_bounds_aabb(&self.entity.bounding_box.load()) {
+            return None;
+        }
+        let pos = self.entity.pos.load();
+        let dist = border.get_distance_to_border(pos.x, pos.z) + border.safe_zone;
+        (dist < 0.0 && border.damage_per_block > 0.0)
+            .then(|| ((-dist * border.damage_per_block).floor() as i32).max(1) as f32)
+    }
+
     pub(crate) fn push_entities(&self, dyn_self: &dyn EntityBase) {
         if dyn_self.get_mob().is_some_and(|mob| !mob.pushes_entities()) {
             return;
@@ -4889,6 +4905,8 @@ impl EntityBase for LivingEntity {
                     .is_some_and(super::player::Player::is_sleeping)
             {
                 caller.damage(caller, 1.0, DamageType::IN_WALL);
+            } else if let Some(amount) = self.outside_border_damage() {
+                caller.damage(caller, amount, DamageType::OUTSIDE_BORDER);
             }
 
             // Players push from `World::tick` once all players ticked
