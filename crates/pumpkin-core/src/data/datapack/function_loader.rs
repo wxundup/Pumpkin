@@ -8,6 +8,7 @@ use pumpkin_command::string_reader::StringReader;
 use pumpkin_data::translation;
 use pumpkin_nbt::compound::NbtCompound;
 use pumpkin_nbt::tag::NbtTag;
+use pumpkin_util::identifier::Identifier;
 use pumpkin_util::text::TextComponent;
 
 pub fn load_test_functions<S: std::hash::BuildHasher>(
@@ -282,10 +283,47 @@ fn load_functions_recursive<S: std::hash::BuildHasher>(
     }
 }
 
+/// One `values` entry of a tag file, vanilla `TagEntry`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TagEntry {
+    id: String,
+    tag: bool,
+    required: bool,
+}
+
+impl std::fmt::Display for TagEntry {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let prefix = if self.tag { "#" } else { "" };
+        let suffix = if self.required { "" } else { "?" };
+        write!(f, "{prefix}{}{suffix}", self.id)
+    }
+}
+
+impl TagEntry {
+    fn parse(value: &serde_json::Value) -> Option<Self> {
+        let (raw, required) = match value {
+            serde_json::Value::String(raw) => (raw.as_str(), true),
+            serde_json::Value::Object(entry) => (
+                entry.get("id")?.as_str()?,
+                match entry.get("required") {
+                    None => true,
+                    Some(required) => required.as_bool()?,
+                },
+            ),
+            _ => return None,
+        };
+        let (tag, raw) = raw
+            .strip_prefix('#')
+            .map_or((false, raw), |raw| (true, raw));
+        let id = Identifier::try_from(raw).ok()?.to_string();
+        Some(Self { id, tag, required })
+    }
+}
+
 pub fn load_function_tags_from_dir<S: std::hash::BuildHasher>(
     namespace: &str,
     tags_dir: &Path,
-    function_tags: &mut HashMap<String, Vec<String>, S>,
+    function_tags: &mut HashMap<String, Vec<TagEntry>, S>,
 ) {
     let function_tags_dir = tags_dir.join("function");
     let function_tags_dir_plural = tags_dir.join("functions");
@@ -300,7 +338,7 @@ fn load_tags_recursive<S: std::hash::BuildHasher>(
     namespace: &str,
     base_dir: &Path,
     current_dir: &Path,
-    tags: &mut HashMap<String, Vec<String>, S>,
+    tags: &mut HashMap<String, Vec<TagEntry>, S>,
 ) {
     let Ok(entries) = fs::read_dir(current_dir) else {
         return;
@@ -320,18 +358,95 @@ fn load_tags_recursive<S: std::hash::BuildHasher>(
             }
             let stem_path = stem_path.replace('\\', "/");
             let tag_id = format!("{namespace}:{stem_path}");
-            if let Ok(content) = super::read_json_file(&path)
-                && let Ok(val) = serde_json::from_str::<serde_json::Value>(&content)
-                && let Some(values_arr) = val.get("values").and_then(serde_json::Value::as_array)
-            {
-                let list: Vec<String> = values_arr
-                    .iter()
-                    .filter_map(|v| v.as_str().map(ToString::to_string))
-                    .collect();
-                tags.entry(tag_id).or_default().extend(list);
+            let Some((replace, values)) = super::read_json_file(&path)
+                .ok()
+                .and_then(|content| serde_json::from_str::<serde_json::Value>(&content).ok())
+                .and_then(|file| {
+                    let replace = match file.get("replace") {
+                        None => false,
+                        Some(replace) => replace.as_bool()?,
+                    };
+                    let values = file
+                        .get("values")?
+                        .as_array()?
+                        .iter()
+                        .map(TagEntry::parse)
+                        .collect::<Option<Vec<_>>>()?;
+                    Some((replace, values))
+                })
+            else {
+                tracing::error!("Couldn't read tag list {tag_id} from {}", path.display());
+                continue;
+            };
+            let contents = tags.entry(tag_id).or_default();
+            if replace {
+                contents.clear();
             }
+            contents.extend(values);
         }
     }
+}
+
+/// Vanilla `TagLoader.build`: nested tags are resolved first, values keep their first position,
+/// and a tag missing a required reference is not loaded at all.
+pub fn build_function_tags<S: std::hash::BuildHasher, T>(
+    entries: &HashMap<String, Vec<TagEntry>, S>,
+    functions: &HashMap<String, T, S>,
+) -> HashMap<String, Vec<String>> {
+    fn build<S: std::hash::BuildHasher, T>(
+        id: &str,
+        entries: &HashMap<String, Vec<TagEntry>, S>,
+        functions: &HashMap<String, T, S>,
+        built: &mut HashMap<String, Option<Vec<String>>>,
+    ) {
+        if built.contains_key(id) {
+            return;
+        }
+        // A tag that reaches itself again is missing that reference, like a dependency cycle.
+        built.insert(id.to_string(), None);
+        let mut values: Vec<String> = Vec::new();
+        let mut missing = Vec::new();
+        for entry in &entries[id] {
+            let found = if entry.tag {
+                if entries.contains_key(&entry.id) {
+                    build(&entry.id, entries, functions, built);
+                }
+                built.get(&entry.id).cloned().flatten()
+            } else {
+                functions
+                    .contains_key(&entry.id)
+                    .then(|| vec![entry.id.clone()])
+            };
+            match found {
+                Some(found) => {
+                    for value in found {
+                        if !values.contains(&value) {
+                            values.push(value);
+                        }
+                    }
+                }
+                None if entry.required => missing.push(entry.to_string()),
+                None => {}
+            }
+        }
+        if missing.is_empty() {
+            built.insert(id.to_string(), Some(values));
+        } else {
+            tracing::error!(
+                "Couldn't load tag {id} as it is missing following references: {}",
+                missing.join(", ")
+            );
+        }
+    }
+
+    let mut built = HashMap::new();
+    for id in entries.keys() {
+        build(id, entries, functions, &mut built);
+    }
+    built
+        .into_iter()
+        .filter_map(|(id, values)| Some((id, values?)))
+        .collect()
 }
 
 #[cfg(test)]

@@ -270,7 +270,7 @@ impl DatapackManager {
         if function_count > 0 {
             info!("Loaded {function_count} function(s)");
         }
-        let mut all_function_tags: HashMap<String, Vec<String>> = HashMap::new();
+        let mut all_function_tags: HashMap<String, Vec<function_loader::TagEntry>> = HashMap::new();
         let mut all_test_instances: TestInstanceRegistry = HashMap::new();
         let mut all_context_int_providers: ContextProviderRegistry = HashMap::new();
         let mut all_context_float_providers: ContextProviderRegistry = HashMap::new();
@@ -347,6 +347,8 @@ impl DatapackManager {
             .loaded_packs
             .write()
             .unwrap_or_else(std::sync::PoisonError::into_inner) = loaded_packs_vec;
+        let all_function_tags =
+            function_loader::build_function_tags(&all_function_tags, &all_functions);
         let all_functions = share_function_bodies(all_functions);
         *self
             .functions
@@ -1899,7 +1901,7 @@ fn build_damage_type_registry(
 struct PackContentAccumulators<'a> {
     recipes: &'a mut Vec<DynamicRecipe>,
     functions: &'a mut HashMap<String, Vec<String>>,
-    function_tags: &'a mut HashMap<String, Vec<String>>,
+    function_tags: &'a mut HashMap<String, Vec<function_loader::TagEntry>>,
     test_instances: &'a mut TestInstanceRegistry,
     damage_types: &'a mut HashMap<String, DamageTypeDefinition>,
     context_int_providers: &'a mut ContextProviderRegistry,
