@@ -128,8 +128,12 @@ pub fn snbt_colorful_display(tag: &NbtTag, depth: usize) -> TextComponent {
         NbtTag::Short(value) => number(value.to_string()).add_child(suffix("s")),
         NbtTag::Int(value) => number(value.to_string()),
         NbtTag::Long(value) => number(value.to_string()).add_child(suffix("L")),
-        NbtTag::Float(value) => number(format!("{value:?}")).add_child(suffix("f")),
-        NbtTag::Double(value) => number(format!("{value:?}")).add_child(suffix("d")),
+        NbtTag::Float(value) => {
+            number(java_number_to_string(without_negative_zero(*value))).add_child(suffix("f"))
+        }
+        NbtTag::Double(value) => {
+            number(java_number_to_string(without_negative_zero(*value))).add_child(suffix("d"))
+        }
         NbtTag::String(value) => quoted(value, NamedColor::Green),
         NbtTag::ByteArray(value) => array(
             "B",

@@ -7,7 +7,7 @@ use uuid::Uuid;
 use crate::deserializer::NbtReadHelper;
 use crate::serializer::NbtWriteHelper;
 use crate::tag::NbtTag;
-use crate::{END_ID, Error, Nbt};
+use crate::{END_ID, Error, Nbt, java_number_to_string, without_negative_zero};
 use std::collections::hash_map::IntoIter;
 use std::io::ErrorKind;
 
@@ -481,8 +481,8 @@ impl Display for NbtTag {
             Self::Short(v) => write!(f, "{v}s"),
             Self::Int(v) => write!(f, "{v}"),
             Self::Long(v) => write!(f, "{v}L"),
-            Self::Float(v) => write!(f, "{v:?}f"),
-            Self::Double(v) => write!(f, "{v:?}d"),
+            Self::Float(v) => write!(f, "{}f", java_number_to_string(without_negative_zero(*v))),
+            Self::Double(v) => write!(f, "{}d", java_number_to_string(without_negative_zero(*v))),
             Self::String(v) => quote_and_escape(v, f),
             Self::Compound(v) => write!(f, "{v}"),
             Self::ByteArray(v) => {

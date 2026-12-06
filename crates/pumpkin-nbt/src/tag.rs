@@ -133,8 +133,8 @@ impl NbtTag {
             Self::Short(short) => w.write_i16(short)?,
             Self::Int(int) => w.write_i32(int)?,
             Self::Long(long) => w.write_i64(long)?,
-            Self::Float(float) => w.write_f32(float)?,
-            Self::Double(double) => w.write_f64(double)?,
+            Self::Float(float) => w.write_f32(crate::without_negative_zero(float))?,
+            Self::Double(double) => w.write_f64(crate::without_negative_zero(double))?,
             Self::ByteArray(byte_array) => {
                 let len = byte_array.len();
                 if len > i32::MAX as usize {
