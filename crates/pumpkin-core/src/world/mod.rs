@@ -1842,7 +1842,6 @@ impl World {
         let start = std::time::Instant::now();
 
         self.flush_block_updates();
-        self.flush_synced_block_events();
         // Scan newly loaded chunks for POIs before the packets, so `/locate poi` finds them.
         self.process_poi_chunks();
         // Vanilla `processPacketsAndTick` handles every player's queued packets before the level
@@ -1877,6 +1876,8 @@ impl World {
         let t_chunks = std::time::Instant::now();
         self.tick_chunks();
         let chunk_elapsed = t_chunks.elapsed();
+        // Vanilla `runBlockEvents` follows the chunk tick, so events from this tick's packets go out now
+        self.flush_synced_block_events();
 
         let players = self.players.load();
         let player_count = players.len();

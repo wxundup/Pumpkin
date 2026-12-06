@@ -1473,6 +1473,9 @@ impl Server {
                 self.tick_players_and_network();
             }
             self.flush_pending_block_updates();
+            for player in &suspended {
+                player.flush_block_change_ack();
+            }
             Self::resume_player_flushes(&suspended);
         });
     }

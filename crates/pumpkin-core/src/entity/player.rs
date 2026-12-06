@@ -3266,6 +3266,14 @@ impl Player {
         self.try_send_client_packet(&packet);
     }
 
+    /// Sends vanilla's tick-end block change ack. Call it after the block update flush so
+    /// predictions resolve against the authoritative states.
+    pub fn flush_block_change_ack(&self) {
+        if let ClientPlatform::Java(client) = self.client.as_ref() {
+            self.send_block_change_ack(client);
+        }
+    }
+
     /// Sends the pending block-change ACK, then re-sends block entity data queued by a rejected
     /// break. The data must follow the ACK: before it the client still predicts the position as
     /// air and drops the block entity packet.
@@ -3300,15 +3308,6 @@ impl Player {
 
     pub fn process_inbound_packets(&self) {
         const MAX_PACKETS_PER_TICK: usize = 64;
-
-        // Both callers run this after the world's block-update flush. Acknowledge the previous
-        // tick's predictions here so Java clients receive the authoritative block states before
-        // resolving those predictions. Sending the ACK from the packet loop would make doors and
-        // other predicted blocks briefly revert because their updates are not flushed until the
-        // next tick.
-        if let ClientPlatform::Java(client) = self.client.as_ref() {
-            self.send_block_change_ack(client);
-        }
 
         if self.inbound_packets.is_empty() {
             return;
