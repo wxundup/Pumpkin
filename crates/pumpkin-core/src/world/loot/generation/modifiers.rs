@@ -2,20 +2,29 @@ use std::borrow::Cow;
 
 use pumpkin_data::data_component::DataComponent;
 use pumpkin_data::data_component_impl::{
-    DataComponentImpl, InstrumentImpl, MAX_ENCHANTMENT_LEVEL, OminousBottleAmplifierImpl,
-    PotionContentsImpl, read_data,
+    DataComponentImpl, InstrumentImpl, MAX_ENCHANTMENT_LEVEL, MapIdImpl,
+    OminousBottleAmplifierImpl, PotionContentsImpl, read_data,
 };
 use pumpkin_data::instrument::Instrument;
+use pumpkin_data::map_decoration::MapDecorationType;
 use pumpkin_data::potion::Potion;
+use pumpkin_data::structures::StructureKeys;
 use pumpkin_data::tag::{RegistryKey, get_tag_values};
 use pumpkin_data::{Enchantment, item::Item, item_stack::ItemStack};
 use pumpkin_util::loot_table::parser::{parse_functions, provider};
+use pumpkin_util::math::position::BlockPos;
 use pumpkin_util::random::RandomImpl;
 use serde_json::Value;
 
 use super::super::predicates::{item_matches, json_to_nbt};
 use super::{Condition, Generator, Stack};
 use crate::enchantment::EnchantmentHelper;
+use crate::world::map::{MAX_SCALE, create_exploration_map};
+
+/// Vanilla `ExplorationMapFunction.DEFAULT_ZOOM`.
+const DEFAULT_ZOOM: i8 = 2;
+/// Vanilla `ExplorationMapFunction.DEFAULT_SEARCH_RADIUS`.
+const DEFAULT_SEARCH_RADIUS: i32 = 50;
 
 impl Stack {
     fn with_item_stack<R>(&mut self, update: impl FnOnce(&mut ItemStack) -> R) -> R {
@@ -88,6 +97,7 @@ impl Generator<'_, '_> {
             "set_ominous_bottle_amplifier" => self.set_ominous_bottle_amplifier(&modifier, stack),
             "set_instrument" => self.set_instrument(&modifier, stack),
             "filtered" => self.filtered(&modifier, stack),
+            "exploration_map" => self.exploration_map(&modifier, stack),
             "discard" => {
                 *stack = Stack {
                     item: &Item::AIR,
@@ -247,6 +257,65 @@ impl Generator<'_, '_> {
                 });
             });
         }
+    }
+
+    /// Vanilla `ExplorationMapFunction.run`, without `renderBiomePreviewMap` and without
+    /// `skip_existing_chunks`, since Pumpkin doesn't track structure references.
+    fn exploration_map(&self, modifier: &Value, stack: &mut Stack) {
+        if stack.count <= 0 || stack.item == &Item::AIR {
+            return;
+        }
+        let (Some(world), Some(origin)) = (self.params.world, self.params.position) else {
+            return;
+        };
+        let Some(destination) = modifier.get("destination") else {
+            return;
+        };
+        let Some(decoration) = modifier
+            .get("decoration")
+            .and_then(Value::as_str)
+            .map_or(Some(&MapDecorationType::MANSION), |name| {
+                MapDecorationType::from_name(name.strip_prefix("minecraft:").unwrap_or(name))
+            })
+        else {
+            return;
+        };
+        let zoom = modifier
+            .get("zoom")
+            .and_then(Value::as_i64)
+            .map_or(DEFAULT_ZOOM, |zoom| {
+                zoom.clamp(0, i64::from(MAX_SCALE)) as i8
+            });
+        let search_radius = modifier
+            .get("search_radius")
+            .and_then(Value::as_i64)
+            .and_then(|radius| i32::try_from(radius).ok())
+            .unwrap_or(DEFAULT_SEARCH_RADIUS);
+        let wanted: Vec<_> = holder_set(destination, RegistryKey::WorldgenStructure)
+            .into_iter()
+            .filter_map(StructureKeys::from_name)
+            .collect();
+
+        // Stronghold rings still being computed count as a miss.
+        let Ok(Some((target, _))) =
+            world.find_nearest_map_structure(&wanted, BlockPos::floored_v(origin), search_radius)
+        else {
+            return;
+        };
+        let Some(server) = world.server.upgrade() else {
+            return;
+        };
+        let map_id = create_exploration_map(
+            &server,
+            world.dimension.clone(),
+            target,
+            zoom,
+            decoration.id as i32,
+        );
+        stack.set_component(
+            DataComponent::MapId,
+            Some(MapIdImpl { id: map_id }.to_dyn()),
+        );
     }
 
     /// Vanilla `FilteredFunction.run`.

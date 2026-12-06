@@ -613,7 +613,24 @@ pub(super) fn item_matches(tool: &ItemStack, predicate: &Value) -> bool {
                         "stored_enchantments" => match_enchantments(tool, requirements, true),
                         "damage" => match_damage(tool, requirements),
                         "custom_data" => match_custom_data(tool, requirements),
-                        _ => false,
+                        // Predicate types that aren't evaluated yet. Vanilla reads these names
+                        // as predicate types before component ids.
+                        "potion_contents"
+                        | "container"
+                        | "bundle_contents"
+                        | "firework_explosion"
+                        | "fireworks"
+                        | "writable_book_content"
+                        | "written_book_content"
+                        | "attribute_modifiers"
+                        | "trim"
+                        | "jukebox_playable"
+                        | "villager/variant" => false,
+                        // Any other component id is vanilla's `AnyValue`: the component only
+                        // has to be present.
+                        _ => DataComponent::try_from_name(key).is_some_and(|component| {
+                            get_item_data_component(tool, component).is_some()
+                        }),
                     }
                 })
             }),

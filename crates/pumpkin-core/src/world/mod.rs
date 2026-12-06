@@ -86,6 +86,7 @@ use pumpkin_data::entity::MobCategory;
 use pumpkin_data::fluid::FluidState;
 use pumpkin_data::game_rules::{GameRule, GameRuleValue};
 use pumpkin_data::noise_settings::NoiseSettings;
+use pumpkin_data::structures::{StructureKeys, StructureSet};
 use pumpkin_data::{
     Block, BlockStateId,
     entity::{EntityStatus, EntityType},
@@ -7225,6 +7226,91 @@ impl World {
             .has_structure_piece_at(pos, &wanted)
     }
 
+    /// Vanilla `ServerLevel.findNearestMapStructure`: the nearest start of one of `wanted`
+    /// within `max_search_radius` placement regions, and which structure it is.
+    pub fn find_nearest_map_structure(
+        &self,
+        wanted: &[StructureKeys],
+        origin: BlockPos,
+        max_search_radius: i32,
+    ) -> Result<Option<(BlockPos, StructureKeys)>, StrongholdsPending> {
+        use pumpkin_data::structures::StructurePlacementType;
+        use pumpkin_world::generation::generator::structure_finder::{
+            StructureSearch, find_nearest_structure, find_nearest_structure_start,
+        };
+
+        // A structure is located through the placement of the set that holds
+        // it, but only that structure counts as a hit: `minecraft:fortress`
+        // must not report a bastion just because both share
+        // `minecraft:nether_complexes`. Mirrors the `placementScans` map in
+        // vanilla's `ChunkGenerator.findNearestMapStructure`.
+        let seed = self.level.seed.0;
+        let world_gen = self.level.world_gen.load_full();
+
+        let mut scans: Vec<(usize, Vec<StructureKeys>)> = Vec::new();
+        for &key in wanted {
+            let Some(set_index) = structure_set_containing(key) else {
+                continue;
+            };
+            if !world_gen.can_locate_structure(set_index, key) {
+                continue;
+            }
+            if let Some((_, keys)) = scans.iter_mut().find(|(index, _)| *index == set_index) {
+                keys.push(key);
+            } else {
+                scans.push((set_index, vec![key]));
+            }
+        }
+
+        let distance_sq = |pos: &BlockPos| {
+            let dx = f64::from(pos.0.x - origin.0.x);
+            let dz = f64::from(pos.0.z - origin.0.z);
+            dx * dx + dz * dz
+        };
+
+        let mut found: Option<(BlockPos, StructureKeys)> = None;
+        for (set_index, keys) in scans {
+            let set = &StructureSet::ALL[set_index];
+            let nearest = match &set.placement.placement_type {
+                // Strongholds come out of the pre-computed ring cache, which
+                // already holds positions they really occupy. A concentric-ring
+                // set holds exactly one structure, so the hit is unambiguous.
+                StructurePlacementType::ConcentricRings(_) => {
+                    let search = world_gen.global_structure_cache().map(|global_cache| {
+                        find_nearest_structure(
+                            origin,
+                            &[&set.placement],
+                            max_search_radius,
+                            seed as i64,
+                            global_cache,
+                        )
+                    });
+                    match search {
+                        Some(StructureSearch::Found(pos)) => Some((pos, keys[0])),
+                        Some(StructureSearch::Pending) => return Err(StrongholdsPending),
+                        Some(StructureSearch::NotFound) | None => None,
+                    }
+                }
+                // Everything else is spread over a grid whose candidate chunks
+                // are only *possible* sites: the biome at a candidate can still
+                // reject every structure in the set. Resolving the start makes
+                // sure the reported position actually holds one, and says which.
+                StructurePlacementType::RandomSpread(_) => {
+                    find_nearest_structure_start(origin, set, &keys, max_search_radius, &world_gen)
+                }
+            };
+
+            if let Some((pos, key)) = nearest
+                && found
+                    .as_ref()
+                    .is_none_or(|(best, _)| distance_sq(&pos) < distance_sq(best))
+            {
+                found = Some((pos, key));
+            }
+        }
+        Ok(found)
+    }
+
     /// A random living player in this world.
     #[must_use]
     pub fn get_random_player(&self) -> Option<Arc<Player>> {
@@ -9037,6 +9123,21 @@ fn block_entity_nbt(block_entity: &dyn BlockEntity) -> NbtCompound {
     let mut nbt = NbtCompound::new();
     block_entity.write_internal(&mut nbt);
     nbt
+}
+
+/// The stronghold ring positions are still being computed in the background.
+#[derive(Debug)]
+pub struct StrongholdsPending;
+
+/// Index into [`StructureSet::ALL`] of the set a structure belongs to, whose
+/// placement decides where it may generate. Vanilla keeps this as a prepared
+/// reverse map (`ChunkGeneratorStructureState.placementsForStructure`); there
+/// are ~21 sets, so a scan is cheap enough. An index rather than a reference
+/// because the sets are consts, whose addresses are not stable.
+pub(crate) fn structure_set_containing(key: StructureKeys) -> Option<usize> {
+    StructureSet::ALL
+        .iter()
+        .position(|set| set.structures.iter().any(|entry| entry.structure == key))
 }
 
 #[cfg(test)]

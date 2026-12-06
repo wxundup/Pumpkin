@@ -2,7 +2,7 @@ use crate::entity::player::Player;
 use dashmap::DashMap;
 use pumpkin_data::dimension::Dimension;
 use pumpkin_util::math::{position::BlockPos, vector2::Vector2};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, PoisonError};
 
 pub struct MapManager {
     pub maps: DashMap<i32, Arc<Mutex<MapData>>>,
@@ -139,6 +139,59 @@ pub struct MapDecoration {
     pub z: i8,
     pub direction: i8,
     pub display_name: Option<String>,
+}
+
+/// Vanilla `MapItemSavedData.MAX_SCALE`.
+pub const MAX_SCALE: i8 = 4;
+
+/// `addTargetDecoration`'s 180 degrees after `calculateRotation`, outside the nether.
+const TARGET_DECORATION_ROTATION: i8 = 8;
+
+/// Vanilla `MapItem.applyNewSavedData` followed by `MapItemSavedData.addTargetDecoration`,
+/// returning the new map id.
+pub fn create_exploration_map(
+    server: &crate::server::Server,
+    dimension: Dimension,
+    target: BlockPos,
+    scale: i8,
+    icon_type: i32,
+) -> i32 {
+    // `MapItemSavedData.createFresh` snaps the center to the grid of maps at this scale.
+    let size = 128 << scale;
+    let center = |origin: i32| (origin + 64).div_euclid(size) * size + size / 2 - 64;
+    let (center_x, center_z) = (center(target.0.x), center(target.0.z));
+    let map_id = server.next_map_id();
+    let map = server
+        .map_manager
+        .create_map(map_id, dimension, center_x, center_z, scale);
+
+    // Vanilla stores the target in the item's `map_decorations`, which Pumpkin doesn't
+    // carry, so it goes into the saved data. Unlimited tracking clamps it to the edge.
+    let scaling = (1 << scale) as f32;
+    let offset = |pos: i32, center: i32| clamp_map_coordinate((pos - center) as f32 / scaling);
+    map.lock()
+        .unwrap_or_else(PoisonError::into_inner)
+        .decorations
+        .push(MapDecoration {
+            icon_type,
+            x: offset(target.0.x, center_x),
+            z: offset(target.0.z, center_z),
+            direction: TARGET_DECORATION_ROTATION,
+            display_name: None,
+        });
+    map_id
+}
+
+/// Vanilla `MapItemSavedData.clampMapCoordinate`.
+fn clamp_map_coordinate(delta_from_center: f32) -> i8 {
+    const HALF_SIZE: f32 = 63.0;
+    if delta_from_center <= -HALF_SIZE {
+        i8::MIN
+    } else if delta_from_center >= HALF_SIZE {
+        i8::MAX
+    } else {
+        (f64::from(delta_from_center * 2.0) + 0.5) as i8
+    }
 }
 
 /// Resolves `minecraft:map_post_processing` (`MapItem.onCraftedPostProcess`) on a crafted map stack.

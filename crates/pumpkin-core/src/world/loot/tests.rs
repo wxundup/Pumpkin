@@ -941,6 +941,33 @@ fn match_tool_evaluates_damage_durability_and_enchantments() {
 }
 
 #[test]
+fn filtered_keeps_only_maps_with_a_map_id() {
+    use pumpkin_data::data_component_impl::MapIdImpl;
+
+    let filter = r#"{"type":"minecraft:filtered","item_filter":{"predicates":{"minecraft:map_id":{}}},"on_fail":{"type":"minecraft:discard"}}"#;
+    let table = |modifiers: &str| {
+        parse_loot_table(&format!(
+            r#"{{"pools":[{{"rolls":1,"entries":[{{"type":"minecraft:item","name":"minecraft:buried_treasure_map","modifier":[{modifiers}]}}]}}]}}"#
+        ))
+        .unwrap()
+    };
+
+    assert!(generate_dynamic_loot(&table(filter), 0).is_empty());
+
+    let drops = generate_dynamic_loot(
+        &table(&format!(
+            r#"{{"type":"minecraft:set_components","components":{{"minecraft:map_id":7}}}},{filter}"#
+        )),
+        0,
+    );
+    assert_eq!(drops.len(), 1);
+    assert_eq!(
+        drops[0].get_data_component::<MapIdImpl>(),
+        Some(&MapIdImpl { id: 7 })
+    );
+}
+
+#[test]
 fn time_check_and_predicate_reference_evaluation() {
     let time_json = r#"{"pools":[{"entries":[{"type":"minecraft:item","name":"minecraft:diamond","conditions":[{"condition":"minecraft:time_check","period":24000,"value":{"min":6000,"max":18000}}]}]}]}"#;
     let table_time = parse_loot_table(time_json).unwrap();
