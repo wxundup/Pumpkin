@@ -612,12 +612,10 @@ impl NbtPath {
             if let Some(target_tag) = target_tags {
                 match target_tag {
                     NbtTag::List(list) => {
-                        modified_count += i32::from(insert_into_collection(
-                            list,
-                            index,
-                            to_insert,
-                            |tag| Some(tag.clone()),
-                        )?);
+                        modified_count +=
+                            i32::from(insert_into_collection(list, index, to_insert, |tag| {
+                                Some(tag.clone())
+                            })?);
                     }
                     NbtTag::ByteArray(array) => {
                         let mut bytes = std::mem::take(array).into_vec();
@@ -846,4 +844,3 @@ fn insert_into_collection<T>(
     }
     Ok(modified)
 }
-
