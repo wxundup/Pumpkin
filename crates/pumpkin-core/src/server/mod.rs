@@ -1128,6 +1128,15 @@ impl Server {
         let mut event = ServerBroadcastEvent::new(message.clone(), sender_name.clone());
         event = self.plugin_manager.fire_blocking(self, event);
         if !event.cancelled {
+            if let Some(kind) = pumpkin_data::chat_type::ChatType::all().get(usize::from(chat_type))
+            {
+                // Vanilla `MinecraftServer.logChatMessage`: unsigned messages get the "Not Secure" tag
+                let decorated = TextComponent::translate(
+                    kind.translation_key(),
+                    [event.sender.clone(), event.message.clone()],
+                );
+                info!("[Not Secure] {}", decorated.to_pretty_console());
+            }
             for world in self.worlds.load().iter() {
                 world.broadcast_message(&event.message, &event.sender, chat_type, target_name);
             }
