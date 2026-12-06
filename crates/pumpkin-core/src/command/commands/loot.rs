@@ -29,6 +29,7 @@ use crate::command::errors::command_syntax_error::CommandSyntaxError;
 use crate::command::errors::error_types::CommandErrorType;
 use crate::command::node::dispatcher::CommandDispatcher;
 use crate::command::node::{CommandExecutor, CommandExecutorResult};
+use crate::command::string_reader::StringReader;
 use crate::command::suggestion::provider::{SuggestionProvider, SuggestionProviderResult};
 use crate::command::suggestion::suggestions::SuggestionsBuilder;
 use crate::entity::EntityBase;
@@ -38,10 +39,23 @@ const DESCRIPTION: &str =
     "Drops the given loot table into the specified inventory or into the world.";
 const PERMISSION: &str = "minecraft:command.loot";
 
-static ERROR_INVALID_LOOT_TABLE: CommandErrorType<1> = CommandErrorType::new(
-    translation::bedrock::COMMANDS_LOOT_FAILURE_INVALIDLOOTTABLE,
-    "Loot table '%s' not found",
+static ERROR_NO_SUCH_ELEMENT: CommandErrorType<2> = CommandErrorType::new(
+    translation::java::ARGUMENT_RESOURCE_OR_ID_NO_SUCH_ELEMENT,
+    translation::java::ARGUMENT_RESOURCE_OR_ID_NO_SUCH_ELEMENT,
 );
+
+/// Vanilla `ResourceOrIdArgument.ReferenceResult.parse` reports a missing table at the end of its id.
+fn unknown_loot_table(context: &CommandContext, key: &str) -> CommandSyntaxError {
+    let mut reader = StringReader::new(context.input.as_str());
+    if let Some(argument) = context.arguments.get("loot_table") {
+        reader.set_cursor(argument.range.end);
+    }
+    ERROR_NO_SUCH_ELEMENT.create(
+        &reader,
+        TextComponent::text(key.to_string()),
+        TextComponent::text("minecraft:loot_table"),
+    )
+}
 
 struct LootTableSuggestionProvider;
 
@@ -372,10 +386,7 @@ impl CommandExecutor for LootExecutor {
                     .server()
                     .datapack_manager
                     .get_loot_table(&key)
-                    .ok_or_else(|| {
-                        ERROR_INVALID_LOOT_TABLE
-                            .create_without_context(TextComponent::text(loot_table_str.to_string()))
-                    })?;
+                    .ok_or_else(|| unknown_loot_table(context, &key))?;
 
                 let params = LootContextParameters {
                     world: Some(context.world()),
@@ -402,10 +413,7 @@ impl CommandExecutor for LootExecutor {
                     .server()
                     .datapack_manager
                     .get_loot_table(&key)
-                    .ok_or_else(|| {
-                        ERROR_INVALID_LOOT_TABLE
-                            .create_without_context(TextComponent::text(loot_table_str.to_string()))
-                    })?;
+                    .ok_or_else(|| unknown_loot_table(context, &key))?;
 
                 let params = LootContextParameters {
                     world: Some(context.world()),
