@@ -136,20 +136,20 @@ pub fn add_translation_file<P: Into<String>>(namespace: P, file_path: P, locale:
 /// * `locale`: The requested locale.
 ///
 /// # Returns
-/// The localized translation. Falls back to `en_us` or the key itself if not found.
+/// The localized translation. Falls back to `en_us`, then to the key as written, like vanilla
+/// `Language.getOrDefault`.
 pub fn get_translation(key: &str, locale: Locale) -> String {
     let translations = TRANSLATIONS
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
-    let key = key.to_lowercase();
-    translations[locale as usize].get(&key).map_or_else(
-        || {
-            translations[Locale::EnUs as usize]
-                .get(&key)
-                .map_or(key, Clone::clone)
-        },
-        Clone::clone,
-    )
+    let lookup = key.to_lowercase();
+    translations[locale as usize]
+        .get(&lookup)
+        .or_else(|| translations[Locale::EnUs as usize].get(&lookup))
+        .map_or_else(
+            || key.strip_prefix("minecraft:").unwrap_or(key).to_owned(),
+            Clone::clone,
+        )
 }
 
 /// What a `%` in a translation string introduces.
@@ -878,14 +878,14 @@ mod tests {
             "+10% Speed"
         );
         // Shipped as `options.languageWarning`. Passed here as an unknown key, so
-        // `get_translation` hands it back as its own format string, lowercased.
+        // `get_translation` hands it back as its own format string.
         assert_eq!(
             get_translation_text(
                 "Language translations may not be 100%% accurate",
                 Locale::EnUs,
                 vec![arg("unused")]
             ),
-            "language translations may not be 100% accurate"
+            "Language translations may not be 100% accurate"
         );
     }
 
