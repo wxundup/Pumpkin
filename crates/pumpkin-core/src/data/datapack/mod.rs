@@ -249,8 +249,15 @@ impl DatapackManager {
         world_path: &Path,
         enabled_packs: &[String],
         recipe_manager: &RecipeManager,
+        check_command: function_loader::CommandCheck<'_>,
     ) {
-        self.load_all_with_dimensions(world_path, enabled_packs, recipe_manager, None);
+        self.load_all_with_dimensions(
+            world_path,
+            enabled_packs,
+            recipe_manager,
+            check_command,
+            None,
+        );
     }
 
     #[allow(clippy::too_many_lines)]
@@ -259,6 +266,7 @@ impl DatapackManager {
         world_path: &Path,
         enabled_packs: &[String],
         recipe_manager: &RecipeManager,
+        check_command: function_loader::CommandCheck<'_>,
         dimension_definitions: Option<&mut HashMap<String, serde_json::Value>>,
     ) {
         let datapacks_dir = world_path.join("datapacks");
@@ -266,7 +274,8 @@ impl DatapackManager {
         let mut loaded_packs_vec = Vec::new();
         let mut all_recipes: Vec<DynamicRecipe> = Vec::new();
         let mut all_functions: HashMap<String, Vec<String>> = HashMap::new();
-        let function_count = function_loader::load_test_functions(&mut all_functions);
+        let function_count =
+            function_loader::load_test_functions(&mut all_functions, check_command);
         if function_count > 0 {
             info!("Loaded {function_count} function(s)");
         }
@@ -315,6 +324,7 @@ impl DatapackManager {
             HashMap::new();
 
         let mut acc = PackContentAccumulators {
+            check_command,
             recipes: &mut all_recipes,
             functions: &mut all_functions,
             function_tags: &mut all_function_tags,
@@ -1937,6 +1947,7 @@ fn build_damage_type_registry(
 }
 
 struct PackContentAccumulators<'a> {
+    check_command: function_loader::CommandCheck<'a>,
     recipes: &'a mut Vec<DynamicRecipe>,
     functions: &'a mut HashMap<String, Vec<String>>,
     function_tags: &'a mut HashMap<String, Vec<function_loader::TagEntry>>,
@@ -2137,7 +2148,12 @@ fn load_pack_contents(
                 let fn_dir = ns_path.join(fn_sub);
                 if fn_dir.is_dir() {
                     let before = acc.functions.len();
-                    function_loader::load_functions_from_dir(&namespace, &fn_dir, acc.functions);
+                    function_loader::load_functions_from_dir(
+                        &namespace,
+                        &fn_dir,
+                        acc.functions,
+                        acc.check_command,
+                    );
                     counts.functions += acc.functions.len() - before;
                 }
             }
@@ -3455,6 +3471,7 @@ mod tests {
         let mut slot_sources = std::collections::HashMap::new();
         let mut tags = std::collections::HashMap::new();
         let mut acc = super::PackContentAccumulators {
+            check_command: &|_| Ok(()),
             recipes: &mut recipes,
             functions: &mut functions,
             function_tags: &mut function_tags,
@@ -3517,6 +3534,7 @@ mod tests {
         let mut tags = std::collections::HashMap::new();
 
         let mut acc = super::PackContentAccumulators {
+            check_command: &|_| Ok(()),
             recipes: &mut recipes,
             functions: &mut functions,
             function_tags: &mut function_tags,
@@ -3602,6 +3620,7 @@ mod tests {
             let mut tags = std::collections::HashMap::new();
 
             let mut acc = super::PackContentAccumulators {
+                check_command: &|_| Ok(()),
                 recipes: &mut recipes,
                 functions: &mut functions,
                 function_tags: &mut function_tags,

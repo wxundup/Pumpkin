@@ -512,6 +512,7 @@ impl Server {
             &world_path,
             &level_data.data_packs.enabled,
             &server.recipe_manager,
+            &server.function_command_check(),
             Some(&mut dimension_definitions),
         );
         let dimensions = DatapackManager::resolve_dimensions(
@@ -720,8 +721,12 @@ impl Server {
     pub fn reload_datapacks(&self, server: &Arc<Self>) {
         let enabled_packs = self.level_info.load().data_packs.enabled.clone();
         let world_path = self.basic_config.get_world_path();
-        self.datapack_manager
-            .load_all(&world_path, &enabled_packs, &self.recipe_manager);
+        self.datapack_manager.load_all(
+            &world_path,
+            &enabled_packs,
+            &self.recipe_manager,
+            &server.function_command_check(),
+        );
 
         let source = crate::command::CommandSender::Console.into_source(server);
         let _ = self
@@ -739,6 +744,16 @@ impl Server {
                     java_client.try_enqueue_packet(data);
                 }
             }
+        }
+    }
+
+    fn function_command_check(self: &Arc<Self>) -> impl Fn(&str) -> Result<(), String> + use<> {
+        let source = crate::command::CommandSource::function_compilation(self.clone());
+        let dispatcher = self.command_dispatcher.load_full();
+        move |line| {
+            dispatcher
+                .check_parse(line, &source)
+                .map_err(|error| error.get_message())
         }
     }
 

@@ -11,13 +11,17 @@ use pumpkin_nbt::tag::NbtTag;
 use pumpkin_util::identifier::Identifier;
 use pumpkin_util::text::TextComponent;
 
+/// Parses a plain function line, vanilla `CommandFunction.parseCommand`.
+pub type CommandCheck<'a> = &'a dyn Fn(&str) -> Result<(), String>;
+
 pub fn load_test_functions<S: std::hash::BuildHasher>(
     functions: &mut HashMap<String, Vec<String>, S>,
+    check: CommandCheck<'_>,
 ) -> usize {
     let before = functions.len();
     for &id in pumpkin_data::test_function::all_test_function_names() {
         if let Some(content) = pumpkin_data::test_function::get_test_function_source(id) {
-            insert_function(functions, id.to_owned(), content);
+            insert_function(functions, id.to_owned(), content, check);
         }
     }
     functions.len() - before
@@ -27,8 +31,9 @@ fn insert_function<S: std::hash::BuildHasher>(
     functions: &mut HashMap<String, Vec<String>, S>,
     id: String,
     content: &str,
+    check: CommandCheck<'_>,
 ) {
-    match parse_function_content(content) {
+    match parse_function_content(content, check) {
         Ok(lines) => {
             functions.insert(id, lines);
         }
@@ -38,7 +43,7 @@ fn insert_function<S: std::hash::BuildHasher>(
 
 /// Vanilla `CommandFunction.fromLines`, minus parsing the commands themselves. Macro lines keep
 /// their `$`.
-fn parse_function_content(content: &str) -> Result<Vec<String>, String> {
+fn parse_function_content(content: &str, check: CommandCheck<'_>) -> Result<Vec<String>, String> {
     let mut lines = Vec::new();
     let mut input = content.lines().enumerate();
     while let Some((index, raw)) = input.next() {
@@ -71,6 +76,10 @@ fn parse_function_content(content: &str) -> Result<Vec<String>, String> {
         if let Some(macro_line) = line.strip_prefix('$') {
             parse_template(macro_line).map_err(|error| {
                 format!("Can't parse function line {line_number}: '{macro_line}': {error}")
+            })?;
+        } else {
+            check(&line).map_err(|error| {
+                format!("Whilst parsing command on line {line_number}: {error}")
             })?;
         }
         lines.push(line);
@@ -244,11 +253,12 @@ pub fn load_functions_from_dir<S: std::hash::BuildHasher>(
     namespace: &str,
     function_dir: &Path,
     functions: &mut HashMap<String, Vec<String>, S>,
+    check: CommandCheck<'_>,
 ) {
     if !function_dir.is_dir() {
         return;
     }
-    load_functions_recursive(namespace, function_dir, function_dir, functions);
+    load_functions_recursive(namespace, function_dir, function_dir, functions, check);
 }
 
 fn load_functions_recursive<S: std::hash::BuildHasher>(
@@ -256,6 +266,7 @@ fn load_functions_recursive<S: std::hash::BuildHasher>(
     base_dir: &Path,
     current_dir: &Path,
     functions: &mut HashMap<String, Vec<String>, S>,
+    check: CommandCheck<'_>,
 ) {
     let Ok(entries) = fs::read_dir(current_dir) else {
         return;
@@ -263,7 +274,7 @@ fn load_functions_recursive<S: std::hash::BuildHasher>(
     for entry in entries.flatten() {
         let path = entry.path();
         if path.is_dir() {
-            load_functions_recursive(namespace, base_dir, &path, functions);
+            load_functions_recursive(namespace, base_dir, &path, functions, check);
         } else if path
             .extension()
             .is_some_and(|ext| ext.eq_ignore_ascii_case("mcfunction"))
@@ -277,7 +288,7 @@ fn load_functions_recursive<S: std::hash::BuildHasher>(
             let stem_path = stem_path.replace('\\', "/");
             let function_id = format!("{namespace}:{stem_path}");
             if let Ok(content) = fs::read_to_string(&path) {
-                insert_function(functions, function_id, &content);
+                insert_function(functions, function_id, &content, check);
             }
         }
     }
@@ -469,17 +480,17 @@ mod tests {
         let content =
             "# This is a comment\nsay Hello \\\n  world\n\n# Another comment\n$give @p $(item) 5\n";
         assert_eq!(
-            super::parse_function_content(content),
+            super::parse_function_content(content, &|_| Ok(())),
             Ok(vec![
                 "say Hello world".to_string(),
                 "$give @p $(item) 5".to_string()
             ])
         );
         assert_eq!(
-            super::parse_function_content("/give @p diamond 1"),
+            super::parse_function_content("/give @p diamond 1", &|_| Ok(())),
             Err("Unknown or invalid command '/give @p diamond 1' on line 1 (did you mean 'give'? Do not use a preceding forwards slash.)".to_string())
         );
-        assert!(super::parse_function_content("$say no variables").is_err());
+        assert!(super::parse_function_content("$say no variables", &|_| Ok(())).is_err());
     }
 
     #[test]

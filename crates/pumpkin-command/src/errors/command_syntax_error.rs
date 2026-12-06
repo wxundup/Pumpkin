@@ -73,6 +73,22 @@ impl CommandSyntaxError {
         }
     }
 
+    /// Brigadier `CommandSyntaxException.getMessage`.
+    #[must_use]
+    pub fn get_message(&self) -> String {
+        let message = self.message.clone().to_pretty_console();
+        let Some(context) = &self.context else {
+            return message;
+        };
+        let cursor = context.cursor.min(context.input.len());
+        let start = context.input.floor_char_boundary(cursor.saturating_sub(10));
+        let ellipsis = if cursor > 10 { "..." } else { "" };
+        format!(
+            "{message} at position {cursor}: {ellipsis}{}<--[HERE]",
+            &context.input[start..cursor]
+        )
+    }
+
     /// Returns whether this error's type is similar to the provided type.
     pub fn is(&self, error_type: &'static dyn AnyCommandErrorType) -> bool {
         self.error_type == error_type
