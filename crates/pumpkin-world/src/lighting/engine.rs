@@ -3,6 +3,7 @@ use crate::chunk_system::Chunk;
 use crate::chunk_system::generation_cache::Cache;
 use crate::generation::height_limit::HeightLimitView;
 use crate::generation::proto_chunk::GenerationCache;
+use crate::lighting::occlusion;
 use crate::lighting::storage::{get_block_light, get_sky_light, set_block_light, set_sky_light};
 use pumpkin_config::lighting::LightingEngineConfig;
 use pumpkin_data::{BlockDirection, BlockState, BlockStateId};
@@ -128,6 +129,7 @@ impl LightProvider for SkyLightProvider {
 pub struct PropagationEntry {
     pos: BlockPos,
     skip_direction: Option<BlockDirection>,
+    shaped: bool,
 }
 
 pub struct VisitedBitSet {
@@ -300,9 +302,11 @@ impl<P: LightProvider> LightPropagator<P> {
 
         let mut last_id = BlockStateId::AIR;
         let mut last_op = 0u8;
+        let mut last_shaped = false;
 
         while let Some(entry) = self.queue.pop_front() {
             let pos = entry.pos;
+            let mut from_state = None;
 
             let current_light = P::get_light(cache, pos);
             if current_light <= 1 {
@@ -348,7 +352,7 @@ impl<P: LightProvider> LightPropagator<P> {
                     current_light - 1
                 };
 
-                let (opacity, neighbor_light) = match &cache.chunks[chunk_idx] {
+                let ((opacity, to_shaped, to_id), neighbor_light) = match &cache.chunks[chunk_idx] {
                     Chunk::Proto(c) => {
                         let light = P::get_light_proto(c, section_idx, local_x, local_y, local_z);
                         if light >= max_possible {
@@ -358,18 +362,15 @@ impl<P: LightProvider> LightPropagator<P> {
                         let state_id =
                             c.get_block_state_raw(local_x as i32, local_y_proto, local_z as i32);
                         let op = if state_id == last_id {
-                            last_op
+                            (last_op, last_shaped, state_id)
                         } else if state_id == BlockStateId::AIR {
-                            0
+                            (0, false, state_id)
                         } else {
                             last_id = state_id;
                             let s = state_id.to_state();
-                            last_op = if s.can_occlude() {
-                                s.opacity.max(1)
-                            } else {
-                                s.opacity
-                            };
-                            last_op
+                            last_op = s.opacity;
+                            last_shaped = !occlusion::is_empty_shape(s);
+                            (last_op, last_shaped, state_id)
                         };
                         (op, light)
                     }
@@ -383,22 +384,26 @@ impl<P: LightProvider> LightPropagator<P> {
                             .get_block_absolute_y(local_x, ny, local_z)
                             .unwrap_or(BlockStateId::AIR);
                         let op = if state_id == last_id {
-                            last_op
+                            (last_op, last_shaped, state_id)
                         } else if state_id == BlockStateId::AIR {
-                            0
+                            (0, false, state_id)
                         } else {
                             last_id = state_id;
                             let s = state_id.to_state();
-                            last_op = if s.can_occlude() {
-                                s.opacity.max(1)
-                            } else {
-                                s.opacity
-                            };
-                            last_op
+                            last_op = s.opacity;
+                            last_shaped = !occlusion::is_empty_shape(s);
+                            (last_op, last_shaped, state_id)
                         };
                         (op, light)
                     }
                 };
+
+                if entry.shaped || to_shaped {
+                    let from = *from_state.get_or_insert_with(|| cache.get_block_state(&pos.0));
+                    if occlusion::shape_occludes(from.to_state(), to_id.to_state(), dir) {
+                        continue;
+                    }
+                }
 
                 let new_level = P::propagate_level(current_light, opacity, dir);
 
@@ -423,6 +428,7 @@ impl<P: LightProvider> LightPropagator<P> {
                         self.queue.push_back(PropagationEntry {
                             pos: neighbor_pos,
                             skip_direction: Some(dir.opposite()),
+                            shaped: to_shaped,
                         });
                     }
                 }
@@ -453,13 +459,7 @@ impl<P: LightProvider> LightPropagator<P> {
                 }
 
                 let state = cache.get_block_state(&neighbor_pos.0).to_state();
-                let opacity = if state.can_occlude() {
-                    state.opacity.max(1)
-                } else {
-                    state.opacity
-                };
-
-                let predicted = P::propagate_level(old_val, opacity, dir);
+                let predicted = P::propagate_level(old_val, state.opacity, dir);
 
                 if neighbor_light == predicted || neighbor_light < old_val {
                     P::set_light(cache, neighbor_pos, 0);
@@ -472,6 +472,7 @@ impl<P: LightProvider> LightPropagator<P> {
                     self.queue.push_back(PropagationEntry {
                         pos: neighbor_pos,
                         skip_direction: None,
+                        shaped: !occlusion::is_empty_shape(state),
                     });
                     self.visited.test_and_set(nx, ny, nz);
                 }
@@ -534,7 +535,8 @@ impl BlockLightPropagator {
                             if state_id == BlockStateId::AIR || state_id == last_zero_id {
                                 continue;
                             }
-                            let emission = state_id.to_state().luminance;
+                            let emitter = state_id.to_state();
+                            let emission = emitter.luminance;
                             if emission == 0 {
                                 last_zero_id = state_id;
                                 continue;
@@ -549,6 +551,7 @@ impl BlockLightPropagator {
                             self.queue.push_back(PropagationEntry {
                                 pos,
                                 skip_direction: None,
+                                shaped: !occlusion::is_empty_shape(emitter),
                             });
                         }
                     }
@@ -565,7 +568,8 @@ impl BlockLightPropagator {
                             if state_id == BlockStateId::AIR || state_id == last_zero_id {
                                 continue;
                             }
-                            let emission = state_id.to_state().luminance;
+                            let emitter = state_id.to_state();
+                            let emission = emitter.luminance;
                             if emission == 0 {
                                 last_zero_id = state_id;
                                 continue;
@@ -580,6 +584,7 @@ impl BlockLightPropagator {
                             self.queue.push_back(PropagationEntry {
                                 pos,
                                 skip_direction: None,
+                                shaped: !occlusion::is_empty_shape(emitter),
                             });
                         }
                     }
@@ -646,9 +651,6 @@ impl SkyLightPropagator {
             }
         }
 
-        let mut last_id = BlockStateId::AIR;
-        let mut last_opacity = 0i32;
-
         for z in start_z..end_z {
             let chunk_z = z >> 4;
             let local_z = (z & 15) as usize;
@@ -693,31 +695,16 @@ impl SkyLightPropagator {
                             }
                         }
 
-                        let mut light: i32 = 15;
+                        let mut light = 15;
+                        let mut above = BlockStateId::AIR.to_state();
                         for y in (bottom_y..=top_y).rev() {
                             let local_y_proto = y - bottom_y;
-                            let state_id = c.get_block_state_raw(
-                                local_x as i32,
-                                local_y_proto,
-                                local_z as i32,
-                            );
-                            let opacity = if state_id == last_id {
-                                last_opacity
-                            } else if state_id == BlockStateId::AIR {
-                                0
-                            } else {
-                                last_id = state_id;
-                                let s = state_id.to_state();
-                                last_opacity = if s.can_occlude() {
-                                    s.opacity.max(1) as i32
-                                } else {
-                                    s.opacity as i32
-                                };
-                                last_opacity
-                            };
-
-                            light = light.saturating_sub(opacity);
-                            let light_val = if light <= 0 { 0 } else { light as u8 };
+                            let state = c
+                                .get_block_state_raw(local_x as i32, local_y_proto, local_z as i32)
+                                .to_state();
+                            light = sky_column_level(light, above, state);
+                            above = state;
+                            let light_val = light;
                             let section_idx = (local_y_proto >> 4) as usize;
                             let local_y = (y & 15) as usize;
 
@@ -726,7 +713,7 @@ impl SkyLightPropagator {
                                     .set(local_x, local_y, local_z, light_val);
                             }
 
-                            if light <= 0 {
+                            if light == 0 {
                                 break;
                             }
                         }
@@ -746,35 +733,27 @@ impl SkyLightPropagator {
                             }
                         }
 
-                        let mut light: i32 = 15;
+                        let mut light = 15;
+                        let mut above = BlockStateId::AIR.to_state();
                         for y in (bottom_y..=top_y).rev() {
                             let section_idx = ((y - bottom_y) >> 4) as usize;
                             let local_y = (y & 15) as usize;
 
-                            let state_id = c
+                            let state = c
                                 .section
                                 .get_block_absolute_y(local_x, y, local_z)
-                                .unwrap_or(BlockStateId::AIR);
-                            let opacity = if state_id == BlockStateId::AIR {
-                                0
-                            } else {
-                                let s = state_id.to_state();
-                                if s.can_occlude() {
-                                    s.opacity.max(1) as i32
-                                } else {
-                                    s.opacity as i32
-                                }
-                            };
-
-                            light = light.saturating_sub(opacity);
-                            let light_val = if light <= 0 { 0 } else { light as u8 };
+                                .unwrap_or(BlockStateId::AIR)
+                                .to_state();
+                            light = sky_column_level(light, above, state);
+                            above = state;
+                            let light_val = light;
 
                             if section_idx < light_engine.sky_light.len() {
                                 light_engine.sky_light[section_idx]
                                     .set(local_x, local_y, local_z, light_val);
                             }
 
-                            if light <= 0 {
+                            if light == 0 {
                                 break;
                             }
                         }
@@ -854,6 +833,9 @@ impl SkyLightPropagator {
                         self.queue.push_back(PropagationEntry {
                             pos,
                             skip_direction: skip_dir,
+                            shaped: !occlusion::is_empty_shape(
+                                cache.get_block_state(&pos.0).to_state(),
+                            ),
                         });
                     }
                 }
@@ -861,6 +843,16 @@ impl SkyLightPropagator {
         }
 
         self.propagate_with_bounds(cache, start_x, end_x, start_z, end_z);
+    }
+}
+
+fn sky_column_level(above_light: u8, above: &BlockState, state: &BlockState) -> u8 {
+    if occlusion::shape_occludes(above, state, BlockDirection::Down) {
+        0
+    } else if above_light == 15 && state.opacity == 0 {
+        15
+    } else {
+        above_light.saturating_sub(state.opacity.max(1))
     }
 }
 
@@ -936,6 +928,7 @@ impl LightEngine {
                 self.block_light.queue.push_back(PropagationEntry {
                     pos,
                     skip_direction: None,
+                    shaped: !occlusion::is_empty_shape(cache.get_block_state(&pos.0).to_state()),
                 });
             }
         }
@@ -961,8 +954,8 @@ impl LightEngine {
     /// Checks if a block state has an empty shape for light occlusion, matching vanilla `LightEngine.isEmptyShape`.
     #[inline]
     #[must_use]
-    pub const fn is_empty_shape(state: &BlockState) -> bool {
-        !state.can_occlude()
+    pub fn is_empty_shape(state: &BlockState) -> bool {
+        occlusion::is_empty_shape(state)
     }
 
     /// Checks if two block states have different light properties, matching vanilla `LightEngine.hasDifferentLightProperties`.
@@ -975,7 +968,8 @@ impl LightEngine {
 
         old_state.opacity != new_state.opacity
             || old_state.luminance != new_state.luminance
-            || old_state.can_occlude() != new_state.can_occlude()
+            || !occlusion::is_empty_shape(old_state)
+            || !occlusion::is_empty_shape(new_state)
     }
 
     /// Returns the minimum light dampening for this block state, matching vanilla `LightEngine.getOpacity`.
@@ -988,21 +982,17 @@ impl LightEngine {
     /// Calculates the light dampening between two blocks, matching vanilla `LightEngine.getLightDampeningInto`.
     #[inline]
     #[must_use]
-    pub const fn get_light_dampening_into(
+    pub fn get_light_dampening_into(
         from_state: &BlockState,
         to_state: &BlockState,
-        _direction: BlockDirection,
+        direction: BlockDirection,
         simple_opacity: u8,
     ) -> u8 {
-        let from_empty = Self::is_empty_shape(from_state);
-        let to_empty = Self::is_empty_shape(to_state);
-        if from_empty && to_empty {
-            return simple_opacity;
+        if occlusion::shape_occludes(from_state, to_state, direction) {
+            16
+        } else {
+            simple_opacity
         }
-        if to_state.can_occlude() && to_state.is_solid_render() {
-            return 16;
-        }
-        simple_opacity
     }
 }
 

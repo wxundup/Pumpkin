@@ -1,11 +1,20 @@
 use crate::chunk::io::Dirtiable;
 use crate::chunk::palette::BlockPalette;
 use crate::level::Level;
+use crate::lighting::occlusion;
 use crossbeam::queue::SegQueue;
 use pumpkin_config::lighting::LightingEngineConfig;
-use pumpkin_data::BlockDirection;
+use pumpkin_data::{BlockDirection, BlockState};
 use pumpkin_util::math::position::BlockPos;
 use std::sync::Arc;
+
+fn sky_level_into(light: u8, to: &BlockState, dir: BlockDirection) -> u8 {
+    if light == 15 && dir == BlockDirection::Down && to.opacity == 0 {
+        15
+    } else {
+        light.saturating_sub(to.opacity.max(1))
+    }
+}
 
 pub struct DynamicLightEngine {
     min_y: i32,
@@ -31,22 +40,22 @@ impl DynamicLightEngine {
 }
 
 impl DynamicLightEngine {
-    /// Checks if there is an open sky above the given position (no opaque blocks blocking sky light).
     fn has_open_sky_above(&self, level: &Arc<Level>, pos: &BlockPos) -> bool {
         let max_y = self.max_y - 1;
         let mut current_pos = *pos;
+        let mut below = level.get_block_state(&current_pos).to_state();
 
-        // Scan upward until we hit sky or an opaque block
         while current_pos.0.y < max_y {
             current_pos.0.y += 1;
 
-            let state = level.get_block_state(&current_pos).to_state();
-            if state.can_occlude() || state.opacity > 0 {
-                return false; // Hit an opaque or occluding block before reaching sky
+            let above = level.get_block_state(&current_pos).to_state();
+            if occlusion::is_edge_occluded(above, below) {
+                return false;
             }
+            below = above;
         }
 
-        true // Reached sky without hitting opaque blocks
+        true
     }
 
     /// Handles all lighting updates triggered by a block change (placement/break).
@@ -120,6 +129,7 @@ impl DynamicLightEngine {
     }
 
     fn propagate_block_light_increase(&self, level: &Arc<Level>, pos: &BlockPos, light_level: u8) {
+        let from_state = level.get_block_state(pos).to_state();
         for dir in BlockDirection::all() {
             let neighbor_pos = pos.offset(dir.to_offset());
 
@@ -129,6 +139,9 @@ impl DynamicLightEngine {
 
             if let Some(neighbor_light) = self.get_block_light_level(level, &neighbor_pos) {
                 let neighbor_state = level.get_block_state(&neighbor_pos).to_state();
+                if occlusion::shape_occludes(from_state, neighbor_state, dir) {
+                    continue;
+                }
                 let opacity = neighbor_state.opacity.max(1);
                 let new_light = light_level.saturating_sub(opacity);
 
@@ -286,6 +299,7 @@ impl DynamicLightEngine {
     }
 
     fn propagate_sky_light_increase(&self, level: &Arc<Level>, pos: &BlockPos, light_level: u8) {
+        let from_state = level.get_block_state(pos).to_state();
         for dir in BlockDirection::all() {
             let neighbor_pos = pos.offset(dir.to_offset());
 
@@ -305,24 +319,10 @@ impl DynamicLightEngine {
 
             let neighbor_light = self.get_sky_light_level(level, &neighbor_pos);
             let neighbor_state = level.get_block_state(&neighbor_pos).to_state();
-            let opacity = if neighbor_state.can_occlude() {
-                neighbor_state.opacity.max(1)
-            } else {
-                neighbor_state.opacity
-            };
-
-            // Calculate new light level for neighbor
-            let new_light = if light_level == 15
-                && dir == BlockDirection::Down
-                && opacity == 0
-                && !neighbor_state.can_occlude()
-            {
-                // Special case: Sky light at 15 propagates down as 15 through transparent blocks
-                15
-            } else {
-                // Normal propagation: reduce by 1 for distance, then by opacity
-                light_level.saturating_sub(1).saturating_sub(opacity)
-            };
+            if occlusion::shape_occludes(from_state, neighbor_state, dir) {
+                continue;
+            }
+            let new_light = sky_level_into(light_level, neighbor_state, dir);
 
             // Only propagate if new light is brighter than current light
             if new_light > neighbor_light {
@@ -357,22 +357,7 @@ impl DynamicLightEngine {
             }
 
             let neighbor_state = level.get_block_state(&neighbor_pos).to_state();
-            let opacity = if neighbor_state.can_occlude() {
-                neighbor_state.opacity.max(1)
-            } else {
-                neighbor_state.opacity
-            };
-
-            // Calculate what we would have given this neighbor
-            let expected = if removed_light == 15
-                && dir == BlockDirection::Down
-                && opacity == 0
-                && !neighbor_state.can_occlude()
-            {
-                15
-            } else {
-                removed_light.saturating_sub(1).saturating_sub(opacity)
-            };
+            let expected = sky_level_into(removed_light, neighbor_state, dir);
 
             if neighbor_light == expected || neighbor_light < removed_light {
                 // This neighbor was lit by us, darken it
@@ -405,24 +390,13 @@ impl DynamicLightEngine {
 
         let current_light = self.get_sky_light_level(level, &pos);
         let block_state = level.get_block_state(&pos).to_state();
-        let opacity = if block_state.can_occlude() {
-            block_state.opacity.max(1)
-        } else {
-            block_state.opacity
-        };
 
-        // Calculate expected sky light
-        let expected_light = if opacity == 15 || block_state.is_solid_render() {
-            // Fully opaque block = no light
+        let expected_light = if block_state.opacity == 15 || block_state.is_solid_render() {
             0
+        } else if self.has_open_sky_above(level, &pos) {
+            15
         } else {
-            // Check if there's open sky above
-            let has_sky = self.has_open_sky_above(level, &pos);
-
-            if has_sky {
-                // Direct sunlight, reduced by opacity
-                15u8.saturating_sub(opacity)
-            } else {
+            {
                 // No direct sky, check neighbors for best light
                 let mut best_light = 0;
 
@@ -433,25 +407,16 @@ impl DynamicLightEngine {
                         continue;
                     }
 
+                    let neighbor_state = level.get_block_state(&neighbor_pos).to_state();
+                    if occlusion::shape_occludes(neighbor_state, block_state, dir.opposite()) {
+                        continue;
+                    }
                     let neighbor_light = self.get_sky_light_level(level, &neighbor_pos);
-                    // Calculate potential light from this neighbor
-                    let potential = if neighbor_light == 15
-                        && dir == BlockDirection::Up
-                        && opacity == 0
-                        && !block_state.can_occlude()
-                    {
-                        // Sky light at 15 from above stays 15 through transparent non-occluding blocks
-                        15
-                    } else {
-                        // Normal decay
-                        neighbor_light.saturating_sub(1)
-                    };
-
-                    best_light = best_light.max(potential);
+                    best_light =
+                        best_light.max(sky_level_into(neighbor_light, block_state, dir.opposite()));
                 }
 
-                // Apply opacity to the best incoming light
-                best_light.saturating_sub(opacity)
+                best_light
             }
         };
 
