@@ -7,20 +7,27 @@ use pumpkin_util::text::TextComponent;
 use crate::command::argument_builder::{ArgumentBuilder, argument, command, literal};
 use crate::command::argument_types::core::float::FloatArgumentType;
 use crate::command::argument_types::identifier::IdentifierArgumentType;
-use crate::command::argument_types::registry_id::RegistryIdArgumentType;
+use crate::command::argument_types::resource::ResourceArgument;
 use crate::command::argument_types::time::TimeArgumentType;
 use crate::command::context::command_context::CommandContext;
 use crate::command::errors::error_types::CommandErrorType;
 use crate::command::node::dispatcher::CommandDispatcher;
 use crate::command::node::{CommandExecutor, CommandExecutorResult};
+use crate::world::time::LevelTime;
 use pumpkin_util::identifier::Identifier;
+use std::any::Any;
 
 const DESCRIPTION: &str = "Query or modify the world time and clocks.";
 const PERMISSION: &str = "minecraft:command.time";
 
 const DEFAULT_CLOCK: &str = "minecraft:overworld";
 
-const TIMELINES: [(&str, Option<i32>); 4] = [
+static TIMELINE_REGISTRY: &Identifier = &Identifier::vanilla_static("timeline");
+static WORLD_CLOCK_REGISTRY: &Identifier = &Identifier::vanilla_static("world_clock");
+
+static WORLD_CLOCKS: [&str; 2] = [DEFAULT_CLOCK, "minecraft:the_end"];
+
+static TIMELINES: [(&str, Option<i32>); 4] = [
     ("minecraft:day", Some(DayTimeline::PERIOD_TICKS)),
     ("minecraft:early_game", None),
     ("minecraft:moon", Some(MoonTimeline::PERIOD_TICKS)),
@@ -45,10 +52,20 @@ const TIME_MARKERS: [(&str, i32); 6] = [
     ),
 ];
 
-static ERROR_UNKNOWN_TIMELINE: CommandErrorType<2> = CommandErrorType::new(
-    translation::java::ARGUMENT_RESOURCE_NOT_FOUND,
-    translation::java::ARGUMENT_RESOURCE_NOT_FOUND,
-);
+static TIMELINE_ARGUMENT: ResourceArgument = ResourceArgument(TIMELINE_REGISTRY, &|id| {
+    let id = id.to_string();
+    TIMELINES
+        .iter()
+        .find(|(name, _)| *name == id)
+        .map(|timeline| timeline as &(dyn Any + Send + Sync))
+});
+static WORLD_CLOCK_ARGUMENT: ResourceArgument = ResourceArgument(WORLD_CLOCK_REGISTRY, &|id| {
+    let id = id.to_string();
+    WORLD_CLOCKS
+        .iter()
+        .find(|name| **name == id)
+        .map(|clock| clock as &(dyn Any + Send + Sync))
+});
 static ERROR_WRONG_TIMELINE_FOR_CLOCK: CommandErrorType<2> = CommandErrorType::new(
     translation::java::COMMANDS_TIME_WRONG_TIMELINE_FOR_CLOCK,
     translation::java::COMMANDS_TIME_WRONG_TIMELINE_FOR_CLOCK,
@@ -94,6 +111,7 @@ enum QueryMode {
     GameTime,
     Timeline,
     Repetitions,
+    Bedrock,
 }
 
 const fn wrap_time(ticks: i64) -> i32 {
@@ -104,8 +122,35 @@ fn text(value: &(impl ToString + ?Sized)) -> TextComponent {
     TextComponent::text(value.to_string())
 }
 
+/// Bedrock `time query <daytime|day|gametime>`.
+fn bedrock_query(context: &CommandContext, level_time: &LevelTime, query: &str) -> i32 {
+    let (key, value) = match query {
+        "daytime" => (
+            translation::bedrock::COMMANDS_TIME_QUERY_DAYTIME,
+            level_time.query_daytime(),
+        ),
+        "day" => (
+            translation::bedrock::COMMANDS_TIME_QUERY_DAY,
+            level_time.query_day(),
+        ),
+        _ => (
+            translation::bedrock::COMMANDS_TIME_QUERY_GAMETIME,
+            level_time.query_gametime(),
+        ),
+    };
+    context.source.send_feedback(
+        TextComponent::translate_cross(key, key, [text(&value)]),
+        false,
+    );
+    wrap_time(value)
+}
+
 fn is_bedrock(context: &CommandContext) -> bool {
-    context.source.output.as_player().is_some_and(|player| {
+    is_bedrock_source(&context.source)
+}
+
+fn is_bedrock_source(source: &crate::command::CommandSource) -> bool {
+    source.output.as_player().is_some_and(|player| {
         matches!(
             player.client.as_ref(),
             crate::net::ClientPlatform::Bedrock(_)
@@ -115,8 +160,8 @@ fn is_bedrock(context: &CommandContext) -> bool {
 
 fn clock_name(context: &CommandContext, has_clock: bool) -> String {
     if has_clock {
-        IdentifierArgumentType::get(context, "clock")
-            .map_or_else(|_| DEFAULT_CLOCK.to_string(), |id| id.to_string())
+        ResourceArgument::get_resource::<&str, _>(context, "clock", WORLD_CLOCK_REGISTRY)
+            .map_or_else(|_| DEFAULT_CLOCK.to_string(), |id| (*id).to_string())
     } else {
         DEFAULT_CLOCK.to_string()
     }
@@ -164,37 +209,21 @@ impl CommandExecutor for QueryExecutor {
                 );
                 Ok(wrap_time(total_ticks))
             }
+            QueryMode::Bedrock => {
+                let query = IdentifierArgumentType::get(context, "bedrock_query")?;
+                Ok(bedrock_query(context, &level_time, query.path()))
+            }
             QueryMode::Timeline | QueryMode::Repetitions => {
-                let timeline = IdentifierArgumentType::get(context, "timeline")?;
+                let &(timeline_name, period) = ResourceArgument::get_resource::<
+                    (&str, Option<i32>),
+                    _,
+                >(
+                    context, "timeline", TIMELINE_REGISTRY
+                )?;
                 if is_bedrock(context) {
-                    let (key, value) = match timeline.path() {
-                        "daytime" => (
-                            translation::bedrock::COMMANDS_TIME_QUERY_DAYTIME,
-                            level_time.query_daytime(),
-                        ),
-                        "day" => (
-                            translation::bedrock::COMMANDS_TIME_QUERY_DAY,
-                            level_time.query_day(),
-                        ),
-                        _ => (
-                            translation::bedrock::COMMANDS_TIME_QUERY_GAMETIME,
-                            level_time.query_gametime(),
-                        ),
-                    };
-                    context.source.send_feedback(
-                        TextComponent::translate_cross(key, key, [text(&value)]),
-                        false,
-                    );
-                    return Ok(wrap_time(value));
+                    let path = timeline_name.trim_start_matches("minecraft:");
+                    return Ok(bedrock_query(context, &level_time, path));
                 }
-                let timeline_name = timeline.to_string();
-                let Some(&(_, period)) = TIMELINES.iter().find(|(id, _)| *id == timeline_name)
-                else {
-                    return Err(ERROR_UNKNOWN_TIMELINE.create_without_context_args_slice(&[
-                        text(&timeline_name),
-                        text("minecraft:timeline"),
-                    ]));
-                };
                 if clock_name != DEFAULT_CLOCK {
                     return Err(
                         ERROR_WRONG_TIMELINE_FOR_CLOCK.create_without_context_args_slice(&[
@@ -412,23 +441,28 @@ macro_rules! build_branches {
             }));
         }
         let query_node = query_node
+            .then(
+                argument("bedrock_query", IdentifierArgumentType)
+                    .requires(is_bedrock_source)
+                    .executes(QueryExecutor {
+                        mode: QueryMode::Bedrock,
+                        has_clock: $has_clock,
+                    }),
+            )
             .then(literal("time").executes(QueryExecutor {
                 mode: QueryMode::Time,
                 has_clock: $has_clock,
             }))
             .then(
-                argument(
-                    "timeline",
-                    RegistryIdArgumentType::resource(Identifier::vanilla_static("timeline")),
-                )
-                .executes(QueryExecutor {
-                    mode: QueryMode::Timeline,
-                    has_clock: $has_clock,
-                })
-                .then(literal("repetition").executes(QueryExecutor {
-                    mode: QueryMode::Repetitions,
-                    has_clock: $has_clock,
-                })),
+                argument("timeline", TIMELINE_ARGUMENT.clone())
+                    .executes(QueryExecutor {
+                        mode: QueryMode::Timeline,
+                        has_clock: $has_clock,
+                    })
+                    .then(literal("repetition").executes(QueryExecutor {
+                        mode: QueryMode::Repetitions,
+                        has_clock: $has_clock,
+                    })),
             );
 
         $builder
@@ -449,10 +483,7 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
     ));
 
     let of_clock_node = literal("of").then(build_branches!(
-        argument(
-            "clock",
-            RegistryIdArgumentType::resource(Identifier::vanilla_static("world_clock"))
-        ),
+        argument("clock", WORLD_CLOCK_ARGUMENT.clone()),
         true
     ));
 
