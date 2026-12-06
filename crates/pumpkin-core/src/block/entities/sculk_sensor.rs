@@ -6,6 +6,7 @@ use std::sync::Mutex;
 pub struct SculkSensorBlockEntity {
     pub position: BlockPos,
     pub last_vibration_frequency: Mutex<i32>,
+    pub(crate) vibration_data: Mutex<crate::entity::passive::allay::vibration::VibrationData>,
 }
 
 impl BlockEntity for SculkSensorBlockEntity {
@@ -25,6 +26,11 @@ impl BlockEntity for SculkSensorBlockEntity {
         Self {
             position,
             last_vibration_frequency: Mutex::new(last_vibration_frequency),
+            vibration_data: Mutex::new(
+                nbt.get_compound("listener")
+                    .map(crate::entity::passive::allay::vibration::VibrationData::read_nbt)
+                    .unwrap_or_default(),
+            ),
         }
     }
 
@@ -32,6 +38,13 @@ impl BlockEntity for SculkSensorBlockEntity {
         if let Ok(last_vibration_frequency) = self.last_vibration_frequency.lock() {
             nbt.put_int("last_vibration_frequency", *last_vibration_frequency);
         }
+        nbt.put_compound(
+            "listener",
+            self.vibration_data
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .write_nbt(),
+        );
     }
 
     fn chunk_data_nbt(&self) -> Option<NbtCompound> {
@@ -51,10 +64,13 @@ impl BlockEntity for SculkSensorBlockEntity {
 impl SculkSensorBlockEntity {
     pub const ID: &'static str = "minecraft:sculk_sensor";
     #[must_use]
-    pub const fn new(position: BlockPos) -> Self {
+    pub fn new(position: BlockPos) -> Self {
         Self {
             position,
             last_vibration_frequency: Mutex::new(0),
+            vibration_data: Mutex::new(
+                crate::entity::passive::allay::vibration::VibrationData::default(),
+            ),
         }
     }
 }

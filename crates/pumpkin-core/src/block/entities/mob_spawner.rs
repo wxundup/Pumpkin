@@ -30,9 +30,9 @@ pub(crate) fn write_spawner_params_nbt(params: &SpawnerParams, nbt: &mut NbtComp
     nbt.put_short("MinSpawnDelay", params.min_delay as i16);
     nbt.put_short("MaxSpawnDelay", params.max_delay as i16);
     nbt.put_short("SpawnCount", params.spawn_count as i16);
-    nbt.put_short("SpawnRange", params.spawn_range as i16);
     nbt.put_short("MaxNearbyEntities", params.max_nearby_entities as i16);
     nbt.put_short("RequiredPlayerRange", params.required_player_range as i16);
+    nbt.put_short("SpawnRange", params.spawn_range as i16);
 
     if let Some(entity_type) = params.entity_type {
         let mut spawn_entry = NbtCompound::new();
@@ -41,6 +41,7 @@ pub(crate) fn write_spawner_params_nbt(params: &SpawnerParams, nbt: &mut NbtComp
         spawn_entry.put_compound("entity", entity_nbt);
         nbt.put_compound("SpawnData", spawn_entry);
     }
+    nbt.put_list("SpawnPotentials", Vec::new());
 }
 
 pub(crate) fn parse_spawner_nbt(nbt: &NbtCompound) -> SpawnerParams {

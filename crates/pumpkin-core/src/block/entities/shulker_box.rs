@@ -59,7 +59,7 @@ impl BlockEntity for ShulkerBoxBlockEntity {
     }
 
     fn write_nbt(&self, nbt: &mut NbtCompound) {
-        self.write_inventory_nbt(nbt, true);
+        self.write_inventory_nbt(nbt, false);
         self.metadata.write_nbt(nbt);
     }
 

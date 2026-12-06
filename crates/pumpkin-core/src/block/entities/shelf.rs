@@ -26,9 +26,10 @@ impl BlockEntity for ShelfBlockEntity {
 
     fn write_nbt(&self, nbt: &mut NbtCompound) {
         self.write_inventory_nbt(nbt, true);
-        if self.align_items_to_bottom.load(Ordering::Relaxed) {
-            nbt.put_bool("align_items_to_bottom", true);
-        }
+        nbt.put_bool(
+            "align_items_to_bottom",
+            self.align_items_to_bottom.load(Ordering::Relaxed),
+        );
     }
 
     fn from_nbt(nbt: &pumpkin_nbt::compound::NbtCompound, position: BlockPos) -> Self
