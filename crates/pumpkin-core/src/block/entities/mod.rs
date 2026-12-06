@@ -3,6 +3,7 @@ use std::{any::Any, sync::Arc};
 use pumpkin_data::item_stack::ItemStack;
 use pumpkin_data::{Block, block_properties::BLOCK_ENTITY_TYPES};
 use pumpkin_nbt::compound::NbtCompound;
+use pumpkin_nbt::tag::NbtTag;
 use pumpkin_util::math::position::BlockPos;
 
 use crate::world::World;
@@ -101,14 +102,17 @@ pub trait BlockEntity: Any + Send + Sync {
     }
 
     fn write_internal(&self, nbt: &mut NbtCompound) {
+        // Vanilla `saveWithFullMetadata` order: own fields, components, then id and position.
+        // The order decides which key `data get` prints first when two share a hash bucket.
+        self.write_nbt(nbt);
+        nbt.child_tags
+            .entry("components".into())
+            .or_insert_with(|| NbtTag::Compound(NbtCompound::new()));
         nbt.put_string("id", self.resource_location().to_string());
         let position = self.get_position();
         nbt.put_int("x", position.0.x);
         nbt.put_int("y", position.0.y);
         nbt.put_int("z", position.0.z);
-        // Vanilla `BlockEntity.saveWithoutMetadata` always stores the component map
-        nbt.put_compound("components", NbtCompound::new());
-        self.write_nbt(nbt);
     }
     fn get_id(&self) -> u32 {
         let name = self
