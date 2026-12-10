@@ -122,7 +122,7 @@ fn is_near_player(world: &World, position: BlockPos, required_player_range: i32)
 
 /// Vanilla `BaseSpawner`.
 pub(crate) struct BaseSpawner {
-    spawn_delay: i32,
+    pub(crate) spawn_delay: i32,
     spawn_potentials: Vec<WeightedSpawnData>,
     next_spawn_data: Option<SpawnData>,
     min_spawn_delay: i32,
@@ -427,8 +427,15 @@ impl MobSpawnerBlockEntity {
         }
     }
 
-    fn spawner(&self) -> std::sync::MutexGuard<'_, BaseSpawner> {
+    pub(crate) fn spawner(&self) -> std::sync::MutexGuard<'_, BaseSpawner> {
         self.spawner.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    pub(crate) fn delay_changed(&self, saved: &NbtCompound) -> bool {
+        i32::from(self.spawner().spawn_delay as i16)
+            != saved
+                .get_numeric_int("Delay")
+                .unwrap_or(Self::DEFAULT_DELAY)
     }
 
     #[must_use]

@@ -160,6 +160,10 @@ enum SlotAccess {
         entity: Arc<dyn EntityBase>,
         slot: EquipmentSlot,
     },
+    MobInventory {
+        entity: Arc<dyn EntityBase>,
+        slot: usize,
+    },
     ItemEntity(Arc<dyn EntityBase>),
     Cursor(Arc<Mutex<ItemStack>>),
 }
@@ -180,6 +184,10 @@ impl SlotAccess {
                         .get(slot)
                 },
             ),
+            Self::MobInventory { entity, slot } => entity
+                .get_mob()
+                .and_then(|mob| mob.get_inventory_slot(*slot))
+                .unwrap_or_else(|| ItemStack::EMPTY.clone()),
             Self::ItemEntity(entity) => entity.get_item_entity().map_or_else(
                 || ItemStack::EMPTY.clone(),
                 |item| {
@@ -225,6 +233,11 @@ impl SlotAccess {
                     .lock()
                     .unwrap_or_else(std::sync::PoisonError::into_inner)
                     .put(slot, stack);
+            }
+            Self::MobInventory { entity, slot } => {
+                return entity
+                    .get_mob()
+                    .is_some_and(|mob| mob.set_inventory_slot(*slot, stack));
             }
             Self::ItemEntity(entity) => {
                 let Some(item) = entity.get_item_entity() else {
@@ -311,6 +324,14 @@ fn entity_slot(entity: &Arc<dyn EntityBase>, slot: usize) -> Option<SlotAccess> 
                 held: true,
             });
         }
+    }
+    if let Some(mob) = entity.get_mob()
+        && mob.get_inventory_slot(slot).is_some()
+    {
+        return Some(SlotAccess::MobInventory {
+            entity: entity.clone(),
+            slot,
+        });
     }
     if entity.get_living_entity().is_some() {
         return equipment_slot(slot).map(|slot| SlotAccess::Equipment {

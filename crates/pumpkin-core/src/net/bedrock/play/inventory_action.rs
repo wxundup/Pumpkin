@@ -338,6 +338,8 @@ impl BedrockClient {
                         InteractAction::RightClickAir,
                         &pumpkin_data::Block::AIR,
                         None,
+                        None,
+                        hand,
                     );
 
                     let stack_for_use = held.clone();
