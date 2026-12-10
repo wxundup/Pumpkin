@@ -1,183 +1,233 @@
-use std::sync::LazyLock;
+//! Shape occlusion. Vanilla `LightEngine.shapeOccludes`.
+//!
+//! Opacity stops most blocks. Stairs/slabs/farmland/… stop light where the two faces that
+//! meet between two cells cover that face together, even at opacity 0.
 
 use pumpkin_data::block_properties::COLLISION_SHAPES;
 use pumpkin_data::{Block, BlockDirection, BlockState, BlockStateId};
 use pumpkin_util::math::boundingbox::BoundingBox;
+use std::sync::LazyLock;
 
-const EPSILON: f64 = 1.0E-7;
-
-type Rect = [f64; 4];
-
-struct OcclusionFaces([Box<[Rect]>; 6]);
-
-static OCCLUSION_FACES: LazyLock<Box<[Option<OcclusionFaces>]>> = LazyLock::new(|| {
-    (0..BlockStateId::COUNT)
-        .map(|id| occlusion_faces(BlockStateId::new_or_air(id).to_state()))
-        .collect()
-});
-
-/// The `useShapeForLightOcclusion` overrides in vanilla's block classes.
-fn uses_shape_for_light_occlusion(block: &Block) -> bool {
-    let name = block.name;
-    name.ends_with("_slab")
-        || name.ends_with("_stairs")
-        || name.ends_with("_shelf")
-        || name.ends_with("sculk_sensor")
-        || matches!(
-            name,
-            "daylight_detector"
-                | "enchanting_table"
-                | "end_portal_frame"
-                | "farmland"
-                | "dirt_path"
-                | "lectern"
-                | "piston"
-                | "sticky_piston"
-                | "piston_head"
-                | "sculk_shrieker"
-                | "snow"
-                | "stonecutter"
-        )
+pub const fn uses_shape_for_light_occlusion(state: &BlockState) -> bool {
+    state.can_occlude() && state.use_shape_for_light_occlusion()
 }
 
-fn occlusion_faces(state: &BlockState) -> Option<OcclusionFaces> {
-    let block = Block::from_state_id(state.id);
-    if !state.can_occlude() || !uses_shape_for_light_occlusion(block) {
-        return None;
+/// A face shape on a 16x16 grid, one bit per cell, sampled at the cell centres.
+type FaceMask = [u64; 4];
+const FULL_MASK: FaceMask = [u64::MAX; 4];
+
+/// Per state: bits 0..6 full faces, bits 8..14 partially covered faces. The hot path only
+/// needs these two bytes; the partial shapes themselves sit in [`FaceTable::partial`].
+#[derive(Clone, Copy, Default)]
+struct Faces(u16);
+
+impl Faces {
+    const fn full(self, face: BlockDirection) -> bool {
+        self.0 & (1 << face as u16) != 0
     }
-    let shape_ids = if block == &Block::LECTERN || block == &Block::SCULK_SHRIEKER {
+
+    const fn partial(self, face: BlockDirection) -> bool {
+        self.0 & (1 << (face as u16 + 8)) != 0
+    }
+}
+
+struct FaceTable {
+    faces: Box<[Faces]>,
+    /// Per state and face, the index into `masks` of a partial face.
+    partial: Box<[[u16; 6]]>,
+    /// The distinct partial face shapes, a few dozen in vanilla.
+    masks: Vec<FaceMask>,
+}
+
+/// Vanilla `getOcclusionShape`: the outline shape, except where a block class overrides it.
+fn occlusion_boxes(state: &BlockState) -> impl Iterator<Item = &'static BoundingBox> {
+    let block = Block::from_state_id(state.id);
+    // `LecternBlock` and `SculkShriekerBlock` override `getOcclusionShape` with their
+    // collision shape.
+    let shapes = if block == &Block::LECTERN || block == &Block::SCULK_SHRIEKER {
         state.collision_shapes
     } else {
         state.outline_shapes
     };
-    let boxes: Vec<BoundingBox> = shape_ids
-        .iter()
-        .map(|&id| COLLISION_SHAPES[id as usize])
-        .collect();
-    Some(OcclusionFaces(
-        BlockDirection::all().map(|dir| face_slice(&boxes, dir)),
-    ))
+    shapes.iter().map(|&id| &COLLISION_SHAPES[id as usize])
 }
 
-fn face_slice(boxes: &[BoundingBox], dir: BlockDirection) -> Box<[Rect]> {
-    boxes
-        .iter()
-        .filter_map(|b| {
-            let (min, max) = (b.min, b.max);
-            match dir {
-                BlockDirection::Down => {
-                    (min.y.abs() < EPSILON).then_some([min.x, min.z, max.x, max.z])
-                }
-                BlockDirection::Up => {
-                    ((max.y - 1.0).abs() < EPSILON).then_some([min.x, min.z, max.x, max.z])
-                }
-                BlockDirection::North => {
-                    (min.z.abs() < EPSILON).then_some([min.x, min.y, max.x, max.y])
-                }
-                BlockDirection::South => {
-                    ((max.z - 1.0).abs() < EPSILON).then_some([min.x, min.y, max.x, max.y])
-                }
-                BlockDirection::West => {
-                    (min.x.abs() < EPSILON).then_some([min.z, min.y, max.z, max.y])
-                }
-                BlockDirection::East => {
-                    ((max.x - 1.0).abs() < EPSILON).then_some([min.z, min.y, max.z, max.y])
-                }
+/// Vanilla `VoxelShape.getFaceShape`: the slice of the shape that lies on `face`.
+fn face_mask(state: &BlockState, face: BlockDirection) -> FaceMask {
+    let axis = match face {
+        BlockDirection::Down | BlockDirection::Up => 1,
+        BlockDirection::North | BlockDirection::South => 2,
+        BlockDirection::West | BlockDirection::East => 0,
+    };
+    let positive = matches!(
+        face,
+        BlockDirection::Up | BlockDirection::South | BlockDirection::East
+    );
+    // The two axes of the face plane, in a fixed order so opposite faces line up.
+    let (u_axis, v_axis) = match axis {
+        0 => (1, 2),
+        1 => (0, 2),
+        _ => (0, 1),
+    };
+    let coord = |v: &pumpkin_util::math::vector3::Vector3<f64>, axis: usize| match axis {
+        0 => v.x,
+        1 => v.y,
+        _ => v.z,
+    };
+
+    let mut mask = [0u64; 4];
+    for shape in occlusion_boxes(state) {
+        let touches = if positive {
+            coord(&shape.max, axis) > 0.999_999_9
+        } else {
+            coord(&shape.min, axis) < 1.0e-7
+        };
+        if !touches {
+            continue;
+        }
+        for u in 0..16 {
+            let cu = (f64::from(u) + 0.5) / 16.0;
+            if cu < coord(&shape.min, u_axis) || cu > coord(&shape.max, u_axis) {
+                continue;
             }
-        })
-        .collect()
+            for v in 0..16 {
+                let cv = (f64::from(v) + 0.5) / 16.0;
+                if cv < coord(&shape.min, v_axis) || cv > coord(&shape.max, v_axis) {
+                    continue;
+                }
+                let bit = (u * 16 + v) as usize;
+                mask[bit / 64] |= 1 << (bit % 64);
+            }
+        }
+    }
+    mask
 }
 
-fn face(state: &BlockState, dir: BlockDirection) -> &'static [Rect] {
-    OCCLUSION_FACES
-        .get(state.id.as_u16() as usize)
-        .and_then(Option::as_ref)
-        .map_or(&[], |faces| &faces.0[dir.to_index() as usize])
+static FACE_TABLE: LazyLock<FaceTable> = LazyLock::new(|| {
+    let count = BlockStateId::COUNT as usize;
+    let mut faces = vec![Faces::default(); count].into_boxed_slice();
+    let mut partial = vec![[0u16; 6]; count].into_boxed_slice();
+    let mut masks: Vec<FaceMask> = Vec::new();
+    for raw in 0..count {
+        let Some(state_id) = BlockStateId::new(raw as u16) else {
+            continue;
+        };
+        let state = BlockState::from_id(state_id);
+        if !uses_shape_for_light_occlusion(state) {
+            continue;
+        }
+        for face in BlockDirection::all() {
+            let mask = face_mask(state, face);
+            if mask == FULL_MASK {
+                faces[raw].0 |= 1 << face as u16;
+            } else if mask != [0; 4] {
+                faces[raw].0 |= 1 << (face as u16 + 8);
+                let index = masks.iter().position(|m| *m == mask).unwrap_or_else(|| {
+                    masks.push(mask);
+                    masks.len() - 1
+                });
+                partial[raw][face as usize] = index as u16;
+            }
+        }
+    }
+    FaceTable {
+        faces,
+        partial,
+        masks,
+    }
+});
+
+#[inline]
+fn faces_of(state_id: BlockStateId) -> Faces {
+    FACE_TABLE
+        .faces
+        .get(state_id.as_u16() as usize)
+        .copied()
+        .unwrap_or_default()
 }
 
-/// Vanilla `Shapes.faceShapeOccludes`.
-fn covers_unit_square(a: &[Rect], b: &[Rect]) -> bool {
-    if a.is_empty() && b.is_empty() {
+/// Whether `face` of `state_id` alone covers the whole face.
+#[inline]
+#[must_use]
+pub fn face_occludes(state_id: BlockStateId, face: BlockDirection) -> bool {
+    faces_of(state_id).full(face)
+}
+
+/// Whether any face of `state_id` can take part in occluding light.
+#[inline]
+#[must_use]
+pub fn has_occluding_face(state_id: BlockStateId) -> bool {
+    faces_of(state_id).0 != 0
+}
+
+/// Vanilla `shapeOccludes` -> `Shapes.faceShapeOccludes`: the face light leaves through and
+/// the opposite face it enters through cover the whole face together.
+#[inline]
+#[must_use]
+pub fn shape_occludes(from: BlockStateId, to: BlockStateId, dir: BlockDirection) -> bool {
+    let entered = dir.opposite();
+    let (from_faces, to_faces) = (faces_of(from), faces_of(to));
+    if from_faces.full(dir) || to_faces.full(entered) {
+        return true;
+    }
+    if !(from_faces.partial(dir) && to_faces.partial(entered)) {
         return false;
     }
-    let rects = || a.iter().chain(b);
-    let mut us: Vec<f64> = rects()
-        .flat_map(|r| [r[0], r[2]])
-        .chain([0.0, 1.0])
-        .collect();
-    let mut vs: Vec<f64> = rects()
-        .flat_map(|r| [r[1], r[3]])
-        .chain([0.0, 1.0])
-        .collect();
-    for axis in [&mut us, &mut vs] {
-        axis.retain(|c| (0.0..=1.0).contains(c));
-        axis.sort_by(f64::total_cmp);
-        axis.dedup_by(|x, y| (*x - *y).abs() < EPSILON);
+    let table = &*FACE_TABLE;
+    let leaving = table.masks[table.partial[from.as_u16() as usize][dir as usize] as usize];
+    let entering = table.masks[table.partial[to.as_u16() as usize][entered as usize] as usize];
+    leaving.iter().zip(entering).all(|(a, b)| a | b == u64::MAX)
+}
+
+/// Whether sky light coming down out of `above` cannot reach `state` undimmed.
+#[inline]
+#[must_use]
+pub fn blocks_sky_into(above: BlockStateId, state: BlockStateId) -> bool {
+    crate::lighting::opacity_of(state) > 0 || shape_occludes(above, state, BlockDirection::Down)
+}
+
+/// Highest cell from `top_y` down to `bottom_y` that direct sky does not reach, or
+/// `bottom_y - 1` when it reaches all of them. The cell above `top_y` must be open.
+pub fn sky_ceiling(
+    top_y: i32,
+    bottom_y: i32,
+    mut state_at: impl FnMut(i32) -> BlockStateId,
+) -> i32 {
+    let mut above = BlockStateId::AIR;
+    for y in (bottom_y..=top_y).rev() {
+        let state = state_at(y);
+        if blocks_sky_into(above, state) {
+            return y;
+        }
+        above = state;
     }
-    us.windows(2).all(|u| {
-        let cu = f64::midpoint(u[0], u[1]);
-        vs.windows(2).all(|v| {
-            let cv = f64::midpoint(v[0], v[1]);
-            rects().any(|r| r[0] <= cu && cu <= r[2] && r[1] <= cv && cv <= r[3])
-        })
-    })
-}
-
-/// Vanilla `LightEngine.isEmptyShape`.
-#[must_use]
-pub fn is_empty_shape(state: &BlockState) -> bool {
-    OCCLUSION_FACES
-        .get(state.id.as_u16() as usize)
-        .is_none_or(Option::is_none)
-}
-
-/// Vanilla `LightEngine.shapeOccludes`: whether light can't cross from `from` into its neighbor `to` in `dir`.
-#[must_use]
-pub fn shape_occludes(from: &BlockState, to: &BlockState, dir: BlockDirection) -> bool {
-    if is_empty_shape(from) && is_empty_shape(to) {
-        return false;
-    }
-    covers_unit_square(face(from, dir), face(to, dir.opposite()))
-}
-
-/// Vanilla `ChunkSkyLightSources.isEdgeOccluded`: whether direct sky light stops between `top` and the block below it.
-#[must_use]
-pub fn is_edge_occluded(top: &BlockState, bottom: &BlockState) -> bool {
-    bottom.opacity != 0 || shape_occludes(top, bottom, BlockDirection::Down)
+    bottom_y - 1
 }
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use super::shape_occludes;
+    use pumpkin_data::block_properties::SlabType;
+    use pumpkin_data::{Block, BlockDirection, BlockStateId, Property};
 
-    fn state(block: &Block) -> &'static BlockState {
-        block.default_state
+    fn slab(kind: SlabType) -> BlockStateId {
+        Block::OAK_SLAB
+            .from_properties(&[Property::SlabType(kind), Property::Waterlogged(false)])
+            .to_state_id(&Block::OAK_SLAB)
     }
 
+    /// Vanilla `Shapes.faceShapeOccludes` joins both faces: a bottom and a top slab side by
+    /// side cover the shared face together, though neither covers it alone.
     #[test]
-    fn sky_passes_into_daylight_detector_but_not_below_it() {
-        let air = state(&Block::AIR);
-        let detector = state(&Block::DAYLIGHT_DETECTOR);
-        assert!(!is_edge_occluded(air, detector));
-        assert!(shape_occludes(detector, air, BlockDirection::Down));
-        assert!(!shape_occludes(detector, air, BlockDirection::North));
-    }
-
-    #[test]
-    fn hopper_does_not_use_its_shape_for_light() {
-        let air = state(&Block::AIR);
+    fn two_half_faces_that_cover_the_face_together_occlude() {
+        let bottom = slab(SlabType::Bottom);
+        let top = slab(SlabType::Top);
+        assert!(shape_occludes(bottom, top, BlockDirection::East));
+        assert!(!shape_occludes(bottom, bottom, BlockDirection::East));
         assert!(!shape_occludes(
-            air,
-            state(&Block::HOPPER),
-            BlockDirection::Down
+            bottom,
+            Block::AIR.default_state.id,
+            BlockDirection::East
         ));
-    }
-
-    #[test]
-    fn two_half_faces_together_occlude() {
-        let low = [[0.0, 0.0, 1.0, 0.5]];
-        let high = [[0.0, 0.5, 1.0, 1.0]];
-        assert!(covers_unit_square(&low, &high));
-        assert!(!covers_unit_square(&low, &[]));
     }
 }
