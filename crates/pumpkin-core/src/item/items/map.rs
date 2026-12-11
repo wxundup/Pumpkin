@@ -12,6 +12,32 @@ use pumpkin_inventory::player::player_inventory::PlayerInventory;
 use pumpkin_util::{GameMode, Hand};
 use std::any::Any;
 
+/// Vanilla `instanceof MapItem`: every item `Items` registers with `MapItem::new`.
+#[must_use]
+pub fn is_map_item(item: &Item) -> bool {
+    [
+        &Item::FILLED_MAP,
+        &Item::OCEAN_MONUMENT_MAP,
+        &Item::WOODLAND_MANSION_MAP,
+        &Item::BURIED_TRIAL_CHAMBERS_MAP,
+        &Item::JUNGLE_PYRAMID_MAP,
+        &Item::SWAMP_HUT_MAP,
+        &Item::DESERT_VILLAGE_MAP,
+        &Item::PLAINS_VILLAGE_MAP,
+        &Item::SAVANNA_VILLAGE_MAP,
+        &Item::SNOWY_VILLAGE_MAP,
+        &Item::TAIGA_VILLAGE_MAP,
+        &Item::BURIED_TREASURE_MAP,
+        &Item::BURIED_ANCIENT_CITY_MAP,
+        &Item::BURIED_MINESHAFT_MAP,
+        &Item::DESERT_PYRAMID_MAP,
+        &Item::ABANDONED_CAMP_MAP,
+        &Item::WARM_OCEAN_RUINS_MAP,
+    ]
+    .iter()
+    .any(|map| map.id == item.id)
+}
+
 pub struct MapItem;
 
 impl ItemMetadata for MapItem {
@@ -50,13 +76,14 @@ impl ItemBehaviour for MapItem {
             &pos,
         );
 
-        let map_id = server.next_map_id();
-        let _ = server.map_manager.create_map(
-            map_id,
-            player.world().dimension.clone(),
+        let map_id = crate::world::map::create_new_saved_data(
+            &server,
             pos.x.floor() as i32,
             pos.z.floor() as i32,
-            0, // Default scale
+            0,
+            true,
+            false,
+            player.world().dimension.clone(),
         );
 
         let mut filled_map = ItemStack::new(1, &Item::FILLED_MAP);
@@ -80,12 +107,11 @@ impl ItemBehaviour for MapItem {
             let mut stack_to_give = filled_map;
             let was_added = inventory.insert_stack_anywhere(&mut stack_to_give);
             if !was_added && !stack_to_give.is_empty() {
-                player
-                    .world()
-                    .drop_stack(&pos.to_block_pos(), stack_to_give);
+                player.drop_item(stack_to_give, false, false);
             }
         }
         player.increment_stat(StatisticCategory::Used, i32::from(item.id), 1);
+        player.mark_predicted_swing();
     }
 
     fn as_any(&self) -> &dyn Any {

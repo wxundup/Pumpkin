@@ -253,17 +253,15 @@ impl ItemFrameEntity {
             return;
         }
 
-        let world = self.entity.world.load();
-        let pos = self.entity.block_pos.load();
-
         if with_frame {
-            world.drop_stack(&pos, self.get_frame_item_stack_with_data());
+            self.entity
+                .spawn_at_location(self.get_frame_item_stack_with_data());
         }
 
         if !item_stack.is_empty() {
             let drop_chance = self.item_drop_chance.load();
             if rand::random::<f32>() < drop_chance {
-                world.drop_stack(&pos, item_stack);
+                self.entity.spawn_at_location(item_stack);
             }
         }
     }

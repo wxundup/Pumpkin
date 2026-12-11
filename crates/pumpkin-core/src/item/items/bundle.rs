@@ -42,6 +42,7 @@ impl ItemBehaviour for BundleItem {
         player
             .living_entity
             .set_active_hand(hand, stack, Self::USE_DURATION);
+        player.mark_predicted_swing();
     }
 
     fn on_use_tick(
@@ -84,7 +85,7 @@ impl ItemBehaviour for BundleItem {
             );
             let updated_bundle = held.clone();
 
-            player.drop_item(extracted_stack);
+            player.drop_item(extracted_stack, true, true);
             player
                 .inventory
                 .set_stack_in_hand(hand, updated_bundle.clone());

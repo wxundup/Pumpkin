@@ -78,8 +78,17 @@ macro_rules! impl_block_entity_for_chest {
                 self.metadata.write_nbt(nbt);
             }
 
-            fn tick(&self, world: &Arc<$crate::world::World>) {
+            fn update_viewers(&self, world: &Arc<$crate::world::World>) {
                 $crate::block::viewer::ViewerCountTrackerExt::update_viewer_count::<$struct_name>(
+                    &self.viewers,
+                    self,
+                    world,
+                    &self.position,
+                );
+            }
+
+            fn recheck_viewers(&self, world: &Arc<$crate::world::World>) {
+                $crate::block::viewer::ViewerCountTrackerExt::recheck_viewer_count::<$struct_name>(
                     &self.viewers,
                     self,
                     world,
@@ -142,13 +151,13 @@ macro_rules! impl_block_entity_for_chest {
 
             fn unpack_loot_table_with(
                 &self,
-                generate: &mut dyn FnMut(String, i64) -> Vec<ItemStack>,
+                generate: &mut dyn FnMut(String, i64, $crate::world::loot::LootPlacer<'_>),
             ) {
                 if $crate::world::loot::unpack_loot_into_slots(
                     &self.loot_table,
                     self.loot_table_seed,
                     &self.items,
-                    |key, seed| generate(key, seed),
+                    |key, seed, place| generate(key, seed, place),
                 )
                 .is_some()
                 {
@@ -327,9 +336,10 @@ macro_rules! impl_viewer_count_listener_for_chest {
             fn on_container_open(
                 &self,
                 world: &Arc<$crate::world::World>,
-                _position: &pumpkin_util::math::position::BlockPos,
+                position: &pumpkin_util::math::position::BlockPos,
             ) {
                 self.play_sound(world, true);
+                $crate::block::viewer::schedule_recheck(world, position);
             }
 
             fn on_container_close(
@@ -522,6 +532,7 @@ mod tests {
         use pumpkin_data::item::Item;
         use pumpkin_data::item_stack::ItemStack;
         use pumpkin_inventory::Inventory;
+        use pumpkin_util::random::{RandomGenerator, xoroshiro128::Xoroshiro};
 
         let chest = ChestBlockEntity::new(BlockPos::new(0, 64, 0));
         *chest
@@ -529,15 +540,19 @@ mod tests {
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner) =
             Some("minecraft:chests/simple_dungeon".into());
-        chest.unpack_loot_table_with(&mut |_key, _seed| {
+        let mut random = RandomGenerator::Xoroshiro(Xoroshiro::from_seed(0));
+        chest.unpack_loot_table_with(&mut |_key, _seed, place| {
             // Generation runs with neither lock held, so a concurrent insert can happen here.
             assert!(chest.items.try_write().is_ok());
             assert!(chest.loot_table.try_lock().is_ok());
             chest.set_stack(0, ItemStack::new(1, &Item::DIAMOND));
-            vec![
-                ItemStack::new(1, &Item::STONE),
-                ItemStack::new(1, &Item::DIRT),
-            ]
+            place(
+                vec![
+                    ItemStack::new(1, &Item::STONE),
+                    ItemStack::new(1, &Item::DIRT),
+                ],
+                &mut random,
+            );
         });
         assert_eq!(chest.get_stack(0).item.id, Item::DIAMOND.id);
         let placed: Vec<_> = (1..ChestBlockEntity::INVENTORY_SIZE)
@@ -557,7 +572,9 @@ mod tests {
                 .is_none()
         );
 
-        chest.unpack_loot_table_with(&mut |_key, _seed| vec![ItemStack::new(1, &Item::GOLD_INGOT)]);
+        chest.unpack_loot_table_with(&mut |_key, _seed, place| {
+            place(vec![ItemStack::new(1, &Item::GOLD_INGOT)], &mut random);
+        });
         assert_eq!(chest.get_stack(0).item.id, Item::DIAMOND.id);
         assert!(
             (0..ChestBlockEntity::INVENTORY_SIZE)

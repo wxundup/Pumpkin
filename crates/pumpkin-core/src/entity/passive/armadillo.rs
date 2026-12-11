@@ -249,11 +249,7 @@ impl ArmadilloEntity {
                 tool: Some(tool.clone()),
                 ..Default::default()
             };
-            for drop_stack in crate::world::loot::generate_loot_from_handle(
-                &table,
-                self.get_random().random(),
-                &params,
-            ) {
+            for drop_stack in crate::world::loot::generate_loot_from_handle(&table, None, &params) {
                 entity.spawn_at_location(drop_stack);
             }
         }

@@ -64,8 +64,8 @@ impl BlockEntity for LecternBlockEntity {
             .unwrap_or_else(std::sync::PoisonError::into_inner);
         if let Some(book_nbt) = book.to_nbt() {
             nbt.put_compound("Book", book_nbt);
+            nbt.put_int("Page", self.page.load(Ordering::Relaxed) as i32);
         }
-        nbt.put_int("Page", self.page.load(Ordering::Relaxed) as i32);
     }
 
     fn on_block_replaced(self: Arc<Self>, world: &Arc<World>, position: &BlockPos) {

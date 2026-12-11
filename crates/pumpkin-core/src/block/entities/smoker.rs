@@ -29,6 +29,7 @@ pub struct SmokerBlockEntity {
     pub cooking_total_time: AtomicU16,
     pub lit_time_remaining: AtomicU16,
     pub lit_total_time: AtomicU16,
+    pub speed_multiplier: pumpkin_util::math::atomic_f32::AtomicF32,
 
     pub items: RwLock<[ItemStack; Self::INVENTORY_SIZE]>,
 
@@ -53,6 +54,7 @@ impl SmokerBlockEntity {
             cooking_time_spent: AtomicU16::new(0),
             lit_total_time: AtomicU16::new(0),
             lit_time_remaining: AtomicU16::new(0),
+            speed_multiplier: pumpkin_util::math::atomic_f32::AtomicF32::new(1.0),
             recipes_used: StdMutex::new(HashMap::new()),
             metadata: super::ContainerMetadata::default(),
         }

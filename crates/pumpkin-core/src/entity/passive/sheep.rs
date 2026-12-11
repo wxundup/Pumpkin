@@ -211,7 +211,7 @@ impl Shearable for SheepEntity {
                 ..Default::default()
             };
             let mut rng = self.get_random();
-            for stack in generate_loot_from_handle(&table, rng.random(), &params) {
+            for stack in generate_loot_from_handle(&table, None, &params) {
                 for _ in 0..stack.item_count {
                     let item_entity = ItemEntity::new(
                         Entity::new(world.clone(), pos.add_raw(0.0, 1.0, 0.0), &EntityType::ITEM),
@@ -367,7 +367,11 @@ impl Mob for SheepEntity {
             if !self.ready_for_shearing() {
                 return true;
             }
-            return shear_by_player(self, player, item_stack);
+            let sheared = shear_by_player(self, player, item_stack);
+            if sheared {
+                player.mark_server_swing();
+            }
+            return sheared;
         }
 
         self.animal_interact(player, item_stack)

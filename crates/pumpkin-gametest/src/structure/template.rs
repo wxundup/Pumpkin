@@ -74,7 +74,7 @@ impl GameTestStructureEntity {
                 position.z.into(),
             ]),
         );
-        nbt.child_tags.remove("UUID");
+        nbt.child_tags.shift_remove("UUID");
         if nbt.get("block_pos").is_some() {
             nbt.put(
                 "block_pos",
@@ -453,7 +453,7 @@ mod tests {
             Err(GameTestError::InvalidStructure(message)) if message.contains("Unsupported structure DataVersion")
         ));
 
-        structure.child_tags.remove("DataVersion");
+        structure.child_tags.shift_remove("DataVersion");
         assert!(matches!(
             GameTestStructureTemplate::from_nbt(&structure),
             Err(GameTestError::InvalidStructure(message)) if message.contains("DataVersion")

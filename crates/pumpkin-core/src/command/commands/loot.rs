@@ -10,7 +10,6 @@ use pumpkin_util::math::position::BlockPos;
 use pumpkin_util::math::vector3::Vector3;
 use pumpkin_util::permission::{Permission, PermissionDefault, PermissionRegistry};
 use pumpkin_util::text::TextComponent;
-use pumpkin_util::text::hover::HoverEvent;
 
 use crate::command::argument_builder::{
     ArgumentBuilder, LiteralArgumentBuilder, argument, command, literal,
@@ -29,6 +28,7 @@ use crate::command::errors::command_syntax_error::CommandSyntaxError;
 use crate::command::errors::error_types::CommandErrorType;
 use crate::command::node::dispatcher::CommandDispatcher;
 use crate::command::node::{CommandExecutor, CommandExecutorResult};
+use crate::command::string_reader::StringReader;
 use crate::command::suggestion::provider::{SuggestionProvider, SuggestionProviderResult};
 use crate::command::suggestion::suggestions::SuggestionsBuilder;
 use crate::entity::EntityBase;
@@ -38,10 +38,23 @@ const DESCRIPTION: &str =
     "Drops the given loot table into the specified inventory or into the world.";
 const PERMISSION: &str = "minecraft:command.loot";
 
-static ERROR_INVALID_LOOT_TABLE: CommandErrorType<1> = CommandErrorType::new(
-    translation::bedrock::COMMANDS_LOOT_FAILURE_INVALIDLOOTTABLE,
-    "Loot table '%s' not found",
+static ERROR_NO_SUCH_ELEMENT: CommandErrorType<2> = CommandErrorType::new(
+    translation::java::ARGUMENT_RESOURCE_OR_ID_NO_SUCH_ELEMENT,
+    translation::java::ARGUMENT_RESOURCE_OR_ID_NO_SUCH_ELEMENT,
 );
+
+/// Vanilla `ResourceOrIdArgument.ReferenceResult.parse` reports a missing table at the end of its id.
+fn unknown_loot_table(context: &CommandContext, key: &str) -> CommandSyntaxError {
+    let mut reader = StringReader::new(context.input.as_str());
+    if let Some(argument) = context.arguments.get("loot_table") {
+        reader.set_cursor(argument.range.end);
+    }
+    ERROR_NO_SUCH_ELEMENT.create(
+        &reader,
+        TextComponent::text(key.to_string()),
+        TextComponent::text("minecraft:loot_table"),
+    )
+}
 
 struct LootTableSuggestionProvider;
 
@@ -66,8 +79,8 @@ static ERROR_NO_HELD_ITEMS: CommandErrorType<1> = CommandErrorType::new(
 );
 
 static ERROR_NO_ENTITY_LOOT_TABLE: CommandErrorType<1> = CommandErrorType::new(
-    translation::java::COMMANDS_DROP_NO_LOOT_TABLE,
-    translation::java::COMMANDS_DROP_NO_LOOT_TABLE,
+    translation::java::COMMANDS_DROP_NO_LOOT_TABLE_ENTITY,
+    translation::java::COMMANDS_DROP_NO_LOOT_TABLE_ENTITY,
 );
 
 static ERROR_NO_BLOCK_LOOT_TABLE: CommandErrorType<1> = CommandErrorType::new(
@@ -278,6 +291,11 @@ fn replace_entity_slots(
                     .put(&eq, item_stack.clone());
                 living.send_equipment_changes(&[(eq, item_stack.clone())]);
                 used_items.push(item_stack);
+            } else if entity
+                .get_mob()
+                .is_some_and(|mob| mob.set_inventory_slot(mojang_slot, item_stack.clone()))
+            {
+                used_items.push(item_stack);
             }
         }
     }
@@ -287,16 +305,7 @@ fn send_callback(context: &CommandContext, drops: &[ItemStack], table_id: Option
     let msg = match (drops.len(), table_id) {
         (1, Some(table)) => {
             let drop = &drops[0];
-            let item = drop.item;
-            let item_name = item.registry_key;
-            let display_comp = TextComponent::text("[")
-                .add_child(item.translated_name())
-                .add_child(TextComponent::text("]"))
-                .hover_event(HoverEvent::ShowItem {
-                    id: item_name.to_string().into(),
-                    count: Some(drop.item_count as i32),
-                    components: None,
-                });
+            let display_comp = drop.display_name();
             TextComponent::translate_cross(
                 translation::java::COMMANDS_DROP_SUCCESS_SINGLE_WITH_TABLE,
                 translation::bedrock::COMMANDS_LOOT_SUCCESS,
@@ -309,16 +318,7 @@ fn send_callback(context: &CommandContext, drops: &[ItemStack], table_id: Option
         }
         (1, None) => {
             let drop = &drops[0];
-            let item = drop.item;
-            let item_name = item.registry_key;
-            let display_comp = TextComponent::text("[")
-                .add_child(item.translated_name())
-                .add_child(TextComponent::text("]"))
-                .hover_event(HoverEvent::ShowItem {
-                    id: item_name.to_string().into(),
-                    count: Some(drop.item_count as i32),
-                    components: None,
-                });
+            let display_comp = drop.display_name();
             TextComponent::translate_cross(
                 translation::java::COMMANDS_DROP_SUCCESS_SINGLE,
                 translation::bedrock::COMMANDS_LOOT_SUCCESS,
@@ -372,10 +372,7 @@ impl CommandExecutor for LootExecutor {
                     .server()
                     .datapack_manager
                     .get_loot_table(&key)
-                    .ok_or_else(|| {
-                        ERROR_INVALID_LOOT_TABLE
-                            .create_without_context(TextComponent::text(loot_table_str.to_string()))
-                    })?;
+                    .ok_or_else(|| unknown_loot_table(context, &key))?;
 
                 let params = LootContextParameters {
                     world: Some(context.world()),
@@ -387,8 +384,7 @@ impl CommandExecutor for LootExecutor {
                     tool: Some(tool_stack.unwrap_or_else(|| ItemStack::EMPTY.clone())),
                     ..Default::default()
                 };
-                let seed: i64 = rand::random();
-                drops = crate::world::loot::generate_loot_from_handle(&loot_table, seed, &params);
+                drops = crate::world::loot::generate_loot_from_handle(&loot_table, None, &params);
             }
             Source::Loot => {
                 let loot_table_str = StringArgumentType::get(context, "loot_table")?;
@@ -402,18 +398,14 @@ impl CommandExecutor for LootExecutor {
                     .server()
                     .datapack_manager
                     .get_loot_table(&key)
-                    .ok_or_else(|| {
-                        ERROR_INVALID_LOOT_TABLE
-                            .create_without_context(TextComponent::text(loot_table_str.to_string()))
-                    })?;
+                    .ok_or_else(|| unknown_loot_table(context, &key))?;
 
                 let params = LootContextParameters {
                     world: Some(context.world()),
                     position: context.source.as_player().map(|p| p.position()),
                     ..Default::default()
                 };
-                let seed: i64 = rand::random();
-                drops = crate::world::loot::generate_loot_from_handle(&loot_table, seed, &params);
+                drops = crate::world::loot::generate_loot_from_handle(&loot_table, None, &params);
             }
             Source::Kill => {
                 let target_entities = EntityArgumentType::get_entities(context, "target")?;
@@ -448,10 +440,9 @@ impl CommandExecutor for LootExecutor {
                             is_on_fire: Some(entity.is_on_fire()),
                             ..params.clone()
                         };
-                        let seed: i64 = rand::random();
                         drops.extend(crate::world::loot::generate_loot_from_handle(
                             &loot_table,
-                            seed,
+                            None,
                             &params,
                         ));
                         last_key = Some(key);
@@ -504,8 +495,7 @@ impl CommandExecutor for LootExecutor {
                     )),
                     ..Default::default()
                 };
-                let seed: i64 = rand::random();
-                drops = crate::world::loot::generate_loot_from_handle(&loot_table, seed, &params);
+                drops = crate::world::loot::generate_loot_from_handle(&loot_table, None, &params);
                 table_id_for_callback = Some(key.to_string());
             }
         }
@@ -516,12 +506,10 @@ impl CommandExecutor for LootExecutor {
                 let mut used_items = Vec::new();
                 for stack in &drops {
                     for player in &targets {
-                        let mut remaining = stack.clone();
-                        player.inventory().insert_stack_anywhere(&mut remaining);
-                        if !remaining.is_empty() {
-                            player.drop_item(remaining);
+                        // Vanilla `playerGive` keeps no leftovers and counts a stack only if some fit
+                        if player.inventory().insert_stack_anywhere(&mut stack.clone()) {
+                            used_items.push(stack.clone());
                         }
-                        used_items.push(stack.clone());
                     }
                 }
                 send_callback(context, &used_items, table_id_for_callback.as_deref());

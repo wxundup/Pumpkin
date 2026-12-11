@@ -127,6 +127,7 @@ impl FlowingLava {
                 if let Some(server) = world.server.upgrade() {
                     let mut event =
                         crate::plugin::api::events::block::block_form::BlockFormEvent::new(
+                            world.clone(),
                             *block_pos,
                             &Block::BASALT,
                         );
@@ -249,6 +250,11 @@ impl FluidBehaviour for FlowingLava {
 impl FlowingFluid for FlowingLava {
     fn fluid(&self) -> &'static Fluid {
         &Fluid::FLOWING_LAVA
+    }
+
+    /// Vanilla `LavaFluid.beforeDestroyingBlock` only fizzes; the block drops nothing.
+    fn before_destroying_block(&self, world: &Arc<World>, pos: &BlockPos) {
+        world.sync_world_event(WorldEvent::LavaFizz, *pos, 0);
     }
 
     /// Determines if lava can convert to source blocks based on game rules.

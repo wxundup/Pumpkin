@@ -33,6 +33,8 @@ use pumpkin_world::level::Level;
 use pumpkin_world::world::WorldPortalExt;
 use tracing::{debug, error, info, warn};
 
+use pumpkin_nbt::compound::NbtCompound;
+use pumpkin_nbt::tag::NbtTag;
 use pumpkin_protocol::java::client::login::CEncryptionRequest;
 use pumpkin_protocol::java::client::play::{CChangeDifficulty, CTabList};
 use pumpkin_protocol::{ClientPacket, java::client::config::CPluginMessage};
@@ -43,15 +45,17 @@ use pumpkin_util::text::TextComponent;
 use pumpkin_world::world_info::anvil::{
     AnvilLevelInfo, LEVEL_DAT_BACKUP_FILE_NAME, LEVEL_DAT_FILE_NAME,
 };
-use pumpkin_world::world_info::data_files::{read_saved_data, write_saved_data};
+use pumpkin_world::world_info::data_files;
 use pumpkin_world::world_info::{
     DataPacks, LevelData, WorldInfoError, WorldInfoReader, WorldInfoWriter,
 };
 use rand::seq::IndexedRandom;
 use rayon::prelude::*;
 use rsa::PublicKey as RsaPublicKey;
+use std::collections::HashMap;
 use std::fs;
 use std::net::IpAddr;
+use std::path::Path;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicI32, AtomicI64, AtomicU32};
 use std::{future::Future, sync::atomic::Ordering, time::Duration};
@@ -80,6 +84,34 @@ pub use recipe::RecipeManager;
 pub use server_test_manager::{GameTestBatchReport, GameTestRetryOptions, GameTestRunRequest};
 
 use crate::data::advancement_data::AdvancementManager;
+use crate::world::random_sequences::RandomSequences;
+
+const CUSTOM_BOSS_EVENTS: &str = "custom_boss_events";
+const COMMAND_STORAGE: &str = "command_storage";
+const RANDOM_SEQUENCES: &str = "random_sequences";
+
+pub type CommandStorage = HashMap<String, HashMap<String, NbtCompound>>;
+
+/// Loads every `data/<namespace>/command_storage.dat`, which vanilla reads lazily per namespace.
+fn read_command_storage(world_path: &Path) -> CommandStorage {
+    let Ok(entries) = std::fs::read_dir(world_path.join("data")) else {
+        return CommandStorage::new();
+    };
+    entries
+        .flatten()
+        .filter_map(|entry| {
+            let namespace = entry.file_name().into_string().ok()?;
+            let data = data_files::read_saved_data(world_path, &namespace, COMMAND_STORAGE)?;
+            let contents = data
+                .get_compound("contents")?
+                .child_tags
+                .iter()
+                .filter_map(|(path, tag)| Some((path.to_string(), tag.extract_compound()?.clone())))
+                .collect();
+            Some((namespace, contents))
+        })
+        .collect()
+}
 
 /// Represents a Minecraft server instance.
 #[repr(C)]
@@ -131,21 +163,18 @@ pub struct Server {
     pub mojang_public_keys: ArcSwap<Vec<RsaPublicKey>>,
     /// The server's custom bossbars
     pub bossbars: std::sync::Mutex<CustomBossbars>,
-    /// The scoreboard, one for the whole server as in vanilla. Every world holds this same board.
-    pub scoreboard: Arc<std::sync::Mutex<Scoreboard>>,
     /// Manages all maps on the server
     pub map_manager: MapManager,
     /// The default gamemode when a player joins the server (reset every restart)
     pub defaultgamemode: std::sync::Mutex<DefaultGamemode>,
     /// Manages player data storage
     pub player_data_storage: ServerPlayerData,
-    /// Command storage for `/data` command
-    pub command_storage:
-        std::sync::Mutex<std::collections::HashMap<String, pumpkin_nbt::compound::NbtCompound>>,
+    /// Vanilla `CommandStorage`: compounds by namespace, then path.
+    pub command_storage: std::sync::Mutex<CommandStorage>,
     /// Global server stopwatches
     pub stopwatches: std::sync::Mutex<crate::world::stopwatches::Stopwatches>,
     /// Global server random sequences
-    pub random_sequences: std::sync::Mutex<crate::world::random_sequences::RandomSequences>,
+    pub random_sequences: std::sync::Mutex<RandomSequences>,
     // Manages player advancement
     pub advancement_manager: Arc<AdvancementManager>,
     // Whether the server whitelist is on or off
@@ -190,6 +219,8 @@ pub struct Server {
     // world stuff which maybe should be put into a struct
     pub level_info: Arc<ArcSwap<LevelData>>,
     world_info_writer: Arc<dyn WorldInfoWriter>,
+    /// Vanilla `ServerScoreboard`, shared by every world and saved in the overworld's `scoreboard.dat`.
+    pub scoreboard: Arc<std::sync::Mutex<Scoreboard>>,
 }
 
 impl Server {
@@ -283,6 +314,26 @@ impl Server {
 
         let seed = level_info.world_gen_settings.seed;
         let level_info = Arc::new(ArcSwap::new(Arc::new(level_info)));
+        let scoreboard = data_files::read_saved_data(&world_path, "minecraft", "scoreboard")
+            .map_or_else(Scoreboard::default, |data| {
+                Scoreboard::from_nbt(&data).unwrap_or_else(|| {
+                    warn!("scoreboard.dat is invalid, using an empty scoreboard");
+                    Scoreboard::default()
+                })
+            });
+        let bossbars = data_files::read_saved_data(&world_path, "minecraft", CUSTOM_BOSS_EVENTS)
+            .map_or_else(CustomBossbars::new, |data| CustomBossbars::from_nbt(&data));
+        let command_storage = read_command_storage(&world_path);
+        let random_sequences =
+            data_files::read_saved_data(&world_path, "minecraft", RANDOM_SEQUENCES).map_or_else(
+                RandomSequences::new,
+                |data| {
+                    RandomSequences::from_nbt(&data).unwrap_or_else(|| {
+                        warn!("random_sequences.dat is invalid, starting with no random sequences");
+                        RandomSequences::new()
+                    })
+                },
+            );
 
         let listing = std::sync::Mutex::new(CachedStatus::new(
             &basic_config,
@@ -375,24 +426,13 @@ impl Server {
             bedrock_oidc_keys: Arc::new(OnceCell::new()),
             listing,
             branding: CachedBranding::new(),
-            bossbars: std::sync::Mutex::new(
-                read_saved_data(&world_path, CustomBossbars::SAVED_DATA_FILE)
-                    .map_or_else(CustomBossbars::new, |data| {
-                        CustomBossbars::from_saved(&data)
-                    }),
-            ),
-            scoreboard: Arc::new(std::sync::Mutex::new(
-                read_saved_data(&world_path, Scoreboard::SAVED_DATA_FILE)
-                    .map_or_else(Scoreboard::new, |data| Scoreboard::from_saved(&data)),
-            )),
+            bossbars: std::sync::Mutex::new(bossbars),
             map_manager: MapManager::new(),
             defaultgamemode,
             player_data_storage,
-            command_storage: std::sync::Mutex::new(std::collections::HashMap::new()),
+            command_storage: std::sync::Mutex::new(command_storage),
             stopwatches: std::sync::Mutex::new(crate::world::stopwatches::Stopwatches::new()),
-            random_sequences: std::sync::Mutex::new(
-                crate::world::random_sequences::RandomSequences::new(),
-            ),
+            random_sequences: std::sync::Mutex::new(random_sequences),
             advancement_manager,
             white_list,
             tick_rate_manager,
@@ -414,6 +454,7 @@ impl Server {
             mojang_public_keys: ArcSwap::from_pointee(Vec::new()),
             world_info_writer: Arc::new(AnvilLevelInfo),
             level_info,
+            scoreboard: Arc::new(std::sync::Mutex::new(scoreboard)),
             management_hub,
             available_update: std::sync::OnceLock::new(),
         };
@@ -484,6 +525,7 @@ impl Server {
             &world_path,
             &level_data.data_packs.enabled,
             &server.recipe_manager,
+            &server.function_command_check(),
             Some(&mut dimension_definitions),
         );
         let dimensions = DatapackManager::resolve_dimensions(
@@ -523,6 +565,7 @@ impl Server {
             ));
             let portal: Arc<dyn WorldPortalExt> = Arc::new(WorldPortal(world.clone()));
             level.world_portal.store(Arc::new(Some(portal)));
+            world.attach_level_hooks();
             worlds_vec.push(world);
         }
 
@@ -584,6 +627,15 @@ impl Server {
     }
 
     pub fn create_world(self: &Arc<Self>, name: String, dimension: Dimension) -> Arc<World> {
+        self.create_world_with_seed(name, dimension, None)
+    }
+
+    pub fn create_world_with_seed(
+        self: &Arc<Self>,
+        name: String,
+        dimension: Dimension,
+        seed: Option<i64>,
+    ) -> Arc<World> {
         {
             let worlds = self.worlds.load();
             let world = worlds
@@ -595,12 +647,56 @@ impl Server {
             }
         }
 
+        let has_sibling_dimension = self
+            .worlds
+            .load()
+            .iter()
+            .any(|w| w.get_world_name() == name);
         let world_path = self.basic_config.get_world_path().join(name);
         let registry = self.block_registry.clone();
         let l_info = self.level_info.clone();
         let weak = Arc::downgrade(self);
         let config = Arc::new(self.advanced_config.world.clone());
-        let seed = self.level_info.load().world_gen_settings.seed;
+        let level_info = self.level_info.load();
+        let existing_settings =
+            pumpkin_world::world_info::data_files::read_world_gen_settings(&world_path);
+        let seed = if let Some(custom_seed) = seed {
+            if let Some(settings) = existing_settings {
+                if settings.seed != custom_seed {
+                    warn!(
+                        "Ignoring conflicting custom seed {custom_seed} for world at {}; keeping persisted seed {}",
+                        world_path.display(),
+                        settings.seed
+                    );
+                }
+                settings.seed
+            } else if has_sibling_dimension
+                || std::fs::read_dir(&world_path).is_ok_and(|mut entries| entries.next().is_some())
+            {
+                warn!(
+                    "Ignoring custom seed {custom_seed} for existing world at {}; keeping server seed {}",
+                    world_path.display(),
+                    level_info.world_gen_settings.seed
+                );
+                level_info.world_gen_settings.seed
+            } else {
+                let mut settings = level_info.world_gen_settings.clone();
+                settings.seed = custom_seed;
+                if let Err(err) = pumpkin_world::world_info::data_files::write_world_gen_settings(
+                    &world_path,
+                    &settings,
+                    level_info.data_version,
+                ) {
+                    error!(
+                        "Failed to persist custom seed for world at {}: {err}",
+                        world_path.display()
+                    );
+                }
+                custom_seed
+            }
+        } else {
+            existing_settings.map_or(level_info.world_gen_settings.seed, |settings| settings.seed)
+        };
 
         let dimension = self
             .datapack_manager
@@ -611,6 +707,7 @@ impl Server {
         let world = Arc::new(world);
         let portal: Arc<dyn WorldPortalExt> = Arc::new(WorldPortal(world.clone()));
         level.world_portal.store(Arc::new(Some(portal)));
+        world.attach_level_hooks();
         self.worlds.rcu(|worlds| {
             let mut new_worlds = (**worlds).clone();
             new_worlds.push(world.clone());
@@ -659,7 +756,50 @@ impl Server {
         self.sync_level_info_from_worlds();
         let level_data = self.level_info.load();
         self.world_info_writer
-            .write_world_info(&level_data, &self.basic_config.get_world_path())
+            .write_world_info(&level_data, &self.basic_config.get_world_path())?;
+        self.save_saved_data();
+        Ok(())
+    }
+
+    fn save_saved_data(&self) {
+        let world_path = self.basic_config.get_world_path();
+        let save = |namespace: &str, name: &str, data| {
+            if let Err(err) = data_files::write_saved_data(&world_path, namespace, name, data) {
+                error!("Failed to save {namespace}:{name}: {err}");
+            }
+        };
+        let scoreboard = self
+            .scoreboard
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .to_nbt();
+        save("minecraft", "scoreboard", scoreboard);
+        let bossbars = self
+            .bossbars
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .to_nbt();
+        save("minecraft", CUSTOM_BOSS_EVENTS, bossbars);
+        let random_sequences = self
+            .random_sequences
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .to_nbt();
+        save("minecraft", RANDOM_SEQUENCES, random_sequences);
+        let storage = self
+            .command_storage
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone();
+        for (namespace, contents) in storage {
+            let mut data = NbtCompound::new();
+            let contents = contents
+                .into_iter()
+                .map(|(path, tag)| (path, NbtTag::Compound(tag)))
+                .collect();
+            data.put_compound("contents", contents);
+            save(&namespace, COMMAND_STORAGE, data);
+        }
     }
 
     /// Copies the state the worlds keep while running (time, weather) into the level data
@@ -730,33 +870,17 @@ impl Server {
         if let Err(err) = self.save_world_info() {
             error!("Failed to save level.dat: {err}");
         }
-        if let Err(err) = self.save_server_data() {
-            error!("Failed to save server data: {err}");
-        }
-    }
-
-    /// Writes the saved data vanilla keeps in `MinecraftServer.savedDataStorage`.
-    fn save_server_data(&self) -> Result<(), WorldInfoError> {
-        let bossbars = self
-            .bossbars
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner)
-            .to_saved();
-        let scoreboard = self
-            .scoreboard
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner)
-            .to_saved();
-        let world_path = self.basic_config.get_world_path();
-        write_saved_data(&world_path, CustomBossbars::SAVED_DATA_FILE, bossbars)?;
-        write_saved_data(&world_path, Scoreboard::SAVED_DATA_FILE, scoreboard)
     }
 
     pub fn reload_datapacks(&self, server: &Arc<Self>) {
         let enabled_packs = self.level_info.load().data_packs.enabled.clone();
         let world_path = self.basic_config.get_world_path();
-        self.datapack_manager
-            .load_all(&world_path, &enabled_packs, &self.recipe_manager);
+        self.datapack_manager.load_all(
+            &world_path,
+            &enabled_packs,
+            &self.recipe_manager,
+            &server.function_command_check(),
+        );
 
         let source = crate::command::CommandSender::Console.into_source(server);
         let _ = self
@@ -774,6 +898,16 @@ impl Server {
                     java_client.try_enqueue_packet(data);
                 }
             }
+        }
+    }
+
+    fn function_command_check(self: &Arc<Self>) -> impl Fn(&str) -> Result<(), String> + use<> {
+        let source = crate::command::CommandSource::function_compilation(self.clone());
+        let dispatcher = self.command_dispatcher.load_full();
+        move |line| {
+            dispatcher
+                .check_parse(line, &source)
+                .map_err(|error| error.get_message())
         }
     }
 
@@ -821,11 +955,6 @@ impl Server {
 
         for world in self.worlds.load().iter() {
             world.save().await;
-        }
-
-        if let Err(err) = self.save_server_data() {
-            error!("Failed to save server data: {err}");
-            return Err(format!("Failed to save server data: {err}"));
         }
 
         self.management_hub.broadcast_server_saved();
@@ -1189,9 +1318,7 @@ impl Server {
         if let Err(err) = self.save_world_info() {
             error!("Failed to save level.dat: {err}");
         }
-        if let Err(err) = self.save_server_data() {
-            error!("Failed to save server data: {err}");
-        }
+        self.save_saved_data();
         info!("Completed worlds");
     }
 
@@ -1231,20 +1358,26 @@ impl Server {
         }
     }
 
+    /// Broadcasts a message to all worlds.
+    ///
+    /// Returns the message and sender that plugins accepted, or [`None`] if a
+    /// plugin cancelled the broadcast through [`ServerBroadcastEvent`].
     pub fn broadcast_message(
         self: &Arc<Self>,
         message: &TextComponent,
         sender_name: &TextComponent,
         chat_type: u8,
         target_name: Option<&TextComponent>,
-    ) {
+    ) -> Option<(TextComponent, TextComponent)> {
         let mut event = ServerBroadcastEvent::new(message.clone(), sender_name.clone());
         event = self.plugin_manager.fire_blocking(self, event);
-        if !event.cancelled {
-            for world in self.worlds.load().iter() {
-                world.broadcast_message(&event.message, &event.sender, chat_type, target_name);
-            }
+        if event.cancelled {
+            return None;
         }
+        for world in self.worlds.load().iter() {
+            world.broadcast_message(&event.message, &event.sender, chat_type, target_name);
+        }
+        Some((event.message, event.sender))
     }
 
     pub fn broadcast_chat_message(
@@ -1584,8 +1717,11 @@ impl Server {
             } else {
                 self.sync_game_time();
                 self.tick_players_and_network();
+                self.flush_pending_block_updates();
             }
-            self.flush_pending_block_updates();
+            for player in &suspended {
+                player.flush_block_change_ack();
+            }
             Self::resume_player_flushes(&suspended);
         });
     }

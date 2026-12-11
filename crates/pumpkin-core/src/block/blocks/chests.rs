@@ -8,7 +8,6 @@ use pumpkin_data::BlockStateId;
 use pumpkin_data::block_properties::{ChestLikeProperties, ChestType, HorizontalFacing};
 use pumpkin_data::block_transformer::{get_unwaxed, get_waxed};
 use pumpkin_data::entity::EntityPose;
-use pumpkin_data::item_stack::ItemStack;
 use pumpkin_data::sound::Sound;
 use pumpkin_data::tag::{self, Taggable};
 use pumpkin_data::{Block, BlockDirection, BlockId, translation};
@@ -30,8 +29,8 @@ use std::sync::Mutex;
 use crate::block::{
     BlockBehaviour, BrokenArgs, EmitsRedstonePowerArgs, GetComparatorOutputArgs,
     GetRedstonePowerArgs, GetScreenHandlerFactoryArgs, GetStateForNeighborUpdateArgs,
-    NormalUseArgs, OnPlaceArgs, OnSyncedBlockEventArgs, PathComputationType, PlacedArgs,
-    RandomTickArgs, registry::BlockActionResult,
+    NormalUseArgs, OnPlaceArgs, OnScheduledTickArgs, OnSyncedBlockEventArgs, PathComputationType,
+    PlacedArgs, RandomTickArgs, registry::BlockActionResult,
 };
 use crate::entity::EntityBase;
 use crate::entity::passive::cat::CatEntity;
@@ -39,7 +38,7 @@ use crate::entity::passive::tamable::TamableAnimal;
 use crate::entity::player::Player;
 use crate::plugin::api::events::world::loot_generate::LootGenerateEvent;
 use crate::world::World;
-use crate::world::loot::{LootContextParameters, generate_loot_from_handle};
+use crate::world::loot::{LootContextParameters, LootPlacer, fill_loot_from_handle, optional_seed};
 use pumpkin_data::BlockState;
 
 // TODO vanilla `BaseContainerBlockEntity.canOpen`: the `lock` component, with `container.isLocked` and the
@@ -221,15 +220,12 @@ fn unpack_loot_table(world: &World, entity: &Arc<dyn BlockEntity>, player: Optio
         world.cancelled_by_plugin(|| LootGenerateEvent::new(key.clone()))
     });
     let mut unpacked = None;
-    entity.unpack_loot_table_with(&mut |loot_key, seed| {
+    entity.unpack_loot_table_with(&mut |loot_key, seed, place| {
         // The cancel only covers the key the event saw.
-        let items = if cancelled_key.as_deref() == Some(loot_key.as_str()) {
-            Vec::new()
-        } else {
-            generate_chest_loot(world, entity, player, &loot_key, seed)
-        };
+        if cancelled_key.as_deref() != Some(loot_key.as_str()) {
+            fill_chest_loot(world, entity, player, &loot_key, seed, place);
+        }
         unpacked = Some(loot_key);
-        items
     });
     // Outside the loot lock: advancement handlers must not run while it is held.
     // TODO vanilla `CriteriaTriggers.GENERATE_LOOT` runs before `setLootTable(null)` and `LootTable.fill`.
@@ -242,16 +238,17 @@ fn unpack_loot_table(world: &World, entity: &Arc<dyn BlockEntity>, player: Optio
     }
 }
 
-fn generate_chest_loot(
+fn fill_chest_loot(
     world: &World,
     entity: &Arc<dyn BlockEntity>,
     player: Option<&Player>,
     loot_key: &str,
     seed: i64,
-) -> Vec<ItemStack> {
+    place: LootPlacer<'_>,
+) {
     // Vanilla resolves an unknown key to `LootTable.EMPTY`: the key is cleared, nothing is placed.
     let Some(table) = world.get_loot_table(loot_key) else {
-        return Vec::new();
+        return;
     };
     let params = LootContextParameters {
         world: Some(world),
@@ -265,7 +262,7 @@ fn generate_chest_loot(
         }),
         ..Default::default()
     };
-    generate_loot_from_handle(&table, seed, &params)
+    fill_loot_from_handle(&table, optional_seed(seed), &params, place);
 }
 
 /// Vanilla `ChestBlock.getContainer` with `ignoreBeingBlocked = true`: a double chest is one container.
@@ -432,6 +429,12 @@ fn broken_chest_impl(args: &BrokenArgs<'_>) {
 pub struct ChestBlock;
 
 impl BlockBehaviour for ChestBlock {
+    fn on_scheduled_tick(&self, args: OnScheduledTickArgs<'_>) {
+        if let Some(be) = args.world.get_block_entity(args.position) {
+            be.recheck_viewers(args.world);
+        }
+    }
+
     fn on_place(&self, args: OnPlaceArgs<'_>) -> BlockStateId {
         on_place_chest_impl(&args)
     }
@@ -646,6 +649,12 @@ impl
 impl crate::block::blocks::weathering_copper::WeatheringCopper for CopperChestBlock {}
 
 impl BlockBehaviour for CopperChestBlock {
+    fn on_scheduled_tick(&self, args: OnScheduledTickArgs<'_>) {
+        if let Some(be) = args.world.get_block_entity(args.position) {
+            be.recheck_viewers(args.world);
+        }
+    }
+
     fn on_place(&self, args: OnPlaceArgs<'_>) -> BlockStateId {
         Self::least_oxidized_of_connected(args.world, args.position, on_place_chest_impl(&args))
     }
@@ -732,6 +741,12 @@ impl BlockBehaviour for CopperChestBlock {
 pub struct TrappedChestBlock;
 
 impl BlockBehaviour for TrappedChestBlock {
+    fn on_scheduled_tick(&self, args: OnScheduledTickArgs<'_>) {
+        if let Some(be) = args.world.get_block_entity(args.position) {
+            be.recheck_viewers(args.world);
+        }
+    }
+
     fn on_place(&self, args: OnPlaceArgs<'_>) -> BlockStateId {
         on_place_chest_impl(&args)
     }

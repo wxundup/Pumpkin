@@ -203,7 +203,7 @@ impl PlayerDataStorage {
             return Ok(());
         }
 
-        if let Some(NbtTag::Compound(stats)) = data.child_tags.remove(STATS_KEY)
+        if let Some(NbtTag::Compound(stats)) = data.child_tags.shift_remove(STATS_KEY)
             && let Err(e) = self.save_player_stats(uuid, &stats)
         {
             error!("Failed to save stats for {uuid}: {e}");

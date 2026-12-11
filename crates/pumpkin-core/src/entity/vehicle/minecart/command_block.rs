@@ -201,16 +201,14 @@ impl CommandBlockMinecart {
 
                 self.success_count
                     .store(counter.load(Ordering::Relaxed), Ordering::Relaxed);
-                if track_output {
-                    let captured = proxy
-                        .last_output
-                        .lock()
-                        .unwrap_or_else(std::sync::PoisonError::into_inner)
-                        .clone();
-                    if !captured.is_empty() {
-                        self.set_last_output(Some(TextComponent::text(captured)));
-                        self.on_updated(entity);
-                    }
+                let captured = proxy
+                    .last_output
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner)
+                    .take();
+                if captured.is_some() {
+                    self.set_last_output(captured);
+                    self.on_updated(entity);
                 }
             }
         }

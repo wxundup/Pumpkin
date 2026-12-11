@@ -123,7 +123,7 @@ fn apply_entity_data(item: &ItemStack, mob: &dyn EntityBase, user: Option<&Playe
     }
     let mut nbt = nbt.clone();
     for key in ["id", "UUID", "Pos"] {
-        nbt.child_tags.remove(key);
+        nbt.child_tags.shift_remove(key);
     }
     if !nbt.is_empty() {
         // Vanilla TypedEntityData.loadInto merges into the mob's own save so unset keys keep their state.
@@ -142,7 +142,7 @@ pub(crate) fn apply_entity_variant(item: &ItemStack, mob: &dyn EntityBase, user:
 
 fn apply_variant(item: &ItemStack, mob: &dyn EntityBase) {
     if let Some(custom_name) = item.get_data_component::<CustomNameImpl>() {
-        mob.get_entity().set_custom_name(custom_name.name.clone());
+        mob.set_custom_name(custom_name.name.clone());
     }
     macro_rules! apply_variant {
         ($($ty:ty),+ $(,)?) => {
@@ -305,6 +305,7 @@ impl ItemBehaviour for SpawnEggItem {
             player.sync_hand_slot(slot_index, stack);
             world.emit_game_event(GameEvent::EntityPlace.name(), pos);
             player.increment_stat(StatisticCategory::Used, i32::from(item.id), 1);
+            player.mark_predicted_swing();
         }
     }
 
@@ -430,6 +431,7 @@ impl ItemBehaviour for SpawnEggItem {
                 if let (Some(parent), Some(offspring)) = (entity.get_mob(), mob.get_mob()) {
                     parent.on_offspring_spawned_from_egg(player, offspring);
                 }
+                player.mark_server_swing();
                 return true;
             }
         }

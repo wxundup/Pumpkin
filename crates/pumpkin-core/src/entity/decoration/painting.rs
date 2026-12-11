@@ -208,7 +208,7 @@ impl PaintingEntity {
         });
 
         if !is_creative {
-            world.drop_stack(&entity.block_pos.load(), ItemStack::new(1, &Item::PAINTING));
+            entity.spawn_at_location(ItemStack::new(1, &Item::PAINTING));
         }
 
         entity.remove();

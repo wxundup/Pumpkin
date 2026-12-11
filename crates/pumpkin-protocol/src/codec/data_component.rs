@@ -390,30 +390,19 @@ impl DataComponentCodec<Self> for LoreImpl {
 
 impl DataComponentCodec<Self> for ItemNameImpl {
     fn serialize(&self, seq: &mut impl NetworkWriteExt) -> Result<(), WritingError> {
-        let mut name = pumpkin_nbt::compound::NbtCompound::new();
-        name.put_string("translate", self.name.to_string());
-        let mut bytes = Vec::new();
-        NbtTag::Compound(name)
-            .serialize(&mut NbtWriteHelperJava::new(&mut bytes))
-            .map_err(|error| WritingError::Message(error.to_string()))?;
-        seq.write_slice(&bytes)
+        seq.write_slice(
+            &self
+                .name()
+                .encode_for_version(&pumpkin_util::version::JavaMinecraftVersion::V_26_3),
+        )
     }
 
     fn deserialize(seq: &mut impl NetworkReadExt) -> Result<Self, ReadingError> {
         let tag = seq.get_nbt_with_version(&pumpkin_util::version::JavaMinecraftVersion::V_26_3)?;
-        let name = match tag {
-            Some(NbtTag::Compound(c)) => c
-                .get_string("translate")
-                .or_else(|| c.get_string("text"))
-                .unwrap_or("")
-                .to_string(),
-            Some(NbtTag::String(s)) => s.to_string(),
-            Some(t) => pumpkin_util::text::TextComponent::from_nbt(&t).get_text(),
-            None => String::new(),
-        };
-        Ok(Self {
-            name: Cow::Owned(name),
-        })
+        Ok(Self::Component(tag.as_ref().map_or_else(
+            pumpkin_util::text::TextComponent::empty,
+            pumpkin_util::text::TextComponent::from_nbt,
+        )))
     }
 }
 
@@ -2670,7 +2659,7 @@ impl DataComponentCodec<Self> for EntityDataImpl {
             .get_entity_type()
             .ok_or_else(|| WritingError::Message("entity_data has no entity type".into()))?;
         let mut nbt = self.nbt.clone().unwrap_or_default();
-        nbt.child_tags.remove("id");
+        nbt.child_tags.shift_remove("id");
         seq.write_var_int(&VarInt(i32::from(entity_type.id)))?;
         seq.write_nbt(NbtTag::Compound(nbt))
     }
@@ -2686,7 +2675,7 @@ impl DataComponentCodec<Self> for EntityDataImpl {
             Some(NbtTag::Compound(c)) => c,
             _ => pumpkin_nbt::compound::NbtCompound::new(),
         };
-        nbt.child_tags.remove("id");
+        nbt.child_tags.shift_remove("id");
         Ok(Self {
             entity_type: Some(entity_type),
             nbt: (!nbt.child_tags.is_empty()).then_some(nbt),
@@ -2722,7 +2711,7 @@ impl DataComponentCodec<Self> for BlockEntityDataImpl {
         } else {
             0
         };
-        nbt.child_tags.remove("id");
+        nbt.child_tags.shift_remove("id");
         seq.write_var_int(&VarInt(type_id))?;
         seq.write_nbt(NbtTag::Compound(nbt))
     }

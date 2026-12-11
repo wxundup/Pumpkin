@@ -66,7 +66,7 @@ use pumpkin_data::sound::{Sound, SoundCategory};
 use pumpkin_data::tag::{self, Taggable};
 use pumpkin_data::translation;
 use pumpkin_data::world::WorldEvent;
-use pumpkin_data::{Block, BlockStateId, FacingExt};
+use pumpkin_data::{Block, BlockDirection, BlockStateId, FacingExt};
 use pumpkin_inventory::Inventory;
 use pumpkin_inventory::generic_container_screen_handler::create_generic_3x3;
 use pumpkin_inventory::player::player_inventory::PlayerInventory;
@@ -118,6 +118,34 @@ struct DispenseContext<'a> {
 
 fn triangle<R: Rng>(rng: &mut R, min: f64, max: f64) -> f64 {
     (rng.random::<f64>() - rng.random::<f64>()).mul_add(max, min)
+}
+
+/// Vanilla `DefaultDispenseItemBehavior.spawnItem`.
+pub(crate) fn spawn_item(
+    world: &Arc<World>,
+    stack: ItemStack,
+    accuracy: i32,
+    direction: BlockDirection,
+    mut position: Vector3<f64>,
+) {
+    position.y -= if direction.is_horizontal() {
+        0.15625
+    } else {
+        0.125
+    };
+    let mut rng = rng();
+    let pow = rng.random::<f64>().mul_add(0.1, 0.2);
+    let spread = 0.017_227_5 * f64::from(accuracy);
+    let step = direction.to_offset();
+    let velocity = Vector3::new(
+        triangle(&mut rng, f64::from(step.x) * pow, spread),
+        triangle(&mut rng, 0.2, spread),
+        triangle(&mut rng, f64::from(step.z) * pow, spread),
+    );
+    let entity = Entity::new(world.clone(), position, &EntityType::ITEM);
+    world.spawn_entity(Arc::new(ItemEntity::new_with_velocity(
+        entity, stack, velocity, 0,
+    )));
 }
 
 const fn to_normal(facing: Facing) -> Vector3<f64> {
@@ -231,24 +259,44 @@ impl BlockBehaviour for DispenserBlock {
         let powered = block_receives_redstone_power(args.world, args.position)
             || block_receives_redstone_power(args.world, &args.position.up());
 
-        let mut props =
-            DispenserLikeProperties::from_state_id(args.world.get_block_state(args.position).id);
+        let state_id = args.world.get_block_state(args.position).id;
+        let mut props = DispenserLikeProperties::from_state_id(state_id);
+
+        if powered == props.triggered {
+            return;
+        }
+        let Some(powered) = crate::block::blocks::redstone::fire_block_redstone_event(
+            args.world,
+            *args.position,
+            state_id,
+            props.triggered,
+            powered,
+        ) else {
+            return;
+        };
 
         if powered && !props.triggered {
-            args.world
-                .schedule_block_tick(args.block, *args.position, 4, TickPriority::Normal);
             props.triggered = true;
-            args.world.set_block_state(
-                args.position,
-                props.to_state_id(args.block),
-                BlockFlags::NOTIFY_LISTENERS,
-            );
+            if args
+                .world
+                .set_block_state_if(
+                    args.position,
+                    props.to_state_id(args.block),
+                    BlockFlags::NOTIFY_LISTENERS,
+                    |current| current == state_id,
+                )
+                .is_some()
+            {
+                args.world
+                    .schedule_block_tick(args.block, *args.position, 4, TickPriority::Normal);
+            }
         } else if !powered && props.triggered {
             props.triggered = false;
-            args.world.set_block_state(
+            args.world.set_block_state_if(
                 args.position,
                 props.to_state_id(args.block),
                 BlockFlags::NOTIFY_LISTENERS,
+                |current| current == state_id,
             );
         }
     }
@@ -1076,9 +1124,7 @@ impl DispenserBlock {
                 tool: Some(tool.clone()),
                 ..Default::default()
             };
-            for stack in
-                crate::world::loot::generate_loot_from_handle(&table, rand::random(), &params)
-            {
+            for stack in crate::world::loot::generate_loot_from_handle(&table, None, &params) {
                 Self::drop_at(ctx.world, target.to_centered_f64(), stack);
             }
         }
@@ -1435,25 +1481,17 @@ impl DispenserBlock {
     }
 
     fn eject_item(ctx: &DispenseContext<'_>, stack: ItemStack) {
-        let facing = to_normal(ctx.facing);
-        let mut position = ctx.position.to_centered_f64().add(&(facing * 0.7));
-
-        position.y -= match ctx.facing {
-            Facing::Up | Facing::Down => 0.125,
-            _ => 0.15625,
-        };
-
-        let entity = Entity::new(ctx.world.clone(), position, &EntityType::ITEM);
-        let rd = rng().random::<f64>().mul_add(0.1, 0.2);
-
-        let velocity = Vector3::new(
-            triangle(&mut rng(), facing.x * rd, 0.017_227_5 * 6.),
-            triangle(&mut rng(), 0.2, 0.017_227_5 * 6.),
-            triangle(&mut rng(), facing.z * rd, 0.017_227_5 * 6.),
+        let position = ctx
+            .position
+            .to_centered_f64()
+            .add(&(to_normal(ctx.facing) * 0.7));
+        spawn_item(
+            ctx.world,
+            stack,
+            6,
+            ctx.facing.to_block_direction(),
+            position,
         );
-
-        let item_entity = Arc::new(ItemEntity::new_with_velocity(entity, stack, velocity, 40));
-        ctx.world.spawn_entity(item_entity);
     }
 }
 

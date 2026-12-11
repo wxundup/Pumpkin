@@ -81,14 +81,19 @@ fn nbt_message_to_json(tag: &NbtTag, allow_op_features: bool) -> Box<str> {
     }
 }
 
-/// Converts a stored JSON message to NBT, writing parsed components as compounds.
+/// Converts a stored JSON message to NBT, using vanilla's plain string form for plain text.
 ///
-/// Writing a simple literal back as a string tag would let an enabled sign promote
+/// Text that parses as a component stays a compound, otherwise an enabled sign would promote
 /// saved client text into a component with click actions on the next load.
 fn json_message_to_nbt(message: &str) -> NbtTag {
     serde_json::from_str::<TextComponent>(message).map_or_else(
         |_| NbtTag::String(Box::from(message)),
-        |component| NbtTag::Compound(component.to_nbt_compound_for_version(&CURRENT_MC_VERSION)),
+        |component| match component.to_nbt_tag_for_version(&CURRENT_MC_VERSION) {
+            NbtTag::String(text) if serde_json::from_str::<TextComponent>(&text).is_err() => {
+                NbtTag::String(text)
+            }
+            _ => NbtTag::Compound(component.to_nbt_compound_for_version(&CURRENT_MC_VERSION)),
+        },
     )
 }
 

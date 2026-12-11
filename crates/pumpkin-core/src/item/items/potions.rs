@@ -90,8 +90,6 @@ fn try_convert_to_mud(
         BlockFlags::NOTIFY_ALL,
     );
 
-    player.increment_stat(StatisticCategory::Used, i32::from(item.item.id), 1);
-
     let mut glass_bottle = ItemStack::new(1, &Item::GLASS_BOTTLE);
     if item.item_count == 1 && player.gamemode.load() != GameMode::Creative {
         *item = glass_bottle;
@@ -99,7 +97,7 @@ fn try_convert_to_mud(
         item.decrement(1);
         let was_added = player.inventory.insert_stack_anywhere(&mut glass_bottle);
         if !was_added && !glass_bottle.is_empty() {
-            world.drop_stack(&player.position().to_block_pos(), glass_bottle);
+            player.drop_item(glass_bottle, false, true);
         }
     }
 
@@ -182,6 +180,7 @@ impl ItemBehaviour for SplashPotionItem {
             .shoot_from_rotation(player.get_entity(), pitch, yaw, ROLL, POWER, DIVERGENCE);
 
         world.spawn_entity(Arc::new(splash));
+        player.mark_predicted_swing();
 
         let item_id = stack.item.id;
         stack.decrement_unless_creative(player.gamemode.load(), 1);
@@ -251,6 +250,7 @@ impl ItemBehaviour for LingeringPotionItem {
             .shoot_from_rotation(player.get_entity(), pitch, yaw, ROLL, POWER, DIVERGENCE);
 
         world.spawn_entity(Arc::new(ling));
+        player.mark_predicted_swing();
 
         let item_id = stack.item.id;
         stack.decrement_unless_creative(player.gamemode.load(), 1);

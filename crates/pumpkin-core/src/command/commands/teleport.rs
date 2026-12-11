@@ -1,24 +1,29 @@
 use std::sync::Arc;
+use std::sync::atomic::Ordering;
 
 use pumpkin_data::translation;
+use pumpkin_protocol::PositionFlag;
 use pumpkin_util::PermissionLvl;
 use pumpkin_util::math::position::BlockPos;
-use pumpkin_util::math::vector3::Vector3;
+use pumpkin_util::math::vector3::{Axis, Vector3};
+use pumpkin_util::math::wrap_degrees;
 use pumpkin_util::permission::{Permission, PermissionDefault, PermissionRegistry};
 use pumpkin_util::text::TextComponent;
 
 use crate::command::argument_builder::{ArgumentBuilder, argument, command, literal};
+use crate::command::argument_types::coordinates::Coordinates;
 use crate::command::argument_types::coordinates::rotation::RotationArgumentType;
 use crate::command::argument_types::coordinates::vec3::Vec3ArgumentType;
 use crate::command::argument_types::entity::EntityArgumentType;
 use crate::command::argument_types::entity_anchor::{
     EntityAnchor, EntityAnchorArgumentType, EntityAnchorExt,
 };
+use crate::command::commands::rotate::{absolute_rotation, look_at_rotation};
 use crate::command::context::command_context::CommandContext;
 use crate::command::errors::error_types::CommandErrorType;
 use crate::command::node::dispatcher::CommandDispatcher;
 use crate::command::node::{CommandExecutor, CommandExecutorResult};
-use crate::entity::EntityBase;
+use crate::entity::{Entity, EntityBase};
 use crate::world::World;
 
 const DESCRIPTION: &str = "Teleports entities, including players.";
@@ -29,19 +34,17 @@ const ERROR_INVALID_POSITION: CommandErrorType<0> = CommandErrorType::new(
     translation::java::COMMANDS_TELEPORT_INVALIDPOSITION,
 );
 
-fn yaw_pitch_facing_position(
-    looking_from: &Vector3<f64>,
-    looking_towards: &Vector3<f64>,
-) -> (f32, f32) {
-    let direction_vector = (looking_towards.sub(looking_from)).normalize();
+/// Vanilla `TeleportCommand.formatDouble`: Java `%f`.
+fn format_double(value: f64) -> TextComponent {
+    TextComponent::text(format!("{value:.6}"))
+}
 
-    let yaw_radians = -direction_vector.x.atan2(direction_vector.z);
-    let pitch_radians = (-direction_vector.y).asin();
-
-    let yaw_degrees = yaw_radians.to_degrees();
-    let pitch_degrees = pitch_radians.to_degrees();
-
-    (yaw_degrees as f32, pitch_degrees as f32)
+/// Vanilla `TeleportCommand.teleportToEntity` passes the destination's rotation as absolute.
+fn destination_rotation(entity: &Entity) -> (f32, f32) {
+    (
+        0.0 + wrap_degrees(entity.yaw.load()),
+        (0.0 + wrap_degrees(entity.pitch.load())).clamp(-90.0, 90.0),
+    )
 }
 
 fn success_key_and_arg(
@@ -56,21 +59,62 @@ fn success_key_and_arg(
     }
 }
 
+/// Mirrors vanilla `TeleportCommand.teleportToPos` when no rotation is given.
+fn teleport_to_pos(
+    target: &Arc<dyn EntityBase>,
+    pos: Vector3<f64>,
+    location: &Coordinates,
+    world: &Arc<World>,
+) {
+    let Some(player) = target.get_player() else {
+        target.teleport(pos, None, None, world.clone());
+        finish_teleport(target.as_ref());
+        return;
+    };
+    let mut relatives = vec![PositionFlag::YRot, PositionFlag::XRot];
+    for (axis, position, delta) in [
+        (Axis::X, PositionFlag::X, PositionFlag::DeltaX),
+        (Axis::Y, PositionFlag::Y, PositionFlag::DeltaY),
+        (Axis::Z, PositionFlag::Z, PositionFlag::DeltaZ),
+    ] {
+        if location.is_relative(axis) {
+            relatives.push(position);
+            relatives.push(delta);
+        }
+    }
+    player.teleport_relative(pos, None, None, world.clone(), relatives);
+    finish_teleport(target.as_ref());
+}
+
+/// Mirrors the tail of vanilla `TeleportCommand.performTeleport`.
+fn finish_teleport(target: &dyn EntityBase) {
+    let entity = target.get_entity();
+    if !entity.is_fall_flying() {
+        let velocity = entity.velocity.load();
+        entity
+            .velocity
+            .store(Vector3::new(velocity.x, 0.0, velocity.z));
+        entity.on_ground.store(true, Ordering::SeqCst);
+    }
+    // Vanilla stops only `PathfinderMob`s; the other mobs never navigate
+    if let Some(mob) = target.get_mob() {
+        mob.get_mob_entity().steered().navigator().stop();
+    }
+}
+
 struct SelfToPosExecutor;
 
 impl CommandExecutor for SelfToPosExecutor {
     fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
         let entity = context.source.entity_or_err()?;
 
-        let pos = Vec3ArgumentType::get_coordinates(context, "location")?.resolve(&context.source);
+        let location = Vec3ArgumentType::get_coordinates(context, "location")?;
+        let pos = location.resolve(&context.source);
         if !World::is_valid(BlockPos(pos.floor_to_i32())) {
             return Err(ERROR_INVALID_POSITION.create_without_context());
         }
 
-        let yaw = entity.get_entity().yaw.load();
-        let pitch = entity.get_entity().pitch.load();
-        let world = context.source.world();
-        entity.teleport(pos, Some(yaw), Some(pitch), world.clone());
+        teleport_to_pos(&entity, pos, &location, context.source.world());
 
         context.source.send_feedback(
             TextComponent::translate_cross(
@@ -78,9 +122,9 @@ impl CommandExecutor for SelfToPosExecutor {
                 translation::bedrock::COMMANDS_TP_SUCCESS_COORDINATES,
                 [
                     entity.get_display_name(),
-                    TextComponent::text(pos.x.to_string()),
-                    TextComponent::text(pos.y.to_string()),
-                    TextComponent::text(pos.z.to_string()),
+                    format_double(pos.x),
+                    format_double(pos.y),
+                    format_double(pos.z),
                 ],
             ),
             true,
@@ -99,8 +143,7 @@ impl CommandExecutor for SelfToEntityExecutor {
         let destination = EntityArgumentType::get_entity(context, "destination")?;
         let destination_entity = destination.get_entity();
         let pos = destination_entity.pos.load();
-        let yaw = destination_entity.yaw.load();
-        let pitch = destination_entity.pitch.load();
+        let (yaw, pitch) = destination_rotation(destination_entity);
         let world = destination_entity.world.load_full();
 
         if !World::is_valid(BlockPos(pos.floor_to_i32())) {
@@ -108,6 +151,7 @@ impl CommandExecutor for SelfToEntityExecutor {
         }
 
         entity.teleport(pos, Some(yaw), Some(pitch), world);
+        finish_teleport(entity.as_ref());
 
         context.source.send_feedback(
             TextComponent::translate_cross(
@@ -133,8 +177,7 @@ impl CommandExecutor for EntitiesToEntityExecutor {
         let destination = EntityArgumentType::get_entity(context, "destination")?;
         let destination_entity = destination.get_entity();
         let pos = destination_entity.pos.load();
-        let yaw = destination_entity.yaw.load();
-        let pitch = destination_entity.pitch.load();
+        let (yaw, pitch) = destination_rotation(destination_entity);
         let world = destination_entity.world.load_full();
 
         if !World::is_valid(BlockPos(pos.floor_to_i32())) {
@@ -143,6 +186,7 @@ impl CommandExecutor for EntitiesToEntityExecutor {
 
         for target in &targets {
             target.teleport(pos, Some(yaw), Some(pitch), world.clone());
+            finish_teleport(target.as_ref());
         }
 
         let (key, target_arg) = success_key_and_arg(
@@ -168,7 +212,8 @@ struct EntitiesToPosExecutor;
 impl CommandExecutor for EntitiesToPosExecutor {
     fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
         let targets = EntityArgumentType::get_entities(context, "targets")?;
-        let pos = Vec3ArgumentType::get_coordinates(context, "location")?.resolve(&context.source);
+        let location = Vec3ArgumentType::get_coordinates(context, "location")?;
+        let pos = location.resolve(&context.source);
 
         if !World::is_valid(BlockPos(pos.floor_to_i32())) {
             return Err(ERROR_INVALID_POSITION.create_without_context());
@@ -176,9 +221,7 @@ impl CommandExecutor for EntitiesToPosExecutor {
 
         let world = context.source.world();
         for target in &targets {
-            let yaw = target.get_entity().yaw.load();
-            let pitch = target.get_entity().pitch.load();
-            target.teleport(pos, Some(yaw), Some(pitch), world.clone());
+            teleport_to_pos(target, pos, &location, world);
         }
 
         let (key, target_arg) = success_key_and_arg(
@@ -192,9 +235,9 @@ impl CommandExecutor for EntitiesToPosExecutor {
                 translation::bedrock::COMMANDS_TP_SUCCESS_COORDINATES,
                 [
                     target_arg,
-                    TextComponent::text(pos.x.to_string()),
-                    TextComponent::text(pos.y.to_string()),
-                    TextComponent::text(pos.z.to_string()),
+                    format_double(pos.x),
+                    format_double(pos.y),
+                    format_double(pos.z),
                 ],
             ),
             true,
@@ -215,13 +258,14 @@ impl CommandExecutor for EntitiesToPosWithRotationExecutor {
             return Err(ERROR_INVALID_POSITION.create_without_context());
         }
 
-        let rot = RotationArgumentType::get(context, "rotation")?.rotation(&context.source);
-        let yaw = rot.y;
-        let pitch = rot.x;
+        let rotation = RotationArgumentType::get(context, "rotation")?;
+        let rot = rotation.rotation(&context.source);
         let world = context.source.world();
 
         for target in &targets {
+            let (yaw, pitch) = absolute_rotation(target.as_ref(), &rotation, rot, wrap_degrees);
             target.teleport(pos, Some(yaw), Some(pitch), world.clone());
+            finish_teleport(target.as_ref());
         }
 
         let (key, target_arg) = success_key_and_arg(
@@ -235,9 +279,9 @@ impl CommandExecutor for EntitiesToPosWithRotationExecutor {
                 translation::bedrock::COMMANDS_TP_SUCCESS_COORDINATES,
                 [
                     target_arg,
-                    TextComponent::text(pos.x.to_string()),
-                    TextComponent::text(pos.y.to_string()),
-                    TextComponent::text(pos.z.to_string()),
+                    format_double(pos.x),
+                    format_double(pos.y),
+                    format_double(pos.z),
                 ],
             ),
             true,
@@ -268,8 +312,9 @@ impl CommandExecutor for EntitiesToPosFacingPosExecutor {
                 EntityAnchor::Eyes => target.get_entity().get_eye_height(),
             };
             let looking_from = Vector3::new(pos.x, pos.y + eye_offset, pos.z);
-            let (yaw, pitch) = yaw_pitch_facing_position(&looking_from, &facing_pos);
+            let (yaw, pitch) = look_at_rotation(&looking_from, &facing_pos);
             target.teleport(pos, Some(yaw), Some(pitch), world.clone());
+            finish_teleport(target.as_ref());
         }
 
         let (key, target_arg) = success_key_and_arg(
@@ -283,9 +328,9 @@ impl CommandExecutor for EntitiesToPosFacingPosExecutor {
                 translation::bedrock::COMMANDS_TP_SUCCESS_COORDINATES,
                 [
                     target_arg,
-                    TextComponent::text(pos.x.to_string()),
-                    TextComponent::text(pos.y.to_string()),
-                    TextComponent::text(pos.z.to_string()),
+                    format_double(pos.x),
+                    format_double(pos.y),
+                    format_double(pos.z),
                 ],
             ),
             true,
@@ -324,8 +369,9 @@ impl CommandExecutor for EntitiesToPosFacingEntityExecutor {
                 EntityAnchor::Eyes => target.get_entity().get_eye_height(),
             };
             let looking_from = Vector3::new(pos.x, pos.y + eye_offset, pos.z);
-            let (yaw, pitch) = yaw_pitch_facing_position(&looking_from, &facing_pos);
+            let (yaw, pitch) = look_at_rotation(&looking_from, &facing_pos);
             target.teleport(pos, Some(yaw), Some(pitch), world.clone());
+            finish_teleport(target.as_ref());
         }
 
         let (key, target_arg) = success_key_and_arg(
@@ -339,9 +385,9 @@ impl CommandExecutor for EntitiesToPosFacingEntityExecutor {
                 translation::bedrock::COMMANDS_TP_SUCCESS_COORDINATES,
                 [
                     target_arg,
-                    TextComponent::text(pos.x.to_string()),
-                    TextComponent::text(pos.y.to_string()),
-                    TextComponent::text(pos.z.to_string()),
+                    format_double(pos.x),
+                    format_double(pos.y),
+                    format_double(pos.z),
                 ],
             ),
             true,

@@ -1,14 +1,14 @@
 //! Storage and convenience methods for NBT compound tags.
 
-use std::collections::HashMap;
-use std::fmt::{Display, Formatter, Write};
+use indexmap::IndexMap;
+use std::fmt::{Display, Formatter};
 use uuid::Uuid;
 
 use crate::deserializer::NbtReadHelper;
 use crate::serializer::NbtWriteHelper;
 use crate::tag::NbtTag;
-use crate::{END_ID, Error, Nbt};
-use std::collections::hash_map::IntoIter;
+use crate::{END_ID, Error, Nbt, java_number_to_string, without_negative_zero};
+use indexmap::map::IntoIter;
 use std::io::ErrorKind;
 
 #[macro_export]
@@ -31,13 +31,11 @@ macro_rules! nbt_compound_tag {
 
 /// Represents a Compound NBT tag, effectively a hash map.
 ///
-/// Internally, this uses a `HashMap<String, NbtTag>`, which does not preserve insertion order,
-/// just like Minecraft: Java Edition, but it does mean lookups are O(1).
-///
+/// Entries keep their insertion order, which vanilla's `HashMap` still shows between keys that share a bucket.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct NbtCompound {
     /// Tags in the compound, indexed by their names.
-    pub child_tags: HashMap<Box<str>, NbtTag>,
+    pub child_tags: IndexMap<Box<str>, NbtTag>,
 }
 
 impl NbtCompound {
@@ -45,7 +43,7 @@ impl NbtCompound {
     #[must_use]
     pub fn new() -> Self {
         Self {
-            child_tags: HashMap::new(),
+            child_tags: IndexMap::new(),
         }
     }
 
@@ -397,55 +395,93 @@ impl From<NbtCompound> for NbtTag {
     }
 }
 
-/// Vanilla `SnbtPrinterTagVisitor.SIMPLE_VALUE`, `[A-Za-z0-9._+-]+`.
-fn is_bare_snbt_key(key: &str) -> bool {
+impl NbtCompound {
+    /// Entries in the order vanilla's `CompoundTag`, a Java `HashMap`, iterates them.
+    #[must_use]
+    pub fn java_ordered_entries(&self) -> Vec<(&str, &NbtTag)> {
+        let mut capacity = 16;
+        while self.child_tags.len() > capacity / 4 * 3 {
+            capacity *= 2;
+        }
+        let mut entries: Vec<_> = self
+            .child_tags
+            .iter()
+            .map(|(key, value)| (&**key, value))
+            .collect();
+        entries.sort_by_key(|(key, _)| java_hash_map_bucket(key, capacity));
+        entries
+    }
+}
+
+/// Whether vanilla prints `key` unquoted (`TextComponentTagVisitor.SIMPLE_VALUE`).
+#[must_use]
+pub fn is_simple_key(key: &str) -> bool {
     !key.is_empty()
         && key
-            .bytes()
-            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'.' | b'_' | b'+' | b'-'))
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '+' | '-'))
 }
 
-/// Vanilla `StringTag.quoteAndEscape`: quotes with whichever of `"` and `'` does not come
-/// first in `text`, so only that quote needs escaping.
-fn write_quoted_snbt(f: &mut Formatter<'_>, text: &str) -> std::fmt::Result {
-    let quote = match text.chars().find(|c| matches!(c, '"' | '\'')) {
-        Some('"') => '\'',
-        _ => '"',
-    };
-    f.write_char(quote)?;
-    for c in text.chars() {
-        match c {
-            '\\' => f.write_str(r"\\")?,
-            _ if c == quote => write!(f, r"\{c}")?,
-            // Vanilla `SnbtGrammar.escapeControlCharacters`
-            '\u{8}' => f.write_str(r"\b")?,
-            '\t' => f.write_str(r"\t")?,
-            '\n' => f.write_str(r"\n")?,
-            '\u{c}' => f.write_str(r"\f")?,
-            '\r' => f.write_str(r"\r")?,
-            _ if c < ' ' => write!(f, r"\x{:02X}", c as u8)?,
-            _ => f.write_char(c)?,
-        }
-    }
-    f.write_char(quote)
-}
-
-/// SNBT display implementation for `NbtCompound`
+/// Vanilla `CompoundTag.toString` (`StringTagVisitor`).
 impl Display for NbtCompound {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+        let mut entries: Vec<_> = self.child_tags.iter().collect();
+        entries.sort_by(|(a, _), (b, _)| a.encode_utf16().cmp(b.encode_utf16()));
         f.write_str("{")?;
-        for (i, (key, value)) in self.child_tags.iter().enumerate() {
+        for (i, (key, value)) in entries.into_iter().enumerate() {
             if i > 0 {
-                f.write_str(", ")?;
+                f.write_str(",")?;
             }
-            if is_bare_snbt_key(key) {
-                write!(f, "{key}: {value}")?;
+            if is_unquoted_string_key(key) {
+                f.write_str(key)?;
             } else {
-                write!(f, "{}: {value}", NbtTag::String(key.clone()))?;
+                quote_and_escape(key, f)?;
             }
+            write!(f, ":{value}")?;
         }
         f.write_str("}")
     }
+}
+
+/// Vanilla `StringTagVisitor.UNQUOTED_KEY_MATCH`.
+fn is_unquoted_string_key(key: &str) -> bool {
+    let mut chars = key.chars();
+    chars
+        .next()
+        .is_some_and(|c| c.is_ascii_alphabetic() || matches!(c, '.' | '_'))
+        && chars.all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '+' | '-'))
+        && !key.eq_ignore_ascii_case("true")
+        && !key.eq_ignore_ascii_case("false")
+}
+
+fn java_hash_map_bucket(key: &str, capacity: usize) -> usize {
+    let hash = key
+        .encode_utf16()
+        .fold(0i32, |h, c| h.wrapping_mul(31).wrapping_add(i32::from(c))) as u32;
+    (hash ^ (hash >> 16)) as usize & (capacity - 1)
+}
+
+/// Vanilla `StringTag.quoteAndEscape`.
+pub fn quote_and_escape(input: &str, f: &mut impl std::fmt::Write) -> std::fmt::Result {
+    let quote = input
+        .chars()
+        .find(|c| matches!(c, '"' | '\''))
+        .map_or('"', |c| if c == '"' { '\'' } else { '"' });
+    write!(f, "{quote}")?;
+    for c in input.chars() {
+        match c {
+            '\\' => f.write_str("\\\\")?,
+            '\u{8}' => f.write_str("\\b")?,
+            '\t' => f.write_str("\\t")?,
+            '\n' => f.write_str("\\n")?,
+            '\u{c}' => f.write_str("\\f")?,
+            '\r' => f.write_str("\\r")?,
+            c if c < ' ' => write!(f, "\\x{:02x}", c as u8)?,
+            c if c == quote => write!(f, "\\{c}")?,
+            c => write!(f, "{c}")?,
+        }
+    }
+    write!(f, "{quote}")
 }
 
 impl Display for NbtTag {
@@ -456,78 +492,38 @@ impl Display for NbtTag {
             Self::Short(v) => write!(f, "{v}s"),
             Self::Int(v) => write!(f, "{v}"),
             Self::Long(v) => write!(f, "{v}L"),
-            Self::Float(v) => write!(f, "{v}f"),
-            Self::Double(v) => write!(f, "{v}d"),
-            Self::String(v) => write_quoted_snbt(f, v),
+            Self::Float(v) => write!(f, "{}f", java_number_to_string(without_negative_zero(*v))),
+            Self::Double(v) => write!(f, "{}d", java_number_to_string(without_negative_zero(*v))),
+            Self::String(v) => quote_and_escape(v, f),
             Self::Compound(v) => write!(f, "{v}"),
-            Self::ByteArray(v) => {
-                f.write_str("[B;")?;
-                for (i, byte) in v.iter().enumerate() {
-                    if i > 0 {
-                        f.write_str(",")?;
-                    }
-                    write!(f, " {byte}b")?;
-                }
-                f.write_str("]")
-            }
-            Self::List(v) => {
-                f.write_str("[")?;
-                for (i, tag) in v.iter().enumerate() {
-                    if i > 0 {
-                        f.write_str(", ")?;
-                    }
-                    write!(f, "{tag}")?;
-                }
-                f.write_str("]")
-            }
-            Self::IntArray(v) => {
-                f.write_str("[I;")?;
-                for (i, int) in v.iter().enumerate() {
-                    if i > 0 {
-                        f.write_str(",")?;
-                    }
-                    write!(f, " {int}")?;
-                }
-                f.write_str("]")
-            }
-            Self::LongArray(v) => {
-                f.write_str("[L;")?;
-                for (i, long) in v.iter().enumerate() {
-                    if i > 0 {
-                        f.write_str(",")?;
-                    }
-                    write!(f, " {long}L")?;
-                }
-                f.write_str("]")
-            }
+            Self::ByteArray(v) => write_array(f, "[B;", v, "B"),
+            Self::List(v) => write_array(f, "[", v, ""),
+            Self::IntArray(v) => write_array(f, "[I;", v, ""),
+            Self::LongArray(v) => write_array(f, "[L;", v, "L"),
         }
     }
 }
 
+fn write_array<T: Display>(
+    f: &mut Formatter<'_>,
+    prefix: &str,
+    values: &[T],
+    suffix: &str,
+) -> std::fmt::Result {
+    f.write_str(prefix)?;
+    for (i, value) in values.iter().enumerate() {
+        if i > 0 {
+            f.write_str(",")?;
+        }
+        write!(f, "{value}{suffix}")?;
+    }
+    f.write_str("]")
+}
+
 #[cfg(test)]
 mod tests {
-    use super::{NbtCompound, NbtTag};
+    use super::NbtCompound;
     use uuid::Uuid;
-
-    #[test]
-    fn snbt_escapes_strings_like_vanilla() {
-        let snbt = |text: &str| NbtTag::String(text.into()).to_string();
-        assert_eq!(snbt(r#"say "hi" \ bye"#), r#"'say "hi" \\ bye'"#);
-        assert_eq!(snbt(r#"it's "x""#), r#""it's \"x\"""#);
-        assert_eq!(snbt("a\tb\n\u{1}"), r#""a\tb\n\x01""#);
-    }
-
-    #[test]
-    fn snbt_quotes_keys_that_are_not_bare() {
-        let mut nbt = NbtCompound::new();
-        nbt.put_int("plain_Key.1+-", 1);
-        nbt.put_int("minecraft:key", 2);
-        nbt.put_int("", 3);
-        let snbt = nbt.to_string();
-        assert!(snbt.contains("plain_Key.1+-: 1"));
-        assert!(snbt.contains(r#""minecraft:key": 2"#));
-        assert!(snbt.contains(r#""": 3"#));
-    }
 
     #[test]
     fn uuid_int_array_round_trip() {

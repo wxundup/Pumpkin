@@ -46,11 +46,13 @@ pub(crate) fn ring_bell(
     let props = BellLikeProperties::from_state_id(state_id);
     let direction = hit_direction.unwrap_or(props.facing);
 
-    if let Some(block_entity) = world.get_block_entity(&position)
-        && let Some(be) = block_entity.as_any().downcast_ref::<BellBlockEntity>()
-    {
-        be.activate(world, direction);
-    }
+    let Some(block_entity) = world.get_block_entity(&position) else {
+        return false;
+    };
+    let Some(be) = block_entity.as_any().downcast_ref::<BellBlockEntity>() else {
+        return false;
+    };
+    be.activate(world, direction);
 
     world.play_sound_fine(
         Sound::BlockBellUse,

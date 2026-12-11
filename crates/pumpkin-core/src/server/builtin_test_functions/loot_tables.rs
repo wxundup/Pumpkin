@@ -91,7 +91,7 @@ pub(super) async fn test_loot_entity_context_and_nested_tables(
     test.assert_true(
         handle
             .generate_loot_with_context(
-                0,
+                None,
                 &LootContextParameters {
                     world: Some(&world),
                     ..Default::default()

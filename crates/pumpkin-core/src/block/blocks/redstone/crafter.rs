@@ -1,8 +1,8 @@
-use rand::{Rng, RngExt, rng};
 use std::sync::Arc;
 use std::sync::Mutex;
 
 use crate::block::blocks::redstone::block_receives_redstone_power;
+use crate::block::blocks::redstone::dispenser::spawn_item;
 use crate::block::entities::crafter::CrafterBlockEntity;
 use crate::block::entities::hopper::HopperBlockEntity;
 use crate::block::registry::BlockActionResult;
@@ -10,11 +10,8 @@ use crate::block::{
     BlockBehaviour, GetComparatorOutputArgs, GetScreenHandlerFactoryArgs, NormalUseArgs,
     OnNeighborUpdateArgs, OnPlaceArgs, OnScheduledTickArgs, PlacedArgs,
 };
-use crate::entity::Entity;
-use crate::entity::item::ItemEntity;
 use crate::world::World;
 use pumpkin_data::block_properties::{CrafterLikeProperties, HorizontalFacing, Orientation};
-use pumpkin_data::entity::EntityType;
 use pumpkin_data::item::Item;
 use pumpkin_data::item_stack::ItemStack;
 use pumpkin_data::translation;
@@ -70,10 +67,6 @@ impl ScreenHandlerFactory for CrafterScreenFactory {
             translation::bedrock::CONTAINER_CRAFTER
         )
     }
-}
-
-fn triangle<R: Rng>(rng: &mut R, min: f64, max: f64) -> f64 {
-    (rng.random::<f64>() - rng.random::<f64>()).mul_add(max, min)
 }
 
 const fn orientation_to_front(orientation: Orientation) -> BlockDirection {
@@ -268,25 +261,10 @@ impl CrafterBlock {
 
         if !stack.is_empty() {
             let drop_stack = stack.split(stack.item_count);
-            let facing_normal = to_normal_direction(direction);
-            let mut spawn_pos = pos.to_centered_f64().add(&(facing_normal * 0.7));
-            spawn_pos.y -= match direction {
-                BlockDirection::Up | BlockDirection::Down => 0.125,
-                _ => 0.15625,
-            };
-
-            let entity = Entity::new(world.clone(), spawn_pos, &EntityType::ITEM);
-            let rd = rng().random::<f64>().mul_add(0.1, 0.2);
-            let velocity = Vector3::new(
-                triangle(&mut rng(), facing_normal.x * rd, 0.017_227_5 * 6.),
-                triangle(&mut rng(), 0.2, 0.017_227_5 * 6.),
-                triangle(&mut rng(), facing_normal.z * rd, 0.017_227_5 * 6.),
-            );
-
-            let item_entity = Arc::new(ItemEntity::new_with_velocity(
-                entity, drop_stack, velocity, 40,
-            ));
-            world.spawn_entity(item_entity);
+            let spawn_pos = pos
+                .to_centered_f64()
+                .add(&(to_normal_direction(direction) * 0.7));
+            spawn_item(world, drop_stack, 6, direction, spawn_pos);
 
             world.sync_world_event(WorldEvent::SoundCrafterCraft, *pos, 0);
             world.sync_world_event(
@@ -376,36 +354,59 @@ impl BlockBehaviour for CrafterBlock {
 
     fn on_neighbor_update(&self, args: OnNeighborUpdateArgs<'_>) {
         let powered = block_receives_redstone_power(args.world, args.position);
-        let mut props =
-            CrafterLikeProperties::from_state_id(args.world.get_block_state(args.position).id);
+        let state_id = args.world.get_block_state(args.position).id;
+        let mut props = CrafterLikeProperties::from_state_id(state_id);
+
+        if powered == props.triggered {
+            return;
+        }
+        let Some(powered) = crate::block::blocks::redstone::fire_block_redstone_event(
+            args.world,
+            *args.position,
+            state_id,
+            props.triggered,
+            powered,
+        ) else {
+            return;
+        };
 
         if powered && !props.triggered {
             props.triggered = true;
-            args.world.schedule_block_tick(
-                args.block,
-                *args.position,
-                Self::CRAFTING_TICK_DELAY,
-                TickPriority::Normal,
-            );
-            args.world.set_block_state(
-                args.position,
-                props.to_state_id(args.block),
-                BlockFlags::NOTIFY_LISTENERS,
-            );
-            if let Some(be) = args.world.get_block_entity(args.position)
-                && let Some(crafter) = be.as_any().downcast_ref::<CrafterBlockEntity>()
+            if args
+                .world
+                .set_block_state_if(
+                    args.position,
+                    props.to_state_id(args.block),
+                    BlockFlags::NOTIFY_LISTENERS,
+                    |current| current == state_id,
+                )
+                .is_some()
             {
-                crafter.set_triggered(true);
+                args.world.schedule_block_tick(
+                    args.block,
+                    *args.position,
+                    Self::CRAFTING_TICK_DELAY,
+                    TickPriority::Normal,
+                );
+                if let Some(be) = args.world.get_block_entity(args.position)
+                    && let Some(crafter) = be.as_any().downcast_ref::<CrafterBlockEntity>()
+                {
+                    crafter.set_triggered(true);
+                }
             }
         } else if !powered && props.triggered {
             props.triggered = false;
             props.crafting = false;
-            args.world.set_block_state(
-                args.position,
-                props.to_state_id(args.block),
-                BlockFlags::NOTIFY_LISTENERS,
-            );
-            if let Some(be) = args.world.get_block_entity(args.position)
+            if args
+                .world
+                .set_block_state_if(
+                    args.position,
+                    props.to_state_id(args.block),
+                    BlockFlags::NOTIFY_LISTENERS,
+                    |current| current == state_id,
+                )
+                .is_some()
+                && let Some(be) = args.world.get_block_entity(args.position)
                 && let Some(crafter) = be.as_any().downcast_ref::<CrafterBlockEntity>()
             {
                 crafter.set_triggered(false);

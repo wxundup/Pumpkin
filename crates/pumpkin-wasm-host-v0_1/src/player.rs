@@ -168,7 +168,9 @@ const fn to_wasm_bedrock_version(
 ) -> pumpkin::plugin::player::BedrockMinecraftVersion {
     match version {
         BedrockMinecraftVersion::V_1_21 => pumpkin::plugin::player::BedrockMinecraftVersion::V121,
-        BedrockMinecraftVersion::V_1_26_51 | BedrockMinecraftVersion::V_1_26_60 => {
+        BedrockMinecraftVersion::V_1_26_51
+        | BedrockMinecraftVersion::V_1_26_60
+        | BedrockMinecraftVersion::V_1_26_70 => {
             // The v0.1 ABI does not define this Bedrock version.
             pumpkin::plugin::player::BedrockMinecraftVersion::Unknown
         }
@@ -3251,7 +3253,7 @@ impl pumpkin::plugin::player::HostPlayerWithStore<PluginHostState> for HasSelf<P
             .pump_blocking(&mut host, move || {
                 let stack = stack.blocking_lock().clone();
                 if !stack.is_empty() {
-                    player.drop_item(stack);
+                    player.drop_item(stack, true, false);
                 }
             })
             .await

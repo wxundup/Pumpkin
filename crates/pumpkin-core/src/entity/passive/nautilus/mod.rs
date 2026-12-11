@@ -370,6 +370,7 @@ pub(super) fn interact_abstract_nautilus<M: Animal>(
                 );
             }
             mob.play_eating_sound();
+            player.mark_server_swing();
             return true;
         }
 

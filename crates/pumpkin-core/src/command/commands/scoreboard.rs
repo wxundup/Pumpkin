@@ -2,11 +2,17 @@ use crate::command::argument_builder::{ArgumentBuilder, argument, command, liter
 use crate::command::argument_types::argument_type::JavaClientArgumentType;
 use crate::command::argument_types::client_parsed::{ClientParsed, WordArgumentType};
 use crate::command::argument_types::component::ComponentArgumentType;
+use crate::command::argument_types::core::bool::BoolArgumentType;
 use crate::command::argument_types::core::integer::IntegerArgumentType;
 use crate::command::argument_types::core::string::StringArgumentType;
 use crate::command::argument_types::objective::ObjectiveArgumentType;
 use crate::command::argument_types::operation::{OperationArgumentType, ScoreboardOperation};
 use crate::command::argument_types::score_holder::{ResolvedScoreHolder, ScoreHolderArgumentType};
+use crate::command::argument_types::scoreboard_slot::{
+    ScoreboardSlotArgumentType, display_slot_name,
+};
+use crate::command::argument_types::style::StyleArgumentType;
+use crate::command::component_utils;
 use crate::command::context::command_context::CommandContext;
 use crate::command::errors::command_syntax_error::CommandSyntaxError;
 use crate::command::errors::error_types::CommandErrorType;
@@ -16,11 +22,14 @@ use crate::world::scoreboard::{
     Scoreboard, ScoreboardObjective, ScoreboardScore, ScoreboardTarget,
 };
 use pumpkin_data::translation;
+use pumpkin_protocol::NumberFormat;
 use pumpkin_protocol::codec::var_int::VarInt;
 use pumpkin_protocol::java::client::play::RenderType;
 use pumpkin_util::PermissionLvl;
 use pumpkin_util::permission::{Permission, PermissionDefault, PermissionRegistry};
 use pumpkin_util::text::TextComponent;
+use pumpkin_util::text::color::NamedColor;
+use std::collections::BTreeSet;
 
 const DESCRIPTION: &str = "Manages scoreboard objectives and players.";
 const PERMISSION: &str = "minecraft:command.scoreboard";
@@ -33,6 +42,12 @@ const ARG_SCORE: &str = "score";
 const ARG_OPERATION: &str = "operation";
 const ARG_SOURCE_TARGETS: &str = "source";
 const ARG_SOURCE_OBJECTIVE: &str = "sourceObjective";
+const ARG_SLOT: &str = "slot";
+const ARG_VALUE: &str = "value";
+const ARG_CONTENTS: &str = "contents";
+const ARG_STYLE: &str = "style";
+const ARG_NAME: &str = "name";
+const ARG_TARGET: &str = "target";
 
 const NO_SCORE_ERROR: CommandErrorType<2> = CommandErrorType::new(
     translation::java::COMMANDS_SCOREBOARD_PLAYERS_GET_NULL,
@@ -42,6 +57,16 @@ const NO_SCORE_ERROR: CommandErrorType<2> = CommandErrorType::new(
 const DUPLICATE_OBJECTIVE_ERROR: CommandErrorType<0> = CommandErrorType::new(
     translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_ADD_DUPLICATE,
     translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_ADD_DUPLICATE,
+);
+
+const DISPLAY_SLOT_ALREADY_EMPTY_ERROR: CommandErrorType<0> = CommandErrorType::new(
+    translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_DISPLAY_ALREADYEMPTY,
+    translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_DISPLAY_ALREADYEMPTY,
+);
+
+const DISPLAY_SLOT_ALREADY_SET_ERROR: CommandErrorType<0> = CommandErrorType::new(
+    translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_DISPLAY_ALREADYSET,
+    translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_DISPLAY_ALREADYSET,
 );
 
 const INVALID_ENABLE_ERROR: CommandErrorType<0> = CommandErrorType::new(
@@ -64,7 +89,7 @@ impl CommandExecutor for ObjectivesAddExecutor {
         let criterion = StringArgumentType::get(context, ARG_CRITERION)?;
 
         let display_name = if self.has_display_name {
-            ComponentArgumentType::get(context, ARG_DISPLAY_NAME)?
+            component_utils::get_resolved_component(context, ARG_DISPLAY_NAME)?
         } else {
             TextComponent::text(objective_name.to_string())
         };
@@ -88,11 +113,12 @@ impl CommandExecutor for ObjectivesAddExecutor {
 
         let new_objective = ScoreboardObjective::new(
             &objective_name_owned,
-            display_name_clone.clone(),
+            display_name_clone,
             RenderType::Integer,
             None,
             &criterion_owned,
         );
+        let formatted_display_name = new_objective.formatted_display_name();
 
         scoreboard.add_objective(&world, new_objective);
 
@@ -100,7 +126,7 @@ impl CommandExecutor for ObjectivesAddExecutor {
             TextComponent::translate_cross(
                 translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_ADD_SUCCESS,
                 translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_ADD_SUCCESS,
-                [display_name_clone],
+                [formatted_display_name],
             ),
             true,
         );
@@ -146,7 +172,7 @@ impl PlayersEnableExecutor {
             return Err(INVALID_ENABLE_ERROR.create_without_context());
         }
 
-        let objective_display_name = objective.display_name.clone();
+        let objective_display_name = objective.formatted_display_name();
         let mut enabled_holders = Vec::new();
         for holder in holders {
             let player_name = &holder.name;
@@ -215,8 +241,7 @@ impl CommandExecutor for ObjectivesRemoveExecutor {
 
         let display_name =
             ObjectiveArgumentType::objective_or_error(&scoreboard, &objective_name_owned)?
-                .display_name
-                .clone();
+                .formatted_display_name();
 
         scoreboard.remove_objective(&world, &objective_name_owned);
 
@@ -258,8 +283,7 @@ impl CommandExecutor for PlayersSetExecutor {
 
         let display_name =
             ObjectiveArgumentType::writable_objective_or_error(&scoreboard, &objective_name)?
-                .display_name
-                .clone();
+                .formatted_display_name();
         for holder in &holders {
             scoreboard.set_score_value(&world, holder.name.clone(), objective_name.clone(), value);
         }
@@ -332,7 +356,7 @@ impl PlayersGetExecutor {
                 [
                     holder.display_name,
                     TextComponent::text(value.to_string()),
-                    objective.display_name.clone(),
+                    objective.formatted_display_name(),
                 ],
             ),
         ))
@@ -362,8 +386,7 @@ impl CommandExecutor for PlayersAddRemoveExecutor {
 
         let display_name =
             ObjectiveArgumentType::writable_objective_or_error(&scoreboard, &objective_name)?
-                .display_name
-                .clone();
+                .formatted_display_name();
         let mut result: i32 = 0;
         for holder in &holders {
             result = result.wrapping_add(scoreboard.add_score(
@@ -432,8 +455,7 @@ impl CommandExecutor for PlayersResetExecutor {
             let objective_name = ObjectiveArgumentType::get(context, ARG_OBJECTIVE)?.to_string();
             let display_name =
                 ObjectiveArgumentType::objective_or_error(&scoreboard, &objective_name)?
-                    .display_name
-                    .clone();
+                    .formatted_display_name();
             for holder in &holders {
                 scoreboard.remove_score(&world, &holder.name, &objective_name);
             }
@@ -502,8 +524,7 @@ impl CommandExecutor for PlayersOperationExecutor {
 
         let display_name =
             ObjectiveArgumentType::writable_objective_or_error(&scoreboard, &objective_name)?
-                .display_name
-                .clone();
+                .formatted_display_name();
         ObjectiveArgumentType::objective_or_error(&scoreboard, &source_objective)?;
 
         let result = Self::apply(
@@ -609,6 +630,424 @@ impl PlayersOperationExecutor {
     }
 }
 
+/// Vanilla `ComponentUtils.formatList` with the default gray separator.
+fn format_list(items: impl IntoIterator<Item = TextComponent>) -> TextComponent {
+    let mut items = items.into_iter();
+    let Some(first) = items.next() else {
+        return TextComponent::empty();
+    };
+    let Some(second) = items.next() else {
+        return first;
+    };
+    let separator = || TextComponent::text(", ").color_named(NamedColor::Gray);
+    let mut result = TextComponent::empty().add_child(first);
+    for item in std::iter::once(second).chain(items) {
+        result = result.add_child(separator()).add_child(item);
+    }
+    result
+}
+
+struct ObjectivesListExecutor;
+
+impl CommandExecutor for ObjectivesListExecutor {
+    fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
+        let world = context.world().clone();
+        let scoreboard = world
+            .scoreboard
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let objectives: Vec<TextComponent> = scoreboard
+            .get_objectives()
+            .values()
+            .map(ScoreboardObjective::formatted_display_name)
+            .collect();
+        drop(scoreboard);
+
+        let count = objectives.len();
+        context.source.send_feedback(
+            if objectives.is_empty() {
+                TextComponent::translate_cross(
+                    translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_LIST_EMPTY,
+                    translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_LIST_EMPTY,
+                    [],
+                )
+            } else {
+                TextComponent::translate_cross(
+                    translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_LIST_SUCCESS,
+                    translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_LIST_SUCCESS,
+                    [
+                        TextComponent::text(count.to_string()),
+                        format_list(objectives),
+                    ],
+                )
+            },
+            false,
+        );
+        Ok(count as i32)
+    }
+}
+
+#[derive(Clone, Copy)]
+enum NumberFormatKind {
+    Clear,
+    Blank,
+    Fixed,
+    Styled,
+}
+
+impl NumberFormatKind {
+    fn read(self, context: &CommandContext) -> Result<Option<NumberFormat>, CommandSyntaxError> {
+        Ok(match self {
+            Self::Clear => None,
+            Self::Blank => Some(NumberFormat::Blank),
+            Self::Fixed => Some(NumberFormat::Fixed(
+                component_utils::get_resolved_component(context, ARG_CONTENTS)?,
+            )),
+            Self::Styled => Some(NumberFormat::Styled(StyleArgumentType::get(
+                context, ARG_STYLE,
+            )?)),
+        })
+    }
+}
+
+/// Vanilla `ScoreboardCommand.addNumberFormats`.
+fn add_number_formats<B: ArgumentBuilder, E: CommandExecutor + 'static>(
+    top: B,
+    executor: fn(NumberFormatKind) -> E,
+) -> B {
+    top.then(literal("blank").executes(executor(NumberFormatKind::Blank)))
+        .then(
+            literal("fixed").then(
+                argument(ARG_CONTENTS, ComponentArgumentType)
+                    .executes(executor(NumberFormatKind::Fixed)),
+            ),
+        )
+        .then(literal("styled").then(
+            argument(ARG_STYLE, StyleArgumentType).executes(executor(NumberFormatKind::Styled)),
+        ))
+        .executes(executor(NumberFormatKind::Clear))
+}
+
+#[derive(Clone, Copy)]
+enum ObjectiveModification {
+    DisplayName,
+    RenderType(RenderType),
+    DisplayAutoUpdate,
+    NumberFormat(NumberFormatKind),
+}
+
+struct ObjectivesModifyExecutor(ObjectiveModification);
+
+impl CommandExecutor for ObjectivesModifyExecutor {
+    fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
+        let objective_name = ObjectiveArgumentType::get(context, ARG_OBJECTIVE)?.to_string();
+        let world = context.world().clone();
+        let mut scoreboard = world
+            .scoreboard
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let mut objective =
+            ObjectiveArgumentType::objective_or_error(&scoreboard, &objective_name)?.clone();
+        let name = || TextComponent::text(objective_name.clone());
+
+        let feedback = match self.0 {
+            ObjectiveModification::DisplayName => {
+                let display_name =
+                    component_utils::get_resolved_component(context, ARG_DISPLAY_NAME)?;
+                (objective.display_name != display_name).then(|| {
+                    objective.display_name = display_name;
+                    TextComponent::translate_cross(
+                        translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_MODIFY_DISPLAYNAME,
+                        translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_MODIFY_DISPLAYNAME,
+                        [name(), objective.formatted_display_name()],
+                    )
+                })
+            }
+            ObjectiveModification::RenderType(render_type) => {
+                (objective.render_type != render_type).then(|| {
+                    objective.render_type = render_type;
+                    TextComponent::translate_cross(
+                        translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_MODIFY_RENDERTYPE,
+                        translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_MODIFY_RENDERTYPE,
+                        [objective.formatted_display_name()],
+                    )
+                })
+            }
+            ObjectiveModification::DisplayAutoUpdate => {
+                let value = BoolArgumentType::get(context, ARG_VALUE)?;
+                (objective.display_auto_update != value).then(|| {
+                    objective.display_auto_update = value;
+                    let key = if value {
+                        translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_MODIFY_DISPLAYAUTOUPDATE_ENABLE
+                    } else {
+                        translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_MODIFY_DISPLAYAUTOUPDATE_DISABLE
+                    };
+                    TextComponent::translate_cross(
+                        key,
+                        key,
+                        [name(), objective.formatted_display_name()],
+                    )
+                })
+            }
+            ObjectiveModification::NumberFormat(kind) => {
+                objective.number_format = kind.read(context)?;
+                let key = if objective.number_format.is_some() {
+                    translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_MODIFY_OBJECTIVEFORMAT_SET
+                } else {
+                    translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_MODIFY_OBJECTIVEFORMAT_CLEAR
+                };
+                Some(TextComponent::translate_cross(key, key, [name()]))
+            }
+        };
+
+        if let Some(feedback) = feedback {
+            scoreboard.update_objective(&world, objective);
+            drop(scoreboard);
+            context.source.send_feedback(feedback, true);
+        }
+        Ok(0)
+    }
+}
+
+struct ObjectivesSetDisplayExecutor {
+    has_objective: bool,
+}
+
+impl CommandExecutor for ObjectivesSetDisplayExecutor {
+    fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
+        let slot = ScoreboardSlotArgumentType::get(context, ARG_SLOT)?;
+        let world = context.world().clone();
+        let mut scoreboard = world
+            .scoreboard
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let slot_name = TextComponent::text(display_slot_name(slot));
+
+        let feedback = if self.has_objective {
+            let objective_name = ObjectiveArgumentType::get(context, ARG_OBJECTIVE)?.to_string();
+            let display_name =
+                ObjectiveArgumentType::objective_or_error(&scoreboard, &objective_name)?
+                    .display_name
+                    .clone();
+            if scoreboard.get_display_objective(slot) == Some(objective_name.as_str()) {
+                return Err(DISPLAY_SLOT_ALREADY_SET_ERROR.create_without_context());
+            }
+            scoreboard.set_display_objective(&world, slot, Some(&objective_name));
+            TextComponent::translate_cross(
+                translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_DISPLAY_SET,
+                translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_DISPLAY_SET,
+                [slot_name, display_name],
+            )
+        } else {
+            if scoreboard.get_display_objective(slot).is_none() {
+                return Err(DISPLAY_SLOT_ALREADY_EMPTY_ERROR.create_without_context());
+            }
+            scoreboard.clear_display_objective(&world, slot);
+            TextComponent::translate_cross(
+                translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_DISPLAY_CLEARED,
+                translation::java::COMMANDS_SCOREBOARD_OBJECTIVES_DISPLAY_CLEARED,
+                [slot_name],
+            )
+        };
+        drop(scoreboard);
+        context.source.send_feedback(feedback, true);
+        Ok(0)
+    }
+}
+
+struct PlayersListExecutor {
+    has_target: bool,
+}
+
+impl CommandExecutor for PlayersListExecutor {
+    fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
+        let holder = if self.has_target {
+            Some(ScoreHolderArgumentType::get_score_holder(
+                context, ARG_TARGET,
+            )?)
+        } else {
+            None
+        };
+        let world = context.world().clone();
+        let scoreboard = world
+            .scoreboard
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let (count, messages) = holder.map_or_else(
+            || Self::list_holders(&scoreboard),
+            |holder| Self::list_scores(&scoreboard, holder),
+        );
+        drop(scoreboard);
+        for message in messages {
+            context.source.send_feedback(message, false);
+        }
+        Ok(count as i32)
+    }
+}
+
+impl PlayersListExecutor {
+    /// Vanilla `listTrackedPlayers`.
+    fn list_holders(scoreboard: &Scoreboard) -> (usize, Vec<TextComponent>) {
+        let holders: BTreeSet<&String> = scoreboard
+            .get_scores()
+            .values()
+            .flat_map(|scores| scores.keys())
+            .collect();
+        let count = holders.len();
+        let message = if holders.is_empty() {
+            TextComponent::translate_cross(
+                translation::java::COMMANDS_SCOREBOARD_PLAYERS_LIST_EMPTY,
+                translation::java::COMMANDS_SCOREBOARD_PLAYERS_LIST_EMPTY,
+                [],
+            )
+        } else {
+            TextComponent::translate_cross(
+                translation::java::COMMANDS_SCOREBOARD_PLAYERS_LIST_SUCCESS,
+                translation::java::COMMANDS_SCOREBOARD_PLAYERS_LIST_SUCCESS,
+                [
+                    TextComponent::text(count.to_string()),
+                    format_list(holders.into_iter().map(|h| TextComponent::text(h.clone()))),
+                ],
+            )
+        };
+        (count, vec![message])
+    }
+
+    /// Vanilla `listTrackedPlayerScores`.
+    fn list_scores(
+        scoreboard: &Scoreboard,
+        holder: ResolvedScoreHolder,
+    ) -> (usize, Vec<TextComponent>) {
+        let mut scores: Vec<(&ScoreboardObjective, i32)> = scoreboard
+            .get_scores_for_entity(&holder.name)
+            .into_iter()
+            .filter_map(|(objective, score)| {
+                Some((scoreboard.get_objective(&objective)?, score.value.0))
+            })
+            .collect();
+        scores.sort_by(|a, b| a.0.name.cmp(&b.0.name));
+        if scores.is_empty() {
+            return (
+                0,
+                vec![TextComponent::translate_cross(
+                    translation::java::COMMANDS_SCOREBOARD_PLAYERS_LIST_ENTITY_EMPTY,
+                    translation::java::COMMANDS_SCOREBOARD_PLAYERS_LIST_ENTITY_EMPTY,
+                    [holder.display_name],
+                )],
+            );
+        }
+        let mut messages = vec![TextComponent::translate_cross(
+            translation::java::COMMANDS_SCOREBOARD_PLAYERS_LIST_ENTITY_SUCCESS,
+            translation::java::COMMANDS_SCOREBOARD_PLAYERS_LIST_ENTITY_SUCCESS,
+            [
+                holder.display_name,
+                TextComponent::text(scores.len().to_string()),
+            ],
+        )];
+        messages.extend(scores.iter().map(|(objective, value)| {
+            TextComponent::translate_cross(
+                translation::java::COMMANDS_SCOREBOARD_PLAYERS_LIST_ENTITY_ENTRY,
+                translation::java::COMMANDS_SCOREBOARD_PLAYERS_LIST_ENTITY_ENTRY,
+                [
+                    objective.formatted_display_name(),
+                    TextComponent::text(value.to_string()),
+                ],
+            )
+        }));
+        (scores.len(), messages)
+    }
+}
+
+#[derive(Clone, Copy)]
+enum ScoreDisplay {
+    Name { has_name: bool },
+    NumberFormat(NumberFormatKind),
+}
+
+struct PlayersDisplayExecutor(ScoreDisplay);
+
+impl CommandExecutor for PlayersDisplayExecutor {
+    fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
+        let holders = ScoreHolderArgumentType::get_score_holders(context, ARG_TARGETS)?;
+        let objective_name = ObjectiveArgumentType::get(context, ARG_OBJECTIVE)?.to_string();
+        let (display, number_format) = match self.0 {
+            ScoreDisplay::Name { has_name } => (
+                if has_name {
+                    Some(component_utils::get_resolved_component(context, ARG_NAME)?)
+                } else {
+                    None
+                },
+                None,
+            ),
+            ScoreDisplay::NumberFormat(kind) => (None, kind.read(context)?),
+        };
+
+        let world = context.world().clone();
+        let mut scoreboard = world
+            .scoreboard
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let formatted_display_name =
+            ObjectiveArgumentType::objective_or_error(&scoreboard, &objective_name)?
+                .formatted_display_name();
+        for holder in &holders {
+            let mut score = scoreboard
+                .get_score(&holder.name, &objective_name)
+                .cloned()
+                .unwrap_or_else(|| {
+                    ScoreboardScore::new(
+                        holder.name.clone(),
+                        objective_name.clone(),
+                        VarInt(0),
+                        None,
+                        None,
+                    )
+                });
+            match self.0 {
+                ScoreDisplay::Name { .. } => score.display_name.clone_from(&display),
+                ScoreDisplay::NumberFormat(_) => score.number_format.clone_from(&number_format),
+            }
+            scoreboard.update_score(&world, score);
+        }
+        drop(scoreboard);
+
+        let (holder_text, single) = holder_component(&holders);
+        let feedback = match (self.0, display) {
+            (ScoreDisplay::Name { .. }, Some(display)) => {
+                let key = if single {
+                    translation::java::COMMANDS_SCOREBOARD_PLAYERS_DISPLAY_NAME_SET_SUCCESS_SINGLE
+                } else {
+                    translation::java::COMMANDS_SCOREBOARD_PLAYERS_DISPLAY_NAME_SET_SUCCESS_MULTIPLE
+                };
+                TextComponent::translate_cross(
+                    key,
+                    key,
+                    [display, holder_text, formatted_display_name],
+                )
+            }
+            (ScoreDisplay::Name { .. }, None) => {
+                let key = if single {
+                    translation::java::COMMANDS_SCOREBOARD_PLAYERS_DISPLAY_NAME_CLEAR_SUCCESS_SINGLE
+                } else {
+                    translation::java::COMMANDS_SCOREBOARD_PLAYERS_DISPLAY_NAME_CLEAR_SUCCESS_MULTIPLE
+                };
+                TextComponent::translate_cross(key, key, [holder_text, formatted_display_name])
+            }
+            (ScoreDisplay::NumberFormat(_), _) => {
+                let key = match (number_format.is_some(), single) {
+                    (true, true) => translation::java::COMMANDS_SCOREBOARD_PLAYERS_DISPLAY_NUMBERFORMAT_SET_SUCCESS_SINGLE,
+                    (true, false) => translation::java::COMMANDS_SCOREBOARD_PLAYERS_DISPLAY_NUMBERFORMAT_SET_SUCCESS_MULTIPLE,
+                    (false, true) => translation::java::COMMANDS_SCOREBOARD_PLAYERS_DISPLAY_NUMBERFORMAT_CLEAR_SUCCESS_SINGLE,
+                    (false, false) => translation::java::COMMANDS_SCOREBOARD_PLAYERS_DISPLAY_NUMBERFORMAT_CLEAR_SUCCESS_MULTIPLE,
+                };
+                TextComponent::translate_cross(key, key, [holder_text, formatted_display_name])
+            }
+        };
+        context.source.send_feedback(feedback, true);
+        Ok(holders.len() as i32)
+    }
+}
+
 #[expect(
     clippy::too_many_lines,
     reason = "the scoreboard command tree mirrors the vanilla structure"
@@ -625,6 +1064,7 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
             .requires(PERMISSION)
             .then(
                 literal("objectives")
+                    .then(literal("list").executes(ObjectivesListExecutor))
                     .then(
                         literal("add").then(
                             argument(ARG_OBJECTIVE, StringArgumentType::SingleWord).then(
@@ -649,14 +1089,76 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
                         ),
                     )
                     .then(
+                        literal("modify").then(
+                            argument(ARG_OBJECTIVE, ObjectiveArgumentType)
+                                .then(literal("displayname").then(
+                                    argument(ARG_DISPLAY_NAME, ComponentArgumentType).executes(
+                                        ObjectivesModifyExecutor(
+                                            ObjectiveModification::DisplayName,
+                                        ),
+                                    ),
+                                ))
+                                .then(
+                                    literal("rendertype")
+                                        .then(literal("integer").executes(
+                                            ObjectivesModifyExecutor(
+                                                ObjectiveModification::RenderType(
+                                                    RenderType::Integer,
+                                                ),
+                                            ),
+                                        ))
+                                        .then(literal("hearts").executes(
+                                            ObjectivesModifyExecutor(
+                                                ObjectiveModification::RenderType(
+                                                    RenderType::Hearts,
+                                                ),
+                                            ),
+                                        )),
+                                )
+                                .then(literal("displayautoupdate").then(
+                                    argument(ARG_VALUE, BoolArgumentType).executes(
+                                        ObjectivesModifyExecutor(
+                                            ObjectiveModification::DisplayAutoUpdate,
+                                        ),
+                                    ),
+                                ))
+                                .then(add_number_formats(literal("numberformat"), |kind| {
+                                    ObjectivesModifyExecutor(ObjectiveModification::NumberFormat(
+                                        kind,
+                                    ))
+                                })),
+                        ),
+                    )
+                    .then(
                         literal("remove").then(
                             argument(ARG_OBJECTIVE, ObjectiveArgumentType)
                                 .executes(ObjectivesRemoveExecutor),
+                        ),
+                    )
+                    .then(
+                        literal("setdisplay").then(
+                            argument(ARG_SLOT, ScoreboardSlotArgumentType)
+                                .executes(ObjectivesSetDisplayExecutor {
+                                    has_objective: false,
+                                })
+                                .then(argument(ARG_OBJECTIVE, ObjectiveArgumentType).executes(
+                                    ObjectivesSetDisplayExecutor {
+                                        has_objective: true,
+                                    },
+                                )),
                         ),
                     ),
             )
             .then(
                 literal("players")
+                    .then(
+                        literal("list")
+                            .executes(PlayersListExecutor { has_target: false })
+                            .then(
+                                argument(ARG_TARGET, ScoreHolderArgumentType::Single)
+                                    .executes(PlayersListExecutor { has_target: true }),
+                            ),
+                    )
                     .then(
                         literal("set").then(
                             argument(ARG_TARGETS, ScoreHolderArgumentType::Multiple).then(
@@ -709,6 +1211,44 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
                         ),
                     )
                     .then(
+                        literal("enable").then(
+                            argument(ARG_TARGETS, ScoreHolderArgumentType::Multiple).then(
+                                argument(ARG_OBJECTIVE, ObjectiveArgumentType)
+                                    .executes(PlayersEnableExecutor),
+                            ),
+                        ),
+                    )
+                    .then(
+                        literal("display")
+                            .then(
+                                literal("name").then(
+                                    argument(ARG_TARGETS, ScoreHolderArgumentType::Multiple).then(
+                                        argument(ARG_OBJECTIVE, ObjectiveArgumentType)
+                                            .then(
+                                                argument(ARG_NAME, ComponentArgumentType).executes(
+                                                    PlayersDisplayExecutor(ScoreDisplay::Name {
+                                                        has_name: true,
+                                                    }),
+                                                ),
+                                            )
+                                            .executes(PlayersDisplayExecutor(ScoreDisplay::Name {
+                                                has_name: false,
+                                            })),
+                                    ),
+                                ),
+                            )
+                            .then(literal("numberformat").then(
+                                argument(ARG_TARGETS, ScoreHolderArgumentType::Multiple).then(
+                                    add_number_formats(
+                                        argument(ARG_OBJECTIVE, ObjectiveArgumentType),
+                                        |kind| {
+                                            PlayersDisplayExecutor(ScoreDisplay::NumberFormat(kind))
+                                        },
+                                    ),
+                                ),
+                            )),
+                    )
+                    .then(
                         literal("operation").then(
                             argument(ARG_TARGETS, ScoreHolderArgumentType::Multiple).then(
                                 argument(ARG_OBJECTIVE, ObjectiveArgumentType).then(
@@ -723,14 +1263,6 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
                                         ),
                                     ),
                                 ),
-                            ),
-                        ),
-                    )
-                    .then(
-                        literal("enable").then(
-                            argument(ARG_TARGETS, ScoreHolderArgumentType::Multiple).then(
-                                argument(ARG_OBJECTIVE, ObjectiveArgumentType)
-                                    .executes(PlayersEnableExecutor),
                             ),
                         ),
                     ),
@@ -805,7 +1337,15 @@ mod tests {
         assert_eq!(
             feedback["with"],
             serde_json::json!([
-                {"text": "Named Pig"}, {"text": "7"}, {"text": "Test"}
+                {"text": "Named Pig"},
+                {"text": "7"},
+                {
+                    "translate": "chat.square_brackets",
+                    "with": [{
+                        "text": "Test",
+                        "hover_event": {"action": "show_text", "value": [{"text": "test"}]}
+                    }]
+                }
             ])
         );
 

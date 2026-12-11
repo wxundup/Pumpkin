@@ -32,6 +32,7 @@ impl ItemBehaviour for FishingRodItem {
         let world = player.world();
         let bobber_id = player.fishing_bobber.load(Ordering::Relaxed);
         let rod = player.inventory().get_stack_in_hand(hand);
+        player.mark_predicted_swing();
 
         if bobber_id == -1 {
             // Cast

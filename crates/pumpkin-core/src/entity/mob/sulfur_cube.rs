@@ -308,10 +308,12 @@ impl SulfurCubeEntity {
                 .unwrap_or_else(std::sync::PoisonError::into_inner);
             if let Some(health) = attributes.get_mut(&Attributes::MAX_HEALTH.id) {
                 health.base_value = (4 * actual_size) as f64;
+                health.instantiated = true;
                 health.dirty.store(true, Ordering::Relaxed);
             }
             if let Some(speed) = attributes.get_mut(&Attributes::MOVEMENT_SPEED.id) {
                 speed.base_value = (0.2 + 0.1 * actual_size as f32) as f64;
+                speed.instantiated = true;
                 speed.dirty.store(true, Ordering::Relaxed);
             }
         }
@@ -804,6 +806,10 @@ impl Mob for SulfurCubeEntity {
         1.0
     }
 
+    fn is_monster_class(&self) -> bool {
+        false
+    }
+
     fn as_shearable(&self) -> Option<&dyn Shearable> {
         Some(self)
     }
@@ -980,7 +986,7 @@ impl Mob for SulfurCubeEntity {
         if !damage_type.has_tag(&pumpkin_data::tag::DamageType::MINECRAFT_NO_KNOCKBACK) {
             self.mob_entity
                 .living_entity
-                .deal_default_knockback(self, position, source, cause, amount);
+                .deal_default_knockback(self, position, source, cause, amount, true);
         }
         Some(true)
     }
@@ -1148,6 +1154,7 @@ impl Mob for SulfurCubeEntity {
             if is_swallowable_item(item_stack) {
                 let equipped = self.equip_item(item_stack);
                 if equipped {
+                    player.mark_server_swing();
                     item_stack.decrement_unless_creative(player.gamemode.load(), 1);
                     self.get_entity().world.load().emit_game_event(
                         GameEvent::EntityInteract.name(),
@@ -1176,6 +1183,7 @@ impl Mob for SulfurCubeEntity {
             item_stack.decrement_unless_creative(player.gamemode.load(), 1);
         }
         player.increment_stat(StatisticCategory::Used, i32::from(item.id), 1);
+        player.mark_server_swing();
         true
     }
 
@@ -1289,6 +1297,13 @@ impl Mob for SulfurCubeEntity {
     fn on_removed(&self) {
         let living = &self.mob_entity.living_entity;
         let entity = &living.entity;
+        if entity
+            .removal_reason
+            .load()
+            .is_some_and(|reason| !reason.should_destroy())
+        {
+            return;
+        }
         let size = CubeMob::get_size(self);
         if size <= 1 || living.health.load() > 0.0 {
             return;

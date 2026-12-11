@@ -35,6 +35,26 @@ pub mod tag;
 
 pub use compound::NbtCompound;
 
+/// Java `Float.toString` / `Double.toString`: shortest round-trip digits, `E` notation outside `[1e-3, 1e7)`.
+#[must_use]
+pub fn java_number_to_string<T: std::fmt::Debug + std::fmt::LowerExp>(value: T) -> String {
+    let scientific = format!("{value:e}");
+    let Some((mantissa, exponent)) = scientific.split_once('e') else {
+        return scientific.replace("inf", "Infinity");
+    };
+    match exponent.parse::<i32>() {
+        Ok(-3..=6) => format!("{value:?}"),
+        Ok(_) if mantissa.contains('.') => format!("{mantissa}E{exponent}"),
+        _ => format!("{mantissa}.0E{exponent}"),
+    }
+}
+
+/// Vanilla `FloatTag.valueOf` and `DoubleTag.valueOf` return the shared `ZERO` tag for `-0.0` too.
+#[must_use]
+pub fn without_negative_zero<T: std::ops::Add<Output = T> + Default>(value: T) -> T {
+    value + T::default()
+}
+
 // This NBT crate is inspired from CrabNBT
 
 /// Numeric identifier for an end tag.

@@ -1,4 +1,5 @@
 use super::util::write_compound_nbt;
+use pumpkin_nbt::compound::NbtCompound;
 use pumpkin_protocol::codec::bit_set::BitSet;
 use pumpkin_protocol::codec::var_int::VarInt;
 use pumpkin_protocol::ser::NetworkWriteExt;
@@ -200,15 +201,22 @@ pub fn write_chunk_data(
         });
         write.write_var_int(&VarInt(id as i32))?;
 
+        if !nbt
+            .get_string("id")
+            .is_some_and(crate::block::entities::has_update_tag)
+        {
+            write_compound_nbt(&mut write, &NbtCompound::new(), *version)?;
+            continue;
+        }
         let mut client_nbt = nbt.clone();
-        client_nbt.child_tags.remove("id");
-        client_nbt.child_tags.remove("x");
-        client_nbt.child_tags.remove("y");
-        client_nbt.child_tags.remove("z");
-        client_nbt.child_tags.remove("LootTable");
-        client_nbt.child_tags.remove("LootTableSeed");
-        client_nbt.child_tags.remove("PumpkinCustomData");
-        client_nbt.child_tags.remove("BukkitValues");
+        client_nbt.child_tags.shift_remove("id");
+        client_nbt.child_tags.shift_remove("x");
+        client_nbt.child_tags.shift_remove("y");
+        client_nbt.child_tags.shift_remove("z");
+        client_nbt.child_tags.shift_remove("LootTable");
+        client_nbt.child_tags.shift_remove("LootTableSeed");
+        client_nbt.child_tags.shift_remove("PumpkinCustomData");
+        client_nbt.child_tags.shift_remove("BukkitValues");
         write_compound_nbt(&mut write, &client_nbt, *version)?;
     }
 

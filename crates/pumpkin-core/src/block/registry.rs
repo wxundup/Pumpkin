@@ -913,6 +913,16 @@ impl BlockRegistry {
             player,
         );
 
+        let sound_type = world.get_block_state(&final_block_pos).get_sound_type();
+        world.play_sound_raw_expect(
+            player,
+            sound_type.place_sound as u16,
+            pumpkin_data::sound::SoundCategory::Blocks,
+            &final_block_pos.to_centered_f64(),
+            f32::midpoint(sound_type.volume, 1.0),
+            sound_type.pitch * 0.8,
+        );
+
         player.trigger_advancement(
             crate::entity::player::advancement::trigger::AdvancementTrigger::PlacedBlock {
                 block_id: format!("minecraft:{}", placed_block.name),

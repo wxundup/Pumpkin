@@ -107,6 +107,7 @@ impl ItemBehaviour for FireworkRocketItem {
                 held.copy_with_count(1),
             );
             world.spawn_entity(Arc::new(entity));
+            player.mark_predicted_swing();
 
             let item_id = held.item.id;
             held.decrement_unless_creative(player.gamemode.load(), 1);

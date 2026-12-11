@@ -339,7 +339,7 @@ impl NbtOps {
             // Remove the element to own the contained tag.
             compound
                 .child_tags
-                .remove("")
+                .shift_remove("")
                 .unwrap_or_else(|| NbtTag::from(compound))
         } else {
             NbtTag::from(compound)

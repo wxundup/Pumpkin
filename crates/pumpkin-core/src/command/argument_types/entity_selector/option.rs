@@ -300,8 +300,9 @@ impl EntitySelectorOption {
                 }
                 let string = parser.reader.string()[type_start..parser.reader.cursor()].to_string();
 
-                let entity_type = Identifier::parse(&string)
-                    .ok()
+                let identifier = Identifier::parse(&string).ok();
+                let entity_type = identifier
+                    .as_ref()
                     .filter(|identifier| identifier.namespace() == VANILLA_NAMESPACE)
                     .and_then(|identifier| EntityType::from_name(identifier.path()));
 
@@ -318,7 +319,8 @@ impl EntitySelectorOption {
                     Ok(())
                 } else {
                     parser.reader.set_cursor(start);
-                    Err(TYPE_INVALID_ERROR_TYPE.create(parser.reader, TextComponent::text(string)))
+                    let shown = identifier.map_or(string, |identifier| identifier.to_string());
+                    Err(TYPE_INVALID_ERROR_TYPE.create(parser.reader, TextComponent::text(shown)))
                 }
             }
             Self::Name => {

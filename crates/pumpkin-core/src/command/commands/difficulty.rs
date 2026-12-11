@@ -48,8 +48,13 @@ impl CommandExecutor for DifficultySetExecutor {
             let level_info = server.level_info.load();
 
             if level_info.difficulty == difficulty {
-                return Err(FAILURE_ERROR_TYPE
-                    .create_without_context(TextComponent::text(difficulty.name())));
+                return Err(FAILURE_ERROR_TYPE.create_without_context(
+                    TextComponent::translate_cross(
+                        difficulty.translation_key(),
+                        difficulty.translation_key(),
+                        [],
+                    ),
+                ));
             }
         }
 

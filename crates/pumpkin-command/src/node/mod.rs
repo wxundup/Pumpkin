@@ -33,6 +33,12 @@ pub type CommandExecutorResult = Result<i32, CommandSyntaxError>;
 pub trait CommandExecutor<S: CommandSource = DummySource>: Sync + Send {
     /// Executes this executor for a command.
     fn execute(&self, context: &CommandContext<S>) -> CommandExecutorResult;
+
+    /// Whether this executor hands its successes to the source callbacks itself, like vanilla's
+    /// custom executors. Errors are still reported as failures.
+    fn reports_own_result(&self) -> bool {
+        false
+    }
 }
 
 impl<F, S: CommandSource> CommandExecutor<S> for F

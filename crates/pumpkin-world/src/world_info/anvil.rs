@@ -19,9 +19,8 @@ use crate::world_info::{
     MINIMUM_SUPPORTED_LEVEL_VERSION, MINIMUM_SUPPORTED_WORLD_DATA_VERSION, WorldVersion,
     data_files::{
         find_overworld_data_file, read_game_rules, read_wandering_trader, read_weather,
-        read_world_clocks, read_world_gen_settings, world_clocks_file,
-        write_custom_boss_events_stub, write_game_rules, write_random_sequences_stub,
-        write_scheduled_events_stub, write_scoreboard_stub, write_stopwatches_stub,
+        read_world_clocks, read_world_gen_settings, world_clocks_file, write_game_rules,
+        write_random_sequences_stub, write_scheduled_events_stub, write_stopwatches_stub,
         write_wandering_trader, write_weather, write_world_clocks, write_world_gen_settings,
     },
     default_data_packs,
@@ -551,11 +550,6 @@ impl WorldInfoWriter for AnvilLevelInfo {
             error!("Failed to write wandering_trader.dat: {e}");
         }
 
-        // custom_boss_events.dat
-        if let Err(e) = write_custom_boss_events_stub(level_folder, data_version) {
-            error!("Failed to write custom_boss_events.dat: {e}");
-        }
-
         // scheduled_events.dat
         if let Err(e) = write_scheduled_events_stub(level_folder, data_version) {
             error!("Failed to write scheduled_events.dat: {e}");
@@ -564,11 +558,6 @@ impl WorldInfoWriter for AnvilLevelInfo {
         // random_sequences.dat
         if let Err(e) = write_random_sequences_stub(level_folder, data_version) {
             error!("Failed to write random_sequences.dat: {e}");
-        }
-
-        // scoreboard.dat
-        if let Err(e) = write_scoreboard_stub(level_folder, data_version) {
-            error!("Failed to write scoreboard.dat: {e}");
         }
 
         // stopwatches.dat
@@ -1327,13 +1316,11 @@ mod test {
         let expected_files = [
             "game_rules.dat",
             "random_sequences.dat",
-            "scoreboard.dat",
             "stopwatches.dat",
             "wandering_trader.dat",
             "world_clocks.dat",
             "world_gen_settings.dat",
             "scheduled_events.dat",
-            "custom_boss_events.dat",
             "weather.dat",
         ];
 

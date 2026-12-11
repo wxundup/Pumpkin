@@ -85,7 +85,7 @@ impl NbtTag {
             if Self::is_wrapper_compound(&compound) {
                 compound
                     .child_tags
-                    .remove("")
+                    .shift_remove("")
                     .unwrap_or(Self::Compound(compound))
             } else {
                 Self::Compound(compound)
@@ -133,8 +133,8 @@ impl NbtTag {
             Self::Short(short) => w.write_i16(short)?,
             Self::Int(int) => w.write_i32(int)?,
             Self::Long(long) => w.write_i64(long)?,
-            Self::Float(float) => w.write_f32(float)?,
-            Self::Double(double) => w.write_f64(double)?,
+            Self::Float(float) => w.write_f32(crate::without_negative_zero(float))?,
+            Self::Double(double) => w.write_f64(crate::without_negative_zero(double))?,
             Self::ByteArray(byte_array) => {
                 let len = byte_array.len();
                 if len > i32::MAX as usize {
@@ -466,6 +466,36 @@ impl NbtTag {
     pub const fn extract_double(&self) -> Option<f64> {
         match self {
             Self::Double(double) => Some(*double),
+            _ => None,
+        }
+    }
+
+    /// Converts any numeric tag to a byte, `NumericTag.byteValue`.
+    #[must_use]
+    #[expect(clippy::cast_possible_truncation)]
+    pub const fn as_numeric_byte(&self) -> Option<i8> {
+        match *self {
+            Self::Byte(byte) => Some(byte),
+            Self::Short(short) => Some(short as i8),
+            Self::Int(int) => Some(int as i8),
+            Self::Long(long) => Some(long as i8),
+            Self::Float(float) => Some(float.floor() as i32 as i8),
+            Self::Double(double) => Some(double.floor() as i32 as i8),
+            _ => None,
+        }
+    }
+
+    /// Converts any numeric tag to a long, `NumericTag.longValue`.
+    #[must_use]
+    #[expect(clippy::cast_possible_truncation)]
+    pub fn as_numeric_long(&self) -> Option<i64> {
+        match *self {
+            Self::Byte(byte) => Some(byte.into()),
+            Self::Short(short) => Some(short.into()),
+            Self::Int(int) => Some(int.into()),
+            Self::Long(long) => Some(long),
+            Self::Float(float) => Some(float as i64),
+            Self::Double(double) => Some(double.floor() as i64),
             _ => None,
         }
     }

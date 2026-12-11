@@ -7,6 +7,7 @@ license.workspace = true
 
 [dependencies]
 pumpkin-nbt.workspace = true
+indexmap.workspace = true
 pumpkin-codecs.workspace = true
 serde.workspace = true
 # Native plugins share `Style` with the server, and the `serde_json::Value` in `ItemComponents`

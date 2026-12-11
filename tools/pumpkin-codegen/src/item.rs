@@ -379,9 +379,7 @@ impl ToTokens for ItemComponents {
         };
         let item_name = LitStr::new(&text, Span::call_site());
         tokens.extend(quote! {
-            (ItemName, &ItemNameImpl {
-                name: Cow::Borrowed(#item_name),
-            }),
+            (ItemName, &ItemNameImpl::Translate(#item_name)),
         });
 
         if let Some(d) = self.damage {
@@ -2462,20 +2460,18 @@ pub fn build() -> TokenStream {
             #[must_use]
             #[allow(deprecated)]
             pub fn translated_name(&self) -> TextComponent {
-                let name = self
-                    .components
+                self.components
                     .iter()
                     .find_map(|(id, data)| {
                         if id == &ItemName {
                             data.as_any()
                                 .downcast_ref::<ItemNameImpl>()
-                                .map(|name| name.name.as_ref())
+                                .map(ItemNameImpl::name)
                         } else {
                             None
                         }
                     })
-                    .unwrap_or(self.registry_key);
-                TextComponent::translate(name, &[])
+                    .unwrap_or_else(|| TextComponent::translate(self.registry_key, &[]))
             }
 
             #[doc = "Try to parse an item from a resource location string."]

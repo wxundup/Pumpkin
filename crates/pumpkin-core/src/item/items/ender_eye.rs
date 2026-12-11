@@ -130,6 +130,7 @@ impl ItemBehaviour for EnderEyeItem {
         stack.decrement_unless_creative(player.gamemode.load(), 1);
         player.inventory.set_stack_in_hand(hand, stack);
         player.increment_stat(StatisticCategory::Used, i32::from(item.id), 1);
+        player.mark_server_swing();
     }
 
     fn as_any(&self) -> &dyn std::any::Any {

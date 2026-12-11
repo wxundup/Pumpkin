@@ -40,7 +40,7 @@ use crate::world::game_event::GameEventListener;
 
 mod ai;
 mod chunk_loading;
-mod vibration;
+pub(crate) mod vibration;
 
 const DUPLICATION_COOLDOWN_TICKS: i64 = 6000;
 const ITEM_PICKUP_REACH: Vector3<f64> = Vector3::new(1.0, 1.0, 1.0);
@@ -604,18 +604,12 @@ impl Mob for AllayEntity {
             ItemStack::EMPTY.clone(),
         );
         if !stack.is_empty() {
-            self.get_entity()
-                .world
-                .load()
-                .drop_stack(&self.get_entity().block_pos.load(), stack);
+            self.get_entity().spawn_at_location(stack);
         }
         let sample = self.sample();
         if !sample.is_empty() {
             if !prevents_equipment_drop(&sample) {
-                self.get_entity()
-                    .world
-                    .load()
-                    .drop_stack(&self.get_entity().block_pos.load(), sample);
+                self.get_entity().spawn_at_location(sample);
             }
             self.set_sample(ItemStack::EMPTY.clone());
         }

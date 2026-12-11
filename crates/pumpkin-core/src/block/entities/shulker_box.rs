@@ -59,11 +59,11 @@ impl BlockEntity for ShulkerBoxBlockEntity {
     }
 
     fn write_nbt(&self, nbt: &mut NbtCompound) {
-        self.write_inventory_nbt(nbt, true);
+        self.write_inventory_nbt(nbt, false);
         self.metadata.write_nbt(nbt);
     }
 
-    fn tick(&self, world: &Arc<World>) {
+    fn update_viewers(&self, world: &Arc<World>) {
         self.viewers
             .update_viewer_count::<Self>(self, world, &self.position);
     }

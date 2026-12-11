@@ -9,6 +9,7 @@ use std::sync::{Arc, Mutex};
 pub struct SculkShriekerBlockEntity {
     pub position: BlockPos,
     pub warning_level: Mutex<i32>,
+    pub(crate) vibration_data: Mutex<crate::entity::passive::allay::vibration::VibrationData>,
     pub shrieking_can_summon: AtomicBool,
 }
 
@@ -29,6 +30,11 @@ impl BlockEntity for SculkShriekerBlockEntity {
         Self {
             position,
             warning_level: Mutex::new(warning_level),
+            vibration_data: Mutex::new(
+                nbt.get_compound("listener")
+                    .map(crate::entity::passive::allay::vibration::VibrationData::read_nbt)
+                    .unwrap_or_default(),
+            ),
             shrieking_can_summon: AtomicBool::new(false),
         }
     }
@@ -37,6 +43,13 @@ impl BlockEntity for SculkShriekerBlockEntity {
         if let Ok(warning_level) = self.warning_level.lock() {
             nbt.put_int("warning_level", *warning_level);
         }
+        nbt.put_compound(
+            "listener",
+            self.vibration_data
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .write_nbt(),
+        );
     }
 
     fn chunk_data_nbt(&self) -> Option<NbtCompound> {
@@ -63,10 +76,13 @@ impl BlockEntity for SculkShriekerBlockEntity {
 impl SculkShriekerBlockEntity {
     pub const ID: &'static str = "minecraft:sculk_shrieker";
     #[must_use]
-    pub const fn new(position: BlockPos) -> Self {
+    pub fn new(position: BlockPos) -> Self {
         Self {
             position,
             warning_level: Mutex::new(0),
+            vibration_data: Mutex::new(
+                crate::entity::passive::allay::vibration::VibrationData::default(),
+            ),
             shrieking_can_summon: AtomicBool::new(false),
         }
     }

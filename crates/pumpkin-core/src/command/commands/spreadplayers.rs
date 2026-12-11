@@ -292,8 +292,8 @@ impl CommandExecutor for SpreadPlayersExecutor {
         let spread_failure = move |min_distance: f64| {
             error_type.create_without_context(
                 TextComponent::text(pile_count.to_string()),
-                TextComponent::text(format!("{center_x:.2}")),
-                TextComponent::text(format!("{center_z:.2}")),
+                TextComponent::text(format!("{:?}", center_x as f32)),
+                TextComponent::text(format!("{:?}", center_z as f32)),
                 TextComponent::text(format!("{min_distance:.2}")),
             )
         };
@@ -343,8 +343,8 @@ impl CommandExecutor for SpreadPlayersExecutor {
                     success_key,
                     [
                         TextComponent::text(pile_count.to_string()),
-                        TextComponent::text(format!("{center_x:.2}")),
-                        TextComponent::text(format!("{center_z:.2}")),
+                        TextComponent::text(format!("{:?}", center_x as f32)),
+                        TextComponent::text(format!("{:?}", center_z as f32)),
                         TextComponent::text(format!("{average_distance:.2}")),
                     ],
                 ),

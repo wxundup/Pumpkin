@@ -1,5 +1,7 @@
 use serde_json::Value;
 
+use crate::identifier::Identifier;
+
 use super::{
     DynamicLootCondition as Condition, DynamicLootEntry as Entry,
     DynamicLootEntryKind as EntryKind, DynamicLootFunction as Function, DynamicLootPool as Pool,
@@ -28,6 +30,15 @@ pub fn parse_condition_with_predicates(
 #[must_use]
 pub fn parse_condition(value: &Value) -> Option<Condition> {
     parse_condition_with_predicates(value, &|_| None)
+}
+
+/// Parses an item modifier or an inline list of them.
+#[must_use]
+pub fn parse_functions(value: &Value) -> Vec<Function> {
+    Parser {
+        predicates: &|_: &str| None,
+    }
+    .function_list(value)
 }
 
 /// Parses a loot table with a resolver for named predicate definitions.
@@ -103,7 +114,9 @@ fn level_based_chance(value: &Value) -> Option<(f32, f32)> {
     None
 }
 
-fn provider(value: &Value) -> Option<LootNumberProvider> {
+/// Parses a constant, `uniform` or `binomial` number provider.
+#[must_use]
+pub fn provider(value: &Value) -> Option<LootNumberProvider> {
     if let Some(value) = scalar(value) {
         return Some(LootNumberProvider::Constant(value));
     }
@@ -131,9 +144,14 @@ impl<R: Fn(&str) -> Option<Value>> Parser<'_, R> {
                 .collect::<Option<_>>()?,
             None => Vec::new(),
         };
+        let random_sequence = match value.get("random_sequence") {
+            Some(id) => Some(Identifier::parse(id.as_str()?).ok()?),
+            None => None,
+        };
         Some(Table {
             pools,
             functions: self.functions(value),
+            random_sequence,
         })
     }
 
@@ -478,9 +496,14 @@ impl<R: Fn(&str) -> Option<Value>> Parser<'_, R> {
     }
 
     fn functions(&self, value: &Value) -> Vec<Function> {
-        let Some(functions) = value.get("modifier").or_else(|| value.get("functions")) else {
-            return Vec::new();
-        };
+        value
+            .get("modifier")
+            .or_else(|| value.get("functions"))
+            .map_or_else(Vec::new, |functions| self.function_list(functions))
+    }
+
+    #[allow(clippy::too_many_lines)]
+    fn function_list(&self, functions: &Value) -> Vec<Function> {
         many(functions)
             .iter()
             .filter_map(|function| {
@@ -554,6 +577,22 @@ impl<R: Fn(&str) -> Option<Value>> Parser<'_, R> {
                     "explosion_decay" => LootFunctionKind::ExplosionDecay,
                     "set_stew_effect" => {
                         LootFunctionKind::SetStewEffect(stew_effects(function)?.into())
+                    }
+                    "set_enchantments"
+                    | "enchant_randomly"
+                    | "enchant_with_levels"
+                    | "set_potion"
+                    | "set_damage"
+                    | "set_components"
+                    | "set_name"
+                    | "set_ominous_bottle_amplifier"
+                    | "set_instrument"
+                    | "filtered"
+                    | "discard" => {
+                        let mut modifier = function.as_object()?.clone();
+                        modifier.remove("condition");
+                        modifier.remove("conditions");
+                        LootFunctionKind::Modifier(Value::Object(modifier).to_string().into())
                     }
                     _ => return None,
                 };

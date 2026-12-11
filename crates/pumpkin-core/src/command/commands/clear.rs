@@ -205,13 +205,13 @@ impl CommandExecutor for ClearExecutor {
                 clear_inventory(
                     &context.source,
                     std::slice::from_ref(&player),
-                    &ItemPredicate::Any,
+                    &ItemPredicate::ANY,
                     -1,
                 )
             }
             ClearStep::TargetsOnly => {
                 let targets = EntityArgumentType::get_players(context, "targets")?;
-                clear_inventory(&context.source, &targets, &ItemPredicate::Any, -1)
+                clear_inventory(&context.source, &targets, &ItemPredicate::ANY, -1)
             }
             ClearStep::WithItem => {
                 let targets = EntityArgumentType::get_players(context, "targets")?;

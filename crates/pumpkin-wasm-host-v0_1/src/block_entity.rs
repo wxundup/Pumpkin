@@ -358,7 +358,9 @@ impl HostCommandBlockEntity for PluginHostState {
             .last_output
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
-            .clone())
+            .clone()
+            .map(pumpkin_util::text::TextComponent::get_text)
+            .unwrap_or_default())
     }
 
     fn track_output(&mut self, res: Resource<CommandBlockEntity>) -> wasmtime::Result<bool> {
@@ -548,15 +550,15 @@ impl HostMobSpawnerBlockEntity for PluginHostState {
     }
 
     fn get_spawn_count(&mut self, res: Resource<MobSpawnerBlockEntity>) -> wasmtime::Result<i32> {
-        Ok(self.get(&res)?.spawn_count)
+        Ok(self.get(&res)?.spawn_count())
     }
 
     fn get_spawn_range(&mut self, res: Resource<MobSpawnerBlockEntity>) -> wasmtime::Result<i32> {
-        Ok(self.get(&res)?.spawn_range)
+        Ok(self.get(&res)?.spawn_range())
     }
 
     fn get_delay(&mut self, res: Resource<MobSpawnerBlockEntity>) -> wasmtime::Result<i32> {
-        Ok(self.get(&res)?.delay.load(Ordering::Relaxed))
+        Ok(self.get(&res)?.delay())
     }
 
     fn drop(&mut self, rep: Resource<MobSpawnerBlockEntity>) -> wasmtime::Result<()> {

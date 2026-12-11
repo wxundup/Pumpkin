@@ -16,7 +16,6 @@ use pumpkin_nbt::compound::NbtCompound;
 use pumpkin_util::PermissionLvl;
 use pumpkin_util::identifier::Identifier;
 use pumpkin_util::math::position::BlockPos;
-use pumpkin_util::math::vector2::Vector2;
 use pumpkin_util::permission::{Permission, PermissionDefault, PermissionRegistry};
 use pumpkin_util::text::TextComponent;
 use pumpkin_world::world::BlockFlags;
@@ -123,29 +122,20 @@ fn resolve_dimension(
         })
 }
 
-fn check_region_loaded(
+/// Vanilla `BlockPosArgument.getLoadedBlockPos`.
+fn loaded_block_pos(
+    context: &CommandContext,
     world: &World,
-    min_x: i32,
-    min_y: i32,
-    min_z: i32,
-    max_x: i32,
-    max_y: i32,
-    max_z: i32,
-) -> Result<(), CommandSyntaxError> {
-    if !world.is_in_build_limit(BlockPos::new(min_x, min_y, min_z))
-        || !world.is_in_build_limit(BlockPos::new(max_x, max_y, max_z))
-    {
+    name: &str,
+) -> Result<BlockPos, CommandSyntaxError> {
+    let pos = BlockPosArgumentType::get_block_pos(context, name)?;
+    if !world.has_chunks_at(pos.0.x, pos.0.z, pos.0.x, pos.0.z) {
+        return Err(NOT_LOADED_ERROR.create_without_context());
+    }
+    if !world.is_in_build_limit(pos) {
         return Err(OUT_OF_WORLD_ERROR.create_without_context());
     }
-    for cx in (min_x >> 4)..=(max_x >> 4) {
-        for cz in (min_z >> 4)..=(max_z >> 4) {
-            let chunk_pos = Vector2::new(cx, cz);
-            if world.level.read_chunk_sync(&chunk_pos, |_| ()).is_none() {
-                return Err(NOT_LOADED_ERROR.create_without_context());
-            }
-        }
-    }
-    Ok(())
+    Ok(pos)
 }
 
 impl CommandExecutor for CloneExecutor {
@@ -162,9 +152,9 @@ impl CommandExecutor for CloneExecutor {
             context.source.world().clone()
         };
 
-        let begin = BlockPosArgumentType::get_block_pos(context, ARG_BEGIN)?;
-        let end = BlockPosArgumentType::get_block_pos(context, ARG_END)?;
-        let dest = BlockPosArgumentType::get_block_pos(context, ARG_DEST)?;
+        let begin = loaded_block_pos(context, &from_world, ARG_BEGIN)?;
+        let end = loaded_block_pos(context, &from_world, ARG_END)?;
+        let dest = loaded_block_pos(context, &to_world, ARG_DEST)?;
 
         let filter_block = if self.mask_mode == MaskMode::Filtered {
             Some(BlockPredicateArgumentType::get(context, ARG_FILTER)?)
@@ -217,10 +207,11 @@ impl CommandExecutor for CloneExecutor {
             ));
         }
 
-        check_region_loaded(&from_world, min_x, min_y, min_z, max_x, max_y, max_z)?;
-        check_region_loaded(
-            &to_world, dest_min_x, dest_min_y, dest_min_z, dest_max_x, dest_max_y, dest_max_z,
-        )?;
+        if !from_world.has_chunks_at(min_x, min_z, max_x, max_z)
+            || !to_world.has_chunks_at(dest_min_x, dest_min_z, dest_max_x, dest_max_z)
+        {
+            return Err(NOT_LOADED_ERROR.create_without_context());
+        }
 
         let offset_x = dest_min_x - min_x;
         let offset_y = dest_min_y - min_y;

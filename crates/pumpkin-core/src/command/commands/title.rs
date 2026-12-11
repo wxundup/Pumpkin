@@ -1,3 +1,5 @@
+use std::sync::Arc;
+
 use pumpkin_protocol::java::client::play::CClearTitle;
 use pumpkin_util::PermissionLvl;
 use pumpkin_util::permission::{Permission, PermissionDefault, PermissionRegistry};
@@ -7,6 +9,7 @@ use crate::command::argument_builder::{ArgumentBuilder, argument, command, liter
 use crate::command::argument_types::component::ComponentArgumentType;
 use crate::command::argument_types::entity::EntityArgumentType;
 use crate::command::argument_types::time::TimeArgumentType;
+use crate::command::component_utils;
 use crate::command::context::command_context::CommandContext;
 use crate::command::node::dispatcher::CommandDispatcher;
 use crate::command::node::{CommandExecutor, CommandExecutorResult};
@@ -61,6 +64,11 @@ impl CommandExecutor for TitleExecutor {
         let mode = self.0;
 
         for target in &targets {
+            let text = component_utils::resolve_for_entity(
+                &context.source,
+                &text,
+                Some(target.clone() as Arc<dyn EntityBase>),
+            )?;
             target.show_title(&text, &mode);
         }
 

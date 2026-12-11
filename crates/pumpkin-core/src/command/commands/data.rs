@@ -14,9 +14,11 @@
 use std::sync::Arc;
 
 use pumpkin_data::translation;
-use pumpkin_nbt::compound::NbtCompound;
+use pumpkin_nbt::compound::{NbtCompound, is_simple_key, quote_and_escape};
 use pumpkin_nbt::tag::NbtTag;
+use pumpkin_nbt::{java_number_to_string, without_negative_zero};
 use pumpkin_util::PermissionLvl;
+use pumpkin_util::identifier::Identifier;
 use pumpkin_util::math::position::BlockPos;
 use pumpkin_util::permission::{Permission, PermissionDefault, PermissionRegistry};
 use pumpkin_util::text::TextComponent;
@@ -89,116 +91,114 @@ pub const ERROR_ENTITY_INVALID: CommandErrorType<0> = CommandErrorType::new(
     translation::java::COMMANDS_DATA_ENTITY_INVALID,
 );
 
+/// Vanilla `NbtUtils.toPrettyComponent` (`TextComponentTagVisitor` with no indentation).
 #[must_use]
-pub fn snbt_colorful_display(tag: &NbtTag, _depth: usize) -> TextComponent {
-    let folded = TextComponent::text("<...>").color_named(NamedColor::Gray);
+pub fn snbt_colorful_display(tag: &NbtTag, depth: usize) -> TextComponent {
+    const MAX_DEPTH: usize = 64;
+    const MAX_LENGTH: usize = 128;
+    let folded = || TextComponent::text("<...>").color_named(NamedColor::Gray);
+    let number = |text: String| TextComponent::text(text).color_named(NamedColor::Gold);
+    let suffix = |text: &'static str| TextComponent::text(text).color_named(NamedColor::Red);
+    let quoted = |text: &str, style: NamedColor| {
+        let mut escaped = String::new();
+        let _ = quote_and_escape(text, &mut escaped);
+        let (quote, inner) = escaped.split_at(1);
+        TextComponent::text(quote.to_string())
+            .add_child(TextComponent::text(inner[..inner.len() - 1].to_string()).color_named(style))
+            .add_child(TextComponent::text(quote.to_string()))
+    };
+    let array = |prefix: &'static str, items: Vec<TextComponent>, total: usize| {
+        let mut content = TextComponent::text("[")
+            .add_child(suffix(prefix))
+            .add_child(TextComponent::text(";"));
+        for (index, item) in items.into_iter().enumerate() {
+            content = content.add_child(TextComponent::text(" ")).add_child(item);
+            if index != total - 1 {
+                content = content.add_child(TextComponent::text(","));
+            }
+        }
+        if total > MAX_LENGTH {
+            content = content.add_child(folded());
+        }
+        content.add_child(TextComponent::text("]"))
+    };
     match tag {
-        NbtTag::End => TextComponent::text(""),
-        NbtTag::Byte(value) => TextComponent::text(format!("{value}"))
-            .color_named(NamedColor::Gold)
-            .add_child(TextComponent::text("b").color_named(NamedColor::Red)),
-        NbtTag::Short(value) => TextComponent::text(format!("{value}"))
-            .color_named(NamedColor::Gold)
-            .add_child(TextComponent::text("s").color_named(NamedColor::Red)),
-        NbtTag::Int(value) => TextComponent::text(format!("{value}")).color_named(NamedColor::Gold),
-        NbtTag::Long(value) => TextComponent::text(format!("{value}"))
-            .color_named(NamedColor::Gold)
-            .add_child(TextComponent::text("L").color_named(NamedColor::Red)),
-        NbtTag::Float(value) => TextComponent::text(format!("{value}"))
-            .color_named(NamedColor::Gold)
-            .add_child(TextComponent::text("f").color_named(NamedColor::Red)),
-        NbtTag::Double(value) => TextComponent::text(format!("{value}"))
-            .color_named(NamedColor::Gold)
-            .add_child(TextComponent::text("d").color_named(NamedColor::Red)),
-        NbtTag::ByteArray(value) => {
-            let mut content = TextComponent::text("[")
-                .add_child(TextComponent::text("B").color_named(NamedColor::Red))
-                .add_child(TextComponent::text("; "));
-
-            for (index, byte) in value.iter().take(128).enumerate() {
-                content = content
-                    .add_child(TextComponent::text(format!("{byte}")))
-                    .add_child(TextComponent::text("b").color_named(NamedColor::Red));
-                if index < value.len() - 1 {
-                    content = content.add_child(TextComponent::text(", "));
-                }
-            }
-
-            if value.len() > 128 {
-                content = content.add_child(folded);
-            }
-
-            content.add_child(TextComponent::text("]"))
+        NbtTag::End => TextComponent::text("END"),
+        NbtTag::Byte(value) => number(value.to_string()).add_child(suffix("b")),
+        NbtTag::Short(value) => number(value.to_string()).add_child(suffix("s")),
+        NbtTag::Int(value) => number(value.to_string()),
+        NbtTag::Long(value) => number(value.to_string()).add_child(suffix("L")),
+        NbtTag::Float(value) => {
+            number(java_number_to_string(without_negative_zero(*value))).add_child(suffix("f"))
         }
-        NbtTag::String(value) => {
-            let escaped = value.replace('"', "\\\"");
-            TextComponent::text(format!("\"{escaped}\"")).color_named(NamedColor::Green)
+        NbtTag::Double(value) => {
+            number(java_number_to_string(without_negative_zero(*value))).add_child(suffix("d"))
         }
+        NbtTag::String(value) => quoted(value, NamedColor::Green),
+        NbtTag::ByteArray(value) => array(
+            "B",
+            value
+                .iter()
+                .take(MAX_LENGTH)
+                .map(|b| number(b.to_string()).add_child(suffix("b")))
+                .collect(),
+            value.len(),
+        ),
+        NbtTag::IntArray(value) => array(
+            "I",
+            value
+                .iter()
+                .take(MAX_LENGTH)
+                .map(|i| number(i.to_string()))
+                .collect(),
+            value.len(),
+        ),
+        NbtTag::LongArray(value) => array(
+            "L",
+            value
+                .iter()
+                .take(MAX_LENGTH)
+                .map(|l| number(l.to_string()).add_child(suffix("L")))
+                .collect(),
+            value.len(),
+        ),
+        NbtTag::List(value) if value.is_empty() => TextComponent::text("[]"),
+        NbtTag::List(_) if depth >= MAX_DEPTH => TextComponent::text("[")
+            .add_child(folded())
+            .add_child(TextComponent::text("]")),
         NbtTag::List(value) => {
             let mut content = TextComponent::text("[");
-            for (index, tag) in value.iter().take(128).enumerate() {
-                content = content.add_child(snbt_colorful_display(tag, 0));
-                if index < value.len() - 1 {
+            for (index, tag) in value.iter().enumerate() {
+                content = content.add_child(snbt_colorful_display(tag, depth + 1));
+                if index != value.len() - 1 {
                     content = content.add_child(TextComponent::text(", "));
                 }
-            }
-            if value.len() > 128 {
-                content = content.add_child(folded);
             }
             content.add_child(TextComponent::text("]"))
         }
+        NbtTag::Compound(value) if value.child_tags.is_empty() => TextComponent::text("{}"),
+        NbtTag::Compound(_) if depth >= MAX_DEPTH => TextComponent::text("{")
+            .add_child(folded())
+            .add_child(TextComponent::text("}")),
         NbtTag::Compound(value) => {
+            let entries = value.java_ordered_entries();
+            let total = entries.len();
             let mut content = TextComponent::text("{");
-            let mut keys: Vec<&Box<str>> = value.child_tags.keys().collect();
-            keys.sort();
-            for (index, key) in keys.into_iter().take(128).enumerate() {
-                let tag = &value.child_tags[key];
+            for (index, (key, tag)) in entries.into_iter().enumerate() {
+                let key = if is_simple_key(key) {
+                    TextComponent::text(key.to_string()).color_named(NamedColor::Aqua)
+                } else {
+                    quoted(key, NamedColor::Aqua)
+                };
                 content = content
-                    .add_child(
-                        TextComponent::text(format!("{key}: ")).color_named(NamedColor::Aqua),
-                    )
-                    .add_child(snbt_colorful_display(tag, 0));
-                if index < value.child_tags.len() - 1 {
+                    .add_child(key)
+                    .add_child(TextComponent::text(": "))
+                    .add_child(snbt_colorful_display(tag, depth + 1));
+                if index != total - 1 {
                     content = content.add_child(TextComponent::text(", "));
                 }
-            }
-            if value.child_tags.len() > 128 {
-                content = content.add_child(folded);
             }
             content.add_child(TextComponent::text("}"))
-        }
-        NbtTag::IntArray(value) => {
-            let mut content = TextComponent::text("[")
-                .add_child(TextComponent::text("I").color_named(NamedColor::Red))
-                .add_child(TextComponent::text("; "));
-            for (index, int) in value.iter().take(128).enumerate() {
-                content = content
-                    .add_child(TextComponent::text(format!("{int}")).color_named(NamedColor::Gold));
-                if index < value.len() - 1 {
-                    content = content.add_child(TextComponent::text(", "));
-                }
-            }
-            if value.len() > 128 {
-                content = content.add_child(folded);
-            }
-            content.add_child(TextComponent::text("]"))
-        }
-        NbtTag::LongArray(value) => {
-            let mut content = TextComponent::text("[")
-                .add_child(TextComponent::text("L").color_named(NamedColor::Red))
-                .add_child(TextComponent::text("; "));
-            for (index, long) in value.iter().take(128).enumerate() {
-                content = content
-                    .add_child(TextComponent::text(format!("{long}")).color_named(NamedColor::Gold))
-                    .add_child(TextComponent::text("L").color_named(NamedColor::Red));
-                if index < value.len() - 1 {
-                    content = content.add_child(TextComponent::text(", "));
-                }
-            }
-            if value.len() > 128 {
-                content = content.add_child(folded);
-            }
-            content.add_child(TextComponent::text("]"))
         }
     }
 }
@@ -366,13 +366,13 @@ impl DataAccessor for BlockDataAccessor {
 }
 
 pub struct StorageDataAccessor {
-    id: String,
+    id: Identifier,
     server: Arc<Server>,
 }
 
 impl StorageDataAccessor {
     #[must_use]
-    pub fn new(id: String, server: Arc<Server>) -> Self {
+    pub const fn new(id: Identifier, server: Arc<Server>) -> Self {
         Self { id, server }
     }
 }
@@ -384,7 +384,12 @@ impl DataAccessor for StorageDataAccessor {
             .command_storage
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
-        storage.insert(self.id.clone(), tag.clone());
+        let container = storage.entry(self.id.namespace().to_string()).or_default();
+        if tag.is_empty() {
+            container.remove(self.id.path());
+        } else {
+            container.insert(self.id.path().to_string(), tag.clone());
+        }
         Ok(())
     }
 
@@ -394,14 +399,18 @@ impl DataAccessor for StorageDataAccessor {
             .command_storage
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
-        Ok(storage.get(&self.id).cloned().unwrap_or_default())
+        Ok(storage
+            .get(self.id.namespace())
+            .and_then(|container| container.get(self.id.path()))
+            .cloned()
+            .unwrap_or_default())
     }
 
     fn get_modified_success(&self) -> TextComponent {
         TextComponent::translate_cross(
             translation::java::COMMANDS_DATA_STORAGE_MODIFIED,
             translation::java::COMMANDS_DATA_STORAGE_MODIFIED,
-            [TextComponent::text(self.id.clone())],
+            [TextComponent::text(self.id.to_string())],
         )
     }
 
@@ -410,7 +419,7 @@ impl DataAccessor for StorageDataAccessor {
             translation::java::COMMANDS_DATA_STORAGE_QUERY,
             translation::java::COMMANDS_DATA_STORAGE_QUERY,
             [
-                TextComponent::text(self.id.clone()),
+                TextComponent::text(self.id.to_string()),
                 snbt_colorful_display(data, 0),
             ],
         )
@@ -422,7 +431,7 @@ impl DataAccessor for StorageDataAccessor {
             translation::java::COMMANDS_DATA_STORAGE_GET,
             [
                 TextComponent::text(path.as_str().to_string()),
-                TextComponent::text(self.id.clone()),
+                TextComponent::text(self.id.to_string()),
                 TextComponent::text(format!("{scale:.2}")),
                 TextComponent::text(value.to_string()),
             ],
@@ -448,16 +457,13 @@ pub fn get_single_tag(
 fn get_as_text(tag: &NbtTag) -> Result<String, CommandSyntaxError> {
     match tag {
         NbtTag::String(s) => Ok(s.to_string()),
-        NbtTag::Byte(b) => Ok(b.to_string()),
-        NbtTag::Short(s) => Ok(s.to_string()),
-        NbtTag::Int(i) => Ok(i.to_string()),
-        NbtTag::Long(l) => Ok(l.to_string()),
-        NbtTag::Float(f) => Ok(f.to_string()),
-        NbtTag::Double(d) => Ok(d.to_string()),
-        _ => {
-            Err(ERROR_EXPECTED_VALUE
-                .create_without_context(TextComponent::text(format!("{tag:?}"))))
-        }
+        NbtTag::Byte(_)
+        | NbtTag::Short(_)
+        | NbtTag::Int(_)
+        | NbtTag::Long(_)
+        | NbtTag::Float(_)
+        | NbtTag::Double(_) => Ok(tag.to_string()),
+        _ => Err(ERROR_EXPECTED_VALUE.create_without_context(TextComponent::text(tag.to_string()))),
     }
 }
 
@@ -512,9 +518,9 @@ impl TargetKind {
                 Ok(Box::new(accessor))
             }
             Self::Storage => {
-                let id = context.get_argument::<pumpkin_util::identifier::Identifier>(prefix)?;
+                let id = context.get_argument::<Identifier>(prefix)?;
                 let server = context.server().clone();
-                Ok(Box::new(StorageDataAccessor::new(id.to_string(), server)))
+                Ok(Box::new(StorageDataAccessor::new(id.clone(), server)))
             }
         }
     }
@@ -738,16 +744,26 @@ fn execute_modify(
                     return Err(ERROR_DATA_TOO_DEEP.create_without_context());
                 }
                 if let NbtTag::Compound(c) = tag {
-                    for (k, v) in &c.child_tags {
-                        combined.child_tags.insert(k.clone(), v.clone());
-                    }
+                    combined.merge(c);
                 } else {
                     return Err(ERROR_EXPECTED_OBJECT
-                        .create_without_context(TextComponent::text(format!("{tag:?}"))));
+                        .create_without_context(TextComponent::text(tag.to_string())));
                 }
             }
 
-            target_path.set(&mut root, NbtTag::Compound(combined))?
+            target_path.for_each_or_create(
+                &mut root,
+                || NbtTag::Compound(NbtCompound::new()),
+                |target| {
+                    let NbtTag::Compound(target) = target else {
+                        return Err(ERROR_EXPECTED_OBJECT
+                            .create_without_context(TextComponent::text(target.to_string())));
+                    };
+                    let original = target.clone();
+                    target.merge(&combined);
+                    Ok(i32::from(*target != original))
+                },
+            )?
         }
     };
 
@@ -827,7 +843,7 @@ impl CommandExecutor for ModifyExecutor {
 
 // ---------------- REGISTRATION ----------------
 
-fn make_target_arg(
+pub fn make_target_arg(
     kind: TargetKind,
     name: &'static str,
 ) -> crate::command::argument_builder::RequiredArgumentBuilder {
@@ -836,6 +852,105 @@ fn make_target_arg(
         TargetKind::Block => argument(name, BlockPosArgumentType),
         TargetKind::Storage => argument(name, IdentifierArgumentType),
     }
+}
+
+fn modify_sources<B: ArgumentBuilder>(
+    mut mod_node: B,
+    target_kind: TargetKind,
+    mod_mode: ModifyMode,
+    all_target_kinds: &[(TargetKind, &'static str)],
+) -> B {
+    mod_node = mod_node.then(literal("value").then(
+        argument("value", NbtTagArgumentType).executes(ModifyExecutor {
+            target_kind,
+            modify_mode: mod_mode,
+            source_kind: None,
+            source_mode: SourceMode::Value,
+        }),
+    ));
+
+    for &(source_kind, source_name) in all_target_kinds {
+        mod_node = mod_node.then(
+            literal("from").then(
+                literal(source_name).then(
+                    make_target_arg(source_kind, "source")
+                        .executes(ModifyExecutor {
+                            target_kind,
+                            modify_mode: mod_mode,
+                            source_kind: Some(source_kind),
+                            source_mode: SourceMode::From { has_path: false },
+                        })
+                        .then(argument("sourcePath", NbtPathArgumentType).executes(
+                            ModifyExecutor {
+                                target_kind,
+                                modify_mode: mod_mode,
+                                source_kind: Some(source_kind),
+                                source_mode: SourceMode::From { has_path: true },
+                            },
+                        )),
+                ),
+            ),
+        );
+
+        mod_node = mod_node.then(
+            literal("string").then(
+                literal(source_name).then(
+                    make_target_arg(source_kind, "source")
+                        .executes(ModifyExecutor {
+                            target_kind,
+                            modify_mode: mod_mode,
+                            source_kind: Some(source_kind),
+                            source_mode: SourceMode::String {
+                                has_path: false,
+                                has_start: false,
+                                has_end: false,
+                            },
+                        })
+                        .then(
+                            argument("sourcePath", NbtPathArgumentType)
+                                .executes(ModifyExecutor {
+                                    target_kind,
+                                    modify_mode: mod_mode,
+                                    source_kind: Some(source_kind),
+                                    source_mode: SourceMode::String {
+                                        has_path: true,
+                                        has_start: false,
+                                        has_end: false,
+                                    },
+                                })
+                                .then(
+                                    argument("start", IntegerArgumentType::any())
+                                        .executes(ModifyExecutor {
+                                            target_kind,
+                                            modify_mode: mod_mode,
+                                            source_kind: Some(source_kind),
+                                            source_mode: SourceMode::String {
+                                                has_path: true,
+                                                has_start: true,
+                                                has_end: false,
+                                            },
+                                        })
+                                        .then(
+                                            argument("end", IntegerArgumentType::any()).executes(
+                                                ModifyExecutor {
+                                                    target_kind,
+                                                    modify_mode: mod_mode,
+                                                    source_kind: Some(source_kind),
+                                                    source_mode: SourceMode::String {
+                                                        has_path: true,
+                                                        has_start: true,
+                                                        has_end: true,
+                                                    },
+                                                },
+                                            ),
+                                        ),
+                                ),
+                        ),
+                ),
+            ),
+        );
+    }
+    mod_node
 }
 
 pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistry) {
@@ -918,105 +1033,16 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
         let mut target_path_arg = argument("targetPath", NbtPathArgumentType);
 
         for &(mod_name, mod_mode) in &modify_modes {
-            let mut mod_node = if mod_name == "insert" {
-                literal("insert").then(argument("index", IntegerArgumentType::any()))
-            } else {
-                literal(mod_name)
-            };
-
-            // value <value>
-            mod_node = mod_node.then(literal("value").then(
-                argument("value", NbtTagArgumentType).executes(ModifyExecutor {
+            let mod_node = if mod_name == "insert" {
+                literal("insert").then(modify_sources(
+                    argument("index", IntegerArgumentType::any()),
                     target_kind,
-                    modify_mode: mod_mode,
-                    source_kind: None,
-                    source_mode: SourceMode::Value,
-                }),
-            ));
-
-            // from & string sources
-            for &(source_kind, source_name) in &all_target_kinds {
-                // from <source> [<sourcePath>]
-                mod_node = mod_node.then(
-                    literal("from").then(
-                        literal(source_name).then(
-                            make_target_arg(source_kind, "source")
-                                .executes(ModifyExecutor {
-                                    target_kind,
-                                    modify_mode: mod_mode,
-                                    source_kind: Some(source_kind),
-                                    source_mode: SourceMode::From { has_path: false },
-                                })
-                                .then(argument("sourcePath", NbtPathArgumentType).executes(
-                                    ModifyExecutor {
-                                        target_kind,
-                                        modify_mode: mod_mode,
-                                        source_kind: Some(source_kind),
-                                        source_mode: SourceMode::From { has_path: true },
-                                    },
-                                )),
-                        ),
-                    ),
-                );
-
-                // string <source> [<sourcePath>] [<start>] [<end>]
-                mod_node = mod_node.then(
-                    literal("string").then(
-                        literal(source_name).then(
-                            make_target_arg(source_kind, "source")
-                                .executes(ModifyExecutor {
-                                    target_kind,
-                                    modify_mode: mod_mode,
-                                    source_kind: Some(source_kind),
-                                    source_mode: SourceMode::String {
-                                        has_path: false,
-                                        has_start: false,
-                                        has_end: false,
-                                    },
-                                })
-                                .then(
-                                    argument("sourcePath", NbtPathArgumentType)
-                                        .executes(ModifyExecutor {
-                                            target_kind,
-                                            modify_mode: mod_mode,
-                                            source_kind: Some(source_kind),
-                                            source_mode: SourceMode::String {
-                                                has_path: true,
-                                                has_start: false,
-                                                has_end: false,
-                                            },
-                                        })
-                                        .then(
-                                            argument("start", IntegerArgumentType::any())
-                                                .executes(ModifyExecutor {
-                                                    target_kind,
-                                                    modify_mode: mod_mode,
-                                                    source_kind: Some(source_kind),
-                                                    source_mode: SourceMode::String {
-                                                        has_path: true,
-                                                        has_start: true,
-                                                        has_end: false,
-                                                    },
-                                                })
-                                                .then(
-                                                    argument("end", IntegerArgumentType::any())
-                                                        .executes(ModifyExecutor {
-                                                            target_kind,
-                                                            modify_mode: mod_mode,
-                                                            source_kind: Some(source_kind),
-                                                            source_mode: SourceMode::String {
-                                                                has_path: true,
-                                                                has_start: true,
-                                                                has_end: true,
-                                                            },
-                                                        }),
-                                                ),
-                                        ),
-                                ),
-                        ),
-                    ),
-                );
-            }
+                    mod_mode,
+                    &all_target_kinds,
+                ))
+            } else {
+                modify_sources(literal(mod_name), target_kind, mod_mode, &all_target_kinds)
+            };
 
             target_path_arg = target_path_arg.then(mod_node);
         }

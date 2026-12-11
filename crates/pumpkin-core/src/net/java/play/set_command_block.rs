@@ -62,22 +62,41 @@ impl JavaClient {
                 auto: command.is_automatic().into(),
                 dirty: old_command_block.dirty.load(Ordering::SeqCst).into(),
                 command: std::sync::Mutex::new(cmd.to_string()),
-                last_output: std::sync::Mutex::new(
+                last_output: std::sync::Mutex::new(if command.track_output() {
                     old_command_block
                         .last_output
+                        .lock()
+                        .unwrap_or_else(std::sync::PoisonError::into_inner)
+                        .clone()
+                } else {
+                    None
+                }),
+                custom_name: std::sync::Mutex::new(
+                    old_command_block
+                        .custom_name
                         .lock()
                         .unwrap_or_else(std::sync::PoisonError::into_inner)
                         .clone(),
                 ),
                 track_output: command.track_output().into(),
+                update_last_execution: old_command_block
+                    .update_last_execution
+                    .load(Ordering::SeqCst)
+                    .into(),
+                last_execution: old_command_block
+                    .last_execution
+                    .load(Ordering::SeqCst)
+                    .into(),
                 success_count: AtomicU32::new(0),
             };
             player.world().add_block_entity(Arc::new(command_block));
 
-            player.send_system_message(&TextComponent::text(format!(
-                "Command set: {}",
-                command.command
-            )));
+            if !command.command.is_empty() {
+                player.send_system_message(&TextComponent::translate(
+                    translation::java::ADVMODE_SETCOMMAND_SUCCESS,
+                    [TextComponent::text(command.command.to_string())],
+                ));
+            }
 
             // The automatic flag means always active
             if command.is_automatic() && block_type != Block::CHAIN_COMMAND_BLOCK {

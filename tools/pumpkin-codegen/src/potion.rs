@@ -10,6 +10,8 @@ use serde::Deserialize;
 struct Potion {
     /// Numeric registry ID for this potion.
     id: u8,
+    /// Vanilla `Potion.name`, shared by the long and strong variants.
+    base_name: String,
     /// Status effects granted when this potion is consumed or applied.
     effects: Vec<Effect>,
 }
@@ -73,12 +75,14 @@ pub fn build() -> TokenStream {
     for (name, potion) in potions {
         let format_name = format_ident!("{}", name.to_shouty_snake_case());
         let id = potion.id;
+        let base_name = potion.base_name;
         let slots = potion.effects;
         let slots = slots.iter().map(Effect::to_tokens);
 
         variants.extend([quote! {
             pub const #format_name: Self = Self {
                 name: #name,
+                base_name: #base_name,
                 id: #id,
                 effects: &[#(#slots),*],
             };
@@ -95,6 +99,7 @@ pub fn build() -> TokenStream {
         pub struct Potion {
             pub id: u8,
             pub name: &'static str,
+            pub base_name: &'static str,
             pub effects: &'static [Effect],
         }
 

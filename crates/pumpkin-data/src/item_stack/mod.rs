@@ -1,13 +1,22 @@
 use crate::damage::DamageType;
 use crate::data_component::DataComponent;
 use crate::data_component_impl::{
+    BaseColorImpl, ItemNameImpl, LodestoneTrackerImpl, PotionContentsImpl, ProfileImpl,
+    WrittenBookContentImpl,
+};
+use crate::data_component_impl::{
     BlocksAttacksImpl, ConsumableImpl, CustomDataImpl, DamageImpl, DamageResistantImpl,
     DataComponentImpl, EnchantmentGlintOverrideImpl, EnchantmentsImpl, IDSet,
-    MAX_ENCHANTMENT_LEVEL, MaxDamageImpl, MaxStackSizeImpl, Rarity, RarityImpl, SwingAnimationImpl,
-    ToolImpl, UnbreakableImpl, UseCooldownImpl, get, get_mut, read_data,
+    MAX_ENCHANTMENT_LEVEL, MaxDamageImpl, MaxStackSizeImpl, Rarity, RarityImpl,
+    StoredEnchantmentsImpl, SwingAnimationImpl, ToolImpl, UnbreakableImpl, UseCooldownImpl, get,
+    get_mut, read_data,
 };
+use pumpkin_util::text::TextComponent;
+use pumpkin_util::text::color::NamedColor;
+use pumpkin_util::text::hover::HoverEvent;
 
 use crate::item::Item;
+use crate::potion::Potion;
 use crate::recipes::RecipeResultStruct;
 use crate::tag::Taggable;
 use crate::{Block, Enchantment};
@@ -606,6 +615,106 @@ impl ItemStack {
             .map(|c| &c.name)
     }
 
+    /// Vanilla `ItemStack.getCustomName`.
+    #[must_use]
+    pub fn custom_name_or_title(&self) -> Option<TextComponent> {
+        if let Some(name) = self.get_custom_name() {
+            return Some(name.clone());
+        }
+        self.get_data_component::<WrittenBookContentImpl>()
+            .filter(|book| !book.title.trim().is_empty())
+            .map(|book| TextComponent::text(book.title.clone()))
+    }
+
+    /// Vanilla `ItemStack.getItemName`, including the `Item.getName` overrides.
+    #[must_use]
+    #[expect(
+        deprecated,
+        reason = "the translation keys are built from item and potion data"
+    )]
+    pub fn item_name(&self) -> TextComponent {
+        let id = self.item.id;
+        let potion_items = [
+            Item::POTION.id,
+            Item::SPLASH_POTION.id,
+            Item::LINGERING_POTION.id,
+            Item::TIPPED_ARROW.id,
+        ];
+        if potion_items.contains(&id)
+            && let Some(contents) = self.get_data_component::<PotionContentsImpl>()
+        {
+            let suffix = contents
+                .custom_name
+                .as_deref()
+                .or_else(|| {
+                    contents
+                        .potion_id
+                        .and_then(|potion| u8::try_from(potion).ok())
+                        .and_then(Potion::from_id)
+                        .map(|potion| potion.base_name)
+                })
+                .unwrap_or("empty");
+            return TextComponent::translate(
+                format!("item.minecraft.{}.effect.{suffix}", self.item.registry_key),
+                [],
+            );
+        }
+        if id == Item::SHIELD.id
+            && let Some(base_color) = self.get_data_component::<BaseColorImpl>()
+        {
+            return TextComponent::translate(
+                format!("item.minecraft.shield.{}", base_color.color),
+                [],
+            );
+        }
+        if id == Item::PLAYER_HEAD.id
+            && let Some(name) = self
+                .get_data_component::<ProfileImpl>()
+                .and_then(|profile| profile.name.clone())
+        {
+            return TextComponent::translate(
+                "block.minecraft.player_head.named",
+                [TextComponent::text(name)],
+            );
+        }
+        if id == Item::COMPASS.id && self.get_data_component::<LodestoneTrackerImpl>().is_some() {
+            return TextComponent::translate("item.minecraft.lodestone_compass", []);
+        }
+        self.get_data_component::<ItemNameImpl>()
+            .map_or_else(TextComponent::empty, ItemNameImpl::name)
+    }
+
+    /// Vanilla `ItemStack.getDisplayName`.
+    #[must_use]
+    pub fn display_name(&self) -> TextComponent {
+        let mut name = TextComponent::empty().add_child(self.hover_name());
+        if self.get_custom_name().is_some() {
+            name = name.italic();
+        }
+        let name = name.wrap_in_square_brackets();
+        if self.is_empty() {
+            return name;
+        }
+        let color = match self.get_rarity() {
+            Rarity::Common => NamedColor::White,
+            Rarity::Uncommon => NamedColor::Yellow,
+            Rarity::Rare => NamedColor::Aqua,
+            Rarity::Epic => NamedColor::LightPurple,
+        };
+        name.color_named(color).hover_event(HoverEvent::ShowItem {
+            id: self.item.registry_key.to_string().into(),
+            count: Some(i32::from(self.item_count)),
+            components: None,
+        })
+    }
+
+    /// Vanilla `ItemStack.getHoverName`.
+    #[must_use]
+    pub fn hover_name(&self) -> TextComponent {
+        self.custom_name_or_title()
+            .unwrap_or_else(|| self.item_name())
+    }
+
     pub fn remove_custom_name(&mut self) {
         self.patch
             .retain(|(id, _)| *id != DataComponent::CustomName);
@@ -621,7 +730,7 @@ impl ItemStack {
         if let Some(item_name) =
             self.get_data_component::<crate::data_component_impl::ItemNameImpl>()
         {
-            return item_name.name.to_string();
+            return item_name.name().get_text();
         }
         self.item.registry_key.to_string()
     }
@@ -682,7 +791,7 @@ impl ItemStack {
 
         let mut namespace_data = custom_data
             .child_tags
-            .remove(namespace)
+            .shift_remove(namespace)
             .and_then(|tag| match tag {
                 NbtTag::Compound(compound) => Some(compound),
                 _ => None,
@@ -726,12 +835,13 @@ impl ItemStack {
             return;
         };
 
-        let Some(NbtTag::Compound(mut namespace_data)) = custom_data.child_tags.remove(namespace)
+        let Some(NbtTag::Compound(mut namespace_data)) =
+            custom_data.child_tags.shift_remove(namespace)
         else {
             return;
         };
 
-        namespace_data.child_tags.remove(key);
+        namespace_data.child_tags.shift_remove(key);
         if !namespace_data.is_empty() {
             custom_data
                 .child_tags
@@ -808,18 +918,37 @@ impl ItemStack {
             return;
         }
         let level = min(level, MAX_ENCHANTMENT_LEVEL);
-        if let Some(data) = self.get_data_component_mut::<EnchantmentsImpl>() {
-            for (enc, old_level) in data.enchantment.to_mut() {
-                if *enc == enchantment {
-                    *old_level = max(*old_level, level);
-                    return;
-                }
+        self.update_enchantments(|enchantments| {
+            if let Some((_, old_level)) =
+                enchantments.iter_mut().find(|(enc, _)| *enc == enchantment)
+            {
+                *old_level = max(*old_level, level);
+            } else {
+                enchantments.push((enchantment, level));
             }
-            data.enchantment.to_mut().push((enchantment, level));
+        });
+    }
+
+    /// Vanilla `EnchantmentHelper.updateEnchantments`.
+    pub fn update_enchantments(
+        &mut self,
+        update: impl FnOnce(&mut Vec<(&'static Enchantment, i32)>),
+    ) {
+        let stored = self.item == &Item::ENCHANTED_BOOK;
+        let current = if stored {
+            self.get_data_component::<StoredEnchantmentsImpl>()
+                .map(|data| &data.enchantment)
         } else {
-            self.set_data_component(EnchantmentsImpl {
-                enchantment: Cow::Owned(vec![(enchantment, level)]),
-            });
+            self.get_data_component::<EnchantmentsImpl>()
+                .map(|data| &data.enchantment)
+        };
+        let mut enchantments = current.map_or_else(Vec::new, |current| current.to_vec());
+        update(&mut enchantments);
+        let enchantment = Cow::Owned(enchantments);
+        if stored {
+            self.set_data_component(StoredEnchantmentsImpl { enchantment });
+        } else {
+            self.set_data_component(EnchantmentsImpl { enchantment });
         }
     }
 
@@ -860,6 +989,15 @@ impl ItemStack {
         }
 
         true
+    }
+
+    /// Vanilla `ItemStack.isSameItem`: an empty stack reads as air.
+    #[must_use]
+    pub fn is_same_item(&self, other: &Self) -> bool {
+        if self.is_empty() || other.is_empty() {
+            return self.is_empty() && other.is_empty();
+        }
+        self.item == other.item
     }
 
     #[must_use]
@@ -956,7 +1094,9 @@ impl ItemStack {
                 tag.put(name.as_str(), NbtCompound::new());
             }
         }
-        compound.put_compound("components", tag);
+        if !tag.child_tags.is_empty() {
+            compound.put_compound("components", tag);
+        }
         Some(compound)
     }
 
@@ -1329,12 +1469,7 @@ mod tests {
         let mut stack = ItemStack::new(1, &Item::FILLED_MAP);
         stack.patch.push((
             DataComponent::ItemName,
-            Some(
-                ItemNameImpl {
-                    name: Cow::Borrowed("filled_map.mansion"),
-                }
-                .to_dyn(),
-            ),
+            Some(ItemNameImpl::Translate("filled_map.mansion").to_dyn()),
         ));
 
         let compound = stack.to_nbt().expect("stack saves");
@@ -1343,9 +1478,18 @@ mod tests {
         assert_eq!(
             decoded
                 .get_data_component::<ItemNameImpl>()
-                .expect("item name should decode")
-                .name,
-            "filled_map.mansion"
+                .expect("item name should decode"),
+            &ItemNameImpl::Translate("filled_map.mansion")
+        );
+    }
+
+    #[test]
+    fn literal_item_name_stays_literal() {
+        let name = ItemNameImpl::Component(TextComponent::text("Itemname"));
+        assert_eq!(name.write_data(), NbtTag::String("Itemname".into()));
+        assert_eq!(
+            ItemNameImpl::read_data(&NbtTag::String("Itemname".into())),
+            Some(name)
         );
     }
 

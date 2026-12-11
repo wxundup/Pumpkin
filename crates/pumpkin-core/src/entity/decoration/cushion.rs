@@ -162,10 +162,7 @@ impl CushionEntity {
             .and_then(EntityBase::get_player)
             .is_some_and(Player::is_creative)
         {
-            world.drop_stack(
-                &entity.block_pos.load(),
-                ItemStack::new(1, Self::item_for_color(self.color())),
-            );
+            entity.spawn_at_location(ItemStack::new(1, Self::item_for_color(self.color())));
         }
         entity.remove();
     }
@@ -256,6 +253,7 @@ impl EntityBase for CushionEntity {
         );
         self.entity
             .add_passenger(vehicle, passenger as Arc<dyn EntityBase>);
+        player.mark_server_swing();
         true
     }
 

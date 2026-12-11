@@ -43,9 +43,14 @@ impl BlockEntity for EnderChestBlockEntity {
         Some(NbtCompound::new())
     }
 
-    fn tick(&self, world: &Arc<World>) {
+    fn update_viewers(&self, world: &Arc<World>) {
         self.viewers
             .update_viewer_count::<Self>(self, world, &self.position);
+    }
+
+    fn recheck_viewers(&self, world: &Arc<World>) {
+        self.viewers
+            .recheck_viewer_count::<Self>(self, world, &self.position);
     }
 
     fn bedrock_block_actor_data(
@@ -65,8 +70,9 @@ impl BlockEntity for EnderChestBlockEntity {
 }
 
 impl ViewerCountListener for EnderChestBlockEntity {
-    fn on_container_open(&self, world: &Arc<World>, _position: &BlockPos) {
+    fn on_container_open(&self, world: &Arc<World>, position: &BlockPos) {
         self.play_sound(world, Sound::BlockEnderChestOpen);
+        crate::block::viewer::schedule_recheck(world, position);
     }
 
     fn on_container_close(&self, world: &Arc<World>, _position: &BlockPos) {

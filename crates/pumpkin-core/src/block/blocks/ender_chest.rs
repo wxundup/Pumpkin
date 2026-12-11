@@ -4,7 +4,7 @@ use std::sync::Mutex;
 use crate::block::entities::ender_chest::EnderChestBlockEntity;
 use crate::block::{
     BlockBehaviour, GetScreenHandlerFactoryArgs, GetStateForNeighborUpdateArgs, NormalUseArgs,
-    OnPlaceArgs, OnSyncedBlockEventArgs, PathComputationType, PlacedArgs,
+    OnPlaceArgs, OnScheduledTickArgs, OnSyncedBlockEventArgs, PathComputationType, PlacedArgs,
     registry::BlockActionResult,
 };
 use crate::world::World;
@@ -58,6 +58,12 @@ impl ScreenHandlerFactory for EnderChestScreenFactory {
 pub struct EnderChestBlock;
 
 impl BlockBehaviour for EnderChestBlock {
+    fn on_scheduled_tick(&self, args: OnScheduledTickArgs<'_>) {
+        if let Some(be) = args.world.get_block_entity(args.position) {
+            be.recheck_viewers(args.world);
+        }
+    }
+
     fn on_place(&self, args: OnPlaceArgs<'_>) -> BlockStateId {
         let mut props = LadderLikeProperties::default(args.block);
         props.facing = args

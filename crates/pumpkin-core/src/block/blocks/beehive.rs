@@ -81,7 +81,7 @@ impl BeehiveBlock {
                         tool: Some(args.item_stack.clone()),
                         ..Default::default()
                     };
-                    crate::world::loot::generate_loot_from_handle(&handle, rand::random(), &params)
+                    crate::world::loot::generate_loot_from_handle(&handle, None, &params)
                 },
             );
 
@@ -151,10 +151,10 @@ impl BeehiveBlock {
             {
                 inserted_into_inventory = true;
                 if !harvested.is_empty() {
-                    args.player.drop_item(harvested);
+                    args.player.drop_item(harvested, false, true);
                 }
             } else {
-                args.player.drop_item(harvested);
+                args.player.drop_item(harvested, false, true);
             }
         }
         if inserted_into_inventory {

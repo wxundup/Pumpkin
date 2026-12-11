@@ -47,9 +47,6 @@ impl JavaClient {
             return;
         }
 
-        let (item_id, _item) = (item_in_hand.item.id, item_in_hand.item);
-        player.increment_stat(StatisticCategory::Used, item_id as i32, 1);
-
         let hit = player.world().clip(&pumpkin_world::clip::ClipContext::new(
             player.eye_position(),
             player.eye_position().add(
@@ -61,7 +58,14 @@ impl JavaClient {
         ));
 
         let event = if hit.is_miss {
-            PlayerInteractEvent::new(player, InteractAction::RightClickAir, &Block::AIR, None)
+            PlayerInteractEvent::new(
+                player,
+                InteractAction::RightClickAir,
+                &Block::AIR,
+                None,
+                None,
+                hand,
+            )
         } else {
             let hit_pos = hit.block_pos;
             PlayerInteractEvent::new(
@@ -69,6 +73,8 @@ impl JavaClient {
                 InteractAction::RightClickBlock,
                 player.world().get_block(&hit_pos),
                 Some(hit_pos),
+                Some(hit.direction),
+                hand,
             )
         };
         let (item_for_use, stack_for_use) = (item_in_hand.item, item_in_hand.clone());
@@ -80,6 +86,10 @@ impl JavaClient {
         Self::prepare_hand_item_for_use(player, hand, &mut item_in_hand);
 
         if !Self::should_continue_use_after_fish_event(server, player, hand, item_for_use) {
+            player.swing_for_interaction(
+                hand,
+                crate::entity::player::interact_swing_duration(&stack_for_use),
+            );
             return;
         }
 
@@ -92,6 +102,10 @@ impl JavaClient {
                     .on_use_with_rotation(&stack_for_use, player, use_yaw, use_pitch, hand);
             }
         }}
+        player.swing_for_interaction(
+            hand,
+            crate::entity::player::interact_swing_duration(&stack_for_use),
+        );
     }
 
     fn prepare_hand_item_for_use(player: &Arc<Player>, hand: Hand, held: &mut ItemStack) {
@@ -153,6 +167,7 @@ impl JavaClient {
                 return;
             }
 
+            player.increment_stat(StatisticCategory::Used, i32::from(held.item.id), 1);
             let equipped = if held.item_count <= 1 {
                 let swapped_to_eq = if gamemode == GameMode::Creative {
                     held.clone()
@@ -172,6 +187,7 @@ impl JavaClient {
                 swapped_to_eq
             };
 
+            player.mark_predicted_swing();
             player.enqueue_equipment_change(&slot, &equipped);
             inventory
                 .entity_equipment

@@ -4,9 +4,10 @@ use crate::command::argument_builder::{
 use crate::command::argument_types::component::ComponentArgumentType;
 use crate::command::argument_types::core::bool::BoolArgumentType;
 use crate::command::argument_types::core::string::StringArgumentType;
-use crate::command::argument_types::score_holder::ScoreHolderArgumentType;
+use crate::command::argument_types::score_holder::{ResolvedScoreHolder, ScoreHolderArgumentType};
 use crate::command::argument_types::team::TeamArgumentType;
 use crate::command::argument_types::team_color::TeamColorArgumentType;
+use crate::command::component_utils;
 use crate::command::context::command_context::CommandContext;
 use crate::command::errors::error_types::CommandErrorType;
 use crate::command::node::dispatcher::CommandDispatcher;
@@ -16,7 +17,6 @@ use pumpkin_data::translation;
 use pumpkin_util::PermissionLvl;
 use pumpkin_util::permission::{Permission, PermissionDefault, PermissionRegistry};
 use pumpkin_util::text::TextComponent;
-use pumpkin_util::text::color::NamedColor;
 
 const DESCRIPTION: &str = "Manages teams.";
 const PERMISSION: &str = "minecraft:command.team";
@@ -45,11 +45,6 @@ const EMPTY_UNCHANGED_ERROR: CommandErrorType<1> = CommandErrorType::new(
     translation::java::COMMANDS_TEAM_EMPTY_UNCHANGED,
 );
 
-const DEATH_MESSAGE_VISIBILITY_UNCHANGED_ERROR: CommandErrorType<0> = CommandErrorType::new(
-    translation::java::COMMANDS_TEAM_OPTION_DEATHMESSAGEVISIBILITY_UNCHANGED,
-    translation::java::COMMANDS_TEAM_OPTION_DEATHMESSAGEVISIBILITY_UNCHANGED,
-);
-
 const COLOR_UNCHANGED_ERROR: CommandErrorType<0> = CommandErrorType::new(
     translation::java::COMMANDS_TEAM_OPTION_COLOR_UNCHANGED,
     translation::java::COMMANDS_TEAM_OPTION_COLOR_UNCHANGED,
@@ -58,6 +53,11 @@ const COLOR_UNCHANGED_ERROR: CommandErrorType<0> = CommandErrorType::new(
 const NAME_UNCHANGED_ERROR: CommandErrorType<0> = CommandErrorType::new(
     translation::java::COMMANDS_TEAM_OPTION_NAME_UNCHANGED,
     translation::java::COMMANDS_TEAM_OPTION_NAME_UNCHANGED,
+);
+
+const DEATH_MESSAGE_VISIBILITY_UNCHANGED_ERROR: CommandErrorType<0> = CommandErrorType::new(
+    translation::java::COMMANDS_TEAM_OPTION_DEATHMESSAGEVISIBILITY_UNCHANGED,
+    translation::java::COMMANDS_TEAM_OPTION_DEATHMESSAGEVISIBILITY_UNCHANGED,
 );
 
 const NAMETAG_VISIBILITY_UNCHANGED_ERROR: CommandErrorType<0> = CommandErrorType::new(
@@ -98,7 +98,7 @@ impl CommandExecutor for TeamAddExecutor {
     fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
         let team_name = StringArgumentType::get(context, ARG_TEAM_NAME)?;
         let display_name = if self.has_display_name {
-            ComponentArgumentType::get(context, ARG_DISPLAY_NAME)?
+            component_utils::get_resolved_component(context, ARG_DISPLAY_NAME)?
         } else {
             TextComponent::text(team_name.to_string())
         };
@@ -118,30 +118,31 @@ impl CommandExecutor for TeamAddExecutor {
 
         let new_team = Team {
             name: team_name_owned,
-            display_name: display_name_clone.clone(),
+            display_name: display_name_clone,
             // Vanilla PlayerTeam starts with allowFriendlyFire and seeFriendlyInvisibles enabled.
             options: Team::ALLOW_FRIENDLY_FIRE | Team::SEE_FRIENDLY_INVISIBLES,
             nametag_visibility: NameTagVisibility::Always,
             death_message_visibility: NameTagVisibility::Always,
             collision_rule: CollisionRule::Always,
-            color: NamedColor::White,
+            color: None,
             player_prefix: TextComponent::empty(),
             player_suffix: TextComponent::empty(),
             players: vec![],
         };
 
+        let team_display_name = new_team.formatted_display_name();
         scoreboard.add_team(&world, new_team);
 
         context.source.send_feedback(
             TextComponent::translate_cross(
                 translation::java::COMMANDS_TEAM_ADD_SUCCESS,
                 translation::java::COMMANDS_TEAM_ADD_SUCCESS,
-                [display_name_clone],
+                [team_display_name],
             ),
             true,
         );
 
-        Ok(1)
+        Ok(scoreboard.get_teams().len() as i32)
     }
 }
 
@@ -165,7 +166,7 @@ impl CommandExecutor for TeamRemoveExecutor {
             );
         };
 
-        let team_display_name = team.display_name.clone();
+        let team_display_name = team.formatted_display_name();
 
         scoreboard.remove_team(&world, &team_name_owned);
 
@@ -178,7 +179,7 @@ impl CommandExecutor for TeamRemoveExecutor {
             true,
         );
 
-        Ok(1)
+        Ok(scoreboard.get_teams().len() as i32)
     }
 }
 
@@ -202,7 +203,7 @@ impl CommandExecutor for TeamEmptyExecutor {
             );
         };
 
-        let team_display_name = team.display_name.clone();
+        let team_display_name = team.formatted_display_name();
         let players_to_remove = team.players.clone();
 
         if players_to_remove.is_empty() {
@@ -225,7 +226,7 @@ impl CommandExecutor for TeamEmptyExecutor {
             true,
         );
 
-        Ok(1)
+        Ok(players_to_remove.len() as i32)
     }
 }
 
@@ -237,19 +238,18 @@ impl CommandExecutor for TeamJoinExecutor {
     fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
         let team_name = TeamArgumentType::get(context, ARG_TEAM)?;
 
-        let entity_names = if self.has_members {
+        let holders = if self.has_members {
             ScoreHolderArgumentType::get_score_holders(context, ARG_MEMBERS)?
-                .into_iter()
-                .map(|holder| holder.name)
-                .collect::<Vec<_>>()
         } else {
-            let sender_name = context.source.name.clone();
-            vec![sender_name]
+            vec![ResolvedScoreHolder {
+                name: context.source.name.clone(),
+                display_name: context.source.display_name.clone(),
+            }]
         };
 
         let world = context.world().clone();
         let team_name_owned = team_name.to_string();
-        let count = entity_names.len();
+        let count = holders.len();
 
         let mut scoreboard = world
             .scoreboard
@@ -262,20 +262,17 @@ impl CommandExecutor for TeamJoinExecutor {
             );
         };
 
-        let team_display_name = team.display_name.clone();
+        let team_display_name = team.formatted_display_name();
 
-        for name in &entity_names {
-            scoreboard.add_player_to_team(&world, &team_name_owned, name.clone());
+        for holder in &holders {
+            scoreboard.add_player_to_team(&world, &team_name_owned, holder.name.clone());
         }
 
-        let msg = if count == 1 {
+        let msg = if let [holder] = holders.as_slice() {
             TextComponent::translate_cross(
                 translation::java::COMMANDS_TEAM_JOIN_SUCCESS_SINGLE,
                 translation::java::COMMANDS_TEAM_JOIN_SUCCESS_SINGLE,
-                [
-                    TextComponent::text(entity_names[0].clone()),
-                    team_display_name,
-                ],
+                [holder.display_name.clone(), team_display_name],
             )
         } else {
             TextComponent::translate_cross(
@@ -297,17 +294,15 @@ struct TeamLeaveExecutor {
 
 impl CommandExecutor for TeamLeaveExecutor {
     fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
-        let entity_names = if self.has_members {
+        let holders = if self.has_members {
             ScoreHolderArgumentType::get_score_holders(context, ARG_MEMBERS)?
-                .into_iter()
-                .map(|holder| holder.name)
-                .collect::<Vec<_>>()
         } else {
-            let sender_name = context.source.name.clone();
-            vec![sender_name]
+            vec![ResolvedScoreHolder {
+                name: context.source.name.clone(),
+                display_name: context.source.display_name.clone(),
+            }]
         };
 
-        let count = entity_names.len() as i32;
         let world = context.world().clone();
 
         let mut scoreboard = world
@@ -315,38 +310,34 @@ impl CommandExecutor for TeamLeaveExecutor {
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
 
-        let mut removed_count = 0;
-        for name in &entity_names {
-            let mut found_team = None;
-            for team in scoreboard.get_teams().values() {
-                if team.players.contains(name) {
-                    found_team = Some(team.name.clone());
-                    break;
-                }
-            }
+        let mut removed = Vec::new();
+        for holder in &holders {
+            let found_team = scoreboard
+                .get_entity_team(&holder.name)
+                .map(|team| team.name.clone());
             if let Some(team_name) = found_team {
-                scoreboard.remove_player_from_team(&world, &team_name, name);
-                removed_count += 1;
+                scoreboard.remove_player_from_team(&world, &team_name, &holder.name);
+                removed.push(holder);
             }
         }
 
-        let msg = if entity_names.len() == 1 {
+        let msg = if let [holder] = removed.as_slice() {
             TextComponent::translate_cross(
                 translation::java::COMMANDS_TEAM_LEAVE_SUCCESS_SINGLE,
                 translation::java::COMMANDS_TEAM_LEAVE_SUCCESS_SINGLE,
-                [TextComponent::text(entity_names[0].clone())],
+                [holder.display_name.clone()],
             )
         } else {
             TextComponent::translate_cross(
                 translation::java::COMMANDS_TEAM_LEAVE_SUCCESS_MULTIPLE,
                 translation::java::COMMANDS_TEAM_LEAVE_SUCCESS_MULTIPLE,
-                [TextComponent::text(removed_count.to_string())],
+                [TextComponent::text(removed.len().to_string())],
             )
         };
 
         context.source.send_feedback(msg, true);
 
-        Ok(count)
+        Ok(removed.len() as i32)
     }
 }
 
@@ -369,7 +360,7 @@ impl CommandExecutor for TeamListExecutor {
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
 
-        if let Some(team_name) = team_name {
+        let count = if let Some(team_name) = team_name {
             let Some(team) = scoreboard.get_teams().get(&team_name) else {
                 return Err(
                     TEAM_NOT_FOUND_ERROR.create_without_context(TextComponent::text(team_name))
@@ -381,7 +372,7 @@ impl CommandExecutor for TeamListExecutor {
                     TextComponent::translate_cross(
                         translation::java::COMMANDS_TEAM_LIST_MEMBERS_EMPTY,
                         translation::java::COMMANDS_TEAM_LIST_MEMBERS_EMPTY,
-                        [team.display_name.clone()],
+                        [team.formatted_display_name()],
                     ),
                     false,
                 );
@@ -399,7 +390,7 @@ impl CommandExecutor for TeamListExecutor {
                         translation::java::COMMANDS_TEAM_LIST_MEMBERS_SUCCESS,
                         translation::java::COMMANDS_TEAM_LIST_MEMBERS_SUCCESS,
                         [
-                            team.display_name.clone(),
+                            team.formatted_display_name(),
                             TextComponent::text(team.players.len().to_string()),
                             list_comp,
                         ],
@@ -407,6 +398,7 @@ impl CommandExecutor for TeamListExecutor {
                     false,
                 );
             }
+            team.players.len()
         } else {
             let teams = scoreboard.get_teams();
             if teams.is_empty() {
@@ -424,7 +416,7 @@ impl CommandExecutor for TeamListExecutor {
                     if i > 0 {
                         list_comp = list_comp.add_child(TextComponent::text(", "));
                     }
-                    list_comp = list_comp.add_child(team.display_name.clone());
+                    list_comp = list_comp.add_child(team.formatted_display_name());
                 }
 
                 context.source.send_feedback(
@@ -436,9 +428,10 @@ impl CommandExecutor for TeamListExecutor {
                     false,
                 );
             }
-        }
+            teams.len()
+        };
 
-        Ok(1)
+        Ok(count as i32)
     }
 }
 
@@ -463,12 +456,12 @@ impl CommandExecutor for TeamModifyColorResetExecutor {
         };
 
         let mut team = team.clone();
-        if team.color == NamedColor::White {
+        if team.color.is_none() {
             return Err(COLOR_UNCHANGED_ERROR.create_without_context());
         }
 
-        team.color = NamedColor::White;
-        let team_display_name = team.display_name.clone();
+        team.color = None;
+        let team_display_name = team.formatted_display_name();
         scoreboard.update_team(&world, team);
 
         context.source.send_feedback(
@@ -480,7 +473,7 @@ impl CommandExecutor for TeamModifyColorResetExecutor {
             true,
         );
 
-        Ok(1)
+        Ok(0)
     }
 }
 
@@ -506,12 +499,12 @@ impl CommandExecutor for TeamModifyColorExecutor {
         };
 
         let mut team = team.clone();
-        if team.color == new_color {
+        if team.color == Some(new_color) {
             return Err(COLOR_UNCHANGED_ERROR.create_without_context());
         }
 
-        team.color = new_color;
-        let team_display_name = team.display_name.clone();
+        team.color = Some(new_color);
+        let team_display_name = team.formatted_display_name();
         scoreboard.update_team(&world, team);
 
         context.source.send_feedback(
@@ -523,7 +516,7 @@ impl CommandExecutor for TeamModifyColorExecutor {
             true,
         );
 
-        Ok(1)
+        Ok(0)
     }
 }
 
@@ -532,7 +525,7 @@ struct TeamModifyDisplayNameExecutor;
 impl CommandExecutor for TeamModifyDisplayNameExecutor {
     fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
         let team_name = TeamArgumentType::get(context, ARG_TEAM)?;
-        let new_display_name = ComponentArgumentType::get(context, ARG_DISPLAY_NAME)?;
+        let new_display_name = component_utils::get_resolved_component(context, ARG_DISPLAY_NAME)?;
 
         let world = context.world().clone();
         let team_name_owned = team_name.to_string();
@@ -553,20 +546,20 @@ impl CommandExecutor for TeamModifyDisplayNameExecutor {
             return Err(NAME_UNCHANGED_ERROR.create_without_context());
         }
 
-        team.display_name = new_display_name.clone();
-        let team_display_name = team.display_name.clone();
+        team.display_name = new_display_name;
+        let team_display_name = team.formatted_display_name();
         scoreboard.update_team(&world, team);
 
         context.source.send_feedback(
             TextComponent::translate_cross(
                 translation::java::COMMANDS_TEAM_OPTION_NAME_SUCCESS,
                 translation::java::COMMANDS_TEAM_OPTION_NAME_SUCCESS,
-                [team_display_name, new_display_name],
+                [team_display_name],
             ),
             true,
         );
 
-        Ok(1)
+        Ok(0)
     }
 }
 
@@ -575,7 +568,7 @@ struct TeamModifyPrefixExecutor;
 impl CommandExecutor for TeamModifyPrefixExecutor {
     fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
         let team_name = TeamArgumentType::get(context, ARG_TEAM)?;
-        let new_prefix = ComponentArgumentType::get(context, ARG_PREFIX)?;
+        let new_prefix = component_utils::get_resolved_component(context, ARG_PREFIX)?;
 
         let world = context.world().clone();
         let team_name_owned = team_name.to_string();
@@ -593,7 +586,7 @@ impl CommandExecutor for TeamModifyPrefixExecutor {
 
         let mut team = team.clone();
         team.player_prefix = new_prefix.clone();
-        let team_display_name = team.display_name.clone();
+        let team_display_name = team.formatted_display_name();
         scoreboard.update_team(&world, team);
 
         context.source.send_feedback(
@@ -614,7 +607,7 @@ struct TeamModifySuffixExecutor;
 impl CommandExecutor for TeamModifySuffixExecutor {
     fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
         let team_name = TeamArgumentType::get(context, ARG_TEAM)?;
-        let new_suffix = ComponentArgumentType::get(context, ARG_SUFFIX)?;
+        let new_suffix = component_utils::get_resolved_component(context, ARG_SUFFIX)?;
 
         let world = context.world().clone();
         let team_name_owned = team_name.to_string();
@@ -632,7 +625,7 @@ impl CommandExecutor for TeamModifySuffixExecutor {
 
         let mut team = team.clone();
         team.player_suffix = new_suffix.clone();
-        let team_display_name = team.display_name.clone();
+        let team_display_name = team.formatted_display_name();
         scoreboard.update_team(&world, team);
 
         context.source.send_feedback(
@@ -684,7 +677,7 @@ impl CommandExecutor for TeamModifyFriendlyFireExecutor {
             team.options &= !Team::ALLOW_FRIENDLY_FIRE;
         }
 
-        let team_display_name = team.display_name.clone();
+        let team_display_name = team.formatted_display_name();
         scoreboard.update_team(&world, team);
 
         let key = if value {
@@ -698,7 +691,7 @@ impl CommandExecutor for TeamModifyFriendlyFireExecutor {
             true,
         );
 
-        Ok(1)
+        Ok(0)
     }
 }
 
@@ -738,7 +731,7 @@ impl CommandExecutor for TeamModifySeeFriendlyInvisiblesExecutor {
             team.options &= !Team::SEE_FRIENDLY_INVISIBLES;
         }
 
-        let team_display_name = team.display_name.clone();
+        let team_display_name = team.formatted_display_name();
         scoreboard.update_team(&world, team);
 
         let key = if value {
@@ -752,7 +745,7 @@ impl CommandExecutor for TeamModifySeeFriendlyInvisiblesExecutor {
             true,
         );
 
-        Ok(1)
+        Ok(0)
     }
 }
 
@@ -805,7 +798,7 @@ impl CommandExecutor for TeamModifyNametagVisibilityExecutor {
             NameTagVisibility::HideForOwnTeam => NameTagVisibility::HideForOwnTeam,
         };
 
-        let team_display_name = team.display_name.clone();
+        let team_display_name = team.formatted_display_name();
         scoreboard.update_team(&world, team);
 
         context.source.send_feedback(
@@ -814,13 +807,13 @@ impl CommandExecutor for TeamModifyNametagVisibilityExecutor {
                 translation::java::COMMANDS_TEAM_OPTION_NAMETAGVISIBILITY_SUCCESS,
                 [
                     team_display_name,
-                    TextComponent::text(value.to_str().to_string()),
+                    TextComponent::translate(format!("team.visibility.{}", value.to_str()), []),
                 ],
             ),
             true,
         );
 
-        Ok(1)
+        Ok(0)
     }
 }
 
@@ -851,19 +844,22 @@ impl CommandExecutor for TeamModifyDeathMessageVisibilityExecutor {
         }
         let mut team = team.clone();
         team.death_message_visibility = value;
-        let team_display_name = team.display_name.clone();
+        let team_display_name = team.formatted_display_name();
         scoreboard.update_team(&world, team);
 
         context.source.send_feedback(
             TextComponent::translate_cross(
                 translation::java::COMMANDS_TEAM_OPTION_DEATHMESSAGEVISIBILITY_SUCCESS,
                 translation::java::COMMANDS_TEAM_OPTION_DEATHMESSAGEVISIBILITY_SUCCESS,
-                [team_display_name, TextComponent::text(value.to_str())],
+                [
+                    team_display_name,
+                    TextComponent::translate(format!("team.visibility.{}", value.to_str()), []),
+                ],
             ),
             true,
         );
 
-        Ok(1)
+        Ok(0)
     }
 }
 
@@ -910,7 +906,7 @@ impl CommandExecutor for TeamModifyCollisionRuleExecutor {
             CollisionRule::PushOwnTeam => CollisionRule::PushOwnTeam,
         };
 
-        let team_display_name = team.display_name.clone();
+        let team_display_name = team.formatted_display_name();
         scoreboard.update_team(&world, team);
 
         context.source.send_feedback(
@@ -919,13 +915,13 @@ impl CommandExecutor for TeamModifyCollisionRuleExecutor {
                 translation::java::COMMANDS_TEAM_OPTION_COLLISIONRULE_SUCCESS,
                 [
                     team_display_name,
-                    TextComponent::text(value.to_str().to_string()),
+                    TextComponent::translate(format!("team.collision.{}", value.to_str()), []),
                 ],
             ),
             true,
         );
 
-        Ok(1)
+        Ok(0)
     }
 }
 

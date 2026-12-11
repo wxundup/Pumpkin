@@ -92,14 +92,7 @@ impl ExperienceOrbEntity {
                 .worldborder
                 .lock()
                 .unwrap_or_else(std::sync::PoisonError::into_inner);
-            let half = border.new_diameter * 0.5;
-            let epsilon = f64::from(1.0e-5f32);
-            collisions.retain(|shape| {
-                shape.min.x >= border.center_x - half
-                    && shape.max.x - epsilon < border.center_x + half
-                    && shape.min.z >= border.center_z - half
-                    && shape.max.z - epsilon < border.center_z + half
-            });
+            collisions.retain(|shape| border.is_within_bounds_aabb(shape));
         };
         let expanded_collisions = collisions
             .into_iter()
@@ -340,12 +333,14 @@ impl EntityBase for ExperienceOrbEntity {
             return false;
         }
 
+        let event_world = self.entity.world.load_full();
         let mut event = crate::plugin::api::events::entity::entity_damage::EntityDamageEvent::new(
+            event_world.clone(),
             self.entity.entity_id,
             damage_type,
             amount,
         );
-        if let Some(server) = self.entity.world.load().server.upgrade() {
+        if let Some(server) = event_world.server.upgrade() {
             event = server.plugin_manager.fire_blocking(&server, event);
         }
         if event.cancelled {

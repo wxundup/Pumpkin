@@ -75,8 +75,9 @@ impl VibrationInfo {
     }
 }
 
+/// Vanilla `VibrationSystem.Data`.
 #[derive(Default)]
-pub(super) struct VibrationData {
+pub struct VibrationData {
     current: Option<VibrationInfo>,
     candidate: Option<(VibrationInfo, i64)>,
     delay: i32,
@@ -84,7 +85,7 @@ pub(super) struct VibrationData {
 }
 
 impl VibrationData {
-    pub(super) fn read_nbt(nbt: &NbtCompound) -> Self {
+    pub fn read_nbt(nbt: &NbtCompound) -> Self {
         let Some(selector) = nbt.get_compound("selector") else {
             return Self::default();
         };
@@ -106,7 +107,7 @@ impl VibrationData {
         }
     }
 
-    pub(super) fn write_nbt(&self) -> NbtCompound {
+    pub fn write_nbt(&self) -> NbtCompound {
         let mut nbt = NbtCompound::new();
         if let Some(event) = &self.current {
             nbt.put_compound("event", event.write_nbt());

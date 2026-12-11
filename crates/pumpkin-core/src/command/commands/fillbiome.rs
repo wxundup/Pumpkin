@@ -19,11 +19,19 @@ use rustc_hash::FxHashMap;
 const DESCRIPTION: &str = "Changes biomes of an area.";
 const PERMISSION: &str = "minecraft:command.fillbiome";
 
-const MAX_BIOME_BLOCKS: i64 = 32768;
-
 static ERROR_TOOBIG: CommandErrorType<2> = CommandErrorType::new(
     translation::java::COMMANDS_FILLBIOME_TOOBIG,
     translation::java::COMMANDS_FILLBIOME_TOOBIG,
+);
+
+static ERROR_NOT_LOADED: CommandErrorType<0> = CommandErrorType::new(
+    translation::java::ARGUMENT_POS_UNLOADED,
+    translation::java::ARGUMENT_POS_UNLOADED,
+);
+
+static ERROR_NO_CHANGES: CommandErrorType<0> = CommandErrorType::new(
+    translation::java::COMMANDS_FILLBIOME_NO_CHANGES,
+    translation::java::COMMANDS_FILLBIOME_NO_CHANGES,
 );
 
 struct FillBiomeExecutor {
@@ -31,6 +39,10 @@ struct FillBiomeExecutor {
 }
 
 impl CommandExecutor for FillBiomeExecutor {
+    #[expect(
+        clippy::too_many_lines,
+        reason = "mirrors vanilla `FillBiomeCommand.fill`"
+    )]
     fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
         let from_pos = BlockPosArgumentType::get_block_pos(context, "from")?;
         let to_pos = BlockPosArgumentType::get_block_pos(context, "to")?;
@@ -40,12 +52,14 @@ impl CommandExecutor for FillBiomeExecutor {
             return Err(OUT_OF_BOUNDS_ERROR_TYPE.create_without_context());
         }
 
-        let min_x = from_pos.0.x.min(to_pos.0.x);
-        let max_x = from_pos.0.x.max(to_pos.0.x);
-        let min_y = from_pos.0.y.min(to_pos.0.y);
-        let max_y = from_pos.0.y.max(to_pos.0.y);
-        let min_z = from_pos.0.z.min(to_pos.0.z);
-        let max_z = from_pos.0.z.max(to_pos.0.z);
+        // Vanilla `FillBiomeCommand.quantize`
+        let quantize = |v: i32| v >> 2 << 2;
+        let min_x = quantize(from_pos.0.x.min(to_pos.0.x));
+        let max_x = quantize(from_pos.0.x.max(to_pos.0.x));
+        let min_y = quantize(from_pos.0.y.min(to_pos.0.y));
+        let max_y = quantize(from_pos.0.y.max(to_pos.0.y));
+        let min_z = quantize(from_pos.0.z.min(to_pos.0.z));
+        let max_z = quantize(from_pos.0.z.max(to_pos.0.z));
 
         let biome_min_x = min_x >> 2;
         let biome_max_x = max_x >> 2;
@@ -54,15 +68,19 @@ impl CommandExecutor for FillBiomeExecutor {
         let biome_min_z = min_z >> 2;
         let biome_max_z = max_z >> 2;
 
-        let volume = (biome_max_x - biome_min_x + 1) as i64
-            * (biome_max_y - biome_min_y + 1) as i64
-            * (biome_max_z - biome_min_z + 1) as i64;
-
-        if volume > MAX_BIOME_BLOCKS {
+        let volume = i64::from(max_x - min_x + 1)
+            * i64::from(max_y - min_y + 1)
+            * i64::from(max_z - min_z + 1);
+        let limit = world.level_info.load().game_rules.max_block_modifications;
+        if volume > limit {
             return Err(ERROR_TOOBIG.create_without_context_args_slice(&[
-                TextComponent::text(MAX_BIOME_BLOCKS.to_string()),
+                TextComponent::text(limit.to_string()),
                 TextComponent::text(volume.to_string()),
             ]));
+        }
+
+        if !world.has_chunks_at(min_x, min_z, max_x, max_z) {
+            return Err(ERROR_NOT_LOADED.create_without_context());
         }
 
         let target_biome = ResourceKeyArgument::get_biome(context, "biome")?;
@@ -108,6 +126,7 @@ impl CommandExecutor for FillBiomeExecutor {
                         && replace_biomes
                             .as_ref()
                             .is_none_or(|replace| replace.contains(&current_id))
+                        && current_id != target_biome_id
                     {
                         chunk
                             .section
@@ -123,6 +142,10 @@ impl CommandExecutor for FillBiomeExecutor {
                 changed_count += count;
                 world.broadcast_to_chunk_except(chunk_pos, &[], &CChunkData(&chunk));
             }
+        }
+
+        if changed_count == 0 {
+            return Err(ERROR_NO_CHANGES.create_without_context());
         }
 
         let msg = TextComponent::translate_cross(

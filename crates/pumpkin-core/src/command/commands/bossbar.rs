@@ -15,6 +15,7 @@ use crate::command::argument_types::core::bool::BoolArgumentType;
 use crate::command::argument_types::core::integer::IntegerArgumentType;
 use crate::command::argument_types::entity::EntityArgumentType;
 use crate::command::argument_types::identifier::IdentifierArgumentType;
+use crate::command::component_utils;
 use crate::command::context::command_context::CommandContext;
 use crate::command::errors::command_syntax_error::CommandSyntaxError;
 use crate::command::errors::error_types::CommandErrorType;
@@ -28,7 +29,7 @@ use crate::world::custom_bossbar::BossbarUpdateError;
 const DESCRIPTION: &str = "Creates and modifies boss bars";
 const PERMISSION: &str = "minecraft:command.bossbar";
 
-const ERROR_UNKNOWN_BOSSBAR: CommandErrorType<1> = CommandErrorType::new(
+pub const ERROR_UNKNOWN_BOSSBAR: CommandErrorType<1> = CommandErrorType::new(
     translation::java::COMMANDS_BOSSBAR_UNKNOWN,
     translation::bedrock::COMMANDS_BOSSBAR_NOTFOUND,
 );
@@ -96,13 +97,36 @@ fn handle_bossbar_error(error: BossbarUpdateError) -> CommandSyntaxError {
             ERROR_UNKNOWN_BOSSBAR.create_without_context(TextComponent::text(location))
         }
         BossbarUpdateError::NoChanges(value, variation) => {
-            let key = variation.map_or_else(
-                || format!("commands.bossbar.set.{value}.unchanged"),
-                |var| format!("commands.bossbar.set.{value}.unchanged.{var}"),
-            );
-
-            crate::command::errors::error_types::DISPATCHER_PARSE_EXCEPTION
-                .create_without_context(TextComponent::translate_cross(key.clone(), key, []))
+            const fn unchanged(key: &'static str) -> CommandErrorType<0> {
+                CommandErrorType::new(key, key)
+            }
+            static COLOR: CommandErrorType<0> =
+                unchanged(translation::java::COMMANDS_BOSSBAR_SET_COLOR_UNCHANGED);
+            static MAX: CommandErrorType<0> =
+                unchanged(translation::java::COMMANDS_BOSSBAR_SET_MAX_UNCHANGED);
+            static NAME: CommandErrorType<0> =
+                unchanged(translation::java::COMMANDS_BOSSBAR_SET_NAME_UNCHANGED);
+            static PLAYERS: CommandErrorType<0> =
+                unchanged(translation::java::COMMANDS_BOSSBAR_SET_PLAYERS_UNCHANGED);
+            static STYLE: CommandErrorType<0> =
+                unchanged(translation::java::COMMANDS_BOSSBAR_SET_STYLE_UNCHANGED);
+            static VALUE: CommandErrorType<0> =
+                unchanged(translation::java::COMMANDS_BOSSBAR_SET_VALUE_UNCHANGED);
+            static HIDDEN: CommandErrorType<0> =
+                unchanged(translation::java::COMMANDS_BOSSBAR_SET_VISIBILITY_UNCHANGED_HIDDEN);
+            static VISIBLE: CommandErrorType<0> =
+                unchanged(translation::java::COMMANDS_BOSSBAR_SET_VISIBILITY_UNCHANGED_VISIBLE);
+            let error = match (value, variation) {
+                ("color", _) => &COLOR,
+                ("max", _) => &MAX,
+                ("name", _) => &NAME,
+                ("players", _) => &PLAYERS,
+                ("style", _) => &STYLE,
+                ("visibility", Some("hidden")) => &HIDDEN,
+                ("visibility", _) => &VISIBLE,
+                _ => &VALUE,
+            };
+            error.create_without_context()
         }
     }
 }
@@ -129,7 +153,7 @@ struct AddExecutor;
 impl CommandExecutor for AddExecutor {
     fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
         let namespace = IdentifierArgumentType::get(context, "id")?.to_string();
-        let text_component = ComponentArgumentType::get(context, "name")?;
+        let text_component = component_utils::get_resolved_component(context, "name")?;
         let server = context.source.server();
 
         if server.bossbars.lock().unwrap().has_bossbar(&namespace) {
@@ -412,7 +436,7 @@ impl CommandExecutor for SetExecutor {
                 Ok(max_value)
             }
             CommandValueSet::Name => {
-                let name = ComponentArgumentType::get(context, "name")?;
+                let name = component_utils::get_resolved_component(context, "name")?;
                 server
                     .bossbars
                     .lock()

@@ -15,6 +15,7 @@ use std::{
 use crate::text::{TextComponentBase, TextContent, style::Style};
 
 static VANILLA_EN_US_JSON: &str = include_str!("../../../assets/en_us_java.json");
+static VANILLA_DEPRECATED_JSON: &str = include_str!("../../../assets/deprecated_lang_java.json");
 static PUMPKIN_EN_US_JSON: &str = include_str!("../../../assets/translations/en_us.json");
 static PUMPKIN_BRB_JSON: &str = include_str!("../../../assets/translations/brb.json");
 static PUMPKIN_DE_DE_JSON: &str = include_str!("../../../assets/translations/de_de.json");
@@ -41,6 +42,27 @@ static PUMPKIN_VI_VN_JSON: &str = include_str!("../../../assets/translations/vi_
 static PUMPKIN_PT_BR_JSON: &str = include_str!("../../../assets/translations/pt_br.json");
 static PUMPKIN_PL_PL_JSON: &str = include_str!("../../../assets/translations/pl_pl.json");
 static BEDROCK_EN_US_LANG: &str = include_str!("../../../assets/en_us_bedrock.lang");
+
+#[derive(serde::Deserialize, Default)]
+struct DeprecatedTranslations {
+    removed: Vec<String>,
+    renamed: HashMap<String, String>,
+}
+
+/// Vanilla `DeprecatedTranslationsInfo.applyToMap`.
+fn apply_deprecated(translations: &mut HashMap<String, String>) {
+    let info: DeprecatedTranslations =
+        serde_json::from_str(VANILLA_DEPRECATED_JSON).unwrap_or_default();
+    for key in &info.removed {
+        translations.remove(key);
+    }
+    for (from, to) in info.renamed {
+        match translations.remove(&from) {
+            Some(value) => translations.insert(to, value),
+            None => translations.remove(&to),
+        };
+    }
+}
 
 /// A character range representing a substitution placeholder within a translation string.
 ///
@@ -114,20 +136,20 @@ pub fn add_translation_file<P: Into<String>>(namespace: P, file_path: P, locale:
 /// * `locale`: The requested locale.
 ///
 /// # Returns
-/// The localized translation. Falls back to `en_us` or the key itself if not found.
+/// The localized translation. Falls back to `en_us`, then to the key as written, like vanilla
+/// `Language.getOrDefault`.
 pub fn get_translation(key: &str, locale: Locale) -> String {
     let translations = TRANSLATIONS
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
-    let key = key.to_lowercase();
-    translations[locale as usize].get(&key).map_or_else(
-        || {
-            translations[Locale::EnUs as usize]
-                .get(&key)
-                .map_or(key, Clone::clone)
-        },
-        Clone::clone,
-    )
+    let lookup = key.to_lowercase();
+    translations[locale as usize]
+        .get(&lookup)
+        .or_else(|| translations[Locale::EnUs as usize].get(&lookup))
+        .map_or_else(
+            || key.strip_prefix("minecraft:").unwrap_or(key).to_owned(),
+            Clone::clone,
+        )
 }
 
 /// What a `%` in a translation string introduces.
@@ -324,7 +346,8 @@ pub static TRANSLATIONS: LazyLock<Mutex<[HashMap<String, String>; Locale::COUNT]
         let parse_json = |json: &str| -> HashMap<String, String> {
             serde_json::from_str(json).unwrap_or_default()
         };
-        let vanilla_en_us = parse_json(VANILLA_EN_US_JSON);
+        let mut vanilla_en_us = parse_json(VANILLA_EN_US_JSON);
+        apply_deprecated(&mut vanilla_en_us);
         let pumpkin_en_us = parse_json(PUMPKIN_EN_US_JSON);
         let pumpkin_brb = parse_json(PUMPKIN_BRB_JSON);
         let pumpkin_de_de = parse_json(PUMPKIN_DE_DE_JSON);
@@ -855,14 +878,14 @@ mod tests {
             "+10% Speed"
         );
         // Shipped as `options.languageWarning`. Passed here as an unknown key, so
-        // `get_translation` hands it back as its own format string, lowercased.
+        // `get_translation` hands it back as its own format string.
         assert_eq!(
             get_translation_text(
                 "Language translations may not be 100%% accurate",
                 Locale::EnUs,
                 vec![arg("unused")]
             ),
-            "language translations may not be 100% accurate"
+            "Language translations may not be 100% accurate"
         );
     }
 

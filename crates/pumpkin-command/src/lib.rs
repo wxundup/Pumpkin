@@ -5,6 +5,7 @@ pub mod argument_types;
 pub mod context;
 pub mod dispatcher;
 pub mod errors;
+pub mod frame;
 pub mod node;
 pub mod parser;
 pub mod snbt;

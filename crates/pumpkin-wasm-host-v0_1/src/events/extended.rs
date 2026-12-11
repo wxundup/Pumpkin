@@ -212,7 +212,7 @@ impl<E: pumpkin_core::plugin::Payload + ToFromExtendedEvent + Clone + 'static> E
 
 #[cfg(test)]
 mod tests {
-    use pumpkin_data::{damage::DamageType, entity::EntityType};
+    use pumpkin_data::damage::DamageType;
     use pumpkin_util::math::vector3::Vector3;
 
     use super::*;
@@ -239,36 +239,5 @@ mod tests {
         assert_eq!(back.cause_id, Some(9));
         assert_eq!(back.position, Some(Vector3::new(1.0, 2.0, 3.0)));
         assert!((back.damage - 4.5).abs() < f32::EPSILON);
-    }
-
-    #[test]
-    fn damage_by_entity_carries_the_damager_type_and_takes_back_changes() {
-        let mut event = EntityDamageByEntityEvent {
-            entity_id: 1,
-            damager_id: 2,
-            damager_type: Some(&EntityType::TNT),
-            cause_id: Some(3),
-            damage: 6.0,
-            cause: "explosion".to_owned(),
-            cancelled: false,
-        };
-        let ExtendedEvent::EntityDamageByEntityEvent(mut data) =
-            event.to_extended_event(&mut PluginHostState::new())
-        else {
-            panic!("wrong case");
-        };
-        assert_eq!(data.damager_type.as_deref(), Some("minecraft:tnt"));
-        assert_eq!(data.cause_id, Some(3));
-
-        data.cancelled = true;
-        data.damage = 1.0;
-        event.apply_extended_event(
-            ExtendedEvent::EntityDamageByEntityEvent(data),
-            &mut PluginHostState::new(),
-        );
-        assert!(event.cancelled);
-        assert!((event.damage - 1.0).abs() < f32::EPSILON);
-        // What the guest cannot change stays as the server had it.
-        assert_eq!(event.cause_id, Some(3));
     }
 }

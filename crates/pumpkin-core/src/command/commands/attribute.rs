@@ -94,7 +94,7 @@ impl CommandExecutor for GetExecutor {
                     [
                         TextComponent::translate(attribute_translation_key(&attribute), []),
                         target.get_name(),
-                        TextComponent::text(base_value.to_string()),
+                        TextComponent::text(format!("{base_value:?}")),
                     ],
                 ),
                 false,
@@ -112,7 +112,7 @@ impl CommandExecutor for GetExecutor {
                     [
                         TextComponent::translate(attribute_translation_key(&attribute), []),
                         target.get_name(),
-                        TextComponent::text(value.to_string()),
+                        TextComponent::text(format!("{value:?}")),
                     ],
                 ),
                 false,
@@ -160,10 +160,10 @@ impl CommandExecutor for BaseSetExecutor {
                 [
                     TextComponent::translate(attribute_translation_key(&attribute), []),
                     target.get_name(),
-                    TextComponent::text(value.to_string()),
+                    TextComponent::text(format!("{value:?}")),
                 ],
             ),
-            true,
+            false,
         );
 
         Ok(value as i32)
@@ -193,8 +193,23 @@ impl CommandExecutor for BaseResetExecutor {
             ));
         }
 
-        let default_val = attribute.default_value;
-        living.set_attribute_base(&attribute, default_val);
+        let default_val = target
+            .get_entity()
+            .entity_type
+            .attributes
+            .iter()
+            .find(|(attr, _)| attr.id == attribute.id)
+            .map_or(attribute.default_value, |(_, base)| *base);
+        // Vanilla `AttributeMap.resetBaseValue` leaves an uncreated instance alone.
+        if let Some(inst) = living
+            .attributes
+            .write()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .get_mut(&attribute.id)
+        {
+            inst.base_value = default_val;
+            inst.mark_dirty();
+        }
         crate::entity::attributes::send_attribute_updates_for_living(
             living,
             vec![attribute.clone()],
@@ -207,10 +222,10 @@ impl CommandExecutor for BaseResetExecutor {
                 [
                     TextComponent::translate(attribute_translation_key(&attribute), []),
                     target.get_name(),
-                    TextComponent::text(default_val.to_string()),
+                    TextComponent::text(format!("{default_val:?}")),
                 ],
             ),
-            true,
+            false,
         );
 
         Ok(default_val as i32)
@@ -243,6 +258,7 @@ impl CommandExecutor for ModifierAddExecutor {
                     TextComponent::translate(attribute_translation_key(&attribute), []),
                 )
             })?;
+            inst.instantiated = true;
 
             if inst.modifiers.iter().any(|m| m.id == modifier_id) {
                 Err(MODIFIER_ALREADY_PRESENT_ERROR.create_without_context(
@@ -276,7 +292,7 @@ impl CommandExecutor for ModifierAddExecutor {
                     target.get_name(),
                 ],
             ),
-            true,
+            false,
         );
 
         Ok(1)
@@ -306,6 +322,7 @@ impl CommandExecutor for ModifierRemoveExecutor {
                     TextComponent::translate(attribute_translation_key(&attribute), []),
                 )
             })?;
+            inst.instantiated = true;
 
             inst.modifiers
                 .iter()
@@ -338,7 +355,7 @@ impl CommandExecutor for ModifierRemoveExecutor {
                     target.get_name(),
                 ],
             ),
-            true,
+            false,
         );
 
         Ok(1)
@@ -395,7 +412,7 @@ impl CommandExecutor for ModifierGetExecutor {
                     TextComponent::text(modifier_id),
                     TextComponent::translate(attribute_translation_key(&attribute), []),
                     target.get_name(),
-                    TextComponent::text(val.to_string()),
+                    TextComponent::text(format!("{val:?}")),
                 ],
             ),
             false,

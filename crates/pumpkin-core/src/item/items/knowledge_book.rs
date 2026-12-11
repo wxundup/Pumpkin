@@ -106,6 +106,7 @@ impl ItemBehaviour for KnowledgeBookItem {
             i32::from(Item::KNOWLEDGE_BOOK.id),
             1,
         );
+        player.mark_predicted_swing();
     }
 
     fn as_any(&self) -> &dyn Any {

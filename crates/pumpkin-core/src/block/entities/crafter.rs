@@ -29,19 +29,11 @@ pub struct CrafterBlockEntity {
 
 impl BlockEntity for CrafterBlockEntity {
     fn write_nbt(&self, nbt: &mut NbtCompound) {
-        let items = self
-            .items
-            .read()
-            .unwrap_or_else(std::sync::PoisonError::into_inner);
-        sync_write_items_to_nbt(items.as_slice(), nbt);
         nbt.put_int(
             "crafting_ticks_remaining",
             self.crafting_ticks_remaining.load(Ordering::Relaxed),
         );
-        nbt.put_int(
-            "triggered",
-            i32::from(self.triggered.load(Ordering::Relaxed)),
-        );
+        self.write_inventory_nbt(nbt, true);
 
         let disabled = self
             .disabled_slots
@@ -53,6 +45,10 @@ impl BlockEntity for CrafterBlockEntity {
             .filter_map(|(i, &d)| d.then_some(i as i32))
             .collect();
         nbt.put("disabled_slots", NbtTag::IntArray(disabled_vec));
+        nbt.put_int(
+            "triggered",
+            i32::from(self.triggered.load(Ordering::Relaxed)),
+        );
         self.metadata.write_nbt(nbt);
     }
 

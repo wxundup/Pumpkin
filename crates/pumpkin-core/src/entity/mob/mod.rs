@@ -615,21 +615,6 @@ impl MobEntity {
             .tick(mob);
     }
 
-    fn update_control_flags(&self, mob: &dyn Mob) {
-        let no_controller = mob
-            .get_controlling_passenger()
-            .is_none_or(|passenger| passenger.get_mob().is_none());
-        let not_in_boat = self
-            .living_entity
-            .entity
-            .get_vehicle()
-            .is_none_or(|vehicle| !(vehicle.as_ref() as &dyn std::any::Any).is::<BoatEntity>());
-        let goals = &self.goals_selector;
-        goals.set_control_enabled(Controls::MOVE, no_controller);
-        goals.set_control_enabled(Controls::LOOK, no_controller);
-        goals.set_control_enabled(Controls::JUMP, no_controller && not_in_boat);
-    }
-
     pub fn clear_ai_goals(&self, mob: &dyn Mob) {
         self.goals_selector.clear(mob);
         self.target_selector.clear(mob);
@@ -668,12 +653,81 @@ impl MobEntity {
         entity.yaw.store(rotlerp(entity.yaw.load(), yaw, max_yaw));
     }
 
-    pub fn set_guaranteed_drop(&self, slot: &EquipmentSlot) {
+    pub fn set_drop_chance(&self, slot: &EquipmentSlot, chance: f32) {
         self.living_entity
             .equipment_drop_chances
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
-            .insert(slot.clone(), Self::GUARANTEED_DROP_CHANCE);
+            .insert(slot.clone(), chance);
+    }
+
+    pub fn set_guaranteed_drop(&self, slot: &EquipmentSlot) {
+        self.set_drop_chance(slot, Self::GUARANTEED_DROP_CHANCE);
+    }
+
+    /// Vanilla `Mob.equip(EquipmentTable)`.
+    pub fn equip_from_table(&self, mob: &dyn EntityBase, table: &NbtCompound) {
+        let entity = &self.living_entity.entity;
+        let world = entity.world.load();
+        let Some(handle) = table
+            .get_string("loot_table")
+            .and_then(|key| world.get_loot_table(key))
+        else {
+            return;
+        };
+        let params = crate::world::loot::LootContextParameters {
+            world: Some(&world),
+            position: Some(entity.pos.load()),
+            this_entity: Some(mob),
+            ..Default::default()
+        };
+        let drop_chance = |slot: &EquipmentSlot| match table.get("slot_drop_chances") {
+            Some(pumpkin_nbt::tag::NbtTag::Compound(chances)) => chances
+                .child_tags
+                .iter()
+                .find(|(name, _)| EquipmentSlot::get_from_name(name) == Some(slot))
+                .and_then(|(_, chance)| chance.as_numeric_float()),
+            Some(chance) => chance.as_numeric_float(),
+            None => None,
+        };
+        let mut inserted: Vec<EquipmentSlot> = Vec::new();
+        for stack in crate::world::loot::generate_loot_from_handle(&handle, None, &params) {
+            if stack.is_empty() {
+                continue;
+            }
+            let slot = stack
+                .get_data_component::<pumpkin_data::data_component_impl::EquippableImpl>()
+                .map_or(EquipmentSlot::MAIN_HAND, |equippable| {
+                    equippable.slot.clone()
+                });
+            if inserted.contains(&slot) {
+                continue;
+            }
+            let limit = match &slot {
+                EquipmentSlot::MainHand(data)
+                | EquipmentSlot::OffHand(data)
+                | EquipmentSlot::Feet(data)
+                | EquipmentSlot::Legs(data)
+                | EquipmentSlot::Chest(data)
+                | EquipmentSlot::Head(data)
+                | EquipmentSlot::Body(data)
+                | EquipmentSlot::Saddle(data) => data.max_count,
+            };
+            let equipped = if limit > 0 {
+                stack.copy_with_count(stack.item_count.min(limit as u8))
+            } else {
+                stack
+            };
+            self.set_item_slot(&slot, equipped);
+            if let Some(chance) = drop_chance(&slot) {
+                self.living_entity
+                    .equipment_drop_chances
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner)
+                    .insert(slot.clone(), chance);
+            }
+            inserted.push(slot);
+        }
     }
 
     pub fn drop_preserved_equipment(&self) {
@@ -1321,6 +1375,7 @@ impl MobEntity {
             }
         }
         if any_leashed {
+            player.mark_server_swing();
             world.emit_game_event(GameEvent::EntityAction.name(), entity.pos.load());
             world.play_sound(
                 Sound::ItemLeadTied,
@@ -1390,6 +1445,7 @@ impl MobEntity {
                     SoundCategory::Neutral,
                     &entity.pos.load(),
                 );
+                player.mark_server_swing();
                 return Some(true);
             }
         }
@@ -1531,8 +1587,7 @@ pub(crate) fn drop_from_gift_loot_table(
         this_entity: Some(this_entity),
         ..Default::default()
     };
-    let drops =
-        crate::world::loot::generate_loot_from_handle(&table, mob.get_random().random(), &params);
+    let drops = crate::world::loot::generate_loot_from_handle(&table, None, &params);
     let mut dropped = false;
     for stack in drops {
         let mut drop_event =
@@ -1807,7 +1862,11 @@ pub trait Mob: EntityBase + Send + Sync {
 
     fn requires_custom_persistence(&self) -> bool {
         let entity = self.get_entity();
-        entity.has_vehicle() || entity.is_leashed()
+        entity.has_vehicle()
+            || entity.is_leashed()
+            || self
+                .as_raider()
+                .is_some_and(raider::Raider::has_active_raid)
     }
 
     /// Whether daylight burns this mob. Default: entity tag `burn_in_daylight`.
@@ -1878,7 +1937,16 @@ pub trait Mob: EntityBase + Send + Sync {
         self.get_entity().is_sneaking()
     }
 
-    fn remove_when_far_away(&self, _distance_sq: f64) -> bool {
+    fn remove_when_far_away(&self, distance_sq: f64) -> bool {
+        if self
+            .as_raider()
+            .is_some_and(raider::Raider::has_active_raid)
+        {
+            return false;
+        }
+        if let Some(patrol) = self.as_patrolling_monster() {
+            return !patrol.is_patrolling() || distance_sq > 16_384.0;
+        }
         self.as_animal().is_none()
     }
 
@@ -2245,6 +2313,24 @@ pub trait Mob: EntityBase + Send + Sync {
         false
     }
 
+    fn default_can_use_portal(&self) -> bool {
+        let entity = self.get_entity();
+        !entity.is_removed()
+            && !entity.has_vehicle()
+            && self.get_mob_entity().living_entity.is_alive()
+            && entity.pose.load() != pumpkin_data::entity::EntityPose::Sleeping
+    }
+
+    /// See [`EntityBase::can_use_portal`].
+    fn mob_can_use_portal(&self) -> bool {
+        self.default_can_use_portal()
+    }
+
+    /// See [`EntityBase::is_affected_by_blocks`].
+    fn mob_is_affected_by_blocks(&self) -> bool {
+        self.get_entity().is_affected_by_blocks()
+    }
+
     /// See [`EntityBase::on_flap`].
     fn mob_on_flap(&self) {}
 
@@ -2335,6 +2421,11 @@ pub trait Mob: EntityBase + Send + Sync {
     }
 
     fn pick_up_item(&self, item: &crate::entity::item::ItemEntity) {
+        if let Some(raider) = self.as_raider()
+            && raider::try_pick_up_raid_banner(raider, item)
+        {
+            return;
+        }
         equipment::pick_up_item_as_equipment(self, item);
     }
 
@@ -2418,6 +2509,14 @@ pub trait Mob: EntityBase + Send + Sync {
 
     fn get_preferred_weapon_type(&self) -> Option<&'static pumpkin_data::tag::Tag> {
         None
+    }
+
+    fn get_inventory_slot(&self, _slot: usize) -> Option<ItemStack> {
+        None
+    }
+
+    fn set_inventory_slot(&self, _slot: usize, _stack: ItemStack) -> bool {
+        false
     }
 
     fn can_replace_current_item(
@@ -2510,6 +2609,26 @@ pub trait Mob: EntityBase + Send + Sync {
 
     fn do_hurt_target(&self, target: &dyn EntityBase) -> bool {
         self.get_mob_entity().try_attack(self.get_entity(), target)
+    }
+
+    /// Called on a melee attacker when `defender` blocks the hit with an item (e.g. a shield).
+    fn blocked_by_item(&self, _defender: &dyn EntityBase) {}
+
+    /// Updates goal control flags based on vehicle and controlling passenger.
+    fn update_control_flags(&self) {
+        let no_controller = self
+            .get_controlling_passenger()
+            .is_none_or(|passenger| passenger.get_mob().is_none());
+        let mob_entity = self.get_mob_entity();
+        let not_in_boat = mob_entity
+            .living_entity
+            .entity
+            .get_vehicle()
+            .is_none_or(|vehicle| !(vehicle.as_ref() as &dyn std::any::Any).is::<BoatEntity>());
+        let goals = &mob_entity.goals_selector;
+        goals.set_control_enabled(Controls::MOVE, no_controller);
+        goals.set_control_enabled(Controls::LOOK, no_controller);
+        goals.set_control_enabled(Controls::JUMP, no_controller && not_in_boat);
     }
 
     fn do_push(&self, _entity: &Arc<dyn EntityBase>) {}
@@ -2928,6 +3047,9 @@ pub trait Mob: EntityBase + Send + Sync {
 
     fn mob_read_nbt(&self, _nbt: &NbtCompound) {}
 
+    /// Hook called when a custom name is applied to this mob (vanilla `Entity.setCustomName`).
+    fn on_custom_name_changed(&self, _name: &pumpkin_util::text::TextComponent) {}
+
     fn mob_remove_nbt(&self, _removed: &[Box<str>]) {}
 
     /// Drops a target the mob is not allowed to attack, such as a creative player.
@@ -3165,8 +3287,8 @@ pub trait Mob: EntityBase + Send + Sync {
 
     /// Vanilla `instanceof Monster`. No ageable mob is one, which keeps zombie horses
     /// and camel husks out despite their category. Monster category mobs that extend
-    /// `Mob` or `AbstractGolem` instead (ghast, phantom, shulker, ender dragon, slimes)
-    /// override this.
+    /// `Mob` or `AbstractGolem` instead (ghast, phantom, shulker, ender dragon, slimes,
+    /// sulfur cube) override this.
     fn is_monster_class(&self) -> bool {
         self.as_ageable().is_none()
             && self.get_entity().entity_type.category == &pumpkin_data::entity::MobCategory::MONSTER
@@ -3277,6 +3399,14 @@ impl<T: Mob + Send + 'static> EntityBase for T {
 
     fn is_flapping(&self) -> bool {
         self.mob_is_flapping()
+    }
+
+    fn can_use_portal(&self) -> bool {
+        self.mob_can_use_portal()
+    }
+
+    fn is_affected_by_blocks(&self) -> bool {
+        self.mob_is_affected_by_blocks()
     }
 
     fn on_flap(&self) {
@@ -3435,13 +3565,16 @@ impl<T: Mob + Send + 'static> EntityBase for T {
             return;
         }
 
+        if let Some(raider) = self.as_raider() {
+            raider::tick_raider(raider);
+        }
         mob_entity.living_entity.tick(caller, server);
         self.post_tick();
         if mob_entity.living_entity.entity.tick_count.load(Relaxed)
             % MobEntity::CONTROL_FLAGS_UPDATE_INTERVAL
             == 0
         {
-            mob_entity.update_control_flags(self);
+            self.update_control_flags();
         }
     }
 
@@ -3485,6 +3618,9 @@ impl<T: Mob + Send + 'static> EntityBase for T {
         );
         self.post_damage_with_context(damage_type, source, cause);
         if damaged {
+            if let Some(raider) = self.as_raider() {
+                raider::on_raider_damaged(raider, cause.or(source));
+            }
             return self.on_damage_with_context(damage_type, source, cause);
         }
         damaged
@@ -4328,7 +4464,7 @@ mod lifecycle_tests {
                 goals.add_goal(0, Box::new(ControlProbe(control, observed.clone())));
             }
         }
-        entity.update_control_flags(mob);
+        mob.update_control_flags();
         GoalSelector::tick(&entity.goals_selector, mob);
         ran.map(|ran| ran.load(Relaxed))
     }

@@ -7,7 +7,7 @@ fn alternatives_use_the_first_matching_child() {
         )
         .unwrap();
     for seed in 0..8 {
-        let drops = generate_dynamic_loot(&table, seed);
+        let drops = generate_dynamic_loot(&table, Some(seed));
         assert_eq!(drops.len(), 4);
         assert!(drops.iter().all(|stack| stack.item == &Item::STONE));
     }
@@ -22,7 +22,10 @@ fn entity_predicates_do_not_match_a_missing_entity() {
     ] {
         let table = get_loot_table(key).unwrap();
         for seed in 0..8 {
-            assert!(table.generate_loot(seed).is_empty(), "{key}, seed {seed}");
+            assert!(
+                table.generate_loot(Some(seed)).is_empty(),
+                "{key}, seed {seed}"
+            );
         }
     }
 }
@@ -52,8 +55,8 @@ fn assert_drops(
     let static_table = get_loot_table(key).unwrap();
     for seed in 0..16 {
         for drops in [
-            static_table.generate_loot_with_context(seed, params),
-            generate_dynamic_loot_with_context(&dynamic, seed, params),
+            static_table.generate_loot_with_context(Some(seed), params),
+            generate_dynamic_loot_with_context(&dynamic, Some(seed), params),
         ] {
             assert_eq!(drops.len(), expected.len(), "{key}, seed {seed}");
             for (stack, (item, count)) in drops.iter().zip(expected) {
@@ -175,8 +178,8 @@ async fn component_predicates_use_the_current_entity_color() {
             };
             for seed in 0..8 {
                 for drops in [
-                    table.generate_loot_with_context(seed, &params),
-                    generate_dynamic_loot_with_context(&dynamic, seed, &params),
+                    table.generate_loot_with_context(Some(seed), &params),
+                    generate_dynamic_loot_with_context(&dynamic, Some(seed), &params),
                 ] {
                     let wool_drops: Vec<_> = drops
                         .iter()
@@ -237,7 +240,7 @@ async fn damage_source_predicates_use_the_attackers_components() {
 #[test]
 fn conditions_are_expanded_again_for_each_roll() {
     let table = parse_loot_table(r#"{"pools":[{"rolls":128,"entries":[{"type":"minecraft:alternatives","children":[{"type":"minecraft:item","name":"minecraft:stone","condition":{"type":"minecraft:random_chance","chance":0.5}},{"type":"minecraft:item","name":"minecraft:diamond"}]}]}]}"#).unwrap();
-    let drops = generate_dynamic_loot(&table, 0);
+    let drops = generate_dynamic_loot(&table, Some(0));
     assert_eq!(drops.len(), 128);
     assert!(drops.iter().any(|stack| stack.item == &Item::STONE));
     assert!(drops.iter().any(|stack| stack.item == &Item::DIAMOND));
@@ -257,7 +260,7 @@ fn empty_entries_preserve_their_conditions() {
             r#"{{"pools":[{{"entries":[{{"type":"minecraft:alternatives","children":[{entry},{{"type":"minecraft:item","name":"minecraft:diamond","weight":{fallback_weight}}}]}}]}}]}}"#
         );
         let table = parse_loot_table(&json).unwrap();
-        let drops = generate_dynamic_loot(&table, 0);
+        let drops = generate_dynamic_loot(&table, Some(0));
         assert_eq!(drops.len(), usize::from(expected.is_some()));
         if let Some(item) = expected {
             assert_eq!(drops[0].item, item);
@@ -268,7 +271,7 @@ fn empty_entries_preserve_their_conditions() {
 #[test]
 fn nested_tables_keep_rolls_and_modifier_order() {
     let table = parse_loot_table(r#"{"modifier":{"type":"minecraft:set_count","count":4,"add":true},"pools":[{"modifier":{"type":"minecraft:set_count","count":3,"add":true},"entries":[{"type":"minecraft:alternatives","modifier":{"type":"minecraft:set_count","count":1,"add":true},"children":[{"type":"minecraft:loot_table","value":{"pools":[{"rolls":3,"entries":[{"type":"minecraft:item","name":"minecraft:diamond","modifier":{"type":"minecraft:set_count","count":2}}]}]}}]}]}]}"#).unwrap();
-    let drops = generate_dynamic_loot(&table, 0);
+    let drops = generate_dynamic_loot(&table, Some(0));
     assert_eq!(drops.len(), 3);
     assert!(
         drops
@@ -295,8 +298,8 @@ fn immature_wheat_only_drops_one_seed() {
         };
         for seed in 0..16 {
             for drops in [
-                table.generate_loot_with_context(seed, &params),
-                generate_dynamic_loot_with_context(&dynamic, seed, &params),
+                table.generate_loot_with_context(Some(seed), &params),
+                generate_dynamic_loot_with_context(&dynamic, Some(seed), &params),
             ] {
                 assert_eq!(drops.len(), 1, "age {age}, seed {seed}");
                 assert_eq!(drops[0].item, &Item::WHEAT_SEEDS);
@@ -314,8 +317,8 @@ fn immature_wheat_only_drops_one_seed() {
     };
     for seed in 0..16 {
         for drops in [
-            table.generate_loot_with_context(seed, &params),
-            generate_dynamic_loot_with_context(&dynamic, seed, &params),
+            table.generate_loot_with_context(Some(seed), &params),
+            generate_dynamic_loot_with_context(&dynamic, Some(seed), &params),
         ] {
             assert_eq!(drops[0].item, &Item::WHEAT);
             assert_eq!(drops[0].item_count, 1);
@@ -331,7 +334,7 @@ fn weather_checks_do_not_become_unconditional_alternatives() {
     for (raining, expected) in [(false, &Item::STONE), (true, &Item::DIAMOND)] {
         let drops = generate_dynamic_loot_with_context(
             &table,
-            0,
+            Some(0),
             &LootContextParameters {
                 is_raining: Some(raining),
                 ..Default::default()
@@ -351,7 +354,7 @@ fn unknown_conditions_and_invalid_entries_do_not_change_alternatives() {
             r#"{{"pools":[{{"entries":[{{"type":"minecraft:alternatives","children":[{{"type":"minecraft:item","name":"minecraft:diamond","condition":{condition}}},{{"type":"minecraft:item","name":"minecraft:stone"}}]}}]}}]}}"#
         );
         let table = parse_loot_table(&json).unwrap();
-        assert_eq!(generate_dynamic_loot(&table, 0)[0].item, &Item::STONE);
+        assert_eq!(generate_dynamic_loot(&table, Some(0))[0].item, &Item::STONE);
     }
     assert!(parse_loot_table(r#"{"pools":[{"entries":[{"type":"minecraft:alternatives","children":[{"type":"minecraft:item"},{"type":"minecraft:item","name":"minecraft:stone"}]}]}]}"#).is_none());
 }
@@ -379,7 +382,7 @@ fn group_and_sequence_preserve_partial_expansion() {
             r#"{{"pools":[{{"entries":[{{"type":"minecraft:alternatives","children":[{first},{{"type":"minecraft:item","name":"minecraft:diamond","weight":{fallback_weight}}}]}}]}}]}}"#
         );
         let table = parse_loot_table(&json).unwrap();
-        let drops = generate_dynamic_loot(&table, 0);
+        let drops = generate_dynamic_loot(&table, Some(0));
         assert_eq!(drops.len(), 1);
         assert_eq!(drops[0].item, expected);
     }
@@ -405,8 +408,8 @@ fn amethyst_tool_tag_selects_the_right_alternative() {
             ..Default::default()
         };
         for drops in [
-            table.generate_loot_with_context(0, &params),
-            generate_dynamic_loot_with_context(&dynamic, 0, &params),
+            table.generate_loot_with_context(Some(0), &params),
+            generate_dynamic_loot_with_context(&dynamic, Some(0), &params),
         ] {
             assert_eq!(drops.len(), 1);
             assert_eq!(drops[0].item, expected);
@@ -419,7 +422,7 @@ fn amethyst_tool_tag_selects_the_right_alternative() {
         tool: Some(silk),
         ..Default::default()
     };
-    let drops = table.generate_loot_with_context(0, &params);
+    let drops = table.generate_loot_with_context(Some(0), &params);
     assert_eq!(drops[0].item, &Item::AMETHYST_CLUSTER);
 }
 
@@ -429,7 +432,7 @@ fn luck_changes_quality_weights_and_bonus_rolls() {
     for seed in 0..16 {
         let drops = generate_dynamic_loot_with_context(
             &table,
-            seed,
+            Some(seed),
             &LootContextParameters {
                 luck: 4.0,
                 ..Default::default()
@@ -441,7 +444,7 @@ fn luck_changes_quality_weights_and_bonus_rolls() {
     let table = parse_loot_table(r#"{"pools":[{"entries":[{"type":"minecraft:item","name":"minecraft:stone","quality":2},{"type":"minecraft:item","name":"minecraft:diamond","quality":-2}]}]}"#).unwrap();
     let drops = generate_dynamic_loot_with_context(
         &table,
-        0,
+        Some(0),
         &LootContextParameters {
             luck: -1.0,
             ..Default::default()
@@ -467,8 +470,8 @@ fn binomial_stem_count_is_not_a_uniform_range() {
     };
     let mut total = 0u32;
     for seed in 0..2048 {
-        let drops = table.generate_loot_with_context(seed, &params);
-        let loaded = generate_dynamic_loot_with_context(&dynamic, seed, &params);
+        let drops = table.generate_loot_with_context(Some(seed), &params);
+        let loaded = generate_dynamic_loot_with_context(&dynamic, Some(seed), &params);
         let count: u32 = drops.iter().map(|stack| u32::from(stack.item_count)).sum();
         assert_eq!(
             count,
@@ -488,13 +491,13 @@ fn binomial_stem_count_is_not_a_uniform_range() {
 #[test]
 fn count_limit_precedes_explosion_decay() {
     let table = parse_loot_table(r#"{"pools":[{"entries":[{"type":"minecraft:item","name":"minecraft:glowstone_dust","modifier":[{"type":"minecraft:set_count","count":32},{"type":"minecraft:limit_count","limit":{"max":4}},{"type":"minecraft:explosion_decay"}]}]}]}"#).unwrap();
-    let intact = generate_dynamic_loot(&table, 0);
+    let intact = generate_dynamic_loot(&table, Some(0));
     assert_eq!(intact[0].item_count, 4);
     let mut surviving = 0u32;
     for seed in 0..128 {
         let drops = generate_dynamic_loot_with_context(
             &table,
-            seed,
+            Some(seed),
             &LootContextParameters {
                 explosion_radius: Some(2.0),
                 ..Default::default()
@@ -544,8 +547,10 @@ async fn enchanted_count_uses_the_attackers_allowed_equipment_and_float_rounding
     };
     let table = parse_loot_table(r#"{"pools":[{"entries":[{"type":"minecraft:item","name":"minecraft:diamond","modifier":[{"type":"minecraft:set_count","count":0},{"type":"minecraft:enchanted_count_increase","enchantment":"minecraft:looting","count":{"type":"minecraft:uniform","min":0.0,"max":1.0}}]}]}]}"#).unwrap();
     let mut bins = [0; 4];
-    for seed in 0..4096 {
-        let drops = generate_dynamic_loot_with_context(&table, seed, &params);
+    for seed in 0..4096i64 {
+        // Neighbouring seeds give a legacy random nearly the same first draw, so spread them.
+        let seed = seed.wrapping_mul(-7_046_029_254_386_353_131);
+        let drops = generate_dynamic_loot_with_context(&table, Some(seed), &params);
         let count = drops
             .first()
             .map_or(0, |stack| usize::from(stack.item_count));
@@ -564,12 +569,12 @@ async fn enchanted_count_uses_the_attackers_allowed_equipment_and_float_rounding
             r#"{{"pools":[{{"entries":[{{"type":"minecraft:item","name":"minecraft:diamond","modifier":[{{"type":"minecraft:set_count","count":{base}}},{{"type":"minecraft:enchanted_count_increase","enchantment":"minecraft:looting","count":{count},"limit":{limit}}}]}}]}}]}}"#
         );
         let table = parse_loot_table(&json).unwrap();
-        let drops = generate_dynamic_loot_with_context(&table, 0, &params);
+        let drops = generate_dynamic_loot_with_context(&table, Some(0), &params);
         assert_eq!(drops[0].item_count, expected);
         assert!(
             generate_dynamic_loot_with_context(
                 &table,
-                0,
+                Some(0),
                 &LootContextParameters {
                     tool: params.tool.clone(),
                     ..Default::default()
@@ -589,7 +594,7 @@ async fn enchanted_count_uses_the_attackers_allowed_equipment_and_float_rounding
         .get_mut(&EquipmentSlot::MAIN_HAND)
         .unwrap()
         .item_count = 0;
-    assert!(generate_dynamic_loot_with_context(&table, 0, &params).is_empty());
+    assert!(generate_dynamic_loot_with_context(&table, Some(0), &params).is_empty());
 }
 
 #[test]
@@ -601,7 +606,7 @@ fn match_tool_distinguishes_missing_and_present_empty_tools() {
     ] {
         let drops = generate_dynamic_loot_with_context(
             &table,
-            0,
+            Some(0),
             &LootContextParameters {
                 tool,
                 ..Default::default()
@@ -629,7 +634,7 @@ async fn component_predicates_do_not_discard_the_existing_fire_condition() {
             ..Default::default()
         };
         assert_eq!(
-            generate_dynamic_loot_with_context(&table, 0, &params)[0].item,
+            generate_dynamic_loot_with_context(&table, Some(0), &params)[0].item,
             expected
         );
     }
@@ -691,8 +696,8 @@ async fn double_plants_keep_their_adjacent_half_location_checks() {
                 ..Default::default()
             };
             for drops in [
-                table.generate_loot_with_context(0, &params),
-                generate_dynamic_loot_with_context(&loaded, 0, &params),
+                table.generate_loot_with_context(Some(0), &params),
+                generate_dynamic_loot_with_context(&loaded, Some(0), &params),
             ] {
                 assert_eq!(drops.len(), 1);
                 assert_eq!(drops[0].item, expected);
@@ -707,7 +712,11 @@ async fn double_plants_keep_their_adjacent_half_location_checks() {
             tool: Some(ItemStack::new(1, &Item::SHEARS)),
             ..Default::default()
         };
-        assert!(table.generate_loot_with_context(0, &params).is_empty());
+        assert!(
+            table
+                .generate_loot_with_context(Some(0), &params)
+                .is_empty()
+        );
     }
     world.level.shutdown().await;
 }
@@ -715,7 +724,7 @@ async fn double_plants_keep_their_adjacent_half_location_checks() {
 #[test]
 fn negative_uniform_bonus_multiplier_keeps_the_base_count() {
     for seed in 0..32 {
-        let mut rng = Xoroshiro::from_seed(seed);
+        let mut rng = RandomGenerator::Xoroshiro(Xoroshiro::from_seed(seed));
         assert_eq!(
             apply_bonus_formula(2, LootBonusFormula::UniformBonusCount(-3), 3, &mut rng),
             2
@@ -743,7 +752,7 @@ fn count_modifiers_preserve_integer_and_clamp_boundaries() {
             r#"{{"pools":[{{"entries":[{{"type":"minecraft:item","name":"minecraft:diamond","modifier":{modifiers}}}]}}]}}"#
         );
         let table = parse_loot_table(&json).unwrap();
-        let drops = generate_dynamic_loot(&table, 0);
+        let drops = generate_dynamic_loot(&table, Some(0));
         assert_eq!(drops.len(), 1);
         assert_eq!(drops[0].item_count, expected);
     }
@@ -759,13 +768,13 @@ fn empty_location_and_state_predicates_preserve_their_context_requirements() {
             r#"{{"pools":[{{"entries":[{{"type":"minecraft:alternatives","children":[{{"type":"minecraft:item","name":"minecraft:diamond","condition":{condition}}},{{"type":"minecraft:item","name":"minecraft:stone"}}]}}]}}]}}"#
         );
         let table = parse_loot_table(&json).unwrap();
-        assert_eq!(generate_dynamic_loot(&table, 0)[0].item, &Item::STONE);
+        assert_eq!(generate_dynamic_loot(&table, Some(0))[0].item, &Item::STONE);
         let params = LootContextParameters {
             position: Some(Vector3::default()),
             ..Default::default()
         };
         assert_eq!(
-            generate_dynamic_loot_with_context(&table, 0, &params)[0].item,
+            generate_dynamic_loot_with_context(&table, Some(0), &params)[0].item,
             &Item::DIAMOND
         );
     }
@@ -773,7 +782,7 @@ fn empty_location_and_state_predicates_preserve_their_context_requirements() {
     assert_eq!(
         generate_dynamic_loot_with_context(
             &table,
-            0,
+            Some(0),
             &LootContextParameters {
                 block_state: Some(pumpkin_data::Block::STONE.default_state),
                 ..Default::default()
@@ -805,14 +814,14 @@ async fn random_chance_with_looting_respects_level_and_multiplier() {
     let table = parse_loot_table(json).unwrap();
 
     let no_looting_params = LootContextParameters::default();
-    let drops = generate_dynamic_loot_with_context(&table, 0, &no_looting_params);
+    let drops = generate_dynamic_loot_with_context(&table, Some(0), &no_looting_params);
     assert!(drops.is_empty());
 
     let looting_params = LootContextParameters {
         killer_entity: Some(attacker.as_ref()),
         ..Default::default()
     };
-    let drops = generate_dynamic_loot_with_context(&table, 0, &looting_params);
+    let drops = generate_dynamic_loot_with_context(&table, Some(0), &looting_params);
     assert_eq!(drops.len(), 1);
     assert_eq!(drops[0].item, &Item::DIAMOND);
 }
@@ -831,11 +840,12 @@ fn survives_explosion_and_decay_at_or_below_one_radius_preserves_drops() {
             ..Default::default()
         };
         for seed in 0..10 {
-            let drops_cond = generate_dynamic_loot_with_context(&table_condition, seed, &params);
+            let drops_cond =
+                generate_dynamic_loot_with_context(&table_condition, Some(seed), &params);
             assert_eq!(drops_cond.len(), 1, "radius {radius:?}, seed {seed}");
             assert_eq!(drops_cond[0].item, &Item::DIAMOND);
 
-            let drops_decay = generate_dynamic_loot_with_context(&table_decay, seed, &params);
+            let drops_decay = generate_dynamic_loot_with_context(&table_decay, Some(seed), &params);
             assert_eq!(drops_decay.len(), 1, "radius {radius:?}, seed {seed}");
             assert_eq!(drops_decay[0].item_count, 10);
         }
@@ -874,7 +884,7 @@ async fn entity_properties_evaluates_flags_distance_and_type_specific() {
         ..Default::default()
     };
     assert_eq!(
-        generate_dynamic_loot_with_context(&table_sneaking, 0, &params_sheep).len(),
+        generate_dynamic_loot_with_context(&table_sneaking, Some(0), &params_sheep).len(),
         1
     );
 
@@ -884,7 +894,7 @@ async fn entity_properties_evaluates_flags_distance_and_type_specific() {
         .entity
         .sneaking
         .store(false, Ordering::Relaxed);
-    assert!(generate_dynamic_loot_with_context(&table_sneaking, 0, &params_sheep).is_empty());
+    assert!(generate_dynamic_loot_with_context(&table_sneaking, Some(0), &params_sheep).is_empty());
 
     // Test distance: horizontal
     let dist_json = r#"{"pools":[{"entries":[{"type":"minecraft:item","name":"minecraft:diamond","conditions":[{"condition":"minecraft:entity_properties","entity":"this","predicate":{"distance":{"horizontal":{"min":9.0,"max":11.0}}}}]}]}]}"#;
@@ -895,7 +905,7 @@ async fn entity_properties_evaluates_flags_distance_and_type_specific() {
         ..Default::default()
     };
     assert_eq!(
-        generate_dynamic_loot_with_context(&table_dist, 0, &params_cube).len(),
+        generate_dynamic_loot_with_context(&table_dist, Some(0), &params_cube).len(),
         1
     );
 
@@ -903,12 +913,12 @@ async fn entity_properties_evaluates_flags_distance_and_type_specific() {
     let size_json = r#"{"pools":[{"entries":[{"type":"minecraft:item","name":"minecraft:diamond","conditions":[{"condition":"minecraft:entity_properties","entity":"this","predicate":{"type_specific":{"type":"minecraft:slime","size":4}}}]}]}]}"#;
     let table_size = parse_loot_table(size_json).unwrap();
     assert_eq!(
-        generate_dynamic_loot_with_context(&table_size, 0, &params_cube).len(),
+        generate_dynamic_loot_with_context(&table_size, Some(0), &params_cube).len(),
         1
     );
 
     cube.slime.set_size(1, false);
-    assert!(generate_dynamic_loot_with_context(&table_size, 0, &params_cube).is_empty());
+    assert!(generate_dynamic_loot_with_context(&table_size, Some(0), &params_cube).is_empty());
 }
 
 #[test]
@@ -927,7 +937,7 @@ fn match_tool_evaluates_damage_durability_and_enchantments() {
         ..Default::default()
     };
     assert_eq!(
-        generate_dynamic_loot_with_context(&table, 0, &params_matching).len(),
+        generate_dynamic_loot_with_context(&table, Some(0), &params_matching).len(),
         1
     );
 
@@ -937,7 +947,34 @@ fn match_tool_evaluates_damage_durability_and_enchantments() {
         tool: Some(no_silk),
         ..Default::default()
     };
-    assert!(generate_dynamic_loot_with_context(&table, 0, &params_no_silk).is_empty());
+    assert!(generate_dynamic_loot_with_context(&table, Some(0), &params_no_silk).is_empty());
+}
+
+#[test]
+fn filtered_keeps_only_maps_with_a_map_id() {
+    use pumpkin_data::data_component_impl::MapIdImpl;
+
+    let filter = r#"{"type":"minecraft:filtered","item_filter":{"predicates":{"minecraft:map_id":{}}},"on_fail":{"type":"minecraft:discard"}}"#;
+    let table = |modifiers: &str| {
+        parse_loot_table(&format!(
+            r#"{{"pools":[{{"rolls":1,"entries":[{{"type":"minecraft:item","name":"minecraft:buried_treasure_map","modifier":[{modifiers}]}}]}}]}}"#
+        ))
+        .unwrap()
+    };
+
+    assert!(generate_dynamic_loot(&table(filter), Some(0)).is_empty());
+
+    let drops = generate_dynamic_loot(
+        &table(&format!(
+            r#"{{"type":"minecraft:set_components","components":{{"minecraft:map_id":7}}}},{filter}"#
+        )),
+        Some(0),
+    );
+    assert_eq!(drops.len(), 1);
+    assert_eq!(
+        drops[0].get_data_component::<MapIdImpl>(),
+        Some(&MapIdImpl { id: 7 })
+    );
 }
 
 #[test]
@@ -950,7 +987,7 @@ fn time_check_and_predicate_reference_evaluation() {
         ..Default::default()
     };
     assert_eq!(
-        generate_dynamic_loot_with_context(&table_time, 0, &day_params).len(),
+        generate_dynamic_loot_with_context(&table_time, Some(0), &day_params).len(),
         1
     );
 
@@ -958,7 +995,7 @@ fn time_check_and_predicate_reference_evaluation() {
         world_time: 20000,
         ..Default::default()
     };
-    assert!(generate_dynamic_loot_with_context(&table_time, 0, &night_params).is_empty());
+    assert!(generate_dynamic_loot_with_context(&table_time, Some(0), &night_params).is_empty());
 
     let shears = ItemStack::new(1, &Item::SHEARS);
     let params_shears = LootContextParameters {
@@ -988,7 +1025,12 @@ fn loot_fill_skips_occupied_slots() {
         ItemStack::EMPTY.clone(),
         ItemStack::EMPTY.clone(),
     ];
-    place_items_in_slots(&mut slots, vec![ItemStack::new(1, &Item::STONE)], 1);
+    let mut random = RandomGenerator::Xoroshiro(Xoroshiro::from_seed(1));
+    place_items_in_slots(
+        &mut slots,
+        vec![ItemStack::new(1, &Item::STONE)],
+        &mut random,
+    );
     assert_eq!(slots[0].item.id, Item::DIAMOND.id);
     assert_eq!(slots[0].item_count, 8);
     let placed = slots
@@ -1008,9 +1050,10 @@ fn unpack_loot_into_slots_preserves_concurrent_inserts() {
         ItemStack::EMPTY.clone(),
         ItemStack::EMPTY.clone(),
     ]);
-    let key = unpack_loot_into_slots(&loot_table, 1, &items, |key, _seed| {
+    let mut random = RandomGenerator::Xoroshiro(Xoroshiro::from_seed(1));
+    let key = unpack_loot_into_slots(&loot_table, 1, &items, |key, _seed, place| {
         assert_eq!(key, "minecraft:chests/simple_dungeon");
-        vec![ItemStack::new(1, &Item::STONE)]
+        place(vec![ItemStack::new(1, &Item::STONE)], &mut random);
     });
     assert_eq!(key.as_deref(), Some("minecraft:chests/simple_dungeon"));
     assert!(loot_table.lock().unwrap().is_none());
@@ -1024,8 +1067,8 @@ fn unpack_loot_into_slots_preserves_concurrent_inserts() {
         1
     );
     assert!(
-        unpack_loot_into_slots(&loot_table, 1, &items, |_, _| {
-            vec![ItemStack::new(1, &Item::GOLD_INGOT)]
+        unpack_loot_into_slots(&loot_table, 1, &items, |_, _, place| {
+            place(vec![ItemStack::new(1, &Item::GOLD_INGOT)], &mut random);
         })
         .is_none()
     );
@@ -1036,4 +1079,37 @@ fn unpack_loot_into_slots_preserves_concurrent_inserts() {
             .iter()
             .all(|stack| stack.item.id != Item::GOLD_INGOT.id)
     );
+}
+
+#[test]
+fn trial_chamber_rewards_enchant_items_and_books() {
+    use pumpkin_data::Enchantment;
+    use pumpkin_data::data_component_impl::StoredEnchantmentsImpl;
+
+    let table = get_loot_table("chests/trial_chambers/reward_ominous_rare").unwrap();
+    let mut wind_burst_books = 0;
+    for seed in 0..256 {
+        for stack in table.generate_loot(Some(seed)) {
+            assert_ne!(stack.item, &Item::BOOK, "seed {seed}");
+            if stack.item == &Item::ENCHANTED_BOOK {
+                let stored = stack
+                    .get_data_component::<StoredEnchantmentsImpl>()
+                    .unwrap();
+                assert_eq!(stored.enchantment.len(), 1, "seed {seed}");
+                assert!(!stack.has_enchantments(), "seed {seed}");
+                if stored.enchantment[0] == (&Enchantment::WIND_BURST, 1) {
+                    wind_burst_books += 1;
+                }
+            } else if [
+                &Item::CROSSBOW,
+                &Item::DIAMOND_AXE,
+                &Item::DIAMOND_CHESTPLATE,
+            ]
+            .contains(&stack.item)
+            {
+                assert!(stack.has_enchantments(), "seed {seed}");
+            }
+        }
+    }
+    assert!(wind_burst_books > 0);
 }

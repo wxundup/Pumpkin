@@ -256,6 +256,10 @@ impl Generator {
                         });
                         quote! { LootFunctionKind::SetStewEffect(std::borrow::Cow::Borrowed(&[#(#effects),*])) }
                     }
+                    LootFunctionKind::Modifier(ref modifier) => {
+                        let modifier = modifier.as_ref();
+                        quote! { LootFunctionKind::Modifier(std::borrow::Cow::Borrowed(#modifier)) }
+                    }
                 };
                 let condition = self.condition(&function.condition);
                 let enchantment = function.enchantment.as_ref().map_or_else(|| quote! {None}, |name| quote! {Some(#name)});
@@ -299,7 +303,14 @@ impl Generator {
     fn table(&mut self, table: &DynamicLootTable) -> TokenStream {
         let pools: Vec<_> = table.pools.iter().map(|pool| self.pool(pool)).collect();
         let functions = self.functions(&table.functions);
-        quote! { LootTable { pools: &[#(#pools),*], functions: #functions } }
+        let random_sequence = match &table.random_sequence {
+            Some(id) => {
+                let id = id.to_string();
+                quote! { Some(#id) }
+            }
+            None => quote! { None },
+        };
+        quote! { LootTable { pools: &[#(#pools),*], functions: #functions, random_sequence: #random_sequence } }
     }
 }
 

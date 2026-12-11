@@ -515,6 +515,18 @@ fn java_array_hash(data: &[u8]) -> i32 {
     hash
 }
 
+/// The bucket Java's `HashMap` puts a key with `hashCode` `hash` in, at the default capacity grown for `len` entries.
+/// Iteration walks buckets in order; keys in one bucket stay in insertion order.
+#[must_use]
+pub const fn java_hash_map_bucket(hash: i32, len: usize) -> usize {
+    let mut capacity = 16;
+    while len > capacity / 4 * 3 {
+        capacity *= 2;
+    }
+    let hash = hash.cast_unsigned();
+    (hash ^ (hash >> 16)) as usize & (capacity - 1)
+}
+
 #[must_use]
 pub fn java_string_hash(string: &str) -> i32 {
     let mut result = 0i32;
@@ -524,6 +536,65 @@ pub fn java_string_hash(string: &str) -> i32 {
             .wrapping_add(char_encoding as i32);
     }
     result
+}
+
+pub use pumpkin_nbt::java_number_to_string;
+
+/// Java `String.format(Locale.ROOT, "%.<precision>f", value)`: rounds the shortest round-trip digits half up.
+#[must_use]
+pub fn java_format_fixed(value: f64, precision: usize) -> String {
+    if !value.is_finite() {
+        return java_number_to_string(value);
+    }
+    let scientific = format!("{:e}", value.abs());
+    let (mantissa, exponent) = scientific.split_once('e').unwrap_or((&scientific, "0"));
+    let mut digits: Vec<u8> = mantissa
+        .bytes()
+        .filter(u8::is_ascii_digit)
+        .map(|d| d - b'0')
+        .collect();
+    let integer_digits = exponent.parse::<i64>().unwrap_or(0) + 1;
+    if integer_digits < 1 {
+        digits.splice(0..0, std::iter::repeat_n(0, (1 - integer_digits) as usize));
+    }
+    let mut point = integer_digits.max(1) as usize;
+    let keep = point + precision;
+    digits.resize(digits.len().max(keep + 1), 0);
+    let round_up = digits[keep] >= 5;
+    digits.truncate(keep);
+    if round_up {
+        let mut index = keep;
+        loop {
+            if index == 0 {
+                digits.insert(0, 1);
+                point += 1;
+                break;
+            }
+            index -= 1;
+            if digits[index] == 9 {
+                digits[index] = 0;
+            } else {
+                digits[index] += 1;
+                break;
+            }
+        }
+    }
+    let text = |range: &[u8]| {
+        range
+            .iter()
+            .map(|d| char::from(b'0' + d))
+            .collect::<String>()
+    };
+    let sign = if value.is_sign_negative() { "-" } else { "" };
+    if precision == 0 {
+        format!("{sign}{}", text(&digits[..point]))
+    } else {
+        format!(
+            "{sign}{}.{}",
+            text(&digits[..point]),
+            text(&digits[point..])
+        )
+    }
 }
 
 macro_rules! vector_codec_impl {
@@ -601,4 +672,30 @@ fn java_hash() {
     for (string, _, value) in values {
         assert_eq!(java_array_hash(string.as_bytes()), value);
     }
+}
+
+#[test]
+fn java_number_strings() {
+    assert_eq!(java_number_to_string(5.999_997E7f32), "5.999997E7");
+    assert_eq!(java_number_to_string(2.999_998_4E7f64), "2.9999984E7");
+    assert_eq!(java_number_to_string(1.0E7f64), "1.0E7");
+    assert_eq!(java_number_to_string(9_999_999.0f64), "9999999.0");
+    assert_eq!(java_number_to_string(0.001f32), "0.001");
+    assert_eq!(java_number_to_string(1.0E-4f64), "1.0E-4");
+    assert_eq!(java_number_to_string(-0.0f64), "-0.0");
+    assert_eq!(java_number_to_string(f32::NEG_INFINITY), "-Infinity");
+    assert_eq!(java_number_to_string(f64::NAN), "NaN");
+}
+
+#[test]
+fn java_fixed_strings() {
+    assert_eq!(java_format_fixed(86.5, 0), "87");
+    assert_eq!(java_format_fixed(0.125, 2), "0.13");
+    assert_eq!(java_format_fixed(0.15, 1), "0.2");
+    assert_eq!(java_format_fixed(9.999, 2), "10.00");
+    assert_eq!(java_format_fixed(5.999_997E7f32.into(), 0), "59999968");
+    assert_eq!(java_format_fixed(0.001, 2), "0.00");
+    assert_eq!(java_format_fixed(-0.001, 2), "-0.00");
+    assert_eq!(java_format_fixed(0.1f32.into(), 2), "0.10");
+    assert_eq!(java_format_fixed(1.0E-7, 3), "0.000");
 }

@@ -37,6 +37,8 @@ use pumpkin_protocol::codec::recipe::DynamicRecipe;
 use pumpkin_util::loot_table::DynamicLootTable;
 
 use crate::command::context::command_source::CommandSource;
+use crate::command::frame;
+use crate::command::source::{ResultValueTaker, ReturnValue};
 use crate::server::Server;
 use crate::server::recipe::RecipeManager;
 use crate::world::loot::LootTableHandle;
@@ -133,6 +135,9 @@ thread_local! {
     static FUNCTION_CHAIN_HIT_COMMAND_LIMIT: Cell<bool> = const { Cell::new(false) };
 }
 
+/// A function id with its lines, as stored.
+pub type ResolvedFunction = (String, Arc<[String]>);
+
 /// Why a function could not be executed.
 #[derive(Debug, PartialEq, Eq)]
 pub enum FunctionRunError {
@@ -206,12 +211,6 @@ impl Drop for FunctionChainGuard {
     }
 }
 
-/// True while inside a nested function call; nested calls must not report their own result.
-#[must_use]
-pub fn is_nested_function_call() -> bool {
-    FUNCTION_CHAIN_DEPTH.with(Cell::get) > 0
-}
-
 impl Default for DatapackManager {
     fn default() -> Self {
         Self::new()
@@ -250,8 +249,15 @@ impl DatapackManager {
         world_path: &Path,
         enabled_packs: &[String],
         recipe_manager: &RecipeManager,
+        check_command: function_loader::CommandCheck<'_>,
     ) {
-        self.load_all_with_dimensions(world_path, enabled_packs, recipe_manager, None);
+        self.load_all_with_dimensions(
+            world_path,
+            enabled_packs,
+            recipe_manager,
+            check_command,
+            None,
+        );
     }
 
     #[allow(clippy::too_many_lines)]
@@ -260,6 +266,7 @@ impl DatapackManager {
         world_path: &Path,
         enabled_packs: &[String],
         recipe_manager: &RecipeManager,
+        check_command: function_loader::CommandCheck<'_>,
         dimension_definitions: Option<&mut HashMap<String, serde_json::Value>>,
     ) {
         let datapacks_dir = world_path.join("datapacks");
@@ -267,11 +274,12 @@ impl DatapackManager {
         let mut loaded_packs_vec = Vec::new();
         let mut all_recipes: Vec<DynamicRecipe> = Vec::new();
         let mut all_functions: HashMap<String, Vec<String>> = HashMap::new();
-        let function_count = function_loader::load_test_functions(&mut all_functions);
+        let function_count =
+            function_loader::load_test_functions(&mut all_functions, check_command);
         if function_count > 0 {
             info!("Loaded {function_count} function(s)");
         }
-        let mut all_function_tags: HashMap<String, Vec<String>> = HashMap::new();
+        let mut all_function_tags: HashMap<String, Vec<function_loader::TagEntry>> = HashMap::new();
         let mut all_test_instances: TestInstanceRegistry = HashMap::new();
         let mut all_context_int_providers: ContextProviderRegistry = HashMap::new();
         let mut all_context_float_providers: ContextProviderRegistry = HashMap::new();
@@ -316,6 +324,7 @@ impl DatapackManager {
             HashMap::new();
 
         let mut acc = PackContentAccumulators {
+            check_command,
             recipes: &mut all_recipes,
             functions: &mut all_functions,
             function_tags: &mut all_function_tags,
@@ -348,6 +357,8 @@ impl DatapackManager {
             .loaded_packs
             .write()
             .unwrap_or_else(std::sync::PoisonError::into_inner) = loaded_packs_vec;
+        let all_function_tags =
+            function_loader::build_function_tags(&all_function_tags, &all_functions);
         let all_functions = share_function_bodies(all_functions);
         *self
             .functions
@@ -1109,6 +1120,22 @@ impl DatapackManager {
         ))
     }
 
+    /// The `pack.source.*` key vanilla `PackSource.decorate` appends to a pack's name.
+    #[must_use]
+    pub fn pack_source_key(pack: &str) -> &'static str {
+        let source = if pack.starts_with("file/") {
+            PackSource::World
+        } else if feature_packs()
+            .iter()
+            .any(|feature_pack| feature_pack.id == pack)
+        {
+            PackSource::Feature
+        } else {
+            PackSource::BuiltIn
+        };
+        source.translation_key()
+    }
+
     /// Vanilla `DataPackCommand.getPack`: a feature pack that requests flags can't be disabled.
     #[must_use]
     pub fn is_feature_pack(pack: &str) -> bool {
@@ -1350,18 +1377,76 @@ impl DatapackManager {
         names
     }
 
-    /// Runs every line of a function or function tag; also the single place chains are bounded.
+    /// Runs a function or function tag from the game loop, ignoring what the functions return,
+    /// and counts the commands run.
     pub fn execute_function(
         &self,
         server: &Arc<Server>,
         source: &CommandSource,
         name: &str,
     ) -> Result<usize, FunctionRunError> {
+        let source = source
+            .clone()
+            .with_silent()
+            .with_command_result_taker(ResultValueTaker::new());
+        let mut executed = 0;
+        for (id, lines) in self.resolve_functions(name)? {
+            if let Ok(lines) = function_loader::instantiate(&id, &lines, None) {
+                self.call_function(server, &source, &lines, &mut executed)?;
+            }
+        }
+        Ok(executed)
+    }
+
+    /// Vanilla `FunctionArgument.getFunctionCollection`: a missing tag resolves to no functions.
+    pub fn resolve_functions(&self, name: &str) -> Result<Vec<ResolvedFunction>, FunctionRunError> {
+        let functions_to_run = if let Some(tag_name) = name.strip_prefix('#') {
+            let tags = self
+                .function_tags
+                .read()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            tags.get(tag_name).cloned().unwrap_or_default()
+        } else {
+            let all_fns = self
+                .functions
+                .read()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            let Some(lines) = all_fns.get(name) else {
+                return Err(FunctionRunError::Unknown(format!(
+                    "Unknown function: {name}"
+                )));
+            };
+            return Ok(vec![(name.to_string(), Arc::clone(lines))]);
+        };
+
+        let all_fns = self
+            .functions
+            .read()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        Ok(functions_to_run
+            .into_iter()
+            .filter_map(|id| {
+                let lines = Arc::clone(all_fns.get(&id)?);
+                Some((id, lines))
+            })
+            .collect())
+    }
+
+    /// Vanilla `CallFunction`: runs the lines in a new frame as `source`, which must already be
+    /// silent and have no result callbacks, counts them into `executed` and returns what the
+    /// function returned.
+    pub fn call_function(
+        &self,
+        server: &Arc<Server>,
+        source: &CommandSource,
+        lines: &[String],
+        executed: &mut usize,
+    ) -> Result<Option<ReturnValue>, FunctionRunError> {
         let Ok(_guard) = FunctionChainGuard::enter() else {
             return Err(FunctionRunError::ChainLimitExceeded);
         };
-
-        self.visit_function_lines(name, |line| {
+        Self::call_lines(lines, |line| {
+            *executed += 1;
             server
                 .command_dispatcher
                 .load()
@@ -1369,67 +1454,27 @@ impl DatapackManager {
         })
     }
 
-    fn visit_function_lines(
-        &self,
-        name: &str,
+    fn call_lines(
+        lines: &[String],
         mut visit: impl FnMut(&str),
-    ) -> Result<usize, FunctionRunError> {
-        let (functions_to_run, is_tag) = if let Some(tag_name) = name.strip_prefix('#') {
-            let tags = self
-                .function_tags
-                .read()
-                .unwrap_or_else(std::sync::PoisonError::into_inner);
-            let Some(fns) = tags.get(tag_name) else {
-                return Err(FunctionRunError::Unknown(format!(
-                    "Unknown function tag: #{tag_name}"
-                )));
-            };
-            (fns.clone(), true)
-        } else {
-            (vec![name.to_string()], false)
-        };
-
-        let functions = {
-            let all_fns = self
-                .functions
-                .read()
-                .unwrap_or_else(std::sync::PoisonError::into_inner);
-            let mut functions = Vec::with_capacity(functions_to_run.len());
-            for fn_id in functions_to_run {
-                let Some(lines) = all_fns.get(&fn_id) else {
-                    if !is_tag {
-                        return Err(FunctionRunError::Unknown(format!(
-                            "Unknown function: {fn_id}"
-                        )));
-                    }
-                    continue;
-                };
-                functions.push(Arc::clone(lines));
+    ) -> Result<Option<ReturnValue>, FunctionRunError> {
+        let frame = frame::enter();
+        for line in lines {
+            if let Some(limit) = Self::boundary_limit() {
+                return Err(limit);
             }
-            functions
-        };
-
-        let mut total_executed = 0;
-        for lines in functions {
-            if let Some(error) = Self::boundary_limit() {
-                return Err(error);
+            if !FunctionChainGuard::count_command() {
+                return Err(FunctionRunError::CommandChainLimitExceeded);
             }
-            for line in lines.iter() {
-                if let Some(error) = Self::boundary_limit() {
-                    return Err(error);
-                }
-                if !FunctionChainGuard::count_command() {
-                    return Err(FunctionRunError::CommandChainLimitExceeded);
-                }
-                visit(line);
-                total_executed += 1;
-                if let Some(error) = Self::boundary_limit() {
-                    return Err(error);
-                }
+            visit(line);
+            if let Some(limit) = Self::boundary_limit() {
+                return Err(limit);
+            }
+            if frame::is_discarded() {
+                break;
             }
         }
-
-        Ok(total_executed)
+        Ok(frame.returned())
     }
 
     fn boundary_limit() -> Option<FunctionRunError> {
@@ -1498,6 +1543,28 @@ impl DatapackManager {
             })
             .map(|pack| pack.id)
             .collect()
+    }
+
+    /// Vanilla `ReloadCommand.discoverNewPacks` and `PackRepository.setSelected`.
+    pub fn discover_new_packs(server: &Server) {
+        let world_path = server.basic_config.get_world_path();
+        let available = available_packs(&world_path, false);
+        server.level_info.rcu(|level_info| {
+            let mut new_info = (**level_info).clone();
+            let packs = &mut new_info.data_packs;
+            for pack in &available {
+                if !packs.disabled.contains(&pack.id) && !packs.enabled.contains(&pack.id) {
+                    packs.enabled.push(pack.id.clone());
+                }
+            }
+            packs.enabled.retain(|id| {
+                available.iter().any(|pack| pack.id == *id)
+                    || is_world_archive_pack(&world_path, id)
+            });
+            packs.disabled =
+                disabled_packs(&world_path, &available, &packs.enabled, &packs.disabled);
+            new_info
+        });
     }
 
     pub fn find_pack_name(server: &Server, input: &str) -> Option<String> {
@@ -1880,9 +1947,10 @@ fn build_damage_type_registry(
 }
 
 struct PackContentAccumulators<'a> {
+    check_command: function_loader::CommandCheck<'a>,
     recipes: &'a mut Vec<DynamicRecipe>,
     functions: &'a mut HashMap<String, Vec<String>>,
-    function_tags: &'a mut HashMap<String, Vec<String>>,
+    function_tags: &'a mut HashMap<String, Vec<function_loader::TagEntry>>,
     test_instances: &'a mut TestInstanceRegistry,
     damage_types: &'a mut HashMap<String, DamageTypeDefinition>,
     context_int_providers: &'a mut ContextProviderRegistry,
@@ -2008,7 +2076,7 @@ fn load_enabled_packs(
         };
 
         let (description, pack_format, known_packs) = read_pack_mcmeta(&pack_path);
-        let counts = load_pack_contents(&pack_path, acc);
+        let counts = load_pack_contents(id, &pack_path, acc);
         info!(
             "Loaded {kind} '{name}': {} recipe(s), {} function(s), {} test instance(s), {} damage type(s), {} int provider(s), {} float provider(s), {} loot table(s), {} structure(s), {} template pool(s), {} processor list(s), {} dynamic registry entry/entries, {} trade set(s), {} trade(s), {} advancement(s), {} predicate(s), {} tag(s)",
             counts.recipes,
@@ -2045,6 +2113,7 @@ fn load_enabled_packs(
 /// and loot tables from a single datapack directory, returning per-pack counts as [`PackContentCounts`].
 #[allow(clippy::too_many_lines)]
 fn load_pack_contents(
+    pack_id: &str,
     pack_path: &Path,
     acc: &mut PackContentAccumulators<'_>,
 ) -> PackContentCounts {
@@ -2079,7 +2148,12 @@ fn load_pack_contents(
                 let fn_dir = ns_path.join(fn_sub);
                 if fn_dir.is_dir() {
                     let before = acc.functions.len();
-                    function_loader::load_functions_from_dir(&namespace, &fn_dir, acc.functions);
+                    function_loader::load_functions_from_dir(
+                        &namespace,
+                        &fn_dir,
+                        acc.functions,
+                        acc.check_command,
+                    );
                     counts.functions += acc.functions.len() - before;
                 }
             }
@@ -2088,6 +2162,7 @@ fn load_pack_contents(
             let tags_dir = ns_path.join("tags");
             if tags_dir.is_dir() {
                 function_loader::load_function_tags_from_dir(
+                    pack_id,
                     &namespace,
                     &tags_dir,
                     acc.function_tags,
@@ -2357,6 +2432,14 @@ enum PackSource {
 impl PackSource {
     const fn should_add_automatically(self) -> bool {
         !matches!(self, Self::Feature)
+    }
+
+    const fn translation_key(self) -> &'static str {
+        match self {
+            Self::BuiltIn => pumpkin_data::translation::java::PACK_SOURCE_BUILTIN,
+            Self::Feature => pumpkin_data::translation::java::PACK_SOURCE_FEATURE,
+            Self::World => pumpkin_data::translation::java::PACK_SOURCE_WORLD,
+        }
     }
 }
 
@@ -2843,8 +2926,7 @@ mod tests {
         {
             let _guard = FunctionChainGuard::enter().expect("chain must start");
             let mut visited = 0;
-            let error = manager
-                .visit_function_lines("test:wide", |_| visited += 1)
+            let error = visit_function_lines(&manager, "test:wide", |_| visited += 1)
                 .expect_err("the budget must stop the chain with an error, not ok");
             assert_eq!(error, FunctionRunError::CommandChainLimitExceeded);
             assert_eq!(visited, MAX_FUNCTION_CHAIN_COMMANDS);
@@ -2853,8 +2935,7 @@ mod tests {
         {
             let _guard = FunctionChainGuard::enter().expect("next chain must start");
             let mut visited = 0;
-            let error = manager
-                .visit_function_lines("test:wide", |_| visited += 1)
+            let error = visit_function_lines(&manager, "test:wide", |_| visited += 1)
                 .expect_err("the budget must stop the chain with an error, not ok");
             assert_eq!(error, FunctionRunError::CommandChainLimitExceeded);
             assert_eq!(visited, MAX_FUNCTION_CHAIN_COMMANDS);
@@ -2895,18 +2976,16 @@ mod tests {
             );
 
         let mut visited = Vec::new();
-        let executed = manager
-            .visit_function_lines("test:reentrant", |line| {
-                let functions = manager
-                    .functions
-                    .try_write()
-                    .expect("function dispatch must not hold the functions read lock");
-                drop(functions);
-                visited.push(line.to_string());
-            })
-            .expect("execute function lines");
+        visit_function_lines(&manager, "test:reentrant", |line| {
+            let functions = manager
+                .functions
+                .try_write()
+                .expect("function dispatch must not hold the functions read lock");
+            drop(functions);
+            visited.push(line.to_string());
+        })
+        .expect("execute function lines");
 
-        assert_eq!(executed, 2);
         assert_eq!(visited, ["first command", "second command"]);
     }
 
@@ -2931,24 +3010,35 @@ mod tests {
             );
 
         let mut visited = Vec::new();
-        let executed = manager
-            .visit_function_lines("#test:mixed", |line| visited.push(line.to_string()))
-            .expect("execute function tag");
-        assert_eq!(executed, 1);
+        visit_function_lines(&manager, "#test:mixed", |line| {
+            visited.push(line.to_string());
+        })
+        .expect("execute function tag");
         assert_eq!(visited, ["known command"]);
 
         assert_eq!(
             manager
-                .visit_function_lines("test:missing", |_| {})
+                .resolve_functions("test:missing")
                 .expect_err("unknown function must fail"),
             FunctionRunError::Unknown("Unknown function: test:missing".to_string())
         );
-        assert_eq!(
+        assert!(
             manager
-                .visit_function_lines("#test:missing", |_| {})
-                .expect_err("unknown function tag must fail"),
-            FunctionRunError::Unknown("Unknown function tag: #test:missing".to_string())
+                .resolve_functions("#test:missing")
+                .expect("a missing tag has no functions")
+                .is_empty()
         );
+    }
+
+    fn visit_function_lines(
+        manager: &DatapackManager,
+        name: &str,
+        mut visit: impl FnMut(&str),
+    ) -> Result<(), FunctionRunError> {
+        for (_, lines) in manager.resolve_functions(name)? {
+            DatapackManager::call_lines(&lines, &mut visit)?;
+        }
+        Ok(())
     }
 
     async fn test_server(world_dir: &std::path::Path) -> std::sync::Arc<crate::server::Server> {
@@ -3381,6 +3471,7 @@ mod tests {
         let mut slot_sources = std::collections::HashMap::new();
         let mut tags = std::collections::HashMap::new();
         let mut acc = super::PackContentAccumulators {
+            check_command: &|_| Ok(()),
             recipes: &mut recipes,
             functions: &mut functions,
             function_tags: &mut function_tags,
@@ -3443,6 +3534,7 @@ mod tests {
         let mut tags = std::collections::HashMap::new();
 
         let mut acc = super::PackContentAccumulators {
+            check_command: &|_| Ok(()),
             recipes: &mut recipes,
             functions: &mut functions,
             function_tags: &mut function_tags,
@@ -3461,7 +3553,7 @@ mod tests {
             tags: &mut tags,
         };
 
-        let counts = super::load_pack_contents(&datapack_path, &mut acc);
+        let counts = super::load_pack_contents("vanilla", &datapack_path, &mut acc);
         assert_eq!(counts.recipes, 2042, "all vanilla recipes must load");
         assert_eq!(
             counts.loot_tables, 1447,
@@ -3528,6 +3620,7 @@ mod tests {
             let mut tags = std::collections::HashMap::new();
 
             let mut acc = super::PackContentAccumulators {
+                check_command: &|_| Ok(()),
                 recipes: &mut recipes,
                 functions: &mut functions,
                 function_tags: &mut function_tags,
@@ -3546,7 +3639,7 @@ mod tests {
                 tags: &mut tags,
             };
 
-            let counts = super::load_pack_contents(&pack_path, &mut acc);
+            let counts = super::load_pack_contents("trade_rebalance", &pack_path, &mut acc);
             assert!(counts.trades > 0, "trade rebalance must load trades");
             assert!(
                 counts.trade_tags > 0,

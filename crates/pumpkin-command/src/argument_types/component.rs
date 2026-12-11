@@ -5,6 +5,7 @@ use crate::argument_types::argument_type::{ArgumentType, JavaClientArgumentType}
 use crate::context::command_context::CommandContext;
 use crate::errors::command_syntax_error::CommandSyntaxError;
 use crate::errors::error_types::CommandErrorType;
+use crate::snbt::SnbtParser;
 use crate::string_reader::StringReader;
 use crate::suggestion::suggestions::{Suggestions, SuggestionsBuilder};
 
@@ -20,18 +21,12 @@ impl<S: crate::source::CommandSource> ArgumentType<S> for ComponentArgumentType 
     type Item = TextComponent;
 
     fn parse(&self, reader: &mut StringReader) -> Result<Self::Item, CommandSyntaxError> {
-        let remaining = reader.remaining_part();
-        if let Ok(comp) = serde_json::from_str::<TextComponent>(remaining) {
-            reader.set_cursor(reader.string().len());
-            return Ok(comp);
-        }
-
-        let s = reader.read_string()?;
-        if let Ok(comp) = serde_json::from_str::<TextComponent>(&s) {
-            return Ok(comp);
-        }
-
-        Ok(TextComponent::text(s))
+        let cursor = reader.cursor();
+        let tag = SnbtParser::parse_for_commands(reader)?;
+        TextComponent::try_from_nbt(&tag).map_err(|error| {
+            reader.set_cursor(cursor);
+            ERROR_INVALID_JSON.create(reader, TextComponent::text(error))
+        })
     }
 
     fn client_side_parser(&'_ self) -> JavaClientArgumentType {

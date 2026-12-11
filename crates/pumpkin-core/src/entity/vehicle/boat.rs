@@ -292,7 +292,7 @@ impl EntityBase for BoatEntity {
                             name: custom_name.clone(),
                         });
                     }
-                    world.drop_stack(&position, stack);
+                    self.vehicle.entity.spawn_at_location(stack);
                 }
             }
         }

@@ -18,9 +18,6 @@ impl JavaClient {
         self.update_sequence(use_item_on.sequence.0);
 
         let position = use_item_on.position;
-        let cursor_pos = use_item_on.cursor_pos;
-
-        let mut should_try_decrement = false;
 
         if !player.can_interact_with_block_at(&position, 1.0) {
             // TODO: maybe log?
@@ -35,6 +32,30 @@ impl JavaClient {
             return Err(BlockPlacingError::InvalidHand);
         };
 
+        let result = Self::use_item_on_in_reach(player, use_item_on, server, position, face, hand);
+        // Vanilla resends both blocks after every attempt in reach, whatever the outcome
+        let world = player.world();
+        for pos in [position, position.offset(face.to_offset())] {
+            player.try_send_client_packet(&CBlockUpdate::new(
+                pos,
+                VarInt(i32::from(world.get_block_state_id(&pos).as_u16())),
+            ));
+        }
+        result
+    }
+
+    #[allow(clippy::too_many_lines)]
+    fn use_item_on_in_reach(
+        player: &Arc<Player>,
+        use_item_on: &SUseItemOn,
+        server: &Arc<Server>,
+        position: BlockPos,
+        face: BlockDirection,
+        hand: Hand,
+    ) -> Result<(), BlockPlacingError> {
+        let cursor_pos = use_item_on.cursor_pos;
+        let mut should_try_decrement = false;
+
         if player.gamemode.load() == GameMode::Spectator {
             let entity = &player.get_entity();
             let world = entity.world.load_full();
@@ -45,17 +66,14 @@ impl JavaClient {
                 InteractAction::RightClickBlock,
                 block,
                 Some(position),
+                Some(face),
+                hand,
             );
 
             send_cancellable_blocking! {{
                 server;
                 event;
                 'cancelled: {
-                    let state_id = world.get_block_state_id(&position);
-                    player.try_send_client_packet(&CBlockUpdate::new(
-                        position,
-                        VarInt(i32::from(state_id.as_u16())),
-                    ));
                     return Ok(());
                 }
             }}
@@ -77,8 +95,6 @@ impl JavaClient {
 
         let mut item = inventory.get_stack_in_hand(hand);
         let before = item.clone();
-        let item_id = item.item.id;
-        player.increment_stat(StatisticCategory::Used, item_id as i32, 1);
 
         let entity = &player.get_entity();
         let world = entity.world.load_full();
@@ -89,17 +105,14 @@ impl JavaClient {
             InteractAction::RightClickBlock,
             block,
             Some(position),
+            Some(face),
+            hand,
         );
 
         send_cancellable_blocking! {{
             server;
             event;
             'cancelled: {
-                let state_id = world.get_block_state_id(&position);
-                player.try_send_client_packet(&CBlockUpdate::new(
-                    position,
-                    VarInt(i32::from(state_id.as_u16())),
-                ));
                 return Ok(());
             }
         }}
@@ -133,11 +146,8 @@ impl JavaClient {
             );
             if result.consumes_action() {
                 trigger_item_used_on_block_advancement(player, &world, &position, block, &before);
+                swing_for_result(player, hand, &result, &item);
                 sync_used_hand_item(player, hand, slot_index, &before, item);
-
-                if matches!(result, BlockActionResult::SuccessServer) {
-                    player.swing_hand(hand, true);
-                }
                 return Ok(());
             }
         }
@@ -173,9 +183,19 @@ impl JavaClient {
             trigger_item_used_on_block_advancement(player, &world, &position, block, &before);
         }
 
-        if matches!(item_result, BlockActionResult::SuccessServer) {
-            player.swing_hand(hand, true);
+        // A placed block is vanilla `BlockItem.useOn` returning `SUCCESS`
+        let result = if should_try_decrement {
+            BlockActionResult::Success
+        } else {
+            item_result
+        };
+        if matches!(
+            result,
+            BlockActionResult::Success | BlockActionResult::SuccessServer
+        ) {
+            player.increment_stat(StatisticCategory::Used, i32::from(before.item.id), 1);
         }
+        swing_for_result(player, hand, &result, &item);
 
         sync_used_hand_item(player, hand, slot_index, &before, item);
 
@@ -247,13 +267,7 @@ impl JavaClient {
             .block_registry
             .place_block(player, block, server, use_item_on, location, face)
         {
-            Ok(Some((final_block_pos, new_state))) => {
-                player.try_send_client_packet(&CBlockUpdate::new(
-                    final_block_pos,
-                    VarInt(i32::from(new_state.as_u16())),
-                ));
-                Ok(true)
-            }
+            Ok(Some(_)) => Ok(true),
             Ok(None) => Ok(false),
             Err(crate::block::registry::BlockPlacingError::InvalidGamemode) => {
                 Err(BlockPlacingError::InvalidGamemode)
@@ -324,4 +338,21 @@ fn sync_used_hand_item(
 
     player.inventory().set_stack_in_hand(hand, after.clone());
     player.sync_hand_slot(slot_index, after);
+}
+
+/// Vanilla `handleUseItemOn` swings for every success, the predicted ones only for other players.
+fn swing_for_result(player: &Player, hand: Hand, result: &BlockActionResult, item: &ItemStack) {
+    let send_to_self = match result {
+        BlockActionResult::Success => false,
+        BlockActionResult::SuccessServer => true,
+        _ => return,
+    };
+    // Vanilla swings in two separate branches after the use, so a success swings twice
+    for _ in 0..2 {
+        player.swing_and_reset_attack_strength(
+            hand,
+            crate::entity::player::interact_swing_duration(item),
+            send_to_self,
+        );
+    }
 }

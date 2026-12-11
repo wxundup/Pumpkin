@@ -101,7 +101,7 @@ impl BlockEntity for BarrelBlockEntity {
         self.metadata.get_custom_name()
     }
 
-    fn tick(&self, world: &Arc<World>) {
+    fn update_viewers(&self, world: &Arc<World>) {
         self.viewers
             .update_viewer_count::<Self>(self, world, &self.position);
     }

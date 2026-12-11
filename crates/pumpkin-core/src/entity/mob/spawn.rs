@@ -183,6 +183,7 @@ impl MobEntity {
                     .iter()
                     .any(|modifier| modifier.id == RANDOM_SPAWN_BONUS_ID)
             {
+                follow_range.instantiated = true;
                 follow_range.add_or_replace_permanent_modifier(Modifier {
                     id: RANDOM_SPAWN_BONUS_ID.to_string(),
                     // Triangle distribution around 0.

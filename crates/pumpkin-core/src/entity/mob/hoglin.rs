@@ -10,7 +10,7 @@ use pumpkin_util::math::position::BlockPos;
 use pumpkin_util::math::vector3::Vector3;
 use rand::RngExt;
 
-use crate::entity::mob::spawn::SpawnGroupData;
+use crate::entity::mob::spawn::{SpawnGroupData, SpawnRuleLevel};
 use crate::entity::{
     Entity, EntityBase,
     ageable::{AgeableData, AgeableMob},
@@ -192,6 +192,15 @@ impl Mob for HoglinEntity {
 
     fn get_mob_entity(&self) -> &MobEntity {
         &self.mob_entity
+    }
+
+    // ponytail: vanilla returns -1 near the NEAREST_REPELLENT memory first; hoglins have no brain sensors yet.
+    fn get_walk_target_value_in(&self, pos: &BlockPos, level: &dyn SpawnRuleLevel) -> f32 {
+        if level.get_block(&pos.down()) == &pumpkin_data::Block::CRIMSON_NYLIUM {
+            10.0
+        } else {
+            0.0
+        }
     }
 
     fn as_ageable(&self) -> Option<&dyn AgeableMob> {

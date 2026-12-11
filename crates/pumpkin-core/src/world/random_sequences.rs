@@ -1,20 +1,24 @@
 use std::collections::HashMap;
-use std::hash::{DefaultHasher, Hasher};
 
+use pumpkin_nbt::compound::NbtCompound;
+use pumpkin_nbt::tag::NbtTag;
 use pumpkin_util::identifier::Identifier;
-use pumpkin_util::random::RandomImpl;
 use pumpkin_util::random::xoroshiro128::Xoroshiro;
+use pumpkin_util::random::{RandomGenerator, RandomImpl};
 
-/// A single random sequence wrapper.
+/// Vanilla `RandomSequence`: a saved Xoroshiro source.
 pub struct RandomSequence {
-    rng: Xoroshiro,
+    source: Xoroshiro,
 }
 
 impl RandomSequence {
     #[must_use]
-    pub const fn new(seed: u64) -> Self {
+    pub fn new(seed: i64, key: Option<&Identifier>) -> Self {
         Self {
-            rng: Xoroshiro::from_seed(seed),
+            source: Xoroshiro::from_seed_and_key(
+                seed as u64,
+                key.map(ToString::to_string).as_deref(),
+            ),
         }
     }
 
@@ -22,11 +26,22 @@ impl RandomSequence {
         if min >= max {
             return min;
         }
-        self.rng.next_inbetween_i32(min, max)
+        self.source.next_inbetween_i32(min, max)
+    }
+
+    /// Runs `f` on this sequence's source and keeps the state it advanced to.
+    pub fn with_random<T>(&mut self, f: impl FnOnce(&mut RandomGenerator) -> T) -> T {
+        let source = std::mem::replace(&mut self.source, Xoroshiro::from_state(0, 0));
+        let mut random = RandomGenerator::Xoroshiro(source);
+        let result = f(&mut random);
+        if let RandomGenerator::Xoroshiro(source) = random {
+            self.source = source;
+        }
+        result
     }
 }
 
-/// Persistent/runtime manager for server random sequences.
+/// Vanilla `RandomSequences`, saved as `random_sequences.dat`.
 pub struct RandomSequences {
     salt: i32,
     include_world_seed: bool,
@@ -51,50 +66,43 @@ impl RandomSequences {
         }
     }
 
-    fn calculate_seed(
+    fn create_sequence(
         sequence: &Identifier,
         world_seed: i64,
         salt: i32,
         include_world_seed: bool,
         include_sequence_id: bool,
-    ) -> u64 {
-        let base_seed = if include_world_seed { world_seed } else { 0 };
-        let mut seed = (base_seed ^ i64::from(salt)) as u64;
-        if include_sequence_id {
-            let mut hasher = DefaultHasher::new();
-            hasher.write(sequence.to_string().as_bytes());
-            seed ^= hasher.finish();
-        }
-        seed
+    ) -> RandomSequence {
+        let seed = (if include_world_seed { world_seed } else { 0 }) ^ i64::from(salt);
+        RandomSequence::new(seed, include_sequence_id.then_some(sequence))
     }
 
     pub fn get_or_create(&mut self, sequence: &Identifier, world_seed: i64) -> &mut RandomSequence {
-        let key = sequence.to_string();
         let salt = self.salt;
         let include_world_seed = self.include_world_seed;
         let include_sequence_id = self.include_sequence_id;
-        self.sequences.entry(key).or_insert_with(|| {
-            let seed = Self::calculate_seed(
-                sequence,
-                world_seed,
-                salt,
-                include_world_seed,
-                include_sequence_id,
-            );
-            RandomSequence::new(seed)
-        })
+        self.sequences
+            .entry(sequence.to_string())
+            .or_insert_with(|| {
+                Self::create_sequence(
+                    sequence,
+                    world_seed,
+                    salt,
+                    include_world_seed,
+                    include_sequence_id,
+                )
+            })
     }
 
     pub fn reset(&mut self, sequence: &Identifier, world_seed: i64) {
-        let key = sequence.to_string();
-        let seed = Self::calculate_seed(
+        let created = Self::create_sequence(
             sequence,
             world_seed,
             self.salt,
             self.include_world_seed,
             self.include_sequence_id,
         );
-        self.sequences.insert(key, RandomSequence::new(seed));
+        self.sequences.insert(sequence.to_string(), created);
     }
 
     pub fn reset_with_options(
@@ -105,15 +113,14 @@ impl RandomSequences {
         include_world_seed: bool,
         include_sequence_id: bool,
     ) {
-        let key = sequence.to_string();
-        let seed = Self::calculate_seed(
+        let created = Self::create_sequence(
             sequence,
             world_seed,
             salt,
             include_world_seed,
             include_sequence_id,
         );
-        self.sequences.insert(key, RandomSequence::new(seed));
+        self.sequences.insert(sequence.to_string(), created);
     }
 
     pub fn clear(&mut self) -> usize {
@@ -136,5 +143,77 @@ impl RandomSequences {
     #[must_use]
     pub fn get_sequence_keys(&self) -> Vec<String> {
         self.sequences.keys().cloned().collect()
+    }
+
+    /// Decodes vanilla `RandomSequences.CODEC`, or `None` when the data is invalid.
+    #[must_use]
+    pub fn from_nbt(nbt: &NbtCompound) -> Option<Self> {
+        let sequences = nbt
+            .get_compound("sequences")?
+            .child_tags
+            .iter()
+            .map(|(key, sequence)| {
+                let key = Identifier::parse(key).ok()?.to_string();
+                let &[lo, hi] = sequence.extract_compound()?.get_long_array("source")? else {
+                    return None;
+                };
+                let source = Xoroshiro::from_state(lo as u64, hi as u64);
+                Some((key, RandomSequence { source }))
+            })
+            .collect::<Option<_>>()?;
+        Some(Self {
+            salt: nbt.get_int("salt")?,
+            include_world_seed: nbt.get_bool("include_world_seed").unwrap_or(true),
+            include_sequence_id: nbt.get_bool("include_sequence_id").unwrap_or(true),
+            sequences,
+        })
+    }
+
+    #[must_use]
+    pub fn to_nbt(&self) -> NbtCompound {
+        let mut nbt = NbtCompound::new();
+        nbt.put_int("salt", self.salt);
+        // Vanilla `optionalFieldOf` with a default leaves the default value out.
+        if !self.include_world_seed {
+            nbt.put_bool("include_world_seed", false);
+        }
+        if !self.include_sequence_id {
+            nbt.put_bool("include_sequence_id", false);
+        }
+        let mut sequences = NbtCompound::new();
+        for (key, sequence) in &self.sequences {
+            let (lo, hi) = sequence.source.state();
+            let mut entry = NbtCompound::new();
+            entry.put("source", NbtTag::LongArray(vec![lo as i64, hi as i64]));
+            sequences.put_compound(key, entry);
+        }
+        nbt.put_compound("sequences", sequences);
+        nbt
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // Expected values come from running 26.3 `RandomSequences` against the server jar.
+    #[test]
+    fn sequences_match_vanilla_first_values() {
+        let stone = Identifier::vanilla("blocks/stone").expect("valid identifier");
+        let mut sequences = RandomSequences::new();
+        sequences
+            .get_or_create(&stone, 12345)
+            .with_random(|random| {
+                assert_eq!(random.next_i64(), 4_615_165_662_812_329_105);
+                assert_eq!(random.next_bounded_i32(100), 60);
+            });
+
+        sequences.set_seed_defaults(7, false, false);
+        sequences.clear();
+        sequences
+            .get_or_create(&stone, 12345)
+            .with_random(|random| {
+                assert_eq!(random.next_i64(), -427_546_222_996_335_712);
+            });
     }
 }

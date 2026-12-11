@@ -513,8 +513,6 @@ pub fn collect_loot(
     let Some(loot_table) = block.loot_table.and_then(|key| world.get_loot_table(key)) else {
         return Vec::new();
     };
-    // TODO: vanilla rolls from the loot table's `random_sequence`, which is seeded per world.
-    let seed: i64 = rand::random();
     let params = LootContextParameters {
         world: Some(world),
         tool: Some(
@@ -525,7 +523,7 @@ pub fn collect_loot(
         ),
         ..params.clone()
     };
-    let items = crate::world::loot::generate_loot_from_handle(&loot_table, seed, &params);
+    let items = crate::world::loot::generate_loot_from_handle(&loot_table, None, &params);
     if items.is_empty() {
         return items;
     }

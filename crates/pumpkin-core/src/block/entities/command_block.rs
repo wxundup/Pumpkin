@@ -1,14 +1,16 @@
 use std::sync::{
     Mutex as StdMutex,
-    atomic::{AtomicBool, AtomicU32, Ordering},
+    atomic::{AtomicBool, AtomicI64, AtomicU32, Ordering},
 };
 
 use pumpkin_nbt::compound::NbtCompound;
 use pumpkin_util::math::position::BlockPos;
+use pumpkin_util::text::TextComponent;
+use pumpkin_util::version::JavaMinecraftVersion;
 
 use super::BlockEntity;
 
-// todo: CustomName, LastExecution, UpdateLastExecution
+/// Vanilla `CommandBlockEntity` with its `BaseCommandBlock`.
 pub struct CommandBlockEntity {
     pub position: BlockPos,
     pub powered: AtomicBool,
@@ -16,13 +18,18 @@ pub struct CommandBlockEntity {
     pub auto: AtomicBool,
     pub dirty: AtomicBool,
     pub command: StdMutex<String>,
-    pub last_output: StdMutex<String>,
+    pub last_output: StdMutex<Option<TextComponent>>,
+    pub custom_name: StdMutex<Option<TextComponent>>,
     pub track_output: AtomicBool,
+    pub update_last_execution: AtomicBool,
+    pub last_execution: AtomicI64,
     pub success_count: AtomicU32,
 }
 
 impl CommandBlockEntity {
     pub const ID: &'static str = "minecraft:command_block";
+    pub const NO_LAST_EXECUTION: i64 = -1;
+
     #[must_use]
     pub const fn new(position: BlockPos, track_output: bool, is_chain: bool) -> Self {
         Self {
@@ -32,14 +39,27 @@ impl CommandBlockEntity {
             auto: AtomicBool::new(is_chain),
             dirty: AtomicBool::new(false),
             command: StdMutex::new(String::new()),
-            last_output: StdMutex::new(String::new()),
+            last_output: StdMutex::new(None),
+            custom_name: StdMutex::new(None),
             track_output: AtomicBool::new(track_output),
+            update_last_execution: AtomicBool::new(true),
+            last_execution: AtomicI64::new(Self::NO_LAST_EXECUTION),
             success_count: AtomicU32::new(0),
         }
     }
 
+    /// Vanilla `BaseCommandBlock.getName`.
+    #[must_use]
+    pub fn get_name(&self) -> TextComponent {
+        self.custom_name
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone()
+            .unwrap_or_else(|| TextComponent::text("@"))
+    }
+
+    /// Vanilla `BaseCommandBlock.save` followed by the block's own flags.
     fn write_sync_nbt(&self, nbt: &mut NbtCompound) {
-        nbt.put_bool("auto", self.auto.load(Ordering::SeqCst));
         nbt.put_string(
             "Command",
             self.command
@@ -47,21 +67,44 @@ impl CommandBlockEntity {
                 .unwrap_or_else(std::sync::PoisonError::into_inner)
                 .to_string(),
         );
-        nbt.put_bool("conditionMet", self.condition_met.load(Ordering::SeqCst));
-        nbt.put_string(
-            "LastOutput",
-            self.last_output
-                .lock()
-                .unwrap_or_else(std::sync::PoisonError::into_inner)
-                .to_string(),
-        );
-        nbt.put_bool("powered", self.powered.load(Ordering::SeqCst));
-        nbt.put_bool("TrackOutput", self.track_output.load(Ordering::SeqCst));
-        nbt.put_bool("UpdateLastExecution", false);
         nbt.put_int(
             "SuccessCount",
             self.success_count.load(Ordering::SeqCst).cast_signed(),
         );
+        if let Some(custom_name) = self
+            .custom_name
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .as_ref()
+        {
+            nbt.put(
+                "CustomName",
+                custom_name.to_nbt_tag_for_version(&JavaMinecraftVersion::V_26_3),
+            );
+        }
+        let track_output = self.track_output.load(Ordering::SeqCst);
+        nbt.put_bool("TrackOutput", track_output);
+        if track_output
+            && let Some(last_output) = self
+                .last_output
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .as_ref()
+        {
+            nbt.put(
+                "LastOutput",
+                last_output.to_nbt_tag_for_version(&JavaMinecraftVersion::V_26_3),
+            );
+        }
+        let update_last_execution = self.update_last_execution.load(Ordering::SeqCst);
+        nbt.put_bool("UpdateLastExecution", update_last_execution);
+        let last_execution = self.last_execution.load(Ordering::SeqCst);
+        if update_last_execution && last_execution != Self::NO_LAST_EXECUTION {
+            nbt.put_long("LastExecution", last_execution);
+        }
+        nbt.put_bool("powered", self.powered.load(Ordering::SeqCst));
+        nbt.put_bool("conditionMet", self.condition_met.load(Ordering::SeqCst));
+        nbt.put_bool("auto", self.auto.load(Ordering::SeqCst));
     }
 }
 
@@ -82,15 +125,21 @@ impl BlockEntity for CommandBlockEntity {
         let powered = AtomicBool::new(nbt.get_bool("powered").unwrap_or(false));
         let command = StdMutex::new(nbt.get_string("Command").unwrap_or("").to_string());
         let track_output_val = nbt.get_bool("TrackOutput").unwrap_or(true);
-        let last_output_str = if track_output_val {
-            nbt.get_string("LastOutput").unwrap_or("").to_string()
+        let last_output = StdMutex::new(if track_output_val {
+            nbt.get("LastOutput").map(TextComponent::from_nbt)
         } else {
-            String::new()
-        };
-        let last_output = StdMutex::new(last_output_str);
+            None
+        });
         let track_output = AtomicBool::new(track_output_val);
         let success_count =
             AtomicU32::new(nbt.get_int("SuccessCount").unwrap_or(0).cast_unsigned());
+        let update_last_execution = nbt.get_bool("UpdateLastExecution").unwrap_or(true);
+        let last_execution = if update_last_execution {
+            nbt.get_long("LastExecution")
+                .unwrap_or(Self::NO_LAST_EXECUTION)
+        } else {
+            Self::NO_LAST_EXECUTION
+        };
 
         Self {
             position,
@@ -99,7 +148,10 @@ impl BlockEntity for CommandBlockEntity {
             powered,
             command,
             last_output,
+            custom_name: StdMutex::new(nbt.get("CustomName").map(TextComponent::from_nbt)),
             track_output,
+            update_last_execution: AtomicBool::new(update_last_execution),
+            last_execution: AtomicI64::new(last_execution),
             success_count,
             dirty: AtomicBool::new(false),
         }
@@ -131,11 +183,19 @@ impl BlockEntity for CommandBlockEntity {
             .last_output
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
-            .clone();
+            .clone()
+            .map(TextComponent::get_text)
+            .unwrap_or_default();
+        let custom_name = self
+            .custom_name
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone()
+            .map(TextComponent::get_text);
         Some(build_command_block_actor(
             self.position,
             &command,
-            None,
+            custom_name.as_deref(),
             self.auto.load(Ordering::Relaxed),
             self.condition_met.load(Ordering::Relaxed),
             conditional,
@@ -148,6 +208,10 @@ impl BlockEntity for CommandBlockEntity {
 
     fn is_dirty(&self) -> bool {
         self.dirty.load(Ordering::Relaxed)
+    }
+
+    fn clear_dirty(&self) {
+        self.dirty.store(false, Ordering::Relaxed);
     }
 
     fn on_nbt_loaded(

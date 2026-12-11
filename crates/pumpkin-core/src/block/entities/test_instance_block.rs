@@ -445,7 +445,7 @@ impl TestInstanceBlockBlockEntity {
             "status",
             TestInstanceStatus::Cleared.serialized_name().to_string(),
         );
-        data.child_tags.remove("error_message");
+        data.child_tags.shift_remove("error_message");
         self.mark_dirty();
     }
 
@@ -459,7 +459,7 @@ impl TestInstanceBlockBlockEntity {
             "status",
             TestInstanceStatus::Running.serialized_name().to_string(),
         );
-        data.child_tags.remove("error_message");
+        data.child_tags.shift_remove("error_message");
         self.mark_dirty();
     }
 
@@ -473,7 +473,7 @@ impl TestInstanceBlockBlockEntity {
             "status",
             TestInstanceStatus::Finished.serialized_name().to_string(),
         );
-        data.child_tags.remove("error_message");
+        data.child_tags.shift_remove("error_message");
         self.mark_dirty();
     }
 

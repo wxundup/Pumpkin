@@ -278,6 +278,7 @@ impl TextComponent {
                 ));
             }
             TextContent::EntityNames { selector, .. } => text.push_str(selector),
+            TextContent::Score { .. } | TextContent::Nbt { .. } => {}
             TextContent::Keybind { keybind } => text.push_str(keybind),
             TextContent::Custom { key, with, .. } => {
                 text.push_str(&get_translation_text(key.clone(), locale, with.clone()));

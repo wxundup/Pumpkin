@@ -4,6 +4,7 @@ use std::hash::Hash;
 pub struct Potion {
     pub id: u8,
     pub name: &'static str,
+    pub base_name: &'static str,
     pub effects: &'static [Effect],
 }
 #[derive(Clone)]
@@ -19,11 +20,13 @@ pub struct Effect {
 impl Potion {
     pub const AWKWARD: Self = Self {
         name: "awkward",
+        base_name: "awkward",
         id: 3u8,
         effects: &[],
     };
     pub const FIRE_RESISTANCE: Self = Self {
         name: "fire_resistance",
+        base_name: "fire_resistance",
         id: 11u8,
         effects: &[Effect {
             effect_type: &StatusEffect::FIRE_RESISTANCE,
@@ -37,6 +40,7 @@ impl Potion {
     };
     pub const HARMING: Self = Self {
         name: "harming",
+        base_name: "harming",
         id: 26u8,
         effects: &[Effect {
             effect_type: &StatusEffect::INSTANT_DAMAGE,
@@ -50,6 +54,7 @@ impl Potion {
     };
     pub const HEALING: Self = Self {
         name: "healing",
+        base_name: "healing",
         id: 24u8,
         effects: &[Effect {
             effect_type: &StatusEffect::INSTANT_HEALTH,
@@ -63,6 +68,7 @@ impl Potion {
     };
     pub const INFESTED: Self = Self {
         name: "infested",
+        base_name: "infested",
         id: 45u8,
         effects: &[Effect {
             effect_type: &StatusEffect::INFESTED,
@@ -76,6 +82,7 @@ impl Potion {
     };
     pub const INVISIBILITY: Self = Self {
         name: "invisibility",
+        base_name: "invisibility",
         id: 6u8,
         effects: &[Effect {
             effect_type: &StatusEffect::INVISIBILITY,
@@ -89,6 +96,7 @@ impl Potion {
     };
     pub const LEAPING: Self = Self {
         name: "leaping",
+        base_name: "leaping",
         id: 8u8,
         effects: &[Effect {
             effect_type: &StatusEffect::JUMP_BOOST,
@@ -102,6 +110,7 @@ impl Potion {
     };
     pub const LONG_FIRE_RESISTANCE: Self = Self {
         name: "long_fire_resistance",
+        base_name: "fire_resistance",
         id: 12u8,
         effects: &[Effect {
             effect_type: &StatusEffect::FIRE_RESISTANCE,
@@ -115,6 +124,7 @@ impl Potion {
     };
     pub const LONG_INVISIBILITY: Self = Self {
         name: "long_invisibility",
+        base_name: "invisibility",
         id: 7u8,
         effects: &[Effect {
             effect_type: &StatusEffect::INVISIBILITY,
@@ -128,6 +138,7 @@ impl Potion {
     };
     pub const LONG_LEAPING: Self = Self {
         name: "long_leaping",
+        base_name: "leaping",
         id: 9u8,
         effects: &[Effect {
             effect_type: &StatusEffect::JUMP_BOOST,
@@ -141,6 +152,7 @@ impl Potion {
     };
     pub const LONG_NIGHT_VISION: Self = Self {
         name: "long_night_vision",
+        base_name: "night_vision",
         id: 5u8,
         effects: &[Effect {
             effect_type: &StatusEffect::NIGHT_VISION,
@@ -154,6 +166,7 @@ impl Potion {
     };
     pub const LONG_POISON: Self = Self {
         name: "long_poison",
+        base_name: "poison",
         id: 29u8,
         effects: &[Effect {
             effect_type: &StatusEffect::POISON,
@@ -167,6 +180,7 @@ impl Potion {
     };
     pub const LONG_REGENERATION: Self = Self {
         name: "long_regeneration",
+        base_name: "regeneration",
         id: 32u8,
         effects: &[Effect {
             effect_type: &StatusEffect::REGENERATION,
@@ -180,6 +194,7 @@ impl Potion {
     };
     pub const LONG_SLOW_FALLING: Self = Self {
         name: "long_slow_falling",
+        base_name: "slow_falling",
         id: 41u8,
         effects: &[Effect {
             effect_type: &StatusEffect::SLOW_FALLING,
@@ -193,6 +208,7 @@ impl Potion {
     };
     pub const LONG_SLOWNESS: Self = Self {
         name: "long_slowness",
+        base_name: "slowness",
         id: 17u8,
         effects: &[Effect {
             effect_type: &StatusEffect::SLOWNESS,
@@ -206,6 +222,7 @@ impl Potion {
     };
     pub const LONG_STRENGTH: Self = Self {
         name: "long_strength",
+        base_name: "strength",
         id: 35u8,
         effects: &[Effect {
             effect_type: &StatusEffect::STRENGTH,
@@ -219,6 +236,7 @@ impl Potion {
     };
     pub const LONG_SWIFTNESS: Self = Self {
         name: "long_swiftness",
+        base_name: "swiftness",
         id: 14u8,
         effects: &[Effect {
             effect_type: &StatusEffect::SPEED,
@@ -232,6 +250,7 @@ impl Potion {
     };
     pub const LONG_TURTLE_MASTER: Self = Self {
         name: "long_turtle_master",
+        base_name: "turtle_master",
         id: 20u8,
         effects: &[
             Effect {
@@ -256,6 +275,7 @@ impl Potion {
     };
     pub const LONG_WATER_BREATHING: Self = Self {
         name: "long_water_breathing",
+        base_name: "water_breathing",
         id: 23u8,
         effects: &[Effect {
             effect_type: &StatusEffect::WATER_BREATHING,
@@ -269,6 +289,7 @@ impl Potion {
     };
     pub const LONG_WEAKNESS: Self = Self {
         name: "long_weakness",
+        base_name: "weakness",
         id: 38u8,
         effects: &[Effect {
             effect_type: &StatusEffect::WEAKNESS,
@@ -282,6 +303,7 @@ impl Potion {
     };
     pub const LUCK: Self = Self {
         name: "luck",
+        base_name: "luck",
         id: 39u8,
         effects: &[Effect {
             effect_type: &StatusEffect::LUCK,
@@ -295,11 +317,13 @@ impl Potion {
     };
     pub const MUNDANE: Self = Self {
         name: "mundane",
+        base_name: "mundane",
         id: 1u8,
         effects: &[],
     };
     pub const NIGHT_VISION: Self = Self {
         name: "night_vision",
+        base_name: "night_vision",
         id: 4u8,
         effects: &[Effect {
             effect_type: &StatusEffect::NIGHT_VISION,
@@ -313,6 +337,7 @@ impl Potion {
     };
     pub const OOZING: Self = Self {
         name: "oozing",
+        base_name: "oozing",
         id: 44u8,
         effects: &[Effect {
             effect_type: &StatusEffect::OOZING,
@@ -326,6 +351,7 @@ impl Potion {
     };
     pub const POISON: Self = Self {
         name: "poison",
+        base_name: "poison",
         id: 28u8,
         effects: &[Effect {
             effect_type: &StatusEffect::POISON,
@@ -339,6 +365,7 @@ impl Potion {
     };
     pub const REGENERATION: Self = Self {
         name: "regeneration",
+        base_name: "regeneration",
         id: 31u8,
         effects: &[Effect {
             effect_type: &StatusEffect::REGENERATION,
@@ -352,6 +379,7 @@ impl Potion {
     };
     pub const SLOW_FALLING: Self = Self {
         name: "slow_falling",
+        base_name: "slow_falling",
         id: 40u8,
         effects: &[Effect {
             effect_type: &StatusEffect::SLOW_FALLING,
@@ -365,6 +393,7 @@ impl Potion {
     };
     pub const SLOWNESS: Self = Self {
         name: "slowness",
+        base_name: "slowness",
         id: 16u8,
         effects: &[Effect {
             effect_type: &StatusEffect::SLOWNESS,
@@ -378,6 +407,7 @@ impl Potion {
     };
     pub const STRENGTH: Self = Self {
         name: "strength",
+        base_name: "strength",
         id: 34u8,
         effects: &[Effect {
             effect_type: &StatusEffect::STRENGTH,
@@ -391,6 +421,7 @@ impl Potion {
     };
     pub const STRONG_HARMING: Self = Self {
         name: "strong_harming",
+        base_name: "harming",
         id: 27u8,
         effects: &[Effect {
             effect_type: &StatusEffect::INSTANT_DAMAGE,
@@ -404,6 +435,7 @@ impl Potion {
     };
     pub const STRONG_HEALING: Self = Self {
         name: "strong_healing",
+        base_name: "healing",
         id: 25u8,
         effects: &[Effect {
             effect_type: &StatusEffect::INSTANT_HEALTH,
@@ -417,6 +449,7 @@ impl Potion {
     };
     pub const STRONG_LEAPING: Self = Self {
         name: "strong_leaping",
+        base_name: "leaping",
         id: 10u8,
         effects: &[Effect {
             effect_type: &StatusEffect::JUMP_BOOST,
@@ -430,6 +463,7 @@ impl Potion {
     };
     pub const STRONG_POISON: Self = Self {
         name: "strong_poison",
+        base_name: "poison",
         id: 30u8,
         effects: &[Effect {
             effect_type: &StatusEffect::POISON,
@@ -443,6 +477,7 @@ impl Potion {
     };
     pub const STRONG_REGENERATION: Self = Self {
         name: "strong_regeneration",
+        base_name: "regeneration",
         id: 33u8,
         effects: &[Effect {
             effect_type: &StatusEffect::REGENERATION,
@@ -456,6 +491,7 @@ impl Potion {
     };
     pub const STRONG_SLOWNESS: Self = Self {
         name: "strong_slowness",
+        base_name: "slowness",
         id: 18u8,
         effects: &[Effect {
             effect_type: &StatusEffect::SLOWNESS,
@@ -469,6 +505,7 @@ impl Potion {
     };
     pub const STRONG_STRENGTH: Self = Self {
         name: "strong_strength",
+        base_name: "strength",
         id: 36u8,
         effects: &[Effect {
             effect_type: &StatusEffect::STRENGTH,
@@ -482,6 +519,7 @@ impl Potion {
     };
     pub const STRONG_SWIFTNESS: Self = Self {
         name: "strong_swiftness",
+        base_name: "swiftness",
         id: 15u8,
         effects: &[Effect {
             effect_type: &StatusEffect::SPEED,
@@ -495,6 +533,7 @@ impl Potion {
     };
     pub const STRONG_TURTLE_MASTER: Self = Self {
         name: "strong_turtle_master",
+        base_name: "turtle_master",
         id: 21u8,
         effects: &[
             Effect {
@@ -519,6 +558,7 @@ impl Potion {
     };
     pub const SWIFTNESS: Self = Self {
         name: "swiftness",
+        base_name: "swiftness",
         id: 13u8,
         effects: &[Effect {
             effect_type: &StatusEffect::SPEED,
@@ -532,11 +572,13 @@ impl Potion {
     };
     pub const THICK: Self = Self {
         name: "thick",
+        base_name: "thick",
         id: 2u8,
         effects: &[],
     };
     pub const TURTLE_MASTER: Self = Self {
         name: "turtle_master",
+        base_name: "turtle_master",
         id: 19u8,
         effects: &[
             Effect {
@@ -561,11 +603,13 @@ impl Potion {
     };
     pub const WATER: Self = Self {
         name: "water",
+        base_name: "water",
         id: 0u8,
         effects: &[],
     };
     pub const WATER_BREATHING: Self = Self {
         name: "water_breathing",
+        base_name: "water_breathing",
         id: 22u8,
         effects: &[Effect {
             effect_type: &StatusEffect::WATER_BREATHING,
@@ -579,6 +623,7 @@ impl Potion {
     };
     pub const WEAKNESS: Self = Self {
         name: "weakness",
+        base_name: "weakness",
         id: 37u8,
         effects: &[Effect {
             effect_type: &StatusEffect::WEAKNESS,
@@ -592,6 +637,7 @@ impl Potion {
     };
     pub const WEAVING: Self = Self {
         name: "weaving",
+        base_name: "weaving",
         id: 43u8,
         effects: &[Effect {
             effect_type: &StatusEffect::WEAVING,
@@ -605,6 +651,7 @@ impl Potion {
     };
     pub const WIND_CHARGED: Self = Self {
         name: "wind_charged",
+        base_name: "wind_charged",
         id: 42u8,
         effects: &[Effect {
             effect_type: &StatusEffect::WIND_CHARGED,

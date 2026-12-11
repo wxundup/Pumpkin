@@ -71,8 +71,6 @@ impl CommandSource {
     /// a server or a world. If there is attempt to fetch the server or a world from
     /// the returned source, there will be a panic!
     #[must_use]
-    // We use it in tests
-    #[allow(dead_code)]
     pub(crate) fn dummy() -> Self {
         Self {
             output: CommandSender::Dummy,
@@ -86,6 +84,15 @@ impl CommandSource {
             silent: false,
             command_result_taker: ResultValueTaker::new(),
             entity_anchor: EntityAnchor::Feet,
+        }
+    }
+
+    /// Vanilla `ReloadableServerResources` function compilation source, with game master permissions.
+    #[must_use]
+    pub fn function_compilation(server: Arc<Server>) -> Self {
+        Self {
+            server: Some(server),
+            ..Self::dummy()
         }
     }
 

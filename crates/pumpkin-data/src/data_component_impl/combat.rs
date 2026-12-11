@@ -1558,6 +1558,9 @@ pub struct OminousBottleAmplifierImpl {
     pub amplifier: i32,
 }
 impl OminousBottleAmplifierImpl {
+    pub const MIN_AMPLIFIER: i32 = 0;
+    pub const MAX_AMPLIFIER: i32 = 4;
+
     pub fn read_data(data: &NbtTag) -> Option<Self> {
         data.extract_int().map(|amplifier| Self { amplifier })
     }

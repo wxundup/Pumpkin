@@ -3,6 +3,7 @@ use std::{any::Any, sync::Arc};
 use pumpkin_data::item_stack::ItemStack;
 use pumpkin_data::{Block, block_properties::BLOCK_ENTITY_TYPES};
 use pumpkin_nbt::compound::NbtCompound;
+use pumpkin_nbt::tag::NbtTag;
 use pumpkin_util::math::position::BlockPos;
 
 use crate::world::World;
@@ -68,22 +69,29 @@ pub mod vault;
 pub use furnace_like_block_entity::ExperienceContainer;
 pub use pumpkin_inventory::PropertyDelegate;
 
-//TODO: We need a mark_dirty for chests
 pub trait BlockEntity: Any + Send + Sync {
     fn write_nbt(&self, nbt: &mut NbtCompound);
     fn from_nbt(nbt: &NbtCompound, position: BlockPos) -> Self
     where
         Self: Sized;
     fn tick(&self, _world: &Arc<World>) {}
+    /// Applies container viewer count changes, like vanilla `ContainerOpenersCounter`.
+    fn update_viewers(&self, _world: &Arc<World>) {}
+    /// Vanilla `recheckOpeners`, run from the block's scheduled tick.
+    fn recheck_viewers(&self, _world: &Arc<World>) {}
     fn resource_location(&self) -> &'static str;
     fn get_position(&self) -> BlockPos;
 
-    /// Clears the pending loot-table key and runs `generate` with it and the seed.
+    /// Clears the pending loot-table key and runs `generate` with it, the seed and a placer.
     /// Implementations reserve the one-time unpack under the loot lock, release both chest locks
-    /// before generation, then place into still-empty slots.
+    /// before generation, then the placer puts loot into still-empty slots.
     // TODO vanilla `RandomizableContainerBlockEntity`: barrels, shulker boxes, dispensers, droppers, hoppers,
     // crafters and decorated pots hold loot tables too. Only chests implement this.
-    fn unpack_loot_table_with(&self, _generate: &mut dyn FnMut(String, i64) -> Vec<ItemStack>) {}
+    fn unpack_loot_table_with(
+        &self,
+        _generate: &mut dyn FnMut(String, i64, crate::world::loot::LootPlacer<'_>),
+    ) {
+    }
 
     /// Returns `true` if this block entity has a pending deferred loot table that has
     /// not yet been unpacked. Does not consume the loot table.
@@ -97,12 +105,17 @@ pub trait BlockEntity: Any + Send + Sync {
     }
 
     fn write_internal(&self, nbt: &mut NbtCompound) {
+        // Vanilla `saveWithFullMetadata` order: own fields, components, then id and position.
+        // The order decides which key `data get` prints first when two share a hash bucket.
+        self.write_nbt(nbt);
+        nbt.child_tags
+            .entry("components".into())
+            .or_insert_with(|| NbtTag::Compound(NbtCompound::new()));
         nbt.put_string("id", self.resource_location().to_string());
         let position = self.get_position();
         nbt.put_int("x", position.0.x);
         nbt.put_int("y", position.0.y);
         nbt.put_int("z", position.0.z);
-        self.write_nbt(nbt);
     }
     fn get_id(&self) -> u32 {
         let name = self
@@ -206,6 +219,33 @@ pub trait BlockEntity: Any + Send + Sync {
     fn to_experience_container(self: Arc<Self>) -> Option<Arc<dyn ExperienceContainer>> {
         None
     }
+}
+
+pub(crate) fn has_unsaved_changes(entity: &dyn BlockEntity, saved: &NbtCompound) -> bool {
+    if entity.is_dirty() {
+        return true;
+    }
+
+    // Compare timers only at save boundaries to keep timer-only ticks off the dirty flush path.
+    let entity = entity.as_any();
+    entity
+        .downcast_ref::<furnace::FurnaceBlockEntity>()
+        .is_some_and(|furnace| furnace.cooking_timers_changed(saved))
+        || entity
+            .downcast_ref::<blasting_furnace::BlastingFurnaceBlockEntity>()
+            .is_some_and(|furnace| furnace.cooking_timers_changed(saved))
+        || entity
+            .downcast_ref::<smoker::SmokerBlockEntity>()
+            .is_some_and(|furnace| furnace.cooking_timers_changed(saved))
+        || entity
+            .downcast_ref::<jukebox::JukeboxBlockEntity>()
+            .is_some_and(|jukebox| jukebox.playback_position_changed(saved))
+        || entity
+            .downcast_ref::<hopper::HopperBlockEntity>()
+            .is_some_and(|hopper| hopper.cooldown_changed(saved))
+        || entity
+            .downcast_ref::<mob_spawner::MobSpawnerBlockEntity>()
+            .is_some_and(|spawner| spawner.delay_changed(saved))
 }
 
 /// Shared `BaseContainerBlockEntity` / `BeaconBlockEntity` `CustomName` + `lock` state (`26.3`).
@@ -346,6 +386,36 @@ pub fn block_entity_from_generic<T: BlockEntity>(nbt: &NbtCompound) -> T {
     let y = nbt.get_int("y").unwrap_or(0);
     let z = nbt.get_int("z").unwrap_or(0);
     T::from_nbt(nbt, BlockPos::new(x, y, z))
+}
+
+/// Block entities whose vanilla class overrides `getUpdateTag`. Clients get an empty tag for
+/// every other type, and no `ClientboundBlockEntityDataPacket`.
+// ponytail: vanilla's copper golem statue also sends an update packet, but its tag is empty
+const UPDATE_TAG_BLOCK_ENTITIES: &[&str] = &[
+    "banner",
+    "beacon",
+    "brushable_block",
+    "campfire",
+    "conduit",
+    "creaking_heart",
+    "decorated_pot",
+    "end_gateway",
+    "hanging_sign",
+    "jigsaw",
+    "mob_spawner",
+    "shelf",
+    "sign",
+    "skull",
+    "structure_block",
+    "test_block",
+    "test_instance_block",
+    "trial_spawner",
+    "vault",
+];
+
+#[must_use]
+pub fn has_update_tag(id: &str) -> bool {
+    UPDATE_TAG_BLOCK_ENTITIES.contains(&id.strip_prefix("minecraft:").unwrap_or(id))
 }
 
 #[must_use]
