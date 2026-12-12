@@ -119,6 +119,23 @@ pub struct GenericContainerScreenHandler {
 }
 
 impl GenericContainerScreenHandler {
+    pub fn player_storage(
+        sync_id: u8,
+        viewer: &Arc<PlayerInventory>,
+        target: Arc<PlayerInventory>,
+        spectator: bool,
+    ) -> Self {
+        Self::new(
+            WindowType::Generic9x4,
+            sync_id,
+            viewer,
+            target,
+            4,
+            9,
+            spectator,
+        )
+    }
+
     /// Creates a new generic container screen handler.
     ///
     /// # Arguments
@@ -151,7 +168,13 @@ impl GenericContainerScreenHandler {
             handler.inventory.on_open();
         }
 
-        handler.add_inventory_slots();
+        if screen_type == WindowType::Generic9x4
+            && handler.inventory.as_any().is::<PlayerInventory>()
+        {
+            handler.add_player_slots(&handler.inventory.clone());
+        } else {
+            handler.add_inventory_slots();
+        }
         let player_inventory: Arc<dyn Inventory> = player_inventory.clone();
         handler.add_player_slots(&player_inventory);
 
