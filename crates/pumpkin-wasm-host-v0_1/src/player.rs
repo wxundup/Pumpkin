@@ -159,7 +159,10 @@ const fn to_wasm_java_version(
         JavaMinecraftVersion::V_26_1 => pumpkin::plugin::player::JavaMinecraftVersion::V261,
         JavaMinecraftVersion::V_26_2 => pumpkin::plugin::player::JavaMinecraftVersion::V262,
         JavaMinecraftVersion::V_26_3 => pumpkin::plugin::player::JavaMinecraftVersion::V263,
-        JavaMinecraftVersion::Unknown => pumpkin::plugin::player::JavaMinecraftVersion::Unknown,
+        // The v0.1 ABI does not define 26.4.
+        JavaMinecraftVersion::V_26_4 | JavaMinecraftVersion::Unknown => {
+            pumpkin::plugin::player::JavaMinecraftVersion::Unknown
+        }
     }
 }
 
@@ -1652,10 +1655,7 @@ impl pumpkin::plugin::player::HostPlayer for PluginHostState {
         max_speed: f32,
     ) -> wasmtime::Result<()> {
         let player = self.get(&player)?;
-        let particle_data =
-            pumpkin_data::particle::Particle::from_id(particle as u16).ok_or_else(|| {
-                wasmtime::Error::msg(format!("Unknown particle ID: {}", particle as u16))
-            })?;
+        let particle_data = super::world::from_wit_particle(particle)?;
         player.spawn_particles(
             particle_data,
             pumpkin_util::math::vector3::Vector3::new(pos.0, pos.1, pos.2),

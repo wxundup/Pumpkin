@@ -1,5 +1,5 @@
 //! The translator for 26.2 clients. `translate.rs` is built once for each version, over that
-//! version's tables. The packet layouts it writes are those of 26.2, which 26.1 shares.
+//! version's tables.
 
 #[rustfmt::skip]
 #[path = "tables_26_2.rs"]

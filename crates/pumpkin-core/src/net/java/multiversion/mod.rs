@@ -1,10 +1,13 @@
 //! Lets Java clients of older versions play.
 //!
-//! The server only speaks its own version, 26.3. For a client of another accepted version every
-//! packet passes through here: clientbound packets are rewritten from 26.3 to the client's
-//! version before they are queued, serverbound packets are rewritten to 26.3 before they are
+//! The server only speaks its own version, 26.4. For a client of another accepted version every
+//! packet passes through here: clientbound packets are rewritten from 26.4 to the client's
+//! version before they are written, serverbound packets are rewritten to 26.4 before they are
 //! handled. Ids are mapped through tables generated from Mojang's data reports
 //! (`tools/multiversion/gen_tables.py`).
+
+use std::collections::HashSet;
+use std::sync::{Mutex, PoisonError};
 
 use bytes::Bytes;
 use pumpkin_data::packet::CURRENT_MC_VERSION;
@@ -15,16 +18,27 @@ use tracing::debug;
 pub mod buf;
 mod v26_1;
 mod v26_2;
+mod v26_3;
 
 /// The older versions this build can translate, newest first.
-pub const TRANSLATED_VERSIONS: &[JavaMinecraftVersion] =
-    &[JavaMinecraftVersion::V_26_2, JavaMinecraftVersion::V_26_1];
+pub const TRANSLATED_VERSIONS: &[JavaMinecraftVersion] = &[
+    JavaMinecraftVersion::V_26_3,
+    JavaMinecraftVersion::V_26_2,
+    JavaMinecraftVersion::V_26_1,
+];
 
-type Translate = fn(ConnectionState, i32, &[u8]) -> buf::Res<Option<(i32, Vec<u8>)>>;
+/// The ids of the zombies a client was sent. Their metadata has another layout in 26.4, and a
+/// metadata packet does not name the type of its entity.
+pub type Zombies = Mutex<HashSet<i32>>;
+
+type Translated = buf::Res<Option<(i32, Vec<u8>)>>;
+type Clientbound = fn(ConnectionState, i32, &[u8], &mut HashSet<i32>) -> Translated;
+type Serverbound = fn(ConnectionState, i32, &[u8]) -> Translated;
 
 /// The clientbound and serverbound translators of a version.
-fn translators(version: JavaMinecraftVersion) -> Option<(Translate, Translate)> {
+fn translators(version: JavaMinecraftVersion) -> Option<(Clientbound, Serverbound)> {
     match version {
+        JavaMinecraftVersion::V_26_3 => Some((v26_3::clientbound, v26_3::serverbound)),
         JavaMinecraftVersion::V_26_2 => Some((v26_2::clientbound, v26_2::serverbound)),
         JavaMinecraftVersion::V_26_1 => Some((v26_1::clientbound, v26_1::serverbound)),
         _ => None,
@@ -35,6 +49,13 @@ fn translators(version: JavaMinecraftVersion) -> Option<(Translate, Translate)> 
 #[must_use]
 pub fn translates(version: JavaMinecraftVersion) -> bool {
     TRANSLATED_VERSIONS.contains(&version)
+}
+
+/// Login packets are not rewritten. The server writes and reads them in the version of the client,
+/// because 26.4 logs in with another key exchange.
+#[must_use]
+pub const fn is_login(state: ConnectionState) -> bool {
+    matches!(state, ConnectionState::Login | ConnectionState::Transfer)
 }
 
 /// Whether a client of `version` may log in: the server's own version, or a translated version
@@ -48,20 +69,22 @@ pub fn accepts(version: JavaMinecraftVersion, accepted_versions: &[String]) -> b
                 .any(|name| name.trim() == version.to_string()))
 }
 
-/// Rewrites a framed 26.3 packet (id and payload) for a client of `version`.
+/// Rewrites a framed 26.4 packet (id and payload) for a client of `version`.
 /// `None` when that client gets no packet.
 #[must_use]
 pub fn clientbound(
     version: JavaMinecraftVersion,
     state: ConnectionState,
     packet: Bytes,
+    zombies: &Zombies,
 ) -> Option<Bytes> {
-    let Some((translate, _)) = translators(version) else {
+    let Some((translate, _)) = translators(version).filter(|_| !is_login(state)) else {
         return Some(packet);
     };
     let mut input = buf::Tx::new(&packet);
     let id = input.read_var_int().ok()?;
-    match translate(state, id, input.input) {
+    let mut zombies = zombies.lock().unwrap_or_else(PoisonError::into_inner);
+    match translate(state, id, input.input, &mut zombies) {
         Ok(Some((id, payload))) => {
             let mut framed = Vec::with_capacity(payload.len() + 3);
             buf::put_var_int(&mut framed, id);
@@ -78,14 +101,14 @@ pub fn clientbound(
     }
 }
 
-/// Rewrites a packet of a client of `version` to 26.3. `None` when the server gets no packet.
+/// Rewrites a packet of a client of `version` to 26.4. `None` when the server gets no packet.
 #[must_use]
 pub fn serverbound(
     version: JavaMinecraftVersion,
     state: ConnectionState,
     packet: &RawPacket,
 ) -> Option<RawPacket> {
-    let Some((_, translate)) = translators(version) else {
+    let Some((_, translate)) = translators(version).filter(|_| !is_login(state)) else {
         return Some(RawPacket {
             id: packet.id,
             payload: packet.payload.clone(),
@@ -127,7 +150,8 @@ mod tests {
         };
         let version = match std::env::var("MULTIVERSION_VERSION").as_deref() {
             Ok("26.1") => JavaMinecraftVersion::V_26_1,
-            _ => JavaMinecraftVersion::V_26_2,
+            Ok("26.2") => JavaMinecraftVersion::V_26_2,
+            _ => JavaMinecraftVersion::V_26_3,
         };
         let (clientbound, serverbound) = translators(version).unwrap();
         let mut out = String::new();
@@ -146,7 +170,7 @@ mod tests {
                 .collect();
             let id = parts[3].parse().unwrap();
             let result = if parts[1] == "clientbound" {
-                clientbound(state, id, &payload)
+                clientbound(state, id, &payload, &mut HashSet::new())
             } else {
                 serverbound(state, id, &payload)
             };
@@ -189,7 +213,12 @@ mod tests {
     fn current_version_packets_pass_untouched() {
         let packet = Bytes::from_static(&[0x2c, 1, 2, 3]);
         assert_eq!(
-            clientbound(CURRENT_MC_VERSION, ConnectionState::Play, packet.clone()),
+            clientbound(
+                CURRENT_MC_VERSION,
+                ConnectionState::Play,
+                packet.clone(),
+                &Zombies::default()
+            ),
             Some(packet)
         );
     }

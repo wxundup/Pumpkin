@@ -26,18 +26,6 @@ pub trait FlowingFluid: Send + Sync {
         self.flow(world).tick_delay
     }
 
-    /// Drops the replaced block's loot, like vanilla `WaterFluid.beforeDestroyingBlock`.
-    fn before_destroying_block(&self, world: &Arc<World>, pos: &BlockPos) {
-        let (block, state) = world.get_block_and_state(pos);
-        let params = crate::world::loot::LootContextParameters {
-            world: Some(world),
-            block_state: Some(state),
-            position: Some(pos.to_f64()),
-            ..Default::default()
-        };
-        crate::block::drop_loot(world, block, pos, true, &params);
-    }
-
     fn get_source(&self, falling: bool) -> FlowingFluidProperties {
         self.get_flowing(Level::L8, falling)
     }
@@ -59,6 +47,9 @@ pub trait FlowingFluid: Send + Sync {
     }
 
     fn can_convert_to_source(&self, world: &Arc<World>) -> bool;
+
+    /// Runs before a spreading fluid breaks a block.
+    fn before_destroying_block(&self, _world: &Arc<World>, _pos: &BlockPos) {}
 
     /// Returns true if `state_id` represents the given fluid — either as a direct fluid state
     /// or as a waterlogged block (when the fluid is water-type).
@@ -167,9 +158,7 @@ pub trait FlowingFluid: Send + Sync {
         props: &FlowingFluidProperties,
     ) {
         let below_pos = block_pos.down();
-        let below_state = world.get_block_state(&below_pos);
-        let below_block = Block::from_state_id(below_state.id);
-        let is_hole = physics::can_be_replaced(below_state, below_block, fluid);
+        let is_hole = physics::can_be_replaced(world.get_block(&below_pos));
 
         // Try to flow down first
         if is_hole {
@@ -373,6 +362,7 @@ pub trait FlowingFluid: Send + Sync {
 
         if replaces_block {
             self.before_destroying_block(world, pos);
+            world.break_block(pos, None, BlockFlags::NOTIFY_ALL);
         }
         world.set_block_state(pos, state_id, BlockFlags::NOTIFY_ALL);
 

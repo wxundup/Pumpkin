@@ -1,4 +1,4 @@
-//! Packets between the server's 26.3 and a 26.2 client.
+use std::collections::HashSet;
 
 use pumpkin_data::packet::{CURRENT_MC_VERSION, PacketId, clientbound, serverbound};
 use pumpkin_protocol::ConnectionState;
@@ -17,12 +17,17 @@ mod recipe;
 #[path = "translate/text.rs"]
 mod text;
 
-/// The 26.2 id and payload of a 26.3 clientbound packet. `Ok(None)` when 26.2 gets no packet.
-pub fn clientbound(state: ConnectionState, id: i32, payload: &[u8]) -> Res<Option<(i32, Vec<u8>)>> {
+/// `Ok(None)` when the client gets no packet.
+pub fn clientbound(
+    state: ConnectionState,
+    id: i32,
+    payload: &[u8],
+    zombies: &mut HashSet<i32>,
+) -> Res<Option<(i32, Vec<u8>)>> {
     let ids = match state {
         ConnectionState::HandShake => t::CLIENTBOUND_HANDSHAKE,
         ConnectionState::Status => t::CLIENTBOUND_STATUS,
-        ConnectionState::Login | ConnectionState::Transfer => t::CLIENTBOUND_LOGIN,
+        ConnectionState::Login | ConnectionState::Transfer => &[],
         ConnectionState::Config => t::CLIENTBOUND_CONFIG,
         ConnectionState::Play => t::CLIENTBOUND_PLAY,
     };
@@ -53,12 +58,16 @@ pub fn clientbound(state: ConnectionState, id: i32, payload: &[u8]) -> Res<Optio
                 play::server_links(&mut tx)?;
                 mapped
             }
+            clientbound::config::TRANSFER => {
+                play::transfer(&mut tx)?;
+                mapped
+            }
             _ => {
                 tx.copy_rest();
                 mapped
             }
         },
-        ConnectionState::Play => play::clientbound(id, mapped, &mut tx)?,
+        ConnectionState::Play => play::clientbound(id, mapped, &mut tx, zombies)?,
         _ => {
             tx.copy_rest();
             mapped
@@ -70,12 +79,12 @@ pub fn clientbound(state: ConnectionState, id: i32, payload: &[u8]) -> Res<Optio
     Ok(mapped.map(|id| (id, tx.out)))
 }
 
-/// The 26.3 id and payload of a 26.2 serverbound packet. `Ok(None)` when the server gets no packet.
+/// `Ok(None)` when the server gets no packet.
 pub fn serverbound(state: ConnectionState, id: i32, payload: &[u8]) -> Res<Option<(i32, Vec<u8>)>> {
     let ids = match state {
         ConnectionState::HandShake => t::SERVERBOUND_HANDSHAKE,
         ConnectionState::Status => t::SERVERBOUND_STATUS,
-        ConnectionState::Login | ConnectionState::Transfer => t::SERVERBOUND_LOGIN,
+        ConnectionState::Login | ConnectionState::Transfer => &[],
         ConnectionState::Config => t::SERVERBOUND_CONFIG,
         ConnectionState::Play => t::SERVERBOUND_PLAY,
     };
@@ -179,18 +188,6 @@ fn registry_data(tx: &mut Tx) -> Res<bool> {
     Ok(true)
 }
 
-/// The table for a registry whose ids differ, with the table back to 26.3.
-type TagTables = (&'static [(u32, u32, u32)], &'static [(u32, u32, u32)]);
-
-fn tag_tables(registry: &str) -> Option<TagTables> {
-    match registry {
-        "minecraft:block" => Some((t::BLOCK, t::BLOCK_REVERSE)),
-        "minecraft:item" => Some((t::ITEM, t::ITEM_REVERSE)),
-        "minecraft:entity_type" => Some((t::ENTITY_TYPE, t::ENTITY_TYPE_REVERSE)),
-        _ => None,
-    }
-}
-
 /// Tags of registries 26.2 does not have are left out. Entries 26.2 does not have are left
 /// out of their tags, a stand-in is not a member of the tags of the thing it stands for.
 pub fn tags(tx: &mut Tx) -> Res<()> {
@@ -201,21 +198,25 @@ pub fn tags(tx: &mut Tx) -> Res<()> {
         let registry = body.read_string()?;
         let known = t::STATIC_REGISTRIES.contains(&registry)
             || t::REGISTRIES.iter().any(|(name, _, _)| *name == registry);
-        let tables = tag_tables(registry);
+        let table = t::TAG_IDS
+            .iter()
+            .find(|(name, _)| *name == registry)
+            .map(|(_, table)| *table);
         let start = body.out.len();
         body.put_string(registry);
         body.copy_list(|body| {
             body.copy_string()?;
-            let Some((forward, reverse)) = tables else {
+            let Some(table) = table else {
                 return body.copy_list(|body| body.copy_var_int().map(drop));
             };
             let mut ids = Vec::new();
             for _ in 0..body.read_len()? {
-                let id = body.read_var_int()?;
-                if let Some(mapped) = lookup(forward, id)
-                    && lookup(reverse, mapped) == Some(id)
-                {
+                if let Some(mapped) = lookup(table, body.read_var_int()?) {
                     ids.push(mapped);
+                    // Before 26.4 each fluid had a flowing one with the id below it.
+                    if registry == "minecraft:fluid" && mapped > 0 {
+                        ids.push(mapped - 1);
+                    }
                 }
             }
             body.put_var_int(ids.len() as i32);
@@ -239,6 +240,10 @@ pub fn tags(tx: &mut Tx) -> Res<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn config(id: PacketId, payload: &[u8]) -> Res<Option<(i32, Vec<u8>)>> {
+        clientbound(ConnectionState::Config, id.0, payload, &mut HashSet::new())
+    }
     use crate::net::java::multiversion::buf::put_var_int;
 
     fn string(out: &mut Vec<u8>, value: &str) {
@@ -249,16 +254,12 @@ mod tests {
     #[test]
     fn known_pack_version_is_the_clients() {
         let mut packet = vec![1];
-        for part in ["minecraft", "core", "26.3"] {
+        for part in ["minecraft", "core", &CURRENT_MC_VERSION.to_string()] {
             string(&mut packet, part);
         }
-        let (id, out) = clientbound(
-            ConnectionState::Config,
-            clientbound::config::SELECT_KNOWN_PACKS.0,
-            &packet,
-        )
-        .unwrap()
-        .unwrap();
+        let (id, out) = config(clientbound::config::SELECT_KNOWN_PACKS, &packet)
+            .unwrap()
+            .unwrap();
         assert_eq!(
             Some(id),
             map_packet(
@@ -290,22 +291,18 @@ mod tests {
         packet.push(2);
         string(&mut packet, "minecraft:plains");
         packet.extend_from_slice(&[1, 10, 0]);
-        string(&mut packet, "minecraft:dappled_forest");
+        string(&mut packet, "minecraft:ice_caves");
         packet.extend_from_slice(&[1, 10, 0]);
-        let (_, out) = clientbound(
-            ConnectionState::Config,
-            clientbound::config::REGISTRY_DATA.0,
-            &packet,
-        )
-        .unwrap()
-        .unwrap();
+        let (_, out) = config(clientbound::config::REGISTRY_DATA, &packet)
+            .unwrap()
+            .unwrap();
 
         let mut tx = Tx::new(&out);
         assert_eq!(tx.read_string(), Ok("minecraft:worldgen/biome"));
         assert_eq!(tx.read_var_int(), Ok(2));
         assert_eq!(tx.read_string(), Ok("minecraft:plains"));
         assert_eq!(tx.read_bool(), Ok(false));
-        assert_eq!(tx.read_string(), Ok("minecraft:dappled_forest"));
+        assert_eq!(tx.read_string(), Ok("minecraft:ice_caves"));
         assert_eq!(tx.read_bool(), Ok(true));
         // The borrowed entry is a compound with more in it than the empty one that came in.
         assert_eq!(tx.input.first(), Some(&10));
@@ -315,16 +312,12 @@ mod tests {
     }
 
     #[test]
-    fn registries_26_2_does_not_load_are_not_sent() {
+    fn registries_the_client_does_not_load_are_not_sent() {
         let mut packet = Vec::new();
-        string(&mut packet, "minecraft:decorated_pot_pattern");
+        string(&mut packet, "minecraft:block_sound_set");
         packet.push(0);
         assert_eq!(
-            clientbound(
-                ConnectionState::Config,
-                clientbound::config::REGISTRY_DATA.0,
-                &packet
-            ),
+            config(clientbound::config::REGISTRY_DATA, &packet),
             Ok(None)
         );
     }
@@ -343,7 +336,7 @@ mod tests {
         packet.push(2);
         put_var_int(&mut packet, 1);
         put_var_int(&mut packet, poplar_planks);
-        string(&mut packet, "minecraft:block_transformer");
+        string(&mut packet, "minecraft:dispense_behavior_type");
         packet.push(0);
         let mut tx = Tx::new(&packet);
         tags(&mut tx).unwrap();
@@ -358,26 +351,30 @@ mod tests {
     }
 
     #[test]
-    fn packets_26_2_does_not_have_are_dropped() {
-        assert_eq!(
-            clientbound(
-                ConnectionState::Config,
-                clientbound::config::POST_EFFECTS.0,
-                &[]
-            ),
-            Ok(None)
-        );
+    fn packets_the_client_does_not_have_are_dropped() {
+        assert_eq!(config(clientbound::config::COMMANDS, &[]), Ok(None));
     }
 
     #[test]
     fn truncated_packets_are_malformed() {
         assert_eq!(
-            clientbound(
-                ConnectionState::Config,
-                clientbound::config::REGISTRY_DATA.0,
-                &[5, b'a']
-            ),
+            config(clientbound::config::REGISTRY_DATA, &[5, b'a']),
             Err(Malformed)
         );
+    }
+
+    #[test]
+    fn fluid_tags_get_the_flowing_fluids() {
+        // `#water` holds only water, which is 1 in 26.4. Older clients have flowing water as 1.
+        let mut packet = vec![1];
+        string(&mut packet, "minecraft:fluid");
+        packet.push(1);
+        string(&mut packet, "minecraft:water");
+        let mut expected = packet.clone();
+        packet.extend([1, 1]);
+        expected.extend([2, 2, 1]);
+        let mut tx = Tx::new(&packet);
+        tags(&mut tx).unwrap();
+        assert_eq!(tx.out, expected);
     }
 }

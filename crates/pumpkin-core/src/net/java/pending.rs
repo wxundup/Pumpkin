@@ -41,7 +41,10 @@ use crate::{
         can_not_join,
     },
     plugin::server::packet::{JavaConnectionPacketReceivedEvent, JavaConnectionPacketSentEvent},
-    server::Server,
+    server::{
+        Server,
+        session_key_exchange::{SessionKeyExchange, StreamKeys},
+    },
 };
 
 use super::{JavaClient, JavaReadHalf, JavaWriteHalf, multiversion};
@@ -72,6 +75,7 @@ pub struct PendingConnection {
     pub brand: Option<String>,
     pub packet_limiter: PacketRateLimiter,
     pub verify_token: Option<[u8; 4]>,
+    pub session_key_exchange: Option<SessionKeyExchange>,
     pub vine_challenge: Option<[u8; 16]>,
     pub velocity_message_id: Option<i32>,
     /// Whether a login was started. Used to reject a second `SLoginStart`, which
@@ -80,6 +84,10 @@ pub struct PendingConnection {
     /// Whether `CLoginSuccess` has been sent, mirroring vanilla's
     /// `State::PROTOCOL_SWITCHING`. Login acknowledgement is only valid after it.
     pub login_success_sent: bool,
+    /// The verified stream keys, switched on once the client answers `CApplyOptions`.
+    pub pending_stream_keys: Option<StreamKeys>,
+    /// Compression announced to the client, switched on at login acknowledgement.
+    pub requested_compression: Option<CompressionInfo>,
     /// For the connection packet events.
     server: Weak<Server>,
 }
@@ -129,7 +137,10 @@ impl PendingConnection {
             packet_limiter,
             login_started: false,
             login_success_sent: false,
+            pending_stream_keys: None,
+            requested_compression: None,
             verify_token: None,
+            session_key_exchange: None,
             vine_challenge: None,
             velocity_message_id: None,
             server,
@@ -148,10 +159,7 @@ impl PendingConnection {
         self.close_token.cancelled().await;
     }
 
-    pub async fn set_encryption(&mut self, shared_secret: &[u8]) -> Result<(), EncryptionError> {
-        let crypt_key: [u8; 16] = shared_secret
-            .try_into()
-            .map_err(|_| EncryptionError::SharedWrongLength)?;
+    pub async fn set_encryption(&mut self, keys: &StreamKeys) -> Result<(), EncryptionError> {
         // Drain all unencrypted outgoing bytes before switching the wire cipher.
         // A failed flush is fatal; the client must not see mixed wire modes.
         self.network_writer
@@ -159,10 +167,10 @@ impl PendingConnection {
             .await
             .map_err(|err| EncryptionError::UnencryptedFlushFailed(err.to_string()))?;
         self.network_writer
-            .set_encryption(&crypt_key)
+            .set_encryption(&keys.outbound_key, &keys.outbound_iv)
             .map_err(|_| EncryptionError::AlreadyEncrypted)?;
         self.network_reader
-            .set_encryption(&crypt_key)
+            .set_encryption(&keys.inbound_key, &keys.inbound_iv)
             .map_err(|_| EncryptionError::AlreadyEncrypted)?;
         Ok(())
     }
@@ -210,7 +218,7 @@ impl PendingConnection {
         }
     }
 
-    /// Server for the connection packet events, only for clients below 26.3 after handshake.
+    /// Server for the connection packet events, only for clients below 26.4 after handshake.
     fn translating_server(&self) -> Option<Arc<Server>> {
         if self.version.load() == CURRENT_MC_VERSION
             || multiversion::translates(self.version.load())
@@ -221,18 +229,33 @@ impl PendingConnection {
         self.server.upgrade()
     }
 
-    /// Encoded as 26.3. `JavaConnectionPacketSentEvent` can rewrite it.
+    fn packet_version(&self) -> JavaMinecraftVersion {
+        let version = self.version.load();
+        if multiversion::translates(version) && multiversion::is_login(self.connection_state.load())
+        {
+            version
+        } else {
+            CURRENT_MC_VERSION
+        }
+    }
+
+    /// `JavaConnectionPacketSentEvent` can rewrite it.
     pub async fn send_packet_now<P: ClientPacket>(&mut self, packet: &P) {
         let mut packet_buf = Vec::new();
         if let Err(err) =
-            JavaClient::write_packet_for_version(packet, CURRENT_MC_VERSION, &mut packet_buf)
+            JavaClient::write_packet_for_version(packet, self.packet_version(), &mut packet_buf)
         {
             error!("Failed to write packet: {err:?}");
             return;
         }
         let (payload, extras) = self.translate_outgoing(Bytes::from(packet_buf)).await;
         let payload = payload.and_then(|payload| {
-            multiversion::clientbound(self.version.load(), self.connection_state.load(), payload)
+            multiversion::clientbound(
+                self.version.load(),
+                self.connection_state.load(),
+                payload,
+                &multiversion::Zombies::default(),
+            )
         });
         if let Some(payload) = payload
             && let Err(err) = self.network_writer.write_packet(payload).await
@@ -261,7 +284,7 @@ impl PendingConnection {
         Some(framed.into())
     }
 
-    /// `JavaConnectionPacketSentEvent` with the 26.3 packet. `(None, extras)` when cancelled.
+    /// `JavaConnectionPacketSentEvent` with the 26.4 packet. `(None, extras)` when cancelled.
     async fn translate_outgoing(&self, packet_data: Bytes) -> (Option<Bytes>, Vec<Bytes>) {
         let Some(server) = self.translating_server() else {
             return (Some(packet_data), Vec::new());
@@ -301,7 +324,7 @@ impl PendingConnection {
         )
     }
 
-    /// `JavaConnectionPacketReceivedEvent` with the client's packet; handlers rewrite it to 26.3.
+    /// `JavaConnectionPacketReceivedEvent` with the client's packet; handlers rewrite it to 26.4.
     /// `None` when cancelled.
     async fn translate_incoming(&self, packet: &RawPacket) -> Option<RawPacket> {
         let unchanged = || RawPacket {
@@ -530,7 +553,7 @@ impl PendingConnection {
     ) -> Result<Option<PacketHandlerResult>, ReadingError> {
         debug!("Handling login group");
         let mut payload = &packet.payload[..];
-        let version = CURRENT_MC_VERSION;
+        let version = self.packet_version();
 
         match packet.id {
             id if id == pumpkin_protocol::java::server::login::SLoginStart::to_id(version) => {
@@ -580,6 +603,9 @@ impl PendingConnection {
                     )?,
                 );
                 Ok(None)
+            }
+            id if id == pumpkin_protocol::java::server::login::SOptionsApplied::to_id(version) => {
+                Ok(self.handle_options_applied(server).await)
             }
             id if id
                 == pumpkin_protocol::java::server::login::SLoginAcknowledged::to_id(version) =>

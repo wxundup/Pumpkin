@@ -41,6 +41,10 @@ fn slot(tx: &mut Tx, depth: u8) -> Res<()> {
             tx.put_var_int(kind);
             template(tx)?;
         }
+        6 if t::LAYOUT_26_3 => {
+            tx.put_var_int(kind);
+            item_set(tx)?;
+        }
         // tag. 26.3 sends a holder set. 26.2 takes a tag name, so a list of items goes out as
         // a composite of item displays.
         6 => {
@@ -188,6 +192,11 @@ pub fn advancements(tx: &mut Tx) -> Res<()> {
             tx.copy_bool().map(drop)
         })?;
         let position = tx.take(8)?;
+        if t::LAYOUT_26_3 {
+            tx.put(&rest);
+            tx.put(position);
+            return Ok(());
+        }
         if display {
             tx.put(position);
         }
@@ -212,6 +221,9 @@ mod tests {
 
     #[test]
     fn item_list_display_becomes_a_composite() {
+        if t::LAYOUT_26_3 {
+            return;
+        }
         // A holder set of the two items 1 and 2.
         assert_eq!(
             run(&[6, 3, 1, 2], |tx| slot(tx, 0)),
@@ -236,6 +248,9 @@ mod tests {
 
     #[test]
     fn advancement_position_moves_into_the_display() {
+        if t::LAYOUT_26_3 {
+            return;
+        }
         // No reset, one advancement "a" without parent, with a display: two empty text tags,
         // icon item 1 count 1, frame 0, flags 0. Then no requirements, telemetry, position.
         let mut input = vec![0, 1, 1, b'a', 0, 1, 8, 0, 0, 8, 0, 0, 1, 1, 0, 0, 0];

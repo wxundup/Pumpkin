@@ -28,14 +28,18 @@ use pumpkin_nbt::tag::NbtTag;
 use pumpkin_protocol::codec::data_component::{deserialize, serialize};
 use std::borrow::Cow;
 
-pub(crate) fn to_wit_data_component(id: DataComponent) -> WitDataComponent {
-    // SAFETY: WIT enum is generated in the same order as the internal enum
-    unsafe { std::mem::transmute(id as u8) }
+/// `None` for a component that API 0.1 does not have.
+pub(crate) fn to_wit_data_component(id: DataComponent) -> Option<WitDataComponent> {
+    let index = crate::names::DATA_COMPONENTS
+        .iter()
+        .position(|known| *known == Some(id))?;
+    // SAFETY: `DATA_COMPONENTS` has one entry for each case of the WIT enum, in order.
+    Some(unsafe { std::mem::transmute::<u8, WitDataComponent>(index as u8) })
 }
 
-pub(crate) fn from_wit_data_component(id: WitDataComponent) -> DataComponent {
-    // SAFETY: WIT enum is generated in the same order as the internal enum
-    unsafe { std::mem::transmute(id as u8) }
+pub(crate) fn from_wit_data_component(id: WitDataComponent) -> wasmtime::Result<DataComponent> {
+    crate::names::DATA_COMPONENTS[id as usize]
+        .ok_or_else(|| wasmtime::Error::msg(format!("Unknown data component: {id:?}")))
 }
 
 pub(crate) fn to_wit_enchantment(id: &Enchantment) -> WitEnchantment {
@@ -646,11 +650,13 @@ impl HostItemStack for PluginHostState {
         let stack = stack.lock().await;
         let mut components = Vec::new();
         for (id, data) in &stack.patch {
-            if let Some(data) = data {
+            if let Some(data) = data
+                && let Some(component) = to_wit_data_component(*id)
+            {
                 let mut buf = Vec::new();
                 if serialize(*id, data.as_ref(), &mut buf).is_ok() {
                     components.push(WitDataComponentValue {
-                        component: to_wit_data_component(*id),
+                        component,
                         value: buf,
                     });
                 }
@@ -667,7 +673,7 @@ impl HostItemStack for PluginHostState {
     ) -> wasmtime::Result<()> {
         let stack = self.get(&res)?;
         let mut stack = stack.lock().await;
-        let id = from_wit_data_component(component);
+        let id = from_wit_data_component(component)?;
         let mut cursor = std::io::Cursor::new(value);
 
         if let Ok(component_impl) = deserialize(id, &mut cursor) {
@@ -687,7 +693,7 @@ impl HostItemStack for PluginHostState {
     ) -> wasmtime::Result<()> {
         let stack = self.get(&res)?;
         let mut stack = stack.lock().await;
-        let id = from_wit_data_component(component);
+        let id = from_wit_data_component(component)?;
         stack.patch.retain(|(pid, _)| *pid != id);
         Ok(())
     }

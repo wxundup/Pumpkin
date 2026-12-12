@@ -79,7 +79,7 @@ impl CommandBlockEntity {
         {
             nbt.put(
                 "CustomName",
-                custom_name.to_nbt_tag_for_version(&JavaMinecraftVersion::V_26_3),
+                custom_name.to_nbt_tag_for_version(&JavaMinecraftVersion::V_26_4),
             );
         }
         let track_output = self.track_output.load(Ordering::SeqCst);
@@ -93,7 +93,7 @@ impl CommandBlockEntity {
         {
             nbt.put(
                 "LastOutput",
-                last_output.to_nbt_tag_for_version(&JavaMinecraftVersion::V_26_3),
+                last_output.to_nbt_tag_for_version(&JavaMinecraftVersion::V_26_4),
             );
         }
         let update_last_execution = self.update_last_execution.load(Ordering::SeqCst);
