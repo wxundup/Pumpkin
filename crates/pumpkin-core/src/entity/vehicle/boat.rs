@@ -116,6 +116,12 @@ impl BoatEntity {
 }
 
 impl EntityBase for BoatEntity {
+    fn on_remove(&self, reason: crate::entity::RemovalReason) {
+        if let Some(container) = &self.inventory {
+            container.drop_on_removal(&self.vehicle.entity, reason);
+        }
+    }
+
     fn get_gravity(&self) -> f64 {
         super::DEFAULT_GRAVITY
     }
@@ -270,30 +276,17 @@ impl EntityBase for BoatEntity {
 
         if will_break && !creative && self.vehicle.entity.is_removed() {
             let world = self.vehicle.entity.world.load();
-            if world.level_info.load().game_rules.entity_drops {
-                let position = self.vehicle.entity.block_pos.load();
-                if let Some(container) = &self.inventory
-                    && container.claim_drops()
-                {
-                    container.unpack_loot(&crate::world::loot::LootContextParameters {
-                        world: Some(&world),
-                        position: Some(self.vehicle.entity.pos.load()),
-                        ..Default::default()
-                    });
-                    let inventory: Arc<dyn Inventory> = container.clone();
-                    world.scatter_inventory(&position, &inventory);
-                }
-                if let Some(item) =
+            if world.level_info.load().game_rules.entity_drops
+                && let Some(item) =
                     Item::from_registry_key(self.vehicle.entity.entity_type.resource_name)
-                {
-                    let mut stack = ItemStack::new(1, item);
-                    if let Some(custom_name) = self.vehicle.entity.custom_name.load().as_ref() {
-                        stack.set_data_component(CustomNameImpl {
-                            name: custom_name.clone(),
-                        });
-                    }
-                    self.vehicle.entity.spawn_at_location(stack);
+            {
+                let mut stack = ItemStack::new(1, item);
+                if let Some(custom_name) = self.vehicle.entity.custom_name.load().as_ref() {
+                    stack.set_data_component(CustomNameImpl {
+                        name: custom_name.clone(),
+                    });
                 }
+                self.vehicle.entity.spawn_at_location(stack);
             }
         }
 

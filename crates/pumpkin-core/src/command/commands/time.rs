@@ -398,7 +398,7 @@ macro_rules! build_branches {
     ($builder:expr, $has_clock:expr) => {{
         let set_node = literal("set")
             .then(
-                argument("time", TimeArgumentType::any()).executes(ActionExecutor {
+                argument("time", TimeArgumentType::new(0)).executes(ActionExecutor {
                     action: Action::SetTicks,
                     has_clock: $has_clock,
                 }),

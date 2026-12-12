@@ -38,8 +38,6 @@ pub struct WindChargeEntity {
 
 /// Wind charges keep their speed, in air and in water.
 const INERTIA: f64 = 1.0;
-/// How far above the build limit a wind charge bursts on its own.
-const MAX_HEIGHT_ABOVE_WORLD: i32 = 30;
 
 pub static WIND_CHARGE_EXPLOSION_DAMAGE_CALCULATOR: LazyLock<Arc<SimpleExplosionDamageCalculator>> =
     LazyLock::new(|| {
@@ -149,19 +147,20 @@ impl EntityBase for WindChargeEntity {
     fn push_from_explosion(&self, _knockback: Vector3<f64>) {}
 
     fn tick(&self, caller: &dyn EntityBase, server: &Server) {
-        let entity = self.get_entity();
-        if entity.block_pos.load().0.y > entity.world.load().get_top_y() + MAX_HEIGHT_ABOVE_WORLD {
-            self.create_explosion(entity.pos.load());
-            entity.remove();
-            return;
-        }
-        self.thrown_item_entity
-            .process_tick(caller, server, INERTIA, INERTIA, false, |other| {
+        self.thrown_item_entity.process_tick(
+            caller,
+            server,
+            INERTIA,
+            INERTIA,
+            false,
+            |other| {
                 let other_type = other.get_entity().entity_type;
                 other_type != &EntityType::WIND_CHARGE
                     && other_type != &EntityType::BREEZE_WIND_CHARGE
                     && other_type != &EntityType::END_CRYSTAL
-            });
+            },
+            || self.create_explosion(self.get_entity().pos.load()),
+        );
 
         if let Some(cooldown) = self.deflect_cooldown() {
             let cooldown_ticks = cooldown.load(Ordering::Relaxed);
@@ -210,11 +209,10 @@ impl EntityBase for WindChargeEntity {
                     owner.as_deref(),
                 ) && entity.get_living_entity().is_some()
                 {
-                    EnchantmentHelper::on_projectile_post_attack(
-                        &world,
-                        self,
-                        owner.as_deref(),
+                    EnchantmentHelper::do_post_attack_effects(
                         entity.as_ref(),
+                        owner.as_deref(),
+                        Some(self),
                         DamageType::WIND_CHARGE,
                     );
                 }

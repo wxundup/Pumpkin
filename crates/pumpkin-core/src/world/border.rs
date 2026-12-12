@@ -269,14 +269,12 @@ impl Worldborder {
     }
 
     #[must_use]
-    pub fn is_inside_close_to_border(&self, entity: &Entity, bounding_box: &BoundingBox) -> bool {
+    pub fn is_inside_close_to_border(&self, x: f64, z: f64, bounding_box: &BoundingBox) -> bool {
         let size = (bounding_box.max.x - bounding_box.min.x)
             .abs()
             .max((bounding_box.max.z - bounding_box.min.z).abs())
             .max(1.0);
-        let pos = entity.pos.load();
-        self.get_distance_to_border(pos.x, pos.z) < size * 2.0
-            && self.is_within_bounds(pos.x, pos.z, size)
+        self.get_distance_to_border(x, z) < size * 2.0 && self.is_within_bounds(x, z, size)
     }
 
     /// Vanilla `CollisionGetter.borderCollision` and `WorldBorder.getCollisionShape`.
@@ -286,7 +284,8 @@ impl Worldborder {
         entity: &Entity,
         bounding_box: &BoundingBox,
     ) -> Option<[BoundingBox; 4]> {
-        if !self.is_inside_close_to_border(entity, bounding_box) {
+        let pos = entity.pos.load();
+        if !self.is_inside_close_to_border(pos.x, pos.z, bounding_box) {
             return None;
         }
         let (min_x, max_x) = (self.min_x().floor(), self.max_x().ceil());
@@ -320,6 +319,12 @@ impl Worldborder {
     #[must_use]
     pub fn contains(&self, x: f64, z: f64) -> bool {
         self.is_within_bounds(x, z, 0.0)
+    }
+
+    #[must_use]
+    pub fn no_border_collision(&self, x: f64, z: f64, bounding_box: &BoundingBox) -> bool {
+        !self.is_inside_close_to_border(x, z, bounding_box)
+            || self.collision_shape_contains(bounding_box)
     }
 
     /// Vanilla `WorldBorder.isWithinBounds(AABB)`: checks half-open `[min, max)` border bounds.

@@ -495,7 +495,7 @@ impl ItemStackSerializer<'_> {
     }
 
     pub fn write(&self, write: &mut impl NetworkWriteExt) -> Result<(), WritingError> {
-        self.write_with_version(write, &JavaMinecraftVersion::V_26_3)
+        self.write_with_version(write, &JavaMinecraftVersion::V_26_4)
     }
 
     pub fn read_length_prefixed_optional(
@@ -836,7 +836,7 @@ impl ItemStackTemplateSerializer<'_> {
     }
 
     pub fn write(&self, write: &mut impl NetworkWriteExt) -> Result<(), WritingError> {
-        self.write_with_version(write, &JavaMinecraftVersion::V_26_3)
+        self.write_with_version(write, &JavaMinecraftVersion::V_26_4)
     }
 }
 
@@ -859,7 +859,7 @@ impl ItemStackOptionalTemplateSerializer<'_> {
     }
 
     pub fn write(&self, write: &mut impl NetworkWriteExt) -> Result<(), WritingError> {
-        self.write_with_version(write, &JavaMinecraftVersion::V_26_3)
+        self.write_with_version(write, &JavaMinecraftVersion::V_26_4)
     }
 }
 
@@ -886,12 +886,13 @@ mod tests {
     };
 
     /// The versions whose item stack encoding carries a component patch.
-    const COMPONENT_VERSIONS: [JavaMinecraftVersion; 5] = [
+    const COMPONENT_VERSIONS: [JavaMinecraftVersion; 6] = [
         JavaMinecraftVersion::V_1_20_5,
         JavaMinecraftVersion::V_1_21_4,
         JavaMinecraftVersion::V_1_21_5,
         JavaMinecraftVersion::V_26_1,
         JavaMinecraftVersion::V_26_3,
+        JavaMinecraftVersion::V_26_4,
     ];
 
     fn component_body(id: DataComponent, value: &dyn DataComponentImpl) -> Vec<u8> {
@@ -1062,7 +1063,7 @@ mod tests {
         assert!(
             ItemStackSerializer::read_template0(
                 &mut bytes.as_slice(),
-                &JavaMinecraftVersion::V_26_3
+                &JavaMinecraftVersion::V_26_4
             )
             .is_err(),
             "component id {wire_id} must not decode as a template"
@@ -1146,7 +1147,7 @@ mod tests {
         assert_last_wins(
             &ItemStackSerializer::read_template0(
                 &mut bytes.as_slice(),
-                &JavaMinecraftVersion::V_26_3,
+                &JavaMinecraftVersion::V_26_4,
             )
             .unwrap()
             .to_stack(),
@@ -1324,7 +1325,7 @@ mod tests {
 
         let mut bytes = Vec::new();
         serializer
-            .write_with_version(&mut bytes, &JavaMinecraftVersion::V_26_3)
+            .write_with_version(&mut bytes, &JavaMinecraftVersion::V_26_4)
             .unwrap();
 
         let stack = ItemStackSerializer::read(&mut bytes.as_slice())

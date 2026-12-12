@@ -11,11 +11,6 @@ impl JavaClient {
         let player_entity = &player.get_entity();
         let world = player_entity.world.load_full();
 
-        let config = &server.advanced_config.pvp;
-        if !config.enabled {
-            return;
-        }
-
         let player_target = world.get_player_by_id(entity_id.0);
         let target: Option<Arc<dyn EntityBase>> = player_target
             .as_ref()
@@ -54,6 +49,25 @@ impl JavaClient {
             );
             return;
         }
+        let event = server.plugin_manager.fire_blocking(
+            server,
+            PlayerInteractEntityEvent::new(
+                player,
+                target,
+                ActionType::Attack,
+                None,
+                player_entity.is_sneaking(),
+            ),
+        );
+        let config = &server.advanced_config.pvp;
+        if event.cancelled || event.action != ActionType::Attack || !config.enabled {
+            return;
+        }
+        let target = event.target;
+        if target.get_entity().is_removed() || is_invalid_attack_target(player, target.as_ref()) {
+            return;
+        }
+        let player_target = world.get_player_by_id(target.get_entity().entity_id);
         if let Some(player_victim) = &player_target {
             if player_victim.living_entity.health.load() <= 0.0 {
                 return;

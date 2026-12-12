@@ -8,13 +8,14 @@ use pumpkin_util::math::position::get_local_cord;
 use pumpkin_util::version::JavaMinecraftVersion;
 use pumpkin_world::chunk::ChunkData;
 use pumpkin_world::chunk::format::LightContainer;
-use pumpkin_world::chunk::palette::NetworkPalette;
+use pumpkin_world::chunk::palette::{NetworkPalette, SectionBiomePalette};
 use std::io::Write;
 
 /// Serializes chunk data for Minecraft 1.18+ through 26.2+.
 #[expect(clippy::too_many_lines)]
 pub fn write_chunk_data(
     chunk: &ChunkData,
+    section_biomes: &[SectionBiomePalette],
     mut write: impl Write,
     version: &JavaMinecraftVersion,
 ) -> Result<(), WritingError> {
@@ -85,7 +86,9 @@ pub fn write_chunk_data(
 
         let mut zero_bytes_count = 0;
 
-        for (block_palette, biome_palette) in block_sections.iter().zip(biome_sections.iter()) {
+        for (section_index, (block_palette, biome_palette)) in
+            block_sections.iter().zip(biome_sections.iter()).enumerate()
+        {
             let non_empty_block_count = block_palette.non_air_block_count() as i16;
             blocks_and_biomes_buf.write_i16_be(non_empty_block_count)?;
             if version >= &JavaMinecraftVersion::V_26_1 {
@@ -127,7 +130,18 @@ pub fn write_chunk_data(
                 }
             }
 
-            let biome_network = biome_palette.convert_network();
+            let biome_network = if version >= &JavaMinecraftVersion::V_26_4 {
+                section_biomes
+                    .get(section_index)
+                    .ok_or_else(|| {
+                        WritingError::Message(format!(
+                            "no upscaled biomes for section {section_index}"
+                        ))
+                    })?
+                    .convert_network()
+            } else {
+                biome_palette.convert_network()
+            };
             blocks_and_biomes_buf.write_u8(biome_network.bits_per_entry)?;
 
             match biome_network.palette {
