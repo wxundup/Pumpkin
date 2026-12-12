@@ -1220,6 +1220,17 @@ impl pumpkin::plugin::player::HostPlayer for PluginHostState {
         Ok(Uuid::to_wit(&player.gameprofile.id))
     }
 
+    fn get_last_hurt_by_player(
+        &mut self,
+        player: Resource<Player>,
+    ) -> wasmtime::Result<Option<Uuid>> {
+        Ok(self
+            .get(&player)?
+            .living_entity
+            .get_last_hurt_by_player()
+            .map(|attacker| Uuid::to_wit(&attacker.gameprofile.id)))
+    }
+
     fn get_name(&mut self, player: Resource<Player>) -> wasmtime::Result<String> {
         let player = self.get(&player)?;
         Ok(player.gameprofile.name.clone())
