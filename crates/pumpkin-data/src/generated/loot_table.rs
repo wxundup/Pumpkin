@@ -1366,146 +1366,6 @@ static LOOT_PREDICATE_48: std::sync::LazyLock<LootPredicateValue> =
 static LOOT_PREDICATE_49: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:brown_bed".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "part".to_owned(),
-                            LootPredicateValue::String("head".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_50: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:brown_candle".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "candles".to_owned(),
-                            LootPredicateValue::String("2".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_51: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:brown_candle".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "candles".to_owned(),
-                            LootPredicateValue::String("3".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_52: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:brown_candle".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "candles".to_owned(),
-                            LootPredicateValue::String("4".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_53: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:brown_concrete_slab".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_54: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
             [(
                 "predicates".to_owned(),
                 LootPredicateValue::Object(
@@ -1534,6 +1394,146 @@ static LOOT_PREDICATE_54: std::sync::LazyLock<LootPredicateValue> =
                     .collect(),
                 ),
             )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_50: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:brown_bed".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "part".to_owned(),
+                            LootPredicateValue::String("head".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_51: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:brown_candle".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "candles".to_owned(),
+                            LootPredicateValue::String("2".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_52: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:brown_candle".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "candles".to_owned(),
+                            LootPredicateValue::String("3".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_53: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:brown_candle".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "candles".to_owned(),
+                            LootPredicateValue::String("4".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_54: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:brown_concrete_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
             .into_iter()
             .collect(),
         )
@@ -1611,34 +1611,6 @@ static LOOT_PREDICATE_56: std::sync::LazyLock<LootPredicateValue> =
 static LOOT_PREDICATE_57: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:brown_wool_slab".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_58: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
             [(
                 "predicates".to_owned(),
                 LootPredicateValue::Object(
@@ -1667,6 +1639,34 @@ static LOOT_PREDICATE_58: std::sync::LazyLock<LootPredicateValue> =
                     .collect(),
                 ),
             )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_58: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:brown_wool_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
             .into_iter()
             .collect(),
         )
@@ -1745,17 +1745,6 @@ static LOOT_PREDICATE_61: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_62: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
                 "predicates".to_owned(),
                 LootPredicateValue::Object(
                     [(
@@ -1782,6 +1771,17 @@ static LOOT_PREDICATE_62: std::sync::LazyLock<LootPredicateValue> =
                     .into_iter()
                     .collect(),
                 ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_62: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
             )]
             .into_iter()
             .collect(),
@@ -1825,6 +1825,34 @@ static LOOT_PREDICATE_63: std::sync::LazyLock<LootPredicateValue> =
 static LOOT_PREDICATE_64: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:calcite_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_65: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
             [(
                 "predicates".to_owned(),
                 LootPredicateValue::Object(
@@ -1857,7 +1885,42 @@ static LOOT_PREDICATE_64: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_65: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_66: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_67: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -1885,7 +1948,7 @@ static LOOT_PREDICATE_65: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_66: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_68: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -1913,7 +1976,7 @@ static LOOT_PREDICATE_66: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_67: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_69: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -1941,7 +2004,7 @@ static LOOT_PREDICATE_67: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_68: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_70: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -1966,7 +2029,7 @@ static LOOT_PREDICATE_68: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_69: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_71: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -1994,7 +2057,7 @@ static LOOT_PREDICATE_69: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_70: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_72: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -2022,7 +2085,7 @@ static LOOT_PREDICATE_70: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_71: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_73: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -2046,52 +2109,6 @@ static LOOT_PREDICATE_71: std::sync::LazyLock<LootPredicateValue> =
                     ),
                 ),
             ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_72: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_73: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
             .into_iter()
             .collect(),
         )
@@ -2145,27 +2162,10 @@ static LOOT_PREDICATE_75: std::sync::LazyLock<LootPredicateValue> =
 static LOOT_PREDICATE_76: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:cherry_slab".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
+            [(
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
+            )]
             .into_iter()
             .collect(),
         )
@@ -2206,8 +2206,71 @@ static LOOT_PREDICATE_77: std::sync::LazyLock<LootPredicateValue> =
         )
     });
 static LOOT_PREDICATE_78: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| LootPredicateValue::Object([].into_iter().collect()));
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:cherry_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
 static LOOT_PREDICATE_79: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_80: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| LootPredicateValue::Object([].into_iter().collect()));
+static LOOT_PREDICATE_81: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -2235,7 +2298,7 @@ static LOOT_PREDICATE_79: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_80: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_82: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -2263,77 +2326,77 @@ static LOOT_PREDICATE_80: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_81: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_82: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_83: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_84: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_85: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -2361,7 +2424,7 @@ static LOOT_PREDICATE_83: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_84: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_86: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -2389,7 +2452,7 @@ static LOOT_PREDICATE_84: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_85: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_87: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -2400,7 +2463,7 @@ static LOOT_PREDICATE_85: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_86: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_88: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -2435,7 +2498,7 @@ static LOOT_PREDICATE_86: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_87: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_89: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -2460,7 +2523,7 @@ static LOOT_PREDICATE_87: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_88: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_90: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -2488,7 +2551,7 @@ static LOOT_PREDICATE_88: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_89: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_91: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -2516,100 +2579,37 @@ static LOOT_PREDICATE_89: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_90: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_91: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_92: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
                 ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:crimson_door".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "half".to_owned(),
-                            LootPredicateValue::String("lower".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
+            )]
             .into_iter()
             .collect(),
         )
@@ -2659,14 +2659,14 @@ static LOOT_PREDICATE_94: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:crimson_slab".to_owned()),
+                    LootPredicateValue::String("minecraft:crimson_door".to_owned()),
                 ),
                 (
                     "state".to_owned(),
                     LootPredicateValue::Object(
                         [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
+                            "half".to_owned(),
+                            LootPredicateValue::String("lower".to_owned()),
                         )]
                         .into_iter()
                         .collect(),
@@ -2680,27 +2680,34 @@ static LOOT_PREDICATE_94: std::sync::LazyLock<LootPredicateValue> =
 static LOOT_PREDICATE_95: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
                 ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:cut_copper_slab".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
+            )]
             .into_iter()
             .collect(),
         )
@@ -2715,7 +2722,7 @@ static LOOT_PREDICATE_96: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:cut_red_sandstone_slab".to_owned()),
+                    LootPredicateValue::String("minecraft:crimson_slab".to_owned()),
                 ),
                 (
                     "state".to_owned(),
@@ -2743,7 +2750,7 @@ static LOOT_PREDICATE_97: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:cut_sandstone_slab".to_owned()),
+                    LootPredicateValue::String("minecraft:cut_copper_slab".to_owned()),
                 ),
                 (
                     "state".to_owned(),
@@ -2771,14 +2778,14 @@ static LOOT_PREDICATE_98: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:cyan_bed".to_owned()),
+                    LootPredicateValue::String("minecraft:cut_red_sandstone_slab".to_owned()),
                 ),
                 (
                     "state".to_owned(),
                     LootPredicateValue::Object(
                         [(
-                            "part".to_owned(),
-                            LootPredicateValue::String("head".to_owned()),
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
                         )]
                         .into_iter()
                         .collect(),
@@ -2799,14 +2806,14 @@ static LOOT_PREDICATE_99: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:cyan_candle".to_owned()),
+                    LootPredicateValue::String("minecraft:cut_sandstone_slab".to_owned()),
                 ),
                 (
                     "state".to_owned(),
                     LootPredicateValue::Object(
                         [(
-                            "candles".to_owned(),
-                            LootPredicateValue::String("2".to_owned()),
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
                         )]
                         .into_iter()
                         .collect(),
@@ -2827,14 +2834,14 @@ static LOOT_PREDICATE_100: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:cyan_candle".to_owned()),
+                    LootPredicateValue::String("minecraft:cyan_bed".to_owned()),
                 ),
                 (
                     "state".to_owned(),
                     LootPredicateValue::Object(
                         [(
-                            "candles".to_owned(),
-                            LootPredicateValue::String("3".to_owned()),
+                            "part".to_owned(),
+                            LootPredicateValue::String("head".to_owned()),
                         )]
                         .into_iter()
                         .collect(),
@@ -2862,7 +2869,7 @@ static LOOT_PREDICATE_101: std::sync::LazyLock<LootPredicateValue> =
                     LootPredicateValue::Object(
                         [(
                             "candles".to_owned(),
-                            LootPredicateValue::String("4".to_owned()),
+                            LootPredicateValue::String("2".to_owned()),
                         )]
                         .into_iter()
                         .collect(),
@@ -2874,6 +2881,62 @@ static LOOT_PREDICATE_101: std::sync::LazyLock<LootPredicateValue> =
         )
     });
 static LOOT_PREDICATE_102: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:cyan_candle".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "candles".to_owned(),
+                            LootPredicateValue::String("3".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_103: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:cyan_candle".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "candles".to_owned(),
+                            LootPredicateValue::String("4".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_104: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -2901,77 +2964,77 @@ static LOOT_PREDICATE_102: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_103: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_104: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_105: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_106: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_107: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -2999,7 +3062,7 @@ static LOOT_PREDICATE_105: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_106: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_108: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -3023,52 +3086,6 @@ static LOOT_PREDICATE_106: std::sync::LazyLock<LootPredicateValue> =
                     ),
                 ),
             ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_107: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_108: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
             .into_iter()
             .collect(),
         )
@@ -3168,6 +3185,52 @@ static LOOT_PREDICATE_112: std::sync::LazyLock<LootPredicateValue> =
 static LOOT_PREDICATE_113: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
+            [(
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_114: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_115: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
             [
                 (
                     "type".to_owned(),
@@ -3193,7 +3256,7 @@ static LOOT_PREDICATE_113: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_114: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_116: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -3217,76 +3280,6 @@ static LOOT_PREDICATE_114: std::sync::LazyLock<LootPredicateValue> =
                     ),
                 ),
             ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_115: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_116: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
             .into_iter()
             .collect(),
         )
@@ -3365,8 +3358,32 @@ static LOOT_PREDICATE_119: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
             )]
             .into_iter()
             .collect(),
@@ -3411,32 +3428,8 @@ static LOOT_PREDICATE_121: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
             )]
             .into_iter()
             .collect(),
@@ -3585,27 +3578,34 @@ static LOOT_PREDICATE_125: std::sync::LazyLock<LootPredicateValue> =
 static LOOT_PREDICATE_126: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
                 ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:decorated_pot".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "cracked".to_owned(),
-                            LootPredicateValue::String("true".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
+            )]
             .into_iter()
             .collect(),
         )
@@ -3655,14 +3655,14 @@ static LOOT_PREDICATE_128: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:deepslate_brick_slab".to_owned()),
+                    LootPredicateValue::String("minecraft:decorated_pot".to_owned()),
                 ),
                 (
                     "state".to_owned(),
                     LootPredicateValue::Object(
                         [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
+                            "cracked".to_owned(),
+                            LootPredicateValue::String("true".to_owned()),
                         )]
                         .into_iter()
                         .collect(),
@@ -3711,34 +3711,27 @@ static LOOT_PREDICATE_129: std::sync::LazyLock<LootPredicateValue> =
 static LOOT_PREDICATE_130: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
                 ),
-            )]
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:deepslate_brick_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
             .into_iter()
             .collect(),
         )
@@ -3956,27 +3949,34 @@ static LOOT_PREDICATE_136: std::sync::LazyLock<LootPredicateValue> =
 static LOOT_PREDICATE_137: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
                 ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:deepslate_tile_slab".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
+            )]
             .into_iter()
             .collect(),
         )
@@ -4026,7 +4026,7 @@ static LOOT_PREDICATE_139: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:diorite_slab".to_owned()),
+                    LootPredicateValue::String("minecraft:deepslate_tile_slab".to_owned()),
                 ),
                 (
                     "state".to_owned(),
@@ -4089,7 +4089,7 @@ static LOOT_PREDICATE_141: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:end_stone_brick_slab".to_owned()),
+                    LootPredicateValue::String("minecraft:diorite_slab".to_owned()),
                 ),
                 (
                     "state".to_owned(),
@@ -4152,6 +4152,69 @@ static LOOT_PREDICATE_143: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:end_stone_brick_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_144: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_145: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
                     LootPredicateValue::String("minecraft:exposed_copper_door".to_owned()),
                 ),
                 (
@@ -4170,7 +4233,7 @@ static LOOT_PREDICATE_143: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_144: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_146: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -4198,82 +4261,12 @@ static LOOT_PREDICATE_144: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_145: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_147: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
                 "items".to_owned(),
                 LootPredicateValue::String("minecraft:shears".to_owned()),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_146: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_147: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
             )]
             .into_iter()
             .collect(),
@@ -4318,8 +4311,32 @@ static LOOT_PREDICATE_149: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
             )]
             .into_iter()
             .collect(),
@@ -4410,32 +4427,8 @@ static LOOT_PREDICATE_153: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
             )]
             .into_iter()
             .collect(),
@@ -4515,6 +4508,76 @@ static LOOT_PREDICATE_156: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_157: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_158: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
                 "items".to_owned(),
                 LootPredicateValue::String("minecraft:shears".to_owned()),
             )]
@@ -4522,7 +4585,7 @@ static LOOT_PREDICATE_156: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_157: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_159: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -4550,7 +4613,7 @@ static LOOT_PREDICATE_157: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_158: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_160: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -4578,7 +4641,7 @@ static LOOT_PREDICATE_158: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_159: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_161: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -4606,7 +4669,7 @@ static LOOT_PREDICATE_159: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_160: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_162: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -4634,7 +4697,7 @@ static LOOT_PREDICATE_160: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_161: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_163: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -4662,7 +4725,7 @@ static LOOT_PREDICATE_161: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_162: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_164: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -4690,100 +4753,37 @@ static LOOT_PREDICATE_162: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_163: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_164: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_165: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
                 ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:granite_slab".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
+            )]
             .into_iter()
             .collect(),
         )
@@ -4826,6 +4826,34 @@ static LOOT_PREDICATE_166: std::sync::LazyLock<LootPredicateValue> =
 static LOOT_PREDICATE_167: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:granite_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_168: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
             [(
                 "predicates".to_owned(),
                 LootPredicateValue::Object(
@@ -4858,7 +4886,42 @@ static LOOT_PREDICATE_167: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_168: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_169: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_170: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -4886,7 +4949,7 @@ static LOOT_PREDICATE_168: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_169: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_171: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -4914,7 +4977,7 @@ static LOOT_PREDICATE_169: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_170: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_172: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -4942,7 +5005,7 @@ static LOOT_PREDICATE_170: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_171: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_173: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -4970,7 +5033,7 @@ static LOOT_PREDICATE_171: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_172: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_174: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -4998,77 +5061,77 @@ static LOOT_PREDICATE_172: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_173: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_174: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_175: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_176: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_177: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -5096,7 +5159,7 @@ static LOOT_PREDICATE_175: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_176: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_178: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -5124,7 +5187,7 @@ static LOOT_PREDICATE_176: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_177: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_179: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -5152,7 +5215,7 @@ static LOOT_PREDICATE_177: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_178: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_180: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -5180,7 +5243,7 @@ static LOOT_PREDICATE_178: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_179: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_181: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -5208,7 +5271,7 @@ static LOOT_PREDICATE_179: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_180: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_182: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -5236,77 +5299,77 @@ static LOOT_PREDICATE_180: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_181: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_182: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_183: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_184: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_185: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -5334,82 +5397,12 @@ static LOOT_PREDICATE_183: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_184: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_186: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
                 "items".to_owned(),
                 LootPredicateValue::String("minecraft:shears".to_owned()),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_185: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_186: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
             )]
             .into_iter()
             .collect(),
@@ -5733,27 +5726,34 @@ static LOOT_PREDICATE_195: std::sync::LazyLock<LootPredicateValue> =
 static LOOT_PREDICATE_196: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
                 ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:iron_door".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "half".to_owned(),
-                            LootPredicateValue::String("lower".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
+            )]
             .into_iter()
             .collect(),
         )
@@ -5803,7 +5803,7 @@ static LOOT_PREDICATE_198: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:jungle_door".to_owned()),
+                    LootPredicateValue::String("minecraft:iron_door".to_owned()),
                 ),
                 (
                     "state".to_owned(),
@@ -5822,17 +5822,6 @@ static LOOT_PREDICATE_198: std::sync::LazyLock<LootPredicateValue> =
         )
     });
 static LOOT_PREDICATE_199: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_200: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -5863,6 +5852,34 @@ static LOOT_PREDICATE_200: std::sync::LazyLock<LootPredicateValue> =
                     .collect(),
                 ),
             )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_200: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:jungle_door".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "half".to_owned(),
+                            LootPredicateValue::String("lower".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
             .into_iter()
             .collect(),
         )
@@ -5916,27 +5933,10 @@ static LOOT_PREDICATE_202: std::sync::LazyLock<LootPredicateValue> =
 static LOOT_PREDICATE_203: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:jungle_slab".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
+            [(
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
+            )]
             .into_iter()
             .collect(),
         )
@@ -5979,6 +5979,34 @@ static LOOT_PREDICATE_204: std::sync::LazyLock<LootPredicateValue> =
 static LOOT_PREDICATE_205: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:jungle_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_206: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
             [(
                 "predicates".to_owned(),
                 LootPredicateValue::Object(
@@ -6011,7 +6039,42 @@ static LOOT_PREDICATE_205: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_206: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_207: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_208: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -6022,7 +6085,7 @@ static LOOT_PREDICATE_206: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_207: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_209: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6050,7 +6113,7 @@ static LOOT_PREDICATE_207: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_208: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_210: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -6081,7 +6144,7 @@ static LOOT_PREDICATE_208: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_209: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_211: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -6092,7 +6155,7 @@ static LOOT_PREDICATE_209: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_210: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_212: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6120,7 +6183,7 @@ static LOOT_PREDICATE_210: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_211: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_213: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -6151,7 +6214,7 @@ static LOOT_PREDICATE_211: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_212: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_214: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6179,7 +6242,7 @@ static LOOT_PREDICATE_212: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_213: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_215: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6207,7 +6270,7 @@ static LOOT_PREDICATE_213: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_214: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_216: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6235,7 +6298,7 @@ static LOOT_PREDICATE_214: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_215: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_217: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6263,7 +6326,7 @@ static LOOT_PREDICATE_215: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_216: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_218: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6291,7 +6354,7 @@ static LOOT_PREDICATE_216: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_217: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_219: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6319,7 +6382,7 @@ static LOOT_PREDICATE_217: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_218: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_220: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6347,7 +6410,7 @@ static LOOT_PREDICATE_218: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_219: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_221: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6375,7 +6438,7 @@ static LOOT_PREDICATE_219: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_220: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_222: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6403,77 +6466,77 @@ static LOOT_PREDICATE_220: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_221: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_222: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_223: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_224: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_225: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6501,7 +6564,7 @@ static LOOT_PREDICATE_223: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_224: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_226: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6529,7 +6592,7 @@ static LOOT_PREDICATE_224: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_225: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_227: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6557,7 +6620,7 @@ static LOOT_PREDICATE_225: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_226: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_228: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6585,7 +6648,7 @@ static LOOT_PREDICATE_226: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_227: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_229: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6613,7 +6676,7 @@ static LOOT_PREDICATE_227: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_228: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_230: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6641,77 +6704,77 @@ static LOOT_PREDICATE_228: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_229: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_230: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_231: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_232: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_233: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6739,7 +6802,7 @@ static LOOT_PREDICATE_231: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_232: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_234: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6767,7 +6830,7 @@ static LOOT_PREDICATE_232: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_233: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_235: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6795,7 +6858,7 @@ static LOOT_PREDICATE_233: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_234: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_236: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6823,7 +6886,7 @@ static LOOT_PREDICATE_234: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_235: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_237: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6851,7 +6914,7 @@ static LOOT_PREDICATE_235: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_236: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_238: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6879,7 +6942,7 @@ static LOOT_PREDICATE_236: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_237: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_239: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -6907,77 +6970,77 @@ static LOOT_PREDICATE_237: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_238: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_239: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_240: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_241: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_242: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7005,7 +7068,7 @@ static LOOT_PREDICATE_240: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_241: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_243: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7033,7 +7096,7 @@ static LOOT_PREDICATE_241: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_242: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_244: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7061,7 +7124,7 @@ static LOOT_PREDICATE_242: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_243: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_245: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7089,7 +7152,7 @@ static LOOT_PREDICATE_243: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_244: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_246: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7117,7 +7180,7 @@ static LOOT_PREDICATE_244: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_245: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_247: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7145,77 +7208,77 @@ static LOOT_PREDICATE_245: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_246: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_247: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_248: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_249: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_250: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7243,7 +7306,7 @@ static LOOT_PREDICATE_248: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_249: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_251: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7271,7 +7334,7 @@ static LOOT_PREDICATE_249: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_250: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_252: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -7282,7 +7345,7 @@ static LOOT_PREDICATE_250: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_251: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_253: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -7317,7 +7380,7 @@ static LOOT_PREDICATE_251: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_252: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_254: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7342,7 +7405,7 @@ static LOOT_PREDICATE_252: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_253: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_255: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7370,77 +7433,77 @@ static LOOT_PREDICATE_253: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_254: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_255: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_256: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_257: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_258: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7465,7 +7528,7 @@ static LOOT_PREDICATE_256: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_257: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_259: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7490,7 +7553,7 @@ static LOOT_PREDICATE_257: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_258: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_260: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7515,7 +7578,7 @@ static LOOT_PREDICATE_258: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_259: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_261: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7540,7 +7603,7 @@ static LOOT_PREDICATE_259: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_260: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_262: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7565,7 +7628,7 @@ static LOOT_PREDICATE_260: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_261: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_263: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7590,7 +7653,7 @@ static LOOT_PREDICATE_261: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_262: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_264: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7615,7 +7678,7 @@ static LOOT_PREDICATE_262: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_263: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_265: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7640,7 +7703,7 @@ static LOOT_PREDICATE_263: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_264: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_266: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7668,7 +7731,7 @@ static LOOT_PREDICATE_264: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_265: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_267: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7696,7 +7759,7 @@ static LOOT_PREDICATE_265: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_266: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_268: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7724,100 +7787,37 @@ static LOOT_PREDICATE_266: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_267: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_268: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_269: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
                 ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:nether_brick_slab".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
+            )]
             .into_iter()
             .collect(),
         )
@@ -7860,6 +7860,34 @@ static LOOT_PREDICATE_270: std::sync::LazyLock<LootPredicateValue> =
 static LOOT_PREDICATE_271: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:nether_brick_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_272: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
             [(
                 "predicates".to_owned(),
                 LootPredicateValue::Object(
@@ -7892,7 +7920,42 @@ static LOOT_PREDICATE_271: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_272: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_273: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_274: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -7903,57 +7966,57 @@ static LOOT_PREDICATE_272: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_273: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:nether_wart".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [("age".to_owned(), LootPredicateValue::String("3".to_owned()))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_274: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:nether_wart".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [("age".to_owned(), LootPredicateValue::String("3".to_owned()))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_275: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:nether_wart".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [("age".to_owned(), LootPredicateValue::String("3".to_owned()))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_276: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:nether_wart".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [("age".to_owned(), LootPredicateValue::String("3".to_owned()))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_277: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -7977,52 +8040,6 @@ static LOOT_PREDICATE_275: std::sync::LazyLock<LootPredicateValue> =
                     ),
                 ),
             ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_276: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_277: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
             .into_iter()
             .collect(),
         )
@@ -8122,174 +8139,6 @@ static LOOT_PREDICATE_281: std::sync::LazyLock<LootPredicateValue> =
 static LOOT_PREDICATE_282: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:oak_slab".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_283: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:orange_bed".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "part".to_owned(),
-                            LootPredicateValue::String("head".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_284: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:orange_candle".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "candles".to_owned(),
-                            LootPredicateValue::String("2".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_285: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:orange_candle".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "candles".to_owned(),
-                            LootPredicateValue::String("3".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_286: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:orange_candle".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "candles".to_owned(),
-                            LootPredicateValue::String("4".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_287: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:orange_concrete_slab".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_288: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
             [(
                 "items".to_owned(),
                 LootPredicateValue::String("minecraft:shears".to_owned()),
@@ -8298,7 +8147,7 @@ static LOOT_PREDICATE_288: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_289: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_283: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -8329,6 +8178,174 @@ static LOOT_PREDICATE_289: std::sync::LazyLock<LootPredicateValue> =
                     .collect(),
                 ),
             )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_284: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:oak_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_285: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:orange_bed".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "part".to_owned(),
+                            LootPredicateValue::String("head".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_286: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:orange_candle".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "candles".to_owned(),
+                            LootPredicateValue::String("2".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_287: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:orange_candle".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "candles".to_owned(),
+                            LootPredicateValue::String("3".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_288: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:orange_candle".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "candles".to_owned(),
+                            LootPredicateValue::String("4".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_289: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:orange_concrete_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
             .into_iter()
             .collect(),
         )
@@ -8383,32 +8400,8 @@ static LOOT_PREDICATE_292: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
             )]
             .into_iter()
             .collect(),
@@ -8452,88 +8445,39 @@ static LOOT_PREDICATE_293: std::sync::LazyLock<LootPredicateValue> =
 static LOOT_PREDICATE_294: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
                 ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:orange_wool_slab".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
+            )]
             .into_iter()
             .collect(),
         )
     });
 static LOOT_PREDICATE_295: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:oxidized_copper_door".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "half".to_owned(),
-                            LootPredicateValue::String("lower".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_296: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:oxidized_cut_copper_slab".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_297: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -8568,13 +8512,86 @@ static LOOT_PREDICATE_297: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
+static LOOT_PREDICATE_296: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:orange_wool_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_297: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:oxidized_copper_door".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "half".to_owned(),
+                            LootPredicateValue::String("lower".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
 static LOOT_PREDICATE_298: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
-            [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
-            )]
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:oxidized_cut_copper_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
             .into_iter()
             .collect(),
         )
@@ -8624,6 +8641,80 @@ static LOOT_PREDICATE_300: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:packed_ice_brick_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_301: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_302: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_303: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
                     LootPredicateValue::String("minecraft:pale_moss_carpet".to_owned()),
                 ),
                 (
@@ -8642,7 +8733,7 @@ static LOOT_PREDICATE_300: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_301: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_304: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -8670,99 +8761,99 @@ static LOOT_PREDICATE_301: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_302: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_303: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_304: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_305: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
             )]
             .into_iter()
             .collect(),
         )
     });
 static LOOT_PREDICATE_306: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_307: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_308: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_309: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -8790,7 +8881,7 @@ static LOOT_PREDICATE_306: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_307: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_310: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -8818,7 +8909,7 @@ static LOOT_PREDICATE_307: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_308: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_311: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -8846,7 +8937,7 @@ static LOOT_PREDICATE_308: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_309: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_312: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -8874,7 +8965,7 @@ static LOOT_PREDICATE_309: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_310: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_313: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -8902,7 +8993,7 @@ static LOOT_PREDICATE_310: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_311: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_314: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -8930,7 +9021,7 @@ static LOOT_PREDICATE_311: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_312: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_315: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -8958,7 +9049,7 @@ static LOOT_PREDICATE_312: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_313: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_316: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -8986,7 +9077,7 @@ static LOOT_PREDICATE_313: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_314: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_317: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9014,7 +9105,7 @@ static LOOT_PREDICATE_314: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_315: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_318: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9042,7 +9133,7 @@ static LOOT_PREDICATE_315: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_316: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_319: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9070,7 +9161,7 @@ static LOOT_PREDICATE_316: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_317: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_320: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9098,7 +9189,7 @@ static LOOT_PREDICATE_317: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_318: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_321: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -9133,7 +9224,7 @@ static LOOT_PREDICATE_318: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_319: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_322: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -9168,7 +9259,7 @@ static LOOT_PREDICATE_319: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_320: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_323: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9196,7 +9287,7 @@ static LOOT_PREDICATE_320: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_321: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_324: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9221,7 +9312,7 @@ static LOOT_PREDICATE_321: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_322: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_325: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9249,7 +9340,7 @@ static LOOT_PREDICATE_322: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_323: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_326: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9274,7 +9365,7 @@ static LOOT_PREDICATE_323: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_324: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_327: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9302,7 +9393,7 @@ static LOOT_PREDICATE_324: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_325: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_328: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9327,7 +9418,7 @@ static LOOT_PREDICATE_325: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_326: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_329: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9355,7 +9446,7 @@ static LOOT_PREDICATE_326: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_327: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_330: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9380,7 +9471,7 @@ static LOOT_PREDICATE_327: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_328: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_331: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9408,7 +9499,7 @@ static LOOT_PREDICATE_328: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_329: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_332: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9433,7 +9524,7 @@ static LOOT_PREDICATE_329: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_330: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_333: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9461,7 +9552,7 @@ static LOOT_PREDICATE_330: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_331: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_334: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9489,7 +9580,7 @@ static LOOT_PREDICATE_331: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_332: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_335: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -9524,7 +9615,7 @@ static LOOT_PREDICATE_332: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_333: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_336: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9552,7 +9643,7 @@ static LOOT_PREDICATE_333: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_334: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_337: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9582,7 +9673,7 @@ static LOOT_PREDICATE_334: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_335: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_338: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9610,90 +9701,6 @@ static LOOT_PREDICATE_335: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_336: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:polished_cinnabar_slab".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_337: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:polished_deepslate_slab".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_338: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:polished_diorite_slab".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_339: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
@@ -9704,7 +9711,7 @@ static LOOT_PREDICATE_339: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:polished_granite_slab".to_owned()),
+                    LootPredicateValue::String("minecraft:polished_calcite_brick_slab".to_owned()),
                 ),
                 (
                     "state".to_owned(),
@@ -9732,7 +9739,7 @@ static LOOT_PREDICATE_340: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:polished_sulfur_slab".to_owned()),
+                    LootPredicateValue::String("minecraft:polished_calcite_slab".to_owned()),
                 ),
                 (
                     "state".to_owned(),
@@ -9760,7 +9767,7 @@ static LOOT_PREDICATE_341: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:polished_tuff_slab".to_owned()),
+                    LootPredicateValue::String("minecraft:polished_cinnabar_slab".to_owned()),
                 ),
                 (
                     "state".to_owned(),
@@ -9788,14 +9795,14 @@ static LOOT_PREDICATE_342: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:poplar_door".to_owned()),
+                    LootPredicateValue::String("minecraft:polished_deepslate_slab".to_owned()),
                 ),
                 (
                     "state".to_owned(),
                     LootPredicateValue::Object(
                         [(
-                            "half".to_owned(),
-                            LootPredicateValue::String("lower".to_owned()),
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
                         )]
                         .into_iter()
                         .collect(),
@@ -9816,7 +9823,7 @@ static LOOT_PREDICATE_343: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:poplar_slab".to_owned()),
+                    LootPredicateValue::String("minecraft:polished_diorite_slab".to_owned()),
                 ),
                 (
                     "state".to_owned(),
@@ -9844,14 +9851,17 @@ static LOOT_PREDICATE_344: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:potatoes".to_owned()),
+                    LootPredicateValue::String("minecraft:polished_granite_slab".to_owned()),
                 ),
                 (
                     "state".to_owned(),
                     LootPredicateValue::Object(
-                        [("age".to_owned(), LootPredicateValue::String("7".to_owned()))]
-                            .into_iter()
-                            .collect(),
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
                     ),
                 ),
             ]
@@ -9869,14 +9879,17 @@ static LOOT_PREDICATE_345: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:potatoes".to_owned()),
+                    LootPredicateValue::String("minecraft:polished_sulfur_slab".to_owned()),
                 ),
                 (
                     "state".to_owned(),
                     LootPredicateValue::Object(
-                        [("age".to_owned(), LootPredicateValue::String("7".to_owned()))]
-                            .into_iter()
-                            .collect(),
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
                     ),
                 ),
             ]
@@ -9894,7 +9907,7 @@ static LOOT_PREDICATE_346: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:prismarine_brick_slab".to_owned()),
+                    LootPredicateValue::String("minecraft:polished_tuff_slab".to_owned()),
                 ),
                 (
                     "state".to_owned(),
@@ -9922,6 +9935,140 @@ static LOOT_PREDICATE_347: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:poplar_door".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "half".to_owned(),
+                            LootPredicateValue::String("lower".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_348: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:poplar_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_349: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:potatoes".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [("age".to_owned(), LootPredicateValue::String("7".to_owned()))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_350: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:potatoes".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [("age".to_owned(), LootPredicateValue::String("7".to_owned()))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_351: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:prismarine_brick_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_352: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
                     LootPredicateValue::String("minecraft:prismarine_slab".to_owned()),
                 ),
                 (
@@ -9940,7 +10087,7 @@ static LOOT_PREDICATE_347: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_348: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_353: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9965,7 +10112,7 @@ static LOOT_PREDICATE_348: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_349: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_354: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -9990,7 +10137,7 @@ static LOOT_PREDICATE_349: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_350: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_355: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10015,7 +10162,7 @@ static LOOT_PREDICATE_350: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_351: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_356: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10040,7 +10187,7 @@ static LOOT_PREDICATE_351: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_352: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_357: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10065,7 +10212,7 @@ static LOOT_PREDICATE_352: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_353: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_358: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10090,7 +10237,7 @@ static LOOT_PREDICATE_353: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_354: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_359: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10115,7 +10262,7 @@ static LOOT_PREDICATE_354: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_355: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_360: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10140,7 +10287,7 @@ static LOOT_PREDICATE_355: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_356: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_361: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10168,7 +10315,7 @@ static LOOT_PREDICATE_356: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_357: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_362: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10196,7 +10343,7 @@ static LOOT_PREDICATE_357: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_358: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_363: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10224,7 +10371,7 @@ static LOOT_PREDICATE_358: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_359: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_364: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10252,7 +10399,7 @@ static LOOT_PREDICATE_359: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_360: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_365: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10280,7 +10427,7 @@ static LOOT_PREDICATE_360: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_361: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_366: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -10315,7 +10462,7 @@ static LOOT_PREDICATE_361: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_362: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_367: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -10350,7 +10497,7 @@ static LOOT_PREDICATE_362: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_363: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_368: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10378,7 +10525,7 @@ static LOOT_PREDICATE_363: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_364: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_369: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10406,7 +10553,7 @@ static LOOT_PREDICATE_364: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_365: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_370: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10434,7 +10581,7 @@ static LOOT_PREDICATE_365: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_366: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_371: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10462,7 +10609,7 @@ static LOOT_PREDICATE_366: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_367: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_372: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10490,7 +10637,7 @@ static LOOT_PREDICATE_367: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_368: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_373: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10518,7 +10665,7 @@ static LOOT_PREDICATE_368: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_369: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_374: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10546,7 +10693,7 @@ static LOOT_PREDICATE_369: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_370: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_375: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10570,126 +10717,6 @@ static LOOT_PREDICATE_370: std::sync::LazyLock<LootPredicateValue> =
                     ),
                 ),
             ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_371: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_372: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:red_nether_brick_slab".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_373: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_374: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_375: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
-            )]
             .into_iter()
             .collect(),
         )
@@ -10739,7 +10766,7 @@ static LOOT_PREDICATE_377: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:red_sandstone_slab".to_owned()),
+                    LootPredicateValue::String("minecraft:red_nether_brick_slab".to_owned()),
                 ),
                 (
                     "state".to_owned(),
@@ -10761,32 +10788,8 @@ static LOOT_PREDICATE_378: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
             )]
             .into_iter()
             .collect(),
@@ -10830,27 +10833,10 @@ static LOOT_PREDICATE_379: std::sync::LazyLock<LootPredicateValue> =
 static LOOT_PREDICATE_380: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:red_wool_slab".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
+            [(
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
+            )]
             .into_iter()
             .collect(),
         )
@@ -10900,7 +10886,7 @@ static LOOT_PREDICATE_382: std::sync::LazyLock<LootPredicateValue> =
                 ),
                 (
                     "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:resin_brick_slab".to_owned()),
+                    LootPredicateValue::String("minecraft:red_sandstone_slab".to_owned()),
                 ),
                 (
                     "state".to_owned(),
@@ -10919,6 +10905,167 @@ static LOOT_PREDICATE_382: std::sync::LazyLock<LootPredicateValue> =
         )
     });
 static LOOT_PREDICATE_383: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_384: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_385: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:red_wool_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_386: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_387: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:resin_brick_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_388: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10946,7 +11093,7 @@ static LOOT_PREDICATE_383: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_384: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_389: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -10974,7 +11121,7 @@ static LOOT_PREDICATE_384: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_385: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_390: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11002,7 +11149,7 @@ static LOOT_PREDICATE_385: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_386: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_391: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11030,7 +11177,7 @@ static LOOT_PREDICATE_386: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_387: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_392: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11058,7 +11205,7 @@ static LOOT_PREDICATE_387: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_388: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_393: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11086,7 +11233,7 @@ static LOOT_PREDICATE_388: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_389: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_394: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11114,7 +11261,7 @@ static LOOT_PREDICATE_389: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_390: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_395: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11142,182 +11289,182 @@ static LOOT_PREDICATE_390: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_391: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_392: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_393: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_394: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_395: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_396: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_397: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_398: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_399: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_400: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_401: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11345,7 +11492,7 @@ static LOOT_PREDICATE_396: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_397: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_402: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11373,7 +11520,7 @@ static LOOT_PREDICATE_397: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_398: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_403: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11401,7 +11548,7 @@ static LOOT_PREDICATE_398: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_399: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_404: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11429,7 +11576,7 @@ static LOOT_PREDICATE_399: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_400: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_405: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11457,7 +11604,7 @@ static LOOT_PREDICATE_400: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_401: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_406: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11485,7 +11632,7 @@ static LOOT_PREDICATE_401: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_402: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_407: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -11520,7 +11667,7 @@ static LOOT_PREDICATE_402: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_403: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_408: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11548,7 +11695,7 @@ static LOOT_PREDICATE_403: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_404: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_409: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11576,7 +11723,7 @@ static LOOT_PREDICATE_404: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_405: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_410: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11604,7 +11751,7 @@ static LOOT_PREDICATE_405: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_406: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_411: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -11615,7 +11762,7 @@ static LOOT_PREDICATE_406: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_407: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_412: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11640,110 +11787,110 @@ static LOOT_PREDICATE_407: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_408: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_409: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_410: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_411: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_412: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_413: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_414: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_415: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_416: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_417: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_418: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11771,7 +11918,7 @@ static LOOT_PREDICATE_413: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_414: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_419: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11799,7 +11946,7 @@ static LOOT_PREDICATE_414: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_415: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_420: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11827,7 +11974,7 @@ static LOOT_PREDICATE_415: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_416: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_421: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -11855,146 +12002,6 @@ static LOOT_PREDICATE_416: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_417: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:snow".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "layers".to_owned(),
-                            LootPredicateValue::String("1".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_418: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:snow".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "layers".to_owned(),
-                            LootPredicateValue::String("2".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_419: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:snow".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "layers".to_owned(),
-                            LootPredicateValue::String("3".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_420: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:snow".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "layers".to_owned(),
-                            LootPredicateValue::String("4".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_421: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:snow".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "layers".to_owned(),
-                            LootPredicateValue::String("5".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_422: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
@@ -12012,7 +12019,7 @@ static LOOT_PREDICATE_422: std::sync::LazyLock<LootPredicateValue> =
                     LootPredicateValue::Object(
                         [(
                             "layers".to_owned(),
-                            LootPredicateValue::String("6".to_owned()),
+                            LootPredicateValue::String("1".to_owned()),
                         )]
                         .into_iter()
                         .collect(),
@@ -12040,7 +12047,7 @@ static LOOT_PREDICATE_423: std::sync::LazyLock<LootPredicateValue> =
                     LootPredicateValue::Object(
                         [(
                             "layers".to_owned(),
-                            LootPredicateValue::String("7".to_owned()),
+                            LootPredicateValue::String("2".to_owned()),
                         )]
                         .into_iter()
                         .collect(),
@@ -12068,125 +12075,6 @@ static LOOT_PREDICATE_424: std::sync::LazyLock<LootPredicateValue> =
                     LootPredicateValue::Object(
                         [(
                             "layers".to_owned(),
-                            LootPredicateValue::String("8".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_425: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_426: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:snow".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "layers".to_owned(),
-                            LootPredicateValue::String("1".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_427: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:snow".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "layers".to_owned(),
-                            LootPredicateValue::String("2".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_428: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:snow".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "layers".to_owned(),
                             LootPredicateValue::String("3".to_owned()),
                         )]
                         .into_iter()
@@ -12198,7 +12086,7 @@ static LOOT_PREDICATE_428: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_429: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_425: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -12226,7 +12114,7 @@ static LOOT_PREDICATE_429: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_430: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_426: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -12254,7 +12142,7 @@ static LOOT_PREDICATE_430: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_431: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_427: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -12282,7 +12170,7 @@ static LOOT_PREDICATE_431: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_432: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_428: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -12310,9 +12198,35 @@ static LOOT_PREDICATE_432: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_433: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| LootPredicateValue::Object([].into_iter().collect()));
-static LOOT_PREDICATE_434: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_429: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:snow".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "layers".to_owned(),
+                            LootPredicateValue::String("8".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_430: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -12343,6 +12257,118 @@ static LOOT_PREDICATE_434: std::sync::LazyLock<LootPredicateValue> =
                     .collect(),
                 ),
             )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_431: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:snow".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "layers".to_owned(),
+                            LootPredicateValue::String("1".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_432: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:snow".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "layers".to_owned(),
+                            LootPredicateValue::String("2".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_433: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:snow".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "layers".to_owned(),
+                            LootPredicateValue::String("3".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_434: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:snow".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "layers".to_owned(),
+                            LootPredicateValue::String("4".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
             .into_iter()
             .collect(),
         )
@@ -12350,6 +12376,92 @@ static LOOT_PREDICATE_434: std::sync::LazyLock<LootPredicateValue> =
 static LOOT_PREDICATE_435: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:snow".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "layers".to_owned(),
+                            LootPredicateValue::String("5".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_436: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:snow".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "layers".to_owned(),
+                            LootPredicateValue::String("6".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_437: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:snow".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "layers".to_owned(),
+                            LootPredicateValue::String("7".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_438: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| LootPredicateValue::Object([].into_iter().collect()));
+static LOOT_PREDICATE_439: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
             [(
                 "predicates".to_owned(),
                 LootPredicateValue::Object(
@@ -12382,7 +12494,70 @@ static LOOT_PREDICATE_435: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_436: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_440: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:snow_brick_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_441: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_442: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -12410,7 +12585,7 @@ static LOOT_PREDICATE_436: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_437: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_443: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -12421,7 +12596,7 @@ static LOOT_PREDICATE_437: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_438: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_444: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -12456,7 +12631,7 @@ static LOOT_PREDICATE_438: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_439: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_445: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -12467,7 +12642,7 @@ static LOOT_PREDICATE_439: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_440: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_446: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -12502,7 +12677,7 @@ static LOOT_PREDICATE_440: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_441: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_447: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -12530,7 +12705,7 @@ static LOOT_PREDICATE_441: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_442: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_448: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -12565,7 +12740,7 @@ static LOOT_PREDICATE_442: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_443: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_449: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -12593,7 +12768,7 @@ static LOOT_PREDICATE_443: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_444: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_450: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -12621,7 +12796,7 @@ static LOOT_PREDICATE_444: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_445: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_451: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -12649,7 +12824,7 @@ static LOOT_PREDICATE_445: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_446: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_452: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -12677,7 +12852,7 @@ static LOOT_PREDICATE_446: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_447: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_453: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -12705,7 +12880,7 @@ static LOOT_PREDICATE_447: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_448: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_454: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -12733,7 +12908,7 @@ static LOOT_PREDICATE_448: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_449: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_455: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -12758,7 +12933,7 @@ static LOOT_PREDICATE_449: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_450: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_456: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -12783,7 +12958,7 @@ static LOOT_PREDICATE_450: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_451: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_457: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -12794,7 +12969,7 @@ static LOOT_PREDICATE_451: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_452: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_458: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -12829,7 +13004,7 @@ static LOOT_PREDICATE_452: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_453: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_459: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -12840,7 +13015,7 @@ static LOOT_PREDICATE_453: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_454: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_460: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -12868,7 +13043,7 @@ static LOOT_PREDICATE_454: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_455: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_461: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -12899,7 +13074,7 @@ static LOOT_PREDICATE_455: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_456: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_462: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -12910,7 +13085,7 @@ static LOOT_PREDICATE_456: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_457: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_463: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -12938,7 +13113,7 @@ static LOOT_PREDICATE_457: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_458: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_464: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -12969,7 +13144,7 @@ static LOOT_PREDICATE_458: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_459: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_465: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -12980,7 +13155,7 @@ static LOOT_PREDICATE_459: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_460: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_466: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -13008,208 +13183,36 @@ static LOOT_PREDICATE_460: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_461: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_462: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_463: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_464: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:tuff_brick_slab".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_465: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:tuff_slab".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "type".to_owned(),
-                            LootPredicateValue::String("double".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_466: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_467: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
             )]
             .into_iter()
             .collect(),
@@ -13254,14 +13257,94 @@ static LOOT_PREDICATE_469: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
             )]
             .into_iter()
             .collect(),
         )
     });
 static LOOT_PREDICATE_470: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:tuff_brick_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_471: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:tuff_slab".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "type".to_owned(),
+                            LootPredicateValue::String("double".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_472: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -13296,7 +13379,7 @@ static LOOT_PREDICATE_470: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_471: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_473: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -13307,7 +13390,99 @@ static LOOT_PREDICATE_471: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_472: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_474: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_475: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_476: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_477: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_478: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -13335,7 +13510,7 @@ static LOOT_PREDICATE_472: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_473: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_479: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -13370,7 +13545,7 @@ static LOOT_PREDICATE_473: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_474: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_480: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -13398,7 +13573,7 @@ static LOOT_PREDICATE_474: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_475: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_481: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -13426,7 +13601,7 @@ static LOOT_PREDICATE_475: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_476: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_482: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -13454,7 +13629,7 @@ static LOOT_PREDICATE_476: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_477: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_483: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -13482,7 +13657,7 @@ static LOOT_PREDICATE_477: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_478: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_484: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -13512,7 +13687,7 @@ static LOOT_PREDICATE_478: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_479: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_485: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -13540,7 +13715,7 @@ static LOOT_PREDICATE_479: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_480: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_486: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -13570,7 +13745,7 @@ static LOOT_PREDICATE_480: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_481: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_487: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -13598,7 +13773,7 @@ static LOOT_PREDICATE_481: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_482: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_488: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -13628,7 +13803,7 @@ static LOOT_PREDICATE_482: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_483: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_489: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -13656,7 +13831,7 @@ static LOOT_PREDICATE_483: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_484: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_490: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -13684,149 +13859,149 @@ static LOOT_PREDICATE_484: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_485: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_486: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_487: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_488: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_489: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:wheat".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [("age".to_owned(), LootPredicateValue::String("7".to_owned()))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_490: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:wheat".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [("age".to_owned(), LootPredicateValue::String("7".to_owned()))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_491: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_492: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_493: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_494: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_495: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:wheat".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [("age".to_owned(), LootPredicateValue::String("7".to_owned()))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_496: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:wheat".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [("age".to_owned(), LootPredicateValue::String("7".to_owned()))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_497: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -13854,7 +14029,7 @@ static LOOT_PREDICATE_491: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_492: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_498: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -13882,7 +14057,7 @@ static LOOT_PREDICATE_492: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_493: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_499: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -13910,7 +14085,7 @@ static LOOT_PREDICATE_493: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_494: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_500: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -13938,7 +14113,7 @@ static LOOT_PREDICATE_494: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_495: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_501: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -13966,7 +14141,7 @@ static LOOT_PREDICATE_495: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_496: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_502: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14001,7 +14176,7 @@ static LOOT_PREDICATE_496: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_497: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_503: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14036,7 +14211,7 @@ static LOOT_PREDICATE_497: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_498: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_504: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -14064,7 +14239,7 @@ static LOOT_PREDICATE_498: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_499: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_505: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -14092,7 +14267,7 @@ static LOOT_PREDICATE_499: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_500: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_506: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -14120,7 +14295,7 @@ static LOOT_PREDICATE_500: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_501: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_507: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -14148,7 +14323,7 @@ static LOOT_PREDICATE_501: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_502: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_508: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -14176,7 +14351,7 @@ static LOOT_PREDICATE_502: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_503: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_509: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -14204,7 +14379,7 @@ static LOOT_PREDICATE_503: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_504: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_510: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -14232,7 +14407,7 @@ static LOOT_PREDICATE_504: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_505: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_511: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -14260,7 +14435,7 @@ static LOOT_PREDICATE_505: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_506: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_512: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -14288,7 +14463,7 @@ static LOOT_PREDICATE_506: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_507: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_513: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -14316,169 +14491,169 @@ static LOOT_PREDICATE_507: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_508: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_509: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_510: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "items".to_owned(),
-                LootPredicateValue::String("minecraft:shears".to_owned()),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_511: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_512: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_513: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "predicates".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:enchantments".to_owned(),
-                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
-                            [
-                                (
-                                    "enchantments".to_owned(),
-                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
-                                ),
-                                (
-                                    "levels".to_owned(),
-                                    LootPredicateValue::Object(
-                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
-                                            .into_iter()
-                                            .collect(),
-                                    ),
-                                ),
-                            ]
-                            .into_iter()
-                            .collect(),
-                        )]),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_514: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_515: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_516: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "items".to_owned(),
+                LootPredicateValue::String("minecraft:shears".to_owned()),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_517: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_518: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_519: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "predicates".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:enchantments".to_owned(),
+                        LootPredicateValue::Array(vec![LootPredicateValue::Object(
+                            [
+                                (
+                                    "enchantments".to_owned(),
+                                    LootPredicateValue::String("minecraft:silk_touch".to_owned()),
+                                ),
+                                (
+                                    "levels".to_owned(),
+                                    LootPredicateValue::Object(
+                                        [("min".to_owned(), LootPredicateValue::from(1i64))]
+                                            .into_iter()
+                                            .collect(),
+                                    ),
+                                ),
+                            ]
+                            .into_iter()
+                            .collect(),
+                        )]),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_520: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -14506,7 +14681,7 @@ static LOOT_PREDICATE_514: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_515: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_521: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14517,7 +14692,7 @@ static LOOT_PREDICATE_515: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_516: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_522: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14528,7 +14703,7 @@ static LOOT_PREDICATE_516: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_517: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_523: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14539,7 +14714,7 @@ static LOOT_PREDICATE_517: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_518: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_524: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14550,7 +14725,7 @@ static LOOT_PREDICATE_518: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_519: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_525: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14561,7 +14736,7 @@ static LOOT_PREDICATE_519: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_520: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_526: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14572,7 +14747,7 @@ static LOOT_PREDICATE_520: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_521: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_527: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14583,7 +14758,7 @@ static LOOT_PREDICATE_521: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_522: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_528: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14594,7 +14769,7 @@ static LOOT_PREDICATE_522: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_523: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_529: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14605,7 +14780,7 @@ static LOOT_PREDICATE_523: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_524: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_530: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14616,7 +14791,7 @@ static LOOT_PREDICATE_524: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_525: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_531: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14627,7 +14802,7 @@ static LOOT_PREDICATE_525: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_526: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_532: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14638,7 +14813,7 @@ static LOOT_PREDICATE_526: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_527: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_533: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14649,7 +14824,7 @@ static LOOT_PREDICATE_527: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_528: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_534: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14660,7 +14835,7 @@ static LOOT_PREDICATE_528: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_529: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_535: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14671,7 +14846,7 @@ static LOOT_PREDICATE_529: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_530: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_536: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14682,7 +14857,7 @@ static LOOT_PREDICATE_530: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_531: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_537: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14700,7 +14875,7 @@ static LOOT_PREDICATE_531: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_532: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_538: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14711,7 +14886,7 @@ static LOOT_PREDICATE_532: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_533: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_539: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14733,7 +14908,7 @@ static LOOT_PREDICATE_533: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_534: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_540: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -14757,7 +14932,7 @@ static LOOT_PREDICATE_534: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_535: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_541: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -14781,7 +14956,7 @@ static LOOT_PREDICATE_535: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_536: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_542: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -14805,7 +14980,7 @@ static LOOT_PREDICATE_536: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_537: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_543: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [(
@@ -14820,174 +14995,6 @@ static LOOT_PREDICATE_537: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_538: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "minecraft:components".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("white".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-                (
-                    "minecraft:type_specific/sheep".to_owned(),
-                    LootPredicateValue::Object(
-                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_539: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "minecraft:components".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("orange".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-                (
-                    "minecraft:type_specific/sheep".to_owned(),
-                    LootPredicateValue::Object(
-                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_540: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "minecraft:components".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("magenta".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-                (
-                    "minecraft:type_specific/sheep".to_owned(),
-                    LootPredicateValue::Object(
-                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_541: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "minecraft:components".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("light_blue".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-                (
-                    "minecraft:type_specific/sheep".to_owned(),
-                    LootPredicateValue::Object(
-                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_542: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "minecraft:components".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("yellow".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-                (
-                    "minecraft:type_specific/sheep".to_owned(),
-                    LootPredicateValue::Object(
-                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_543: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "minecraft:components".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("lime".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-                (
-                    "minecraft:type_specific/sheep".to_owned(),
-                    LootPredicateValue::Object(
-                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
 static LOOT_PREDICATE_544: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
@@ -14997,7 +15004,7 @@ static LOOT_PREDICATE_544: std::sync::LazyLock<LootPredicateValue> =
                     LootPredicateValue::Object(
                         [(
                             "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("pink".to_owned()),
+                            LootPredicateValue::String("white".to_owned()),
                         )]
                         .into_iter()
                         .collect(),
@@ -15025,7 +15032,7 @@ static LOOT_PREDICATE_545: std::sync::LazyLock<LootPredicateValue> =
                     LootPredicateValue::Object(
                         [(
                             "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("gray".to_owned()),
+                            LootPredicateValue::String("orange".to_owned()),
                         )]
                         .into_iter()
                         .collect(),
@@ -15053,7 +15060,7 @@ static LOOT_PREDICATE_546: std::sync::LazyLock<LootPredicateValue> =
                     LootPredicateValue::Object(
                         [(
                             "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("light_gray".to_owned()),
+                            LootPredicateValue::String("magenta".to_owned()),
                         )]
                         .into_iter()
                         .collect(),
@@ -15081,7 +15088,7 @@ static LOOT_PREDICATE_547: std::sync::LazyLock<LootPredicateValue> =
                     LootPredicateValue::Object(
                         [(
                             "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("cyan".to_owned()),
+                            LootPredicateValue::String("light_blue".to_owned()),
                         )]
                         .into_iter()
                         .collect(),
@@ -15109,7 +15116,7 @@ static LOOT_PREDICATE_548: std::sync::LazyLock<LootPredicateValue> =
                     LootPredicateValue::Object(
                         [(
                             "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("purple".to_owned()),
+                            LootPredicateValue::String("yellow".to_owned()),
                         )]
                         .into_iter()
                         .collect(),
@@ -15137,7 +15144,7 @@ static LOOT_PREDICATE_549: std::sync::LazyLock<LootPredicateValue> =
                     LootPredicateValue::Object(
                         [(
                             "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("blue".to_owned()),
+                            LootPredicateValue::String("lime".to_owned()),
                         )]
                         .into_iter()
                         .collect(),
@@ -15165,7 +15172,7 @@ static LOOT_PREDICATE_550: std::sync::LazyLock<LootPredicateValue> =
                     LootPredicateValue::Object(
                         [(
                             "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("brown".to_owned()),
+                            LootPredicateValue::String("pink".to_owned()),
                         )]
                         .into_iter()
                         .collect(),
@@ -15193,7 +15200,7 @@ static LOOT_PREDICATE_551: std::sync::LazyLock<LootPredicateValue> =
                     LootPredicateValue::Object(
                         [(
                             "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("green".to_owned()),
+                            LootPredicateValue::String("gray".to_owned()),
                         )]
                         .into_iter()
                         .collect(),
@@ -15221,7 +15228,7 @@ static LOOT_PREDICATE_552: std::sync::LazyLock<LootPredicateValue> =
                     LootPredicateValue::Object(
                         [(
                             "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("red".to_owned()),
+                            LootPredicateValue::String("light_gray".to_owned()),
                         )]
                         .into_iter()
                         .collect(),
@@ -15249,514 +15256,6 @@ static LOOT_PREDICATE_553: std::sync::LazyLock<LootPredicateValue> =
                     LootPredicateValue::Object(
                         [(
                             "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("black".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-                (
-                    "minecraft:type_specific/sheep".to_owned(),
-                    LootPredicateValue::Object(
-                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_554: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "minecraft:entity_type".to_owned(),
-                LootPredicateValue::String("minecraft:frog".to_owned()),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_555: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "minecraft:entity_type".to_owned(),
-                LootPredicateValue::String("minecraft:frog".to_owned()),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_556: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "minecraft:type_specific/cube_mob".to_owned(),
-                LootPredicateValue::Object(
-                    [("size".to_owned(), LootPredicateValue::from(1i64))]
-                        .into_iter()
-                        .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_557: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "minecraft:vehicle".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:entity_type".to_owned(),
-                        LootPredicateValue::String("minecraft:zombie_horse".to_owned()),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_558: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "minecraft:flags".to_owned(),
-                    LootPredicateValue::Object(
-                        [("is_baby".to_owned(), LootPredicateValue::Bool(true))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-                (
-                    "minecraft:vehicle".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "minecraft:entity_type".to_owned(),
-                            LootPredicateValue::String("minecraft:chicken".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_559: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "minecraft:components".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:chicken/variant".to_owned(),
-                        LootPredicateValue::String("minecraft:temperate".to_owned()),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_560: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "minecraft:components".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:chicken/variant".to_owned(),
-                        LootPredicateValue::String("minecraft:warm".to_owned()),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_561: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "minecraft:components".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:chicken/variant".to_owned(),
-                        LootPredicateValue::String("minecraft:cold".to_owned()),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_562: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "minecraft:type_specific/fishing_hook".to_owned(),
-                LootPredicateValue::Object(
-                    [("in_open_water".to_owned(), LootPredicateValue::Bool(true))]
-                        .into_iter()
-                        .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_563: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "biomes".to_owned(),
-                LootPredicateValue::Array(vec![
-                    LootPredicateValue::String("minecraft:jungle".to_owned()),
-                    LootPredicateValue::String("minecraft:sparse_jungle".to_owned()),
-                    LootPredicateValue::String("minecraft:bamboo_jungle".to_owned()),
-                ]),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_564: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "type".to_owned(),
-                    LootPredicateValue::String("minecraft:match_block".to_owned()),
-                ),
-                (
-                    "blocks".to_owned(),
-                    LootPredicateValue::String("minecraft:sweet_berry_bush".to_owned()),
-                ),
-                (
-                    "state".to_owned(),
-                    LootPredicateValue::Object(
-                        [("age".to_owned(), LootPredicateValue::String("3".to_owned()))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_565: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "minecraft:components".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:mooshroom/variant".to_owned(),
-                        LootPredicateValue::String("red".to_owned()),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_566: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [(
-                "minecraft:components".to_owned(),
-                LootPredicateValue::Object(
-                    [(
-                        "minecraft:mooshroom/variant".to_owned(),
-                        LootPredicateValue::String("brown".to_owned()),
-                    )]
-                    .into_iter()
-                    .collect(),
-                ),
-            )]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_567: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "minecraft:components".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("white".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-                (
-                    "minecraft:type_specific/sheep".to_owned(),
-                    LootPredicateValue::Object(
-                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_568: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "minecraft:components".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("orange".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-                (
-                    "minecraft:type_specific/sheep".to_owned(),
-                    LootPredicateValue::Object(
-                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_569: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "minecraft:components".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("magenta".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-                (
-                    "minecraft:type_specific/sheep".to_owned(),
-                    LootPredicateValue::Object(
-                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_570: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "minecraft:components".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("light_blue".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-                (
-                    "minecraft:type_specific/sheep".to_owned(),
-                    LootPredicateValue::Object(
-                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_571: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "minecraft:components".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("yellow".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-                (
-                    "minecraft:type_specific/sheep".to_owned(),
-                    LootPredicateValue::Object(
-                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_572: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "minecraft:components".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("lime".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-                (
-                    "minecraft:type_specific/sheep".to_owned(),
-                    LootPredicateValue::Object(
-                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_573: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "minecraft:components".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("pink".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-                (
-                    "minecraft:type_specific/sheep".to_owned(),
-                    LootPredicateValue::Object(
-                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_574: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "minecraft:components".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("gray".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-                (
-                    "minecraft:type_specific/sheep".to_owned(),
-                    LootPredicateValue::Object(
-                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_575: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "minecraft:components".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "minecraft:sheep/color".to_owned(),
-                            LootPredicateValue::String("light_gray".to_owned()),
-                        )]
-                        .into_iter()
-                        .collect(),
-                    ),
-                ),
-                (
-                    "minecraft:type_specific/sheep".to_owned(),
-                    LootPredicateValue::Object(
-                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
-                            .into_iter()
-                            .collect(),
-                    ),
-                ),
-            ]
-            .into_iter()
-            .collect(),
-        )
-    });
-static LOOT_PREDICATE_576: std::sync::LazyLock<LootPredicateValue> =
-    std::sync::LazyLock::new(|| {
-        LootPredicateValue::Object(
-            [
-                (
-                    "minecraft:components".to_owned(),
-                    LootPredicateValue::Object(
-                        [(
-                            "minecraft:sheep/color".to_owned(),
                             LootPredicateValue::String("cyan".to_owned()),
                         )]
                         .into_iter()
@@ -15776,7 +15275,7 @@ static LOOT_PREDICATE_576: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_577: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_554: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -15804,7 +15303,7 @@ static LOOT_PREDICATE_577: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_578: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_555: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -15832,7 +15331,7 @@ static LOOT_PREDICATE_578: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_579: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_556: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -15860,7 +15359,7 @@ static LOOT_PREDICATE_579: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_580: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_557: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -15888,7 +15387,7 @@ static LOOT_PREDICATE_580: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_PREDICATE_581: std::sync::LazyLock<LootPredicateValue> =
+static LOOT_PREDICATE_558: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -15916,7 +15415,683 @@ static LOOT_PREDICATE_581: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
+static LOOT_PREDICATE_559: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "minecraft:components".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "minecraft:sheep/color".to_owned(),
+                            LootPredicateValue::String("black".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+                (
+                    "minecraft:type_specific/sheep".to_owned(),
+                    LootPredicateValue::Object(
+                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_560: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "minecraft:entity_type".to_owned(),
+                LootPredicateValue::String("minecraft:frog".to_owned()),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_561: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "minecraft:entity_type".to_owned(),
+                LootPredicateValue::String("minecraft:frog".to_owned()),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_562: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "minecraft:type_specific/cube_mob".to_owned(),
+                LootPredicateValue::Object(
+                    [("size".to_owned(), LootPredicateValue::from(1i64))]
+                        .into_iter()
+                        .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_563: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "minecraft:vehicle".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:entity_type".to_owned(),
+                        LootPredicateValue::String("minecraft:zombie_horse".to_owned()),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_564: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "minecraft:flags".to_owned(),
+                    LootPredicateValue::Object(
+                        [("is_baby".to_owned(), LootPredicateValue::Bool(true))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+                (
+                    "minecraft:vehicle".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "minecraft:entity_type".to_owned(),
+                            LootPredicateValue::String("minecraft:chicken".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_565: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "minecraft:components".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:chicken/variant".to_owned(),
+                        LootPredicateValue::String("minecraft:temperate".to_owned()),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_566: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "minecraft:components".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:chicken/variant".to_owned(),
+                        LootPredicateValue::String("minecraft:warm".to_owned()),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_567: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "minecraft:components".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:chicken/variant".to_owned(),
+                        LootPredicateValue::String("minecraft:cold".to_owned()),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_568: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "minecraft:type_specific/fishing_hook".to_owned(),
+                LootPredicateValue::Object(
+                    [("in_open_water".to_owned(), LootPredicateValue::Bool(true))]
+                        .into_iter()
+                        .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_569: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "biomes".to_owned(),
+                LootPredicateValue::Array(vec![
+                    LootPredicateValue::String("minecraft:jungle".to_owned()),
+                    LootPredicateValue::String("minecraft:sparse_jungle".to_owned()),
+                    LootPredicateValue::String("minecraft:bamboo_jungle".to_owned()),
+                ]),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_570: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "type".to_owned(),
+                    LootPredicateValue::String("minecraft:match_block".to_owned()),
+                ),
+                (
+                    "blocks".to_owned(),
+                    LootPredicateValue::String("minecraft:sweet_berry_bush".to_owned()),
+                ),
+                (
+                    "state".to_owned(),
+                    LootPredicateValue::Object(
+                        [("age".to_owned(), LootPredicateValue::String("3".to_owned()))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_571: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "minecraft:components".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:mooshroom/variant".to_owned(),
+                        LootPredicateValue::String("red".to_owned()),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_572: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [(
+                "minecraft:components".to_owned(),
+                LootPredicateValue::Object(
+                    [(
+                        "minecraft:mooshroom/variant".to_owned(),
+                        LootPredicateValue::String("brown".to_owned()),
+                    )]
+                    .into_iter()
+                    .collect(),
+                ),
+            )]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_573: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "minecraft:components".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "minecraft:sheep/color".to_owned(),
+                            LootPredicateValue::String("white".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+                (
+                    "minecraft:type_specific/sheep".to_owned(),
+                    LootPredicateValue::Object(
+                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_574: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "minecraft:components".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "minecraft:sheep/color".to_owned(),
+                            LootPredicateValue::String("orange".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+                (
+                    "minecraft:type_specific/sheep".to_owned(),
+                    LootPredicateValue::Object(
+                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_575: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "minecraft:components".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "minecraft:sheep/color".to_owned(),
+                            LootPredicateValue::String("magenta".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+                (
+                    "minecraft:type_specific/sheep".to_owned(),
+                    LootPredicateValue::Object(
+                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_576: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "minecraft:components".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "minecraft:sheep/color".to_owned(),
+                            LootPredicateValue::String("light_blue".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+                (
+                    "minecraft:type_specific/sheep".to_owned(),
+                    LootPredicateValue::Object(
+                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_577: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "minecraft:components".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "minecraft:sheep/color".to_owned(),
+                            LootPredicateValue::String("yellow".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+                (
+                    "minecraft:type_specific/sheep".to_owned(),
+                    LootPredicateValue::Object(
+                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_578: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "minecraft:components".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "minecraft:sheep/color".to_owned(),
+                            LootPredicateValue::String("lime".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+                (
+                    "minecraft:type_specific/sheep".to_owned(),
+                    LootPredicateValue::Object(
+                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_579: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "minecraft:components".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "minecraft:sheep/color".to_owned(),
+                            LootPredicateValue::String("pink".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+                (
+                    "minecraft:type_specific/sheep".to_owned(),
+                    LootPredicateValue::Object(
+                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_580: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "minecraft:components".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "minecraft:sheep/color".to_owned(),
+                            LootPredicateValue::String("gray".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+                (
+                    "minecraft:type_specific/sheep".to_owned(),
+                    LootPredicateValue::Object(
+                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_581: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "minecraft:components".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "minecraft:sheep/color".to_owned(),
+                            LootPredicateValue::String("light_gray".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+                (
+                    "minecraft:type_specific/sheep".to_owned(),
+                    LootPredicateValue::Object(
+                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
 static LOOT_PREDICATE_582: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "minecraft:components".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "minecraft:sheep/color".to_owned(),
+                            LootPredicateValue::String("cyan".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+                (
+                    "minecraft:type_specific/sheep".to_owned(),
+                    LootPredicateValue::Object(
+                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_583: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "minecraft:components".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "minecraft:sheep/color".to_owned(),
+                            LootPredicateValue::String("purple".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+                (
+                    "minecraft:type_specific/sheep".to_owned(),
+                    LootPredicateValue::Object(
+                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_584: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "minecraft:components".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "minecraft:sheep/color".to_owned(),
+                            LootPredicateValue::String("blue".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+                (
+                    "minecraft:type_specific/sheep".to_owned(),
+                    LootPredicateValue::Object(
+                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_585: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "minecraft:components".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "minecraft:sheep/color".to_owned(),
+                            LootPredicateValue::String("brown".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+                (
+                    "minecraft:type_specific/sheep".to_owned(),
+                    LootPredicateValue::Object(
+                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_586: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "minecraft:components".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "minecraft:sheep/color".to_owned(),
+                            LootPredicateValue::String("green".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+                (
+                    "minecraft:type_specific/sheep".to_owned(),
+                    LootPredicateValue::Object(
+                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_587: std::sync::LazyLock<LootPredicateValue> =
+    std::sync::LazyLock::new(|| {
+        LootPredicateValue::Object(
+            [
+                (
+                    "minecraft:components".to_owned(),
+                    LootPredicateValue::Object(
+                        [(
+                            "minecraft:sheep/color".to_owned(),
+                            LootPredicateValue::String("red".to_owned()),
+                        )]
+                        .into_iter()
+                        .collect(),
+                    ),
+                ),
+                (
+                    "minecraft:type_specific/sheep".to_owned(),
+                    LootPredicateValue::Object(
+                        [("sheared".to_owned(), LootPredicateValue::Bool(false))]
+                            .into_iter()
+                            .collect(),
+                    ),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        )
+    });
+static LOOT_PREDICATE_588: std::sync::LazyLock<LootPredicateValue> =
     std::sync::LazyLock::new(|| {
         LootPredicateValue::Object(
             [
@@ -19615,6 +19790,23 @@ pub static BLOCKS_BRICKS: LootTable = LootTable {
     functions: &[],
     random_sequence: Some("minecraft:blocks/bricks"),
 };
+pub static BLOCKS_BRITTLE_ICE: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:brittle_ice"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_49),
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/brittle_ice"),
+};
 pub static BLOCKS_BROWN_BANNER: LootTable = LootTable {
     pools: &[LootPool {
         entries: &[LootEntry {
@@ -19638,7 +19830,7 @@ pub static BLOCKS_BROWN_BED: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:brown_bed"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_49),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_50),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -19663,7 +19855,7 @@ pub static BLOCKS_BROWN_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_50),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_51),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -19671,7 +19863,7 @@ pub static BLOCKS_BROWN_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_51),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_52),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -19679,7 +19871,7 @@ pub static BLOCKS_BROWN_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_52),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_53),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -19778,7 +19970,7 @@ pub static BLOCKS_BROWN_CONCRETE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_53),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_54),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -19854,7 +20046,7 @@ pub static BLOCKS_BROWN_MUSHROOM_BLOCK: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:brown_mushroom_block"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_54),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_55),
                     functions: &[],
                 },
                 LootEntry {
@@ -19931,7 +20123,7 @@ pub static BLOCKS_BROWN_STAINED_GLASS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_55),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_56),
         functions: &[],
     }],
     functions: &[],
@@ -19948,7 +20140,7 @@ pub static BLOCKS_BROWN_STAINED_GLASS_PANE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_56),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_57),
         functions: &[],
     }],
     functions: &[],
@@ -20002,7 +20194,7 @@ pub static BLOCKS_BROWN_WOOL_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_57),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_58),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -20047,7 +20239,7 @@ pub static BLOCKS_BUBBLE_CORAL: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_58),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_59),
         functions: &[],
     }],
     functions: &[],
@@ -20061,7 +20253,7 @@ pub static BLOCKS_BUBBLE_CORAL_BLOCK: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:bubble_coral_block"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_59),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_60),
                     functions: &[],
                 },
                 LootEntry {
@@ -20096,7 +20288,7 @@ pub static BLOCKS_BUBBLE_CORAL_FAN: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_60),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_61),
         functions: &[],
     }],
     functions: &[],
@@ -20119,8 +20311,8 @@ pub static BLOCKS_BUSH: LootTable = LootTable {
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
         condition: LootCondition::AnyOf(&[
-            LootCondition::MatchTool(&LOOT_PREDICATE_61),
             LootCondition::MatchTool(&LOOT_PREDICATE_62),
+            LootCondition::MatchTool(&LOOT_PREDICATE_63),
         ]),
         functions: &[],
     }],
@@ -20183,6 +20375,88 @@ pub static BLOCKS_CALCITE: LootTable = LootTable {
     functions: &[],
     random_sequence: Some("minecraft:blocks/calcite"),
 };
+pub static BLOCKS_CALCITE_PILLAR: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:calcite_pillar"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::SurvivesExplosion,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/calcite_pillar"),
+};
+pub static BLOCKS_CALCITE_SLAB: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:calcite_slab"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[
+                LootFunction {
+                    kind: LootFunctionKind::SetCount {
+                        count: LootNumberProvider::Constant(2f64),
+                        add: false,
+                    },
+                    enchantment: None,
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_64),
+                },
+                LootFunction {
+                    kind: LootFunctionKind::ExplosionDecay,
+                    enchantment: None,
+                    condition: LootCondition::None,
+                },
+            ],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::None,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/calcite_slab"),
+};
+pub static BLOCKS_CALCITE_STAIRS: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:calcite_stairs"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::SurvivesExplosion,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/calcite_stairs"),
+};
+pub static BLOCKS_CALCITE_WALL: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:calcite_wall"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::SurvivesExplosion,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/calcite_wall"),
+};
 pub static BLOCKS_CALIBRATED_SCULK_SENSOR: LootTable = LootTable {
     pools: &[LootPool {
         entries: &[LootEntry {
@@ -20194,7 +20468,7 @@ pub static BLOCKS_CALIBRATED_SCULK_SENSOR: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_63),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_65),
         functions: &[],
     }],
     functions: &[],
@@ -20208,7 +20482,7 @@ pub static BLOCKS_CAMPFIRE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:campfire"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_64),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_66),
                     functions: &[],
                 },
                 LootEntry {
@@ -20253,7 +20527,7 @@ pub static BLOCKS_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_65),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_67),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -20261,7 +20535,7 @@ pub static BLOCKS_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_66),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_68),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -20269,7 +20543,7 @@ pub static BLOCKS_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_67),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_69),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -20335,7 +20609,7 @@ pub static BLOCKS_CARROTS: LootTable = LootTable {
             }],
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_68),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_70),
             functions: &[],
         },
     ],
@@ -20408,7 +20682,7 @@ pub static BLOCKS_CAVE_VINES: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchBlock(&LOOT_PREDICATE_69),
+        condition: LootCondition::MatchBlock(&LOOT_PREDICATE_71),
         functions: &[],
     }],
     functions: &[],
@@ -20425,7 +20699,7 @@ pub static BLOCKS_CAVE_VINES_PLANT: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchBlock(&LOOT_PREDICATE_70),
+        condition: LootCondition::MatchBlock(&LOOT_PREDICATE_72),
         functions: &[],
     }],
     functions: &[],
@@ -20454,7 +20728,7 @@ pub static BLOCKS_CHERRY_DOOR: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:cherry_door"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_71),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_73),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -20526,8 +20800,8 @@ pub static BLOCKS_CHERRY_LEAVES: LootTable = LootTable {
                         weight: 1i32,
                         quality: 0i32,
                         condition: LootCondition::AnyOf(&[
-                            LootCondition::MatchTool(&LOOT_PREDICATE_72),
-                            LootCondition::MatchTool(&LOOT_PREDICATE_73),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_74),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_75),
                         ]),
                         functions: &[],
                     },
@@ -20586,8 +20860,8 @@ pub static BLOCKS_CHERRY_LEAVES: LootTable = LootTable {
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
             condition: LootCondition::Inverted(&LootCondition::AnyOf(&[
-                LootCondition::MatchTool(&LOOT_PREDICATE_74),
-                LootCondition::MatchTool(&LOOT_PREDICATE_75),
+                LootCondition::MatchTool(&LOOT_PREDICATE_76),
+                LootCondition::MatchTool(&LOOT_PREDICATE_77),
             ])),
             functions: &[],
         },
@@ -20711,7 +20985,7 @@ pub static BLOCKS_CHERRY_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_76),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_78),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -20824,7 +21098,7 @@ pub static BLOCKS_CHISELED_BOOKSHELF: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_77),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_79),
         functions: &[],
     }],
     functions: &[],
@@ -20897,6 +21171,23 @@ pub static BLOCKS_CHISELED_NETHER_BRICKS: LootTable = LootTable {
     }],
     functions: &[],
     random_sequence: Some("minecraft:blocks/chiseled_nether_bricks"),
+};
+pub static BLOCKS_CHISELED_PACKED_ICE: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:chiseled_packed_ice"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::SurvivesExplosion,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/chiseled_packed_ice"),
 };
 pub static BLOCKS_CHISELED_POLISHED_BLACKSTONE: LootTable = LootTable {
     pools: &[LootPool {
@@ -20983,6 +21274,23 @@ pub static BLOCKS_CHISELED_SANDSTONE: LootTable = LootTable {
     functions: &[],
     random_sequence: Some("minecraft:blocks/chiseled_sandstone"),
 };
+pub static BLOCKS_CHISELED_SOULSHALE: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:chiseled_soulshale"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::SurvivesExplosion,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/chiseled_soulshale"),
+};
 pub static BLOCKS_CHISELED_STONE_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
         entries: &[LootEntry {
@@ -21061,7 +21369,7 @@ pub static BLOCKS_CHORUS_FLOWER: LootTable = LootTable {
                 LootCondition::SurvivesExplosion,
                 LootCondition::EntityProperties {
                     target: LootEntityTarget::This,
-                    predicate: &LOOT_PREDICATE_78,
+                    predicate: &LOOT_PREDICATE_80,
                 },
             ]),
             functions: &[],
@@ -21139,7 +21447,7 @@ pub static BLOCKS_CINNABAR_BRICK_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_79),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_81),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -21221,7 +21529,7 @@ pub static BLOCKS_CINNABAR_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_80),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_82),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -21280,7 +21588,7 @@ pub static BLOCKS_CLAY: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:clay"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_81),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_83),
                     functions: &[],
                 },
                 LootEntry {
@@ -21360,7 +21668,7 @@ pub static BLOCKS_COAL_ORE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:coal_ore"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_82),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_84),
                     functions: &[],
                 },
                 LootEntry {
@@ -21443,7 +21751,7 @@ pub static BLOCKS_COBBLED_DEEPSLATE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_83),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_85),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -21525,7 +21833,7 @@ pub static BLOCKS_COBBLESTONE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_84),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_86),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -21585,8 +21893,8 @@ pub static BLOCKS_COBWEB: LootTable = LootTable {
                     weight: 1i32,
                     quality: 0i32,
                     condition: LootCondition::AnyOf(&[
-                        LootCondition::MatchTool(&LOOT_PREDICATE_85),
-                        LootCondition::MatchTool(&LOOT_PREDICATE_86),
+                        LootCondition::MatchTool(&LOOT_PREDICATE_87),
+                        LootCondition::MatchTool(&LOOT_PREDICATE_88),
                     ]),
                     functions: &[],
                 },
@@ -21625,7 +21933,7 @@ pub static BLOCKS_COCOA: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_87),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_89),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -21688,7 +21996,7 @@ pub static BLOCKS_COMPOSTER: LootTable = LootTable {
             }],
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_88),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_90),
             functions: &[],
         },
     ],
@@ -21803,7 +22111,7 @@ pub static BLOCKS_COPPER_DOOR: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:copper_door"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_89),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_91),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -21873,7 +22181,7 @@ pub static BLOCKS_COPPER_ORE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:copper_ore"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_90),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_92),
                     functions: &[],
                 },
                 LootEntry {
@@ -22097,7 +22405,7 @@ pub static BLOCKS_CREAKING_HEART: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:creaking_heart"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_91),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_93),
                     functions: &[],
                 },
                 LootEntry {
@@ -22193,7 +22501,7 @@ pub static BLOCKS_CRIMSON_DOOR: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:crimson_door"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_92),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_94),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -22297,7 +22605,7 @@ pub static BLOCKS_CRIMSON_NYLIUM: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:crimson_nylium"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_93),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_95),
                     functions: &[],
                 },
                 LootEntry {
@@ -22420,7 +22728,7 @@ pub static BLOCKS_CRIMSON_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_94),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_96),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -22536,7 +22844,7 @@ pub static BLOCKS_CUT_COPPER_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_95),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_97),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -22601,7 +22909,7 @@ pub static BLOCKS_CUT_RED_SANDSTONE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_96),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_98),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -22649,7 +22957,7 @@ pub static BLOCKS_CUT_SANDSTONE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_97),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_99),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -22689,7 +22997,7 @@ pub static BLOCKS_CYAN_BED: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:cyan_bed"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_98),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_100),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -22714,7 +23022,7 @@ pub static BLOCKS_CYAN_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_99),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_101),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -22722,7 +23030,7 @@ pub static BLOCKS_CYAN_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_100),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_102),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -22730,7 +23038,7 @@ pub static BLOCKS_CYAN_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_101),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_103),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -22829,7 +23137,7 @@ pub static BLOCKS_CYAN_CONCRETE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_102),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_104),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -22908,7 +23216,7 @@ pub static BLOCKS_CYAN_STAINED_GLASS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_103),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_105),
         functions: &[],
     }],
     functions: &[],
@@ -22925,7 +23233,7 @@ pub static BLOCKS_CYAN_STAINED_GLASS_PANE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_104),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_106),
         functions: &[],
     }],
     functions: &[],
@@ -22979,7 +23287,7 @@ pub static BLOCKS_CYAN_WOOL_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_105),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_107),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -23070,7 +23378,7 @@ pub static BLOCKS_DARK_OAK_DOOR: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:dark_oak_door"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_106),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_108),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -23142,8 +23450,8 @@ pub static BLOCKS_DARK_OAK_LEAVES: LootTable = LootTable {
                         weight: 1i32,
                         quality: 0i32,
                         condition: LootCondition::AnyOf(&[
-                            LootCondition::MatchTool(&LOOT_PREDICATE_107),
-                            LootCondition::MatchTool(&LOOT_PREDICATE_108),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_109),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_110),
                         ]),
                         functions: &[],
                     },
@@ -23202,8 +23510,8 @@ pub static BLOCKS_DARK_OAK_LEAVES: LootTable = LootTable {
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
             condition: LootCondition::Inverted(&LootCondition::AnyOf(&[
-                LootCondition::MatchTool(&LOOT_PREDICATE_109),
-                LootCondition::MatchTool(&LOOT_PREDICATE_110),
+                LootCondition::MatchTool(&LOOT_PREDICATE_111),
+                LootCondition::MatchTool(&LOOT_PREDICATE_112),
             ])),
             functions: &[],
         },
@@ -23230,8 +23538,8 @@ pub static BLOCKS_DARK_OAK_LEAVES: LootTable = LootTable {
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
             condition: LootCondition::Inverted(&LootCondition::AnyOf(&[
-                LootCondition::MatchTool(&LOOT_PREDICATE_111),
-                LootCondition::MatchTool(&LOOT_PREDICATE_112),
+                LootCondition::MatchTool(&LOOT_PREDICATE_113),
+                LootCondition::MatchTool(&LOOT_PREDICATE_114),
             ])),
             functions: &[],
         },
@@ -23355,7 +23663,7 @@ pub static BLOCKS_DARK_OAK_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_113),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_115),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -23454,7 +23762,7 @@ pub static BLOCKS_DARK_PRISMARINE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_114),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_116),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -23516,7 +23824,7 @@ pub static BLOCKS_DEAD_BRAIN_CORAL: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_115),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_117),
         functions: &[],
     }],
     functions: &[],
@@ -23550,7 +23858,7 @@ pub static BLOCKS_DEAD_BRAIN_CORAL_FAN: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_116),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_118),
         functions: &[],
     }],
     functions: &[],
@@ -23567,7 +23875,7 @@ pub static BLOCKS_DEAD_BUBBLE_CORAL: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_117),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_119),
         functions: &[],
     }],
     functions: &[],
@@ -23601,7 +23909,7 @@ pub static BLOCKS_DEAD_BUBBLE_CORAL_FAN: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_118),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_120),
         functions: &[],
     }],
     functions: &[],
@@ -23615,7 +23923,7 @@ pub static BLOCKS_DEAD_BUSH: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:dead_bush"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_119),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_121),
                     functions: &[],
                 },
                 LootEntry {
@@ -23667,7 +23975,7 @@ pub static BLOCKS_DEAD_FIRE_CORAL: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_120),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_122),
         functions: &[],
     }],
     functions: &[],
@@ -23701,7 +24009,7 @@ pub static BLOCKS_DEAD_FIRE_CORAL_FAN: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_121),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_123),
         functions: &[],
     }],
     functions: &[],
@@ -23718,7 +24026,7 @@ pub static BLOCKS_DEAD_HORN_CORAL: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_122),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_124),
         functions: &[],
     }],
     functions: &[],
@@ -23752,7 +24060,7 @@ pub static BLOCKS_DEAD_HORN_CORAL_FAN: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_123),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_125),
         functions: &[],
     }],
     functions: &[],
@@ -23769,7 +24077,7 @@ pub static BLOCKS_DEAD_TUBE_CORAL: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_124),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_126),
         functions: &[],
     }],
     functions: &[],
@@ -23803,7 +24111,7 @@ pub static BLOCKS_DEAD_TUBE_CORAL_FAN: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_125),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_127),
         functions: &[],
     }],
     functions: &[],
@@ -23817,7 +24125,7 @@ pub static BLOCKS_DECORATED_POT: LootTable = LootTable {
                     kind: LootEntryKind::Dynamic("minecraft:sherds"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_126),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_128),
                     functions: &[],
                 },
                 LootEntry {
@@ -23849,7 +24157,7 @@ pub static BLOCKS_DEEPSLATE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:deepslate"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_127),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_129),
                     functions: &[],
                 },
                 LootEntry {
@@ -23887,7 +24195,7 @@ pub static BLOCKS_DEEPSLATE_BRICK_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_128),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_130),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -23963,7 +24271,7 @@ pub static BLOCKS_DEEPSLATE_COAL_ORE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:deepslate_coal_ore"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_129),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_131),
                     functions: &[],
                 },
                 LootEntry {
@@ -24006,7 +24314,7 @@ pub static BLOCKS_DEEPSLATE_COPPER_ORE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:deepslate_copper_ore"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_130),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_132),
                     functions: &[],
                 },
                 LootEntry {
@@ -24060,7 +24368,7 @@ pub static BLOCKS_DEEPSLATE_DIAMOND_ORE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:deepslate_diamond_ore"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_131),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_133),
                     functions: &[],
                 },
                 LootEntry {
@@ -24103,7 +24411,7 @@ pub static BLOCKS_DEEPSLATE_EMERALD_ORE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:deepslate_emerald_ore"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_132),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_134),
                     functions: &[],
                 },
                 LootEntry {
@@ -24146,7 +24454,7 @@ pub static BLOCKS_DEEPSLATE_GOLD_ORE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:deepslate_gold_ore"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_133),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_135),
                     functions: &[],
                 },
                 LootEntry {
@@ -24189,7 +24497,7 @@ pub static BLOCKS_DEEPSLATE_IRON_ORE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:deepslate_iron_ore"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_134),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_136),
                     functions: &[],
                 },
                 LootEntry {
@@ -24232,7 +24540,7 @@ pub static BLOCKS_DEEPSLATE_LAPIS_ORE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:deepslate_lapis_ore"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_135),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_137),
                     functions: &[],
                 },
                 LootEntry {
@@ -24286,7 +24594,7 @@ pub static BLOCKS_DEEPSLATE_REDSTONE_ORE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:deepslate_redstone_ore"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_136),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_138),
                     functions: &[],
                 },
                 LootEntry {
@@ -24348,7 +24656,7 @@ pub static BLOCKS_DEEPSLATE_TILE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_137),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_139),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -24458,7 +24766,7 @@ pub static BLOCKS_DIAMOND_ORE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:diamond_ore"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_138),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_140),
                     functions: &[],
                 },
                 LootEntry {
@@ -24524,7 +24832,7 @@ pub static BLOCKS_DIORITE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_139),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_141),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -24753,7 +25061,7 @@ pub static BLOCKS_EMERALD_ORE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:emerald_ore"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_140),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_142),
                     functions: &[],
                 },
                 LootEntry {
@@ -24853,7 +25161,7 @@ pub static BLOCKS_END_STONE_BRICK_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_141),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_143),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -24929,7 +25237,7 @@ pub static BLOCKS_ENDER_CHEST: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:ender_chest"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_142),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_144),
                     functions: &[],
                 },
                 LootEntry {
@@ -25075,7 +25383,7 @@ pub static BLOCKS_EXPOSED_COPPER_DOOR: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:exposed_copper_door"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_143),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_145),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -25185,7 +25493,7 @@ pub static BLOCKS_EXPOSED_CUT_COPPER_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_144),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_146),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -25261,7 +25569,7 @@ pub static BLOCKS_FERN: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:fern"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_145),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_147),
                     functions: &[],
                 },
                 LootEntry {
@@ -25314,7 +25622,7 @@ pub static BLOCKS_FIRE_CORAL: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_146),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_148),
         functions: &[],
     }],
     functions: &[],
@@ -25328,7 +25636,7 @@ pub static BLOCKS_FIRE_CORAL_BLOCK: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:fire_coral_block"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_147),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_149),
                     functions: &[],
                 },
                 LootEntry {
@@ -25363,7 +25671,7 @@ pub static BLOCKS_FIRE_CORAL_FAN: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_148),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_150),
         functions: &[],
     }],
     functions: &[],
@@ -25447,8 +25755,8 @@ pub static BLOCKS_FLOWERING_AZALEA_LEAVES: LootTable = LootTable {
                         weight: 1i32,
                         quality: 0i32,
                         condition: LootCondition::AnyOf(&[
-                            LootCondition::MatchTool(&LOOT_PREDICATE_149),
-                            LootCondition::MatchTool(&LOOT_PREDICATE_150),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_151),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_152),
                         ]),
                         functions: &[],
                     },
@@ -25507,8 +25815,8 @@ pub static BLOCKS_FLOWERING_AZALEA_LEAVES: LootTable = LootTable {
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
             condition: LootCondition::Inverted(&LootCondition::AnyOf(&[
-                LootCondition::MatchTool(&LOOT_PREDICATE_151),
-                LootCondition::MatchTool(&LOOT_PREDICATE_152),
+                LootCondition::MatchTool(&LOOT_PREDICATE_153),
+                LootCondition::MatchTool(&LOOT_PREDICATE_154),
             ])),
             functions: &[],
         },
@@ -25551,7 +25859,7 @@ pub static BLOCKS_GILDED_BLACKSTONE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:gilded_blackstone"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_153),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_155),
                     functions: &[],
                 },
                 LootEntry {
@@ -25614,7 +25922,7 @@ pub static BLOCKS_GLASS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_154),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_156),
         functions: &[],
     }],
     functions: &[],
@@ -25631,7 +25939,7 @@ pub static BLOCKS_GLASS_PANE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_155),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_157),
         functions: &[],
     }],
     functions: &[],
@@ -25643,24 +25951,8 @@ pub static BLOCKS_GLOW_LICHEN: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:glow_lichen"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchTool(&LOOT_PREDICATE_156),
+            condition: LootCondition::MatchTool(&LOOT_PREDICATE_158),
             functions: &[
-                LootFunction {
-                    kind: LootFunctionKind::SetCount {
-                        count: LootNumberProvider::Constant(1f64),
-                        add: true,
-                    },
-                    enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_157),
-                },
-                LootFunction {
-                    kind: LootFunctionKind::SetCount {
-                        count: LootNumberProvider::Constant(1f64),
-                        add: true,
-                    },
-                    enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_158),
-                },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
                         count: LootNumberProvider::Constant(1f64),
@@ -25695,6 +25987,22 @@ pub static BLOCKS_GLOW_LICHEN: LootTable = LootTable {
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
+                        count: LootNumberProvider::Constant(1f64),
+                        add: true,
+                    },
+                    enchantment: None,
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_163),
+                },
+                LootFunction {
+                    kind: LootFunctionKind::SetCount {
+                        count: LootNumberProvider::Constant(1f64),
+                        add: true,
+                    },
+                    enchantment: None,
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_164),
+                },
+                LootFunction {
+                    kind: LootFunctionKind::SetCount {
                         count: LootNumberProvider::Constant(-1f64),
                         add: true,
                     },
@@ -25724,7 +26032,7 @@ pub static BLOCKS_GLOWSTONE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:glowstone"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_163),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_165),
                     functions: &[],
                 },
                 LootEntry {
@@ -25805,7 +26113,7 @@ pub static BLOCKS_GOLD_ORE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:gold_ore"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_164),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_166),
                     functions: &[],
                 },
                 LootEntry {
@@ -25888,7 +26196,7 @@ pub static BLOCKS_GRANITE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_165),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_167),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -25947,7 +26255,7 @@ pub static BLOCKS_GRASS_BLOCK: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:grass_block"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_166),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_168),
                     functions: &[],
                 },
                 LootEntry {
@@ -25979,7 +26287,7 @@ pub static BLOCKS_GRAVEL: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:gravel"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_167),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_169),
                     functions: &[],
                 },
                 LootEntry {
@@ -26044,7 +26352,7 @@ pub static BLOCKS_GRAY_BED: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:gray_bed"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_168),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_170),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -26069,7 +26377,7 @@ pub static BLOCKS_GRAY_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_169),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_171),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -26077,7 +26385,7 @@ pub static BLOCKS_GRAY_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_170),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_172),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -26085,7 +26393,7 @@ pub static BLOCKS_GRAY_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_171),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_173),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -26184,7 +26492,7 @@ pub static BLOCKS_GRAY_CONCRETE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_172),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_174),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -26263,7 +26571,7 @@ pub static BLOCKS_GRAY_STAINED_GLASS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_173),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_175),
         functions: &[],
     }],
     functions: &[],
@@ -26280,7 +26588,7 @@ pub static BLOCKS_GRAY_STAINED_GLASS_PANE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_174),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_176),
         functions: &[],
     }],
     functions: &[],
@@ -26334,7 +26642,7 @@ pub static BLOCKS_GRAY_WOOL_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_175),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_177),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -26391,7 +26699,7 @@ pub static BLOCKS_GREEN_BED: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:green_bed"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_176),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_178),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -26416,7 +26724,7 @@ pub static BLOCKS_GREEN_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_177),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_179),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -26424,7 +26732,7 @@ pub static BLOCKS_GREEN_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_178),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_180),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -26432,7 +26740,7 @@ pub static BLOCKS_GREEN_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_179),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_181),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -26531,7 +26839,7 @@ pub static BLOCKS_GREEN_CONCRETE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_180),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_182),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -26610,7 +26918,7 @@ pub static BLOCKS_GREEN_STAINED_GLASS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_181),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_183),
         functions: &[],
     }],
     functions: &[],
@@ -26627,7 +26935,7 @@ pub static BLOCKS_GREEN_STAINED_GLASS_PANE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_182),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_184),
         functions: &[],
     }],
     functions: &[],
@@ -26681,7 +26989,7 @@ pub static BLOCKS_GREEN_WOOL_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_183),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_185),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -26743,7 +27051,7 @@ pub static BLOCKS_HANGING_ROOTS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_184),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_186),
         functions: &[],
     }],
     functions: &[],
@@ -26862,7 +27170,7 @@ pub static BLOCKS_HORN_CORAL: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_185),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_187),
         functions: &[],
     }],
     functions: &[],
@@ -26876,7 +27184,7 @@ pub static BLOCKS_HORN_CORAL_BLOCK: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:horn_coral_block"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_186),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_188),
                     functions: &[],
                 },
                 LootEntry {
@@ -26911,7 +27219,7 @@ pub static BLOCKS_HORN_CORAL_FAN: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_187),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_189),
         functions: &[],
     }],
     functions: &[],
@@ -26928,11 +27236,45 @@ pub static BLOCKS_ICE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_188),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_190),
         functions: &[],
     }],
     functions: &[],
     random_sequence: Some("minecraft:blocks/ice"),
+};
+pub static BLOCKS_ICE_CRYSTAL: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:ice_crystal"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::SurvivesExplosion,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/ice_crystal"),
+};
+pub static BLOCKS_ICICLE: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:icicle"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::SurvivesExplosion,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/icicle"),
 };
 pub static BLOCKS_INFESTED_CHISELED_STONE_BRICKS: LootTable = LootTable {
     pools: &[LootPool {
@@ -26945,7 +27287,7 @@ pub static BLOCKS_INFESTED_CHISELED_STONE_BRICKS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_189),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_191),
         functions: &[],
     }],
     functions: &[],
@@ -26962,7 +27304,7 @@ pub static BLOCKS_INFESTED_COBBLESTONE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_190),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_192),
         functions: &[],
     }],
     functions: &[],
@@ -26979,7 +27321,7 @@ pub static BLOCKS_INFESTED_CRACKED_STONE_BRICKS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_191),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_193),
         functions: &[],
     }],
     functions: &[],
@@ -26996,7 +27338,7 @@ pub static BLOCKS_INFESTED_DEEPSLATE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_192),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_194),
         functions: &[],
     }],
     functions: &[],
@@ -27013,7 +27355,7 @@ pub static BLOCKS_INFESTED_MOSSY_STONE_BRICKS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_193),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_195),
         functions: &[],
     }],
     functions: &[],
@@ -27030,7 +27372,7 @@ pub static BLOCKS_INFESTED_STONE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_194),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_196),
         functions: &[],
     }],
     functions: &[],
@@ -27047,7 +27389,7 @@ pub static BLOCKS_INFESTED_STONE_BRICKS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_195),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_197),
         functions: &[],
     }],
     functions: &[],
@@ -27110,7 +27452,7 @@ pub static BLOCKS_IRON_DOOR: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:iron_door"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_196),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_198),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -27129,7 +27471,7 @@ pub static BLOCKS_IRON_ORE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:iron_ore"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_197),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_199),
                     functions: &[],
                 },
                 LootEntry {
@@ -27238,7 +27580,7 @@ pub static BLOCKS_JUNGLE_DOOR: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:jungle_door"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_198),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_200),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -27310,8 +27652,8 @@ pub static BLOCKS_JUNGLE_LEAVES: LootTable = LootTable {
                         weight: 1i32,
                         quality: 0i32,
                         condition: LootCondition::AnyOf(&[
-                            LootCondition::MatchTool(&LOOT_PREDICATE_199),
-                            LootCondition::MatchTool(&LOOT_PREDICATE_200),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_201),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_202),
                         ]),
                         functions: &[],
                     },
@@ -27376,8 +27718,8 @@ pub static BLOCKS_JUNGLE_LEAVES: LootTable = LootTable {
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
             condition: LootCondition::Inverted(&LootCondition::AnyOf(&[
-                LootCondition::MatchTool(&LOOT_PREDICATE_201),
-                LootCondition::MatchTool(&LOOT_PREDICATE_202),
+                LootCondition::MatchTool(&LOOT_PREDICATE_203),
+                LootCondition::MatchTool(&LOOT_PREDICATE_204),
             ])),
             functions: &[],
         },
@@ -27501,7 +27843,7 @@ pub static BLOCKS_JUNGLE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_203),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_205),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -27662,7 +28004,7 @@ pub static BLOCKS_LAPIS_ORE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:lapis_ore"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_204),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_206),
                     functions: &[],
                 },
                 LootEntry {
@@ -27719,7 +28061,7 @@ pub static BLOCKS_LARGE_AMETHYST_BUD: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_205),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_207),
         functions: &[],
     }],
     functions: &[],
@@ -27734,7 +28076,7 @@ pub static BLOCKS_LARGE_FERN: LootTable = LootTable {
                         kind: LootEntryKind::Item("minecraft:fern"),
                         weight: 1i32,
                         quality: 0i32,
-                        condition: LootCondition::MatchTool(&LOOT_PREDICATE_206),
+                        condition: LootCondition::MatchTool(&LOOT_PREDICATE_208),
                         functions: &[LootFunction {
                             kind: LootFunctionKind::SetCount {
                                 count: LootNumberProvider::Constant(2f64),
@@ -27763,10 +28105,10 @@ pub static BLOCKS_LARGE_FERN: LootTable = LootTable {
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
             condition: LootCondition::AllOf(&[
-                LootCondition::MatchBlock(&LOOT_PREDICATE_207),
+                LootCondition::MatchBlock(&LOOT_PREDICATE_209),
                 LootCondition::LocationCheck {
                     offset: [0i32, 1i32, 0i32],
-                    predicate: &LOOT_PREDICATE_208,
+                    predicate: &LOOT_PREDICATE_210,
                 },
             ]),
             functions: &[],
@@ -27778,7 +28120,7 @@ pub static BLOCKS_LARGE_FERN: LootTable = LootTable {
                         kind: LootEntryKind::Item("minecraft:fern"),
                         weight: 1i32,
                         quality: 0i32,
-                        condition: LootCondition::MatchTool(&LOOT_PREDICATE_209),
+                        condition: LootCondition::MatchTool(&LOOT_PREDICATE_211),
                         functions: &[LootFunction {
                             kind: LootFunctionKind::SetCount {
                                 count: LootNumberProvider::Constant(2f64),
@@ -27807,10 +28149,10 @@ pub static BLOCKS_LARGE_FERN: LootTable = LootTable {
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
             condition: LootCondition::AllOf(&[
-                LootCondition::MatchBlock(&LOOT_PREDICATE_210),
+                LootCondition::MatchBlock(&LOOT_PREDICATE_212),
                 LootCondition::LocationCheck {
                     offset: [0i32, -1i32, 0i32],
-                    predicate: &LOOT_PREDICATE_211,
+                    predicate: &LOOT_PREDICATE_213,
                 },
             ]),
             functions: &[],
@@ -27850,7 +28192,7 @@ pub static BLOCKS_LEAF_LITTER: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_212),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_214),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -27858,7 +28200,7 @@ pub static BLOCKS_LEAF_LITTER: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_213),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_215),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -27866,7 +28208,7 @@ pub static BLOCKS_LEAF_LITTER: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_214),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_216),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -27874,7 +28216,7 @@ pub static BLOCKS_LEAF_LITTER: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_215),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_217),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -27948,7 +28290,7 @@ pub static BLOCKS_LIGHT_BLUE_BED: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:light_blue_bed"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_216),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_218),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -27973,7 +28315,7 @@ pub static BLOCKS_LIGHT_BLUE_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_217),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_219),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -27981,7 +28323,7 @@ pub static BLOCKS_LIGHT_BLUE_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_218),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_220),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -27989,7 +28331,7 @@ pub static BLOCKS_LIGHT_BLUE_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_219),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_221),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -28088,7 +28430,7 @@ pub static BLOCKS_LIGHT_BLUE_CONCRETE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_220),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_222),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -28167,7 +28509,7 @@ pub static BLOCKS_LIGHT_BLUE_STAINED_GLASS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_221),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_223),
         functions: &[],
     }],
     functions: &[],
@@ -28184,7 +28526,7 @@ pub static BLOCKS_LIGHT_BLUE_STAINED_GLASS_PANE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_222),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_224),
         functions: &[],
     }],
     functions: &[],
@@ -28238,7 +28580,7 @@ pub static BLOCKS_LIGHT_BLUE_WOOL_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_223),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_225),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -28295,7 +28637,7 @@ pub static BLOCKS_LIGHT_GRAY_BED: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:light_gray_bed"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_224),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_226),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -28320,7 +28662,7 @@ pub static BLOCKS_LIGHT_GRAY_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_225),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_227),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -28328,7 +28670,7 @@ pub static BLOCKS_LIGHT_GRAY_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_226),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_228),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -28336,7 +28678,7 @@ pub static BLOCKS_LIGHT_GRAY_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_227),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_229),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -28435,7 +28777,7 @@ pub static BLOCKS_LIGHT_GRAY_CONCRETE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_228),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_230),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -28514,7 +28856,7 @@ pub static BLOCKS_LIGHT_GRAY_STAINED_GLASS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_229),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_231),
         functions: &[],
     }],
     functions: &[],
@@ -28531,7 +28873,7 @@ pub static BLOCKS_LIGHT_GRAY_STAINED_GLASS_PANE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_230),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_232),
         functions: &[],
     }],
     functions: &[],
@@ -28585,7 +28927,7 @@ pub static BLOCKS_LIGHT_GRAY_WOOL_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_231),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_233),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -28659,7 +29001,7 @@ pub static BLOCKS_LILAC: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:lilac"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_232),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_234),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -28727,7 +29069,7 @@ pub static BLOCKS_LIME_BED: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:lime_bed"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_233),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_235),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -28752,7 +29094,7 @@ pub static BLOCKS_LIME_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_234),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_236),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -28760,7 +29102,7 @@ pub static BLOCKS_LIME_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_235),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_237),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -28768,7 +29110,7 @@ pub static BLOCKS_LIME_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_236),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_238),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -28867,7 +29209,7 @@ pub static BLOCKS_LIME_CONCRETE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_237),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_239),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -28946,7 +29288,7 @@ pub static BLOCKS_LIME_STAINED_GLASS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_238),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_240),
         functions: &[],
     }],
     functions: &[],
@@ -28963,7 +29305,7 @@ pub static BLOCKS_LIME_STAINED_GLASS_PANE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_239),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_241),
         functions: &[],
     }],
     functions: &[],
@@ -29017,7 +29359,7 @@ pub static BLOCKS_LIME_WOOL_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_240),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_242),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -29108,7 +29450,7 @@ pub static BLOCKS_MAGENTA_BED: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:magenta_bed"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_241),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_243),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -29133,7 +29475,7 @@ pub static BLOCKS_MAGENTA_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_242),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_244),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -29141,7 +29483,7 @@ pub static BLOCKS_MAGENTA_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_243),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_245),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -29149,7 +29491,7 @@ pub static BLOCKS_MAGENTA_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_244),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_246),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -29248,7 +29590,7 @@ pub static BLOCKS_MAGENTA_CONCRETE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_245),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_247),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -29327,7 +29669,7 @@ pub static BLOCKS_MAGENTA_STAINED_GLASS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_246),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_248),
         functions: &[],
     }],
     functions: &[],
@@ -29344,7 +29686,7 @@ pub static BLOCKS_MAGENTA_STAINED_GLASS_PANE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_247),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_249),
         functions: &[],
     }],
     functions: &[],
@@ -29398,7 +29740,7 @@ pub static BLOCKS_MAGENTA_WOOL_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_248),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_250),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -29472,7 +29814,7 @@ pub static BLOCKS_MANGROVE_DOOR: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:mangrove_door"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_249),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_251),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -29543,8 +29885,8 @@ pub static BLOCKS_MANGROVE_LEAVES: LootTable = LootTable {
                     weight: 1i32,
                     quality: 0i32,
                     condition: LootCondition::AnyOf(&[
-                        LootCondition::MatchTool(&LOOT_PREDICATE_250),
-                        LootCondition::MatchTool(&LOOT_PREDICATE_251),
+                        LootCondition::MatchTool(&LOOT_PREDICATE_252),
+                        LootCondition::MatchTool(&LOOT_PREDICATE_253),
                     ]),
                     functions: &[],
                 },
@@ -29651,7 +29993,7 @@ pub static BLOCKS_MANGROVE_PROPAGULE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchBlock(&LOOT_PREDICATE_252),
+        condition: LootCondition::MatchBlock(&LOOT_PREDICATE_254),
         functions: &[],
     }],
     functions: &[LootFunction {
@@ -29726,7 +30068,7 @@ pub static BLOCKS_MANGROVE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_253),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_255),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -29805,7 +30147,7 @@ pub static BLOCKS_MEDIUM_AMETHYST_BUD: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_254),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_256),
         functions: &[],
     }],
     functions: &[],
@@ -29819,7 +30161,7 @@ pub static BLOCKS_MELON: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:melon"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_255),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_257),
                     functions: &[],
                 },
                 LootEntry {
@@ -29892,7 +30234,7 @@ pub static BLOCKS_MELON_STEM: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_256),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_258),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -29903,7 +30245,7 @@ pub static BLOCKS_MELON_STEM: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_257),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_259),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -29914,7 +30256,7 @@ pub static BLOCKS_MELON_STEM: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_258),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_260),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -29925,7 +30267,7 @@ pub static BLOCKS_MELON_STEM: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_259),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_261),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -29936,7 +30278,7 @@ pub static BLOCKS_MELON_STEM: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_260),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_262),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -29947,7 +30289,7 @@ pub static BLOCKS_MELON_STEM: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_261),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_263),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -29958,7 +30300,7 @@ pub static BLOCKS_MELON_STEM: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_262),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_264),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -29969,7 +30311,7 @@ pub static BLOCKS_MELON_STEM: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_263),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_265),
                 },
             ],
         }],
@@ -30050,7 +30392,7 @@ pub static BLOCKS_MOSSY_COBBLESTONE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_264),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_266),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -30115,7 +30457,7 @@ pub static BLOCKS_MOSSY_STONE_BRICK_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_265),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_267),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -30214,7 +30556,7 @@ pub static BLOCKS_MUD_BRICK_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_266),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_268),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -30310,7 +30652,7 @@ pub static BLOCKS_MUSHROOM_STEM: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_267),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_269),
         functions: &[],
     }],
     functions: &[],
@@ -30324,7 +30666,7 @@ pub static BLOCKS_MYCELIUM: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:mycelium"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_268),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_270),
                     functions: &[],
                 },
                 LootEntry {
@@ -30379,7 +30721,7 @@ pub static BLOCKS_NETHER_BRICK_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_269),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_271),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -30455,7 +30797,7 @@ pub static BLOCKS_NETHER_GOLD_ORE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:nether_gold_ore"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_270),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_272),
                     functions: &[],
                 },
                 LootEntry {
@@ -30514,7 +30856,7 @@ pub static BLOCKS_NETHER_QUARTZ_ORE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:nether_quartz_ore"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_271),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_273),
                     functions: &[],
                 },
                 LootEntry {
@@ -30560,7 +30902,7 @@ pub static BLOCKS_NETHER_SPROUTS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_272),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_274),
         functions: &[],
     }],
     functions: &[],
@@ -30583,12 +30925,12 @@ pub static BLOCKS_NETHER_WART: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_273),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_275),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ApplyBonus(LootBonusFormula::UniformBonusCount(1i32)),
                     enchantment: Some("minecraft:fortune"),
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_274),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_276),
                 },
             ],
         }],
@@ -30695,7 +31037,7 @@ pub static BLOCKS_OAK_DOOR: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:oak_door"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_275),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_277),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -30767,8 +31109,8 @@ pub static BLOCKS_OAK_LEAVES: LootTable = LootTable {
                         weight: 1i32,
                         quality: 0i32,
                         condition: LootCondition::AnyOf(&[
-                            LootCondition::MatchTool(&LOOT_PREDICATE_276),
-                            LootCondition::MatchTool(&LOOT_PREDICATE_277),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_278),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_279),
                         ]),
                         functions: &[],
                     },
@@ -30827,8 +31169,8 @@ pub static BLOCKS_OAK_LEAVES: LootTable = LootTable {
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
             condition: LootCondition::Inverted(&LootCondition::AnyOf(&[
-                LootCondition::MatchTool(&LOOT_PREDICATE_278),
-                LootCondition::MatchTool(&LOOT_PREDICATE_279),
+                LootCondition::MatchTool(&LOOT_PREDICATE_280),
+                LootCondition::MatchTool(&LOOT_PREDICATE_281),
             ])),
             functions: &[],
         },
@@ -30855,8 +31197,8 @@ pub static BLOCKS_OAK_LEAVES: LootTable = LootTable {
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
             condition: LootCondition::Inverted(&LootCondition::AnyOf(&[
-                LootCondition::MatchTool(&LOOT_PREDICATE_280),
-                LootCondition::MatchTool(&LOOT_PREDICATE_281),
+                LootCondition::MatchTool(&LOOT_PREDICATE_282),
+                LootCondition::MatchTool(&LOOT_PREDICATE_283),
             ])),
             functions: &[],
         },
@@ -30980,7 +31322,7 @@ pub static BLOCKS_OAK_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_282),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_284),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -31139,7 +31481,7 @@ pub static BLOCKS_ORANGE_BED: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:orange_bed"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_283),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_285),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -31164,7 +31506,7 @@ pub static BLOCKS_ORANGE_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_284),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_286),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -31172,7 +31514,7 @@ pub static BLOCKS_ORANGE_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_285),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_287),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -31180,7 +31522,7 @@ pub static BLOCKS_ORANGE_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_286),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_288),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -31279,7 +31621,7 @@ pub static BLOCKS_ORANGE_CONCRETE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_287),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_289),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -31340,8 +31682,8 @@ pub static BLOCKS_ORANGE_POPLAR_LEAVES: LootTable = LootTable {
                         weight: 1i32,
                         quality: 0i32,
                         condition: LootCondition::AnyOf(&[
-                            LootCondition::MatchTool(&LOOT_PREDICATE_288),
-                            LootCondition::MatchTool(&LOOT_PREDICATE_289),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_290),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_291),
                         ]),
                         functions: &[],
                     },
@@ -31400,8 +31742,8 @@ pub static BLOCKS_ORANGE_POPLAR_LEAVES: LootTable = LootTable {
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
             condition: LootCondition::Inverted(&LootCondition::AnyOf(&[
-                LootCondition::MatchTool(&LOOT_PREDICATE_290),
-                LootCondition::MatchTool(&LOOT_PREDICATE_291),
+                LootCondition::MatchTool(&LOOT_PREDICATE_292),
+                LootCondition::MatchTool(&LOOT_PREDICATE_293),
             ])),
             functions: &[],
         },
@@ -31437,7 +31779,7 @@ pub static BLOCKS_ORANGE_STAINED_GLASS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_292),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_294),
         functions: &[],
     }],
     functions: &[],
@@ -31454,7 +31796,7 @@ pub static BLOCKS_ORANGE_STAINED_GLASS_PANE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_293),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_295),
         functions: &[],
     }],
     functions: &[],
@@ -31525,7 +31867,7 @@ pub static BLOCKS_ORANGE_WOOL_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_294),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_296),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -31684,7 +32026,7 @@ pub static BLOCKS_OXIDIZED_COPPER_DOOR: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:oxidized_copper_door"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_295),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_297),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -31794,7 +32136,7 @@ pub static BLOCKS_OXIDIZED_CUT_COPPER_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_296),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_298),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -31856,11 +32198,93 @@ pub static BLOCKS_PACKED_ICE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_297),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_299),
         functions: &[],
     }],
     functions: &[],
     random_sequence: Some("minecraft:blocks/packed_ice"),
+};
+pub static BLOCKS_PACKED_ICE_BRICK_SLAB: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:packed_ice_brick_slab"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[
+                LootFunction {
+                    kind: LootFunctionKind::SetCount {
+                        count: LootNumberProvider::Constant(2f64),
+                        add: false,
+                    },
+                    enchantment: None,
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_300),
+                },
+                LootFunction {
+                    kind: LootFunctionKind::ExplosionDecay,
+                    enchantment: None,
+                    condition: LootCondition::None,
+                },
+            ],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::None,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/packed_ice_brick_slab"),
+};
+pub static BLOCKS_PACKED_ICE_BRICK_STAIRS: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:packed_ice_brick_stairs"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::SurvivesExplosion,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/packed_ice_brick_stairs"),
+};
+pub static BLOCKS_PACKED_ICE_BRICK_WALL: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:packed_ice_brick_wall"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::SurvivesExplosion,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/packed_ice_brick_wall"),
+};
+pub static BLOCKS_PACKED_ICE_BRICKS: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:packed_ice_bricks"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::SurvivesExplosion,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/packed_ice_bricks"),
 };
 pub static BLOCKS_PACKED_MUD: LootTable = LootTable {
     pools: &[LootPool {
@@ -31891,8 +32315,8 @@ pub static BLOCKS_PALE_HANGING_MOSS: LootTable = LootTable {
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
         condition: LootCondition::AnyOf(&[
-            LootCondition::MatchTool(&LOOT_PREDICATE_298),
-            LootCondition::MatchTool(&LOOT_PREDICATE_299),
+            LootCondition::MatchTool(&LOOT_PREDICATE_301),
+            LootCondition::MatchTool(&LOOT_PREDICATE_302),
         ]),
         functions: &[],
     }],
@@ -31922,7 +32346,7 @@ pub static BLOCKS_PALE_MOSS_CARPET: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:pale_moss_carpet"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_300),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_303),
             functions: &[LootFunction {
                 kind: LootFunctionKind::ExplosionDecay,
                 enchantment: None,
@@ -31960,7 +32384,7 @@ pub static BLOCKS_PALE_OAK_DOOR: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:pale_oak_door"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_301),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_304),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -32032,8 +32456,8 @@ pub static BLOCKS_PALE_OAK_LEAVES: LootTable = LootTable {
                         weight: 1i32,
                         quality: 0i32,
                         condition: LootCondition::AnyOf(&[
-                            LootCondition::MatchTool(&LOOT_PREDICATE_302),
-                            LootCondition::MatchTool(&LOOT_PREDICATE_303),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_305),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_306),
                         ]),
                         functions: &[],
                     },
@@ -32092,8 +32516,8 @@ pub static BLOCKS_PALE_OAK_LEAVES: LootTable = LootTable {
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
             condition: LootCondition::Inverted(&LootCondition::AnyOf(&[
-                LootCondition::MatchTool(&LOOT_PREDICATE_304),
-                LootCondition::MatchTool(&LOOT_PREDICATE_305),
+                LootCondition::MatchTool(&LOOT_PREDICATE_307),
+                LootCondition::MatchTool(&LOOT_PREDICATE_308),
             ])),
             functions: &[],
         },
@@ -32217,7 +32641,7 @@ pub static BLOCKS_PALE_OAK_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_306),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_309),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -32308,7 +32732,7 @@ pub static BLOCKS_PEONY: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:peony"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_307),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_310),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -32333,7 +32757,7 @@ pub static BLOCKS_PETRIFIED_OAK_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_308),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_311),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -32390,7 +32814,7 @@ pub static BLOCKS_PINK_BED: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:pink_bed"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_309),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_312),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -32415,7 +32839,7 @@ pub static BLOCKS_PINK_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_310),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_313),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -32423,7 +32847,7 @@ pub static BLOCKS_PINK_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_311),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_314),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -32431,7 +32855,7 @@ pub static BLOCKS_PINK_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_312),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_315),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -32530,7 +32954,7 @@ pub static BLOCKS_PINK_CONCRETE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_313),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_316),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -32595,7 +33019,7 @@ pub static BLOCKS_PINK_PETALS: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_314),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_317),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -32603,7 +33027,7 @@ pub static BLOCKS_PINK_PETALS: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_315),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_318),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -32611,7 +33035,7 @@ pub static BLOCKS_PINK_PETALS: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_316),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_319),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -32619,7 +33043,7 @@ pub static BLOCKS_PINK_PETALS: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_317),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_320),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -32664,7 +33088,7 @@ pub static BLOCKS_PINK_STAINED_GLASS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_318),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_321),
         functions: &[],
     }],
     functions: &[],
@@ -32681,7 +33105,7 @@ pub static BLOCKS_PINK_STAINED_GLASS_PANE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_319),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_322),
         functions: &[],
     }],
     functions: &[],
@@ -32752,7 +33176,7 @@ pub static BLOCKS_PINK_WOOL_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_320),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_323),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -32812,42 +33236,8 @@ pub static BLOCKS_PITCHER_CROP: LootTable = LootTable {
                     weight: 1i32,
                     quality: 0i32,
                     condition: LootCondition::AllOf(&[
-                        LootCondition::MatchBlock(&LOOT_PREDICATE_321),
-                        LootCondition::MatchBlock(&LOOT_PREDICATE_322),
-                    ]),
-                    functions: &[LootFunction {
-                        kind: LootFunctionKind::SetCount {
-                            count: LootNumberProvider::Constant(1f64),
-                            add: false,
-                        },
-                        enchantment: None,
-                        condition: LootCondition::None,
-                    }],
-                },
-                LootEntry {
-                    kind: LootEntryKind::Item("minecraft:pitcher_pod"),
-                    weight: 1i32,
-                    quality: 0i32,
-                    condition: LootCondition::AllOf(&[
-                        LootCondition::MatchBlock(&LOOT_PREDICATE_323),
                         LootCondition::MatchBlock(&LOOT_PREDICATE_324),
-                    ]),
-                    functions: &[LootFunction {
-                        kind: LootFunctionKind::SetCount {
-                            count: LootNumberProvider::Constant(1f64),
-                            add: false,
-                        },
-                        enchantment: None,
-                        condition: LootCondition::None,
-                    }],
-                },
-                LootEntry {
-                    kind: LootEntryKind::Item("minecraft:pitcher_pod"),
-                    weight: 1i32,
-                    quality: 0i32,
-                    condition: LootCondition::AllOf(&[
                         LootCondition::MatchBlock(&LOOT_PREDICATE_325),
-                        LootCondition::MatchBlock(&LOOT_PREDICATE_326),
                     ]),
                     functions: &[LootFunction {
                         kind: LootFunctionKind::SetCount {
@@ -32863,8 +33253,42 @@ pub static BLOCKS_PITCHER_CROP: LootTable = LootTable {
                     weight: 1i32,
                     quality: 0i32,
                     condition: LootCondition::AllOf(&[
+                        LootCondition::MatchBlock(&LOOT_PREDICATE_326),
                         LootCondition::MatchBlock(&LOOT_PREDICATE_327),
+                    ]),
+                    functions: &[LootFunction {
+                        kind: LootFunctionKind::SetCount {
+                            count: LootNumberProvider::Constant(1f64),
+                            add: false,
+                        },
+                        enchantment: None,
+                        condition: LootCondition::None,
+                    }],
+                },
+                LootEntry {
+                    kind: LootEntryKind::Item("minecraft:pitcher_pod"),
+                    weight: 1i32,
+                    quality: 0i32,
+                    condition: LootCondition::AllOf(&[
                         LootCondition::MatchBlock(&LOOT_PREDICATE_328),
+                        LootCondition::MatchBlock(&LOOT_PREDICATE_329),
+                    ]),
+                    functions: &[LootFunction {
+                        kind: LootFunctionKind::SetCount {
+                            count: LootNumberProvider::Constant(1f64),
+                            add: false,
+                        },
+                        enchantment: None,
+                        condition: LootCondition::None,
+                    }],
+                },
+                LootEntry {
+                    kind: LootEntryKind::Item("minecraft:pitcher_pod"),
+                    weight: 1i32,
+                    quality: 0i32,
+                    condition: LootCondition::AllOf(&[
+                        LootCondition::MatchBlock(&LOOT_PREDICATE_330),
+                        LootCondition::MatchBlock(&LOOT_PREDICATE_331),
                     ]),
                     functions: &[LootFunction {
                         kind: LootFunctionKind::SetCount {
@@ -32880,8 +33304,8 @@ pub static BLOCKS_PITCHER_CROP: LootTable = LootTable {
                     weight: 1i32,
                     quality: 0i32,
                     condition: LootCondition::AllOf(&[
-                        LootCondition::MatchBlock(&LOOT_PREDICATE_329),
-                        LootCondition::MatchBlock(&LOOT_PREDICATE_330),
+                        LootCondition::MatchBlock(&LOOT_PREDICATE_332),
+                        LootCondition::MatchBlock(&LOOT_PREDICATE_333),
                     ]),
                     functions: &[LootFunction {
                         kind: LootFunctionKind::SetCount {
@@ -32916,7 +33340,7 @@ pub static BLOCKS_PITCHER_PLANT: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:pitcher_plant"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_331),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_334),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -32956,7 +33380,7 @@ pub static BLOCKS_PODZOL: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:podzol"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_332),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_335),
                     functions: &[],
                 },
                 LootEntry {
@@ -33028,7 +33452,7 @@ pub static BLOCKS_POLISHED_ANDESITE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_333),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_336),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -33110,7 +33534,7 @@ pub static BLOCKS_POLISHED_BLACKSTONE_BRICK_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_334),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_337),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -33226,7 +33650,7 @@ pub static BLOCKS_POLISHED_BLACKSTONE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_335),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_338),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -33277,6 +33701,170 @@ pub static BLOCKS_POLISHED_BLACKSTONE_WALL: LootTable = LootTable {
     functions: &[],
     random_sequence: Some("minecraft:blocks/polished_blackstone_wall"),
 };
+pub static BLOCKS_POLISHED_CALCITE: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:polished_calcite"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::SurvivesExplosion,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_calcite"),
+};
+pub static BLOCKS_POLISHED_CALCITE_BRICK_SLAB: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:polished_calcite_brick_slab"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[
+                LootFunction {
+                    kind: LootFunctionKind::SetCount {
+                        count: LootNumberProvider::Constant(2f64),
+                        add: false,
+                    },
+                    enchantment: None,
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_339),
+                },
+                LootFunction {
+                    kind: LootFunctionKind::ExplosionDecay,
+                    enchantment: None,
+                    condition: LootCondition::None,
+                },
+            ],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::None,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_calcite_brick_slab"),
+};
+pub static BLOCKS_POLISHED_CALCITE_BRICK_STAIRS: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:polished_calcite_brick_stairs"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::SurvivesExplosion,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_calcite_brick_stairs"),
+};
+pub static BLOCKS_POLISHED_CALCITE_BRICK_WALL: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:polished_calcite_brick_wall"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::SurvivesExplosion,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_calcite_brick_wall"),
+};
+pub static BLOCKS_POLISHED_CALCITE_BRICKS: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:polished_calcite_bricks"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::SurvivesExplosion,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_calcite_bricks"),
+};
+pub static BLOCKS_POLISHED_CALCITE_SLAB: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:polished_calcite_slab"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[
+                LootFunction {
+                    kind: LootFunctionKind::SetCount {
+                        count: LootNumberProvider::Constant(2f64),
+                        add: false,
+                    },
+                    enchantment: None,
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_340),
+                },
+                LootFunction {
+                    kind: LootFunctionKind::ExplosionDecay,
+                    enchantment: None,
+                    condition: LootCondition::None,
+                },
+            ],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::None,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_calcite_slab"),
+};
+pub static BLOCKS_POLISHED_CALCITE_STAIRS: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:polished_calcite_stairs"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::SurvivesExplosion,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_calcite_stairs"),
+};
+pub static BLOCKS_POLISHED_CALCITE_WALL: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:polished_calcite_wall"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::SurvivesExplosion,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/polished_calcite_wall"),
+};
 pub static BLOCKS_POLISHED_CINNABAR: LootTable = LootTable {
     pools: &[LootPool {
         entries: &[LootEntry {
@@ -33308,7 +33896,7 @@ pub static BLOCKS_POLISHED_CINNABAR_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_336),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_341),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -33390,7 +33978,7 @@ pub static BLOCKS_POLISHED_DEEPSLATE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_337),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_342),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -33472,7 +34060,7 @@ pub static BLOCKS_POLISHED_DIORITE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_338),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_343),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -33537,7 +34125,7 @@ pub static BLOCKS_POLISHED_GRANITE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_339),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_344),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -33602,7 +34190,7 @@ pub static BLOCKS_POLISHED_SULFUR_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_340),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_345),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -33684,7 +34272,7 @@ pub static BLOCKS_POLISHED_TUFF_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_341),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_346),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -33758,7 +34346,7 @@ pub static BLOCKS_POPLAR_DOOR: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:poplar_door"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_342),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_347),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -33936,7 +34524,7 @@ pub static BLOCKS_POPLAR_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_343),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_348),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -34053,7 +34641,7 @@ pub static BLOCKS_POTATOES: LootTable = LootTable {
             }],
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_344),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_349),
             functions: &[],
         },
         LootPool {
@@ -34066,7 +34654,7 @@ pub static BLOCKS_POTATOES: LootTable = LootTable {
             }],
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_345),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_350),
             functions: &[],
         },
     ],
@@ -35412,7 +36000,7 @@ pub static BLOCKS_PRISMARINE_BRICK_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_346),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_351),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -35477,7 +36065,7 @@ pub static BLOCKS_PRISMARINE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_347),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_352),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -35562,7 +36150,7 @@ pub static BLOCKS_PUMPKIN_STEM: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_348),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_353),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -35573,7 +36161,7 @@ pub static BLOCKS_PUMPKIN_STEM: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_349),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_354),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -35584,7 +36172,7 @@ pub static BLOCKS_PUMPKIN_STEM: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_350),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_355),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -35595,7 +36183,7 @@ pub static BLOCKS_PUMPKIN_STEM: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_351),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_356),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -35606,7 +36194,7 @@ pub static BLOCKS_PUMPKIN_STEM: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_352),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_357),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -35617,7 +36205,7 @@ pub static BLOCKS_PUMPKIN_STEM: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_353),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_358),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -35628,7 +36216,7 @@ pub static BLOCKS_PUMPKIN_STEM: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_354),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_359),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -35639,7 +36227,7 @@ pub static BLOCKS_PUMPKIN_STEM: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_355),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_360),
                 },
             ],
         }],
@@ -35678,7 +36266,7 @@ pub static BLOCKS_PURPLE_BED: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:purple_bed"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_356),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_361),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -35703,7 +36291,7 @@ pub static BLOCKS_PURPLE_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_357),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_362),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -35711,7 +36299,7 @@ pub static BLOCKS_PURPLE_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_358),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_363),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -35719,7 +36307,7 @@ pub static BLOCKS_PURPLE_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_359),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_364),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -35818,7 +36406,7 @@ pub static BLOCKS_PURPLE_CONCRETE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_360),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_365),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -35897,7 +36485,7 @@ pub static BLOCKS_PURPLE_STAINED_GLASS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_361),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_366),
         functions: &[],
     }],
     functions: &[],
@@ -35914,7 +36502,7 @@ pub static BLOCKS_PURPLE_STAINED_GLASS_PANE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_362),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_367),
         functions: &[],
     }],
     functions: &[],
@@ -35968,7 +36556,7 @@ pub static BLOCKS_PURPLE_WOOL_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_363),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_368),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -36050,7 +36638,7 @@ pub static BLOCKS_PURPUR_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_364),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_369),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -36149,7 +36737,7 @@ pub static BLOCKS_QUARTZ_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_365),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_370),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -36274,7 +36862,7 @@ pub static BLOCKS_RED_BED: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:red_bed"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_366),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_371),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -36299,7 +36887,7 @@ pub static BLOCKS_RED_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_367),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_372),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -36307,7 +36895,7 @@ pub static BLOCKS_RED_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_368),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_373),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -36315,7 +36903,7 @@ pub static BLOCKS_RED_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_369),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_374),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -36414,7 +37002,7 @@ pub static BLOCKS_RED_CONCRETE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_370),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_375),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -36490,7 +37078,7 @@ pub static BLOCKS_RED_MUSHROOM_BLOCK: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:red_mushroom_block"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_371),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_376),
                     functions: &[],
                 },
                 LootEntry {
@@ -36553,7 +37141,7 @@ pub static BLOCKS_RED_NETHER_BRICK_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_372),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_377),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -36631,8 +37219,8 @@ pub static BLOCKS_RED_POPLAR_LEAVES: LootTable = LootTable {
                         weight: 1i32,
                         quality: 0i32,
                         condition: LootCondition::AnyOf(&[
-                            LootCondition::MatchTool(&LOOT_PREDICATE_373),
-                            LootCondition::MatchTool(&LOOT_PREDICATE_374),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_378),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_379),
                         ]),
                         functions: &[],
                     },
@@ -36691,8 +37279,8 @@ pub static BLOCKS_RED_POPLAR_LEAVES: LootTable = LootTable {
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
             condition: LootCondition::Inverted(&LootCondition::AnyOf(&[
-                LootCondition::MatchTool(&LOOT_PREDICATE_375),
-                LootCondition::MatchTool(&LOOT_PREDICATE_376),
+                LootCondition::MatchTool(&LOOT_PREDICATE_380),
+                LootCondition::MatchTool(&LOOT_PREDICATE_381),
             ])),
             functions: &[],
         },
@@ -36748,7 +37336,7 @@ pub static BLOCKS_RED_SANDSTONE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_377),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_382),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -36844,7 +37432,7 @@ pub static BLOCKS_RED_STAINED_GLASS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_378),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_383),
         functions: &[],
     }],
     functions: &[],
@@ -36861,7 +37449,7 @@ pub static BLOCKS_RED_STAINED_GLASS_PANE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_379),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_384),
         functions: &[],
     }],
     functions: &[],
@@ -36932,7 +37520,7 @@ pub static BLOCKS_RED_WOOL_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_380),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_385),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -37008,7 +37596,7 @@ pub static BLOCKS_REDSTONE_ORE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:redstone_ore"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_381),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_386),
                     functions: &[],
                 },
                 LootEntry {
@@ -37143,7 +37731,7 @@ pub static BLOCKS_RESIN_BRICK_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_382),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_387),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -37225,47 +37813,47 @@ pub static BLOCKS_RESIN_CLUMP: LootTable = LootTable {
                         add: true,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_383),
-                },
-                LootFunction {
-                    kind: LootFunctionKind::SetCount {
-                        count: LootNumberProvider::Constant(1f64),
-                        add: true,
-                    },
-                    enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_384),
-                },
-                LootFunction {
-                    kind: LootFunctionKind::SetCount {
-                        count: LootNumberProvider::Constant(1f64),
-                        add: true,
-                    },
-                    enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_385),
-                },
-                LootFunction {
-                    kind: LootFunctionKind::SetCount {
-                        count: LootNumberProvider::Constant(1f64),
-                        add: true,
-                    },
-                    enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_386),
-                },
-                LootFunction {
-                    kind: LootFunctionKind::SetCount {
-                        count: LootNumberProvider::Constant(1f64),
-                        add: true,
-                    },
-                    enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_387),
-                },
-                LootFunction {
-                    kind: LootFunctionKind::SetCount {
-                        count: LootNumberProvider::Constant(1f64),
-                        add: true,
-                    },
-                    enchantment: None,
                     condition: LootCondition::MatchBlock(&LOOT_PREDICATE_388),
+                },
+                LootFunction {
+                    kind: LootFunctionKind::SetCount {
+                        count: LootNumberProvider::Constant(1f64),
+                        add: true,
+                    },
+                    enchantment: None,
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_389),
+                },
+                LootFunction {
+                    kind: LootFunctionKind::SetCount {
+                        count: LootNumberProvider::Constant(1f64),
+                        add: true,
+                    },
+                    enchantment: None,
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_390),
+                },
+                LootFunction {
+                    kind: LootFunctionKind::SetCount {
+                        count: LootNumberProvider::Constant(1f64),
+                        add: true,
+                    },
+                    enchantment: None,
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_391),
+                },
+                LootFunction {
+                    kind: LootFunctionKind::SetCount {
+                        count: LootNumberProvider::Constant(1f64),
+                        add: true,
+                    },
+                    enchantment: None,
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_392),
+                },
+                LootFunction {
+                    kind: LootFunctionKind::SetCount {
+                        count: LootNumberProvider::Constant(1f64),
+                        add: true,
+                    },
+                    enchantment: None,
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_393),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -37330,7 +37918,7 @@ pub static BLOCKS_ROSE_BUSH: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:rose_bush"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_389),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_394),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -37389,7 +37977,7 @@ pub static BLOCKS_SANDSTONE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_390),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_395),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -37468,7 +38056,7 @@ pub static BLOCKS_SCULK: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_391),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_396),
         functions: &[],
     }],
     functions: &[],
@@ -37485,7 +38073,7 @@ pub static BLOCKS_SCULK_CATALYST: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_392),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_397),
         functions: &[],
     }],
     functions: &[],
@@ -37502,7 +38090,7 @@ pub static BLOCKS_SCULK_SENSOR: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_393),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_398),
         functions: &[],
     }],
     functions: &[],
@@ -37519,7 +38107,7 @@ pub static BLOCKS_SCULK_SHRIEKER: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_394),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_399),
         functions: &[],
     }],
     functions: &[],
@@ -37531,7 +38119,7 @@ pub static BLOCKS_SCULK_VEIN: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:sculk_vein"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchTool(&LOOT_PREDICATE_395),
+            condition: LootCondition::MatchTool(&LOOT_PREDICATE_400),
             functions: &[
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -37539,47 +38127,47 @@ pub static BLOCKS_SCULK_VEIN: LootTable = LootTable {
                         add: true,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_396),
-                },
-                LootFunction {
-                    kind: LootFunctionKind::SetCount {
-                        count: LootNumberProvider::Constant(1f64),
-                        add: true,
-                    },
-                    enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_397),
-                },
-                LootFunction {
-                    kind: LootFunctionKind::SetCount {
-                        count: LootNumberProvider::Constant(1f64),
-                        add: true,
-                    },
-                    enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_398),
-                },
-                LootFunction {
-                    kind: LootFunctionKind::SetCount {
-                        count: LootNumberProvider::Constant(1f64),
-                        add: true,
-                    },
-                    enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_399),
-                },
-                LootFunction {
-                    kind: LootFunctionKind::SetCount {
-                        count: LootNumberProvider::Constant(1f64),
-                        add: true,
-                    },
-                    enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_400),
-                },
-                LootFunction {
-                    kind: LootFunctionKind::SetCount {
-                        count: LootNumberProvider::Constant(1f64),
-                        add: true,
-                    },
-                    enchantment: None,
                     condition: LootCondition::MatchBlock(&LOOT_PREDICATE_401),
+                },
+                LootFunction {
+                    kind: LootFunctionKind::SetCount {
+                        count: LootNumberProvider::Constant(1f64),
+                        add: true,
+                    },
+                    enchantment: None,
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_402),
+                },
+                LootFunction {
+                    kind: LootFunctionKind::SetCount {
+                        count: LootNumberProvider::Constant(1f64),
+                        add: true,
+                    },
+                    enchantment: None,
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_403),
+                },
+                LootFunction {
+                    kind: LootFunctionKind::SetCount {
+                        count: LootNumberProvider::Constant(1f64),
+                        add: true,
+                    },
+                    enchantment: None,
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_404),
+                },
+                LootFunction {
+                    kind: LootFunctionKind::SetCount {
+                        count: LootNumberProvider::Constant(1f64),
+                        add: true,
+                    },
+                    enchantment: None,
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_405),
+                },
+                LootFunction {
+                    kind: LootFunctionKind::SetCount {
+                        count: LootNumberProvider::Constant(1f64),
+                        add: true,
+                    },
+                    enchantment: None,
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_406),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -37612,7 +38200,7 @@ pub static BLOCKS_SEA_LANTERN: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:sea_lantern"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_402),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_407),
                     functions: &[],
                 },
                 LootEntry {
@@ -37682,7 +38270,7 @@ pub static BLOCKS_SEA_PICKLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_403),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_408),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -37690,7 +38278,7 @@ pub static BLOCKS_SEA_PICKLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_404),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_409),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -37698,7 +38286,7 @@ pub static BLOCKS_SEA_PICKLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_405),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_410),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -37726,7 +38314,7 @@ pub static BLOCKS_SEAGRASS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_406),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_411),
         functions: &[],
     }],
     functions: &[],
@@ -37746,7 +38334,7 @@ pub static BLOCKS_SHELF_MUSHROOM: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_407),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_412),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -37775,8 +38363,8 @@ pub static BLOCKS_SHORT_DRY_GRASS: LootTable = LootTable {
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
         condition: LootCondition::AnyOf(&[
-            LootCondition::MatchTool(&LOOT_PREDICATE_408),
-            LootCondition::MatchTool(&LOOT_PREDICATE_409),
+            LootCondition::MatchTool(&LOOT_PREDICATE_413),
+            LootCondition::MatchTool(&LOOT_PREDICATE_414),
         ]),
         functions: &[],
     }],
@@ -37791,7 +38379,7 @@ pub static BLOCKS_SHORT_GRASS: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:short_grass"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_410),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_415),
                     functions: &[],
                 },
                 LootEntry {
@@ -37907,7 +38495,7 @@ pub static BLOCKS_SMALL_AMETHYST_BUD: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_411),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_416),
         functions: &[],
     }],
     functions: &[],
@@ -37924,7 +38512,7 @@ pub static BLOCKS_SMALL_DRIPLEAF: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_412),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_417),
         functions: &[],
     }],
     functions: &[],
@@ -38012,7 +38600,7 @@ pub static BLOCKS_SMOOTH_QUARTZ_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_413),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_418),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -38077,7 +38665,7 @@ pub static BLOCKS_SMOOTH_RED_SANDSTONE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_414),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_419),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -38142,7 +38730,7 @@ pub static BLOCKS_SMOOTH_SANDSTONE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_415),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_420),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -38207,7 +38795,7 @@ pub static BLOCKS_SMOOTH_STONE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_416),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_421),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -38251,80 +38839,10 @@ pub static BLOCKS_SNOW: LootTable = LootTable {
                             kind: LootEntryKind::Item("minecraft:snowball"),
                             weight: 1i32,
                             quality: 0i32,
-                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_417),
-                            functions: &[LootFunction {
-                                kind: LootFunctionKind::SetCount {
-                                    count: LootNumberProvider::Constant(1f64),
-                                    add: false,
-                                },
-                                enchantment: None,
-                                condition: LootCondition::None,
-                            }],
-                        },
-                        LootEntry {
-                            kind: LootEntryKind::Item("minecraft:snowball"),
-                            weight: 1i32,
-                            quality: 0i32,
-                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_418),
-                            functions: &[LootFunction {
-                                kind: LootFunctionKind::SetCount {
-                                    count: LootNumberProvider::Constant(2f64),
-                                    add: false,
-                                },
-                                enchantment: None,
-                                condition: LootCondition::None,
-                            }],
-                        },
-                        LootEntry {
-                            kind: LootEntryKind::Item("minecraft:snowball"),
-                            weight: 1i32,
-                            quality: 0i32,
-                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_419),
-                            functions: &[LootFunction {
-                                kind: LootFunctionKind::SetCount {
-                                    count: LootNumberProvider::Constant(3f64),
-                                    add: false,
-                                },
-                                enchantment: None,
-                                condition: LootCondition::None,
-                            }],
-                        },
-                        LootEntry {
-                            kind: LootEntryKind::Item("minecraft:snowball"),
-                            weight: 1i32,
-                            quality: 0i32,
-                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_420),
-                            functions: &[LootFunction {
-                                kind: LootFunctionKind::SetCount {
-                                    count: LootNumberProvider::Constant(4f64),
-                                    add: false,
-                                },
-                                enchantment: None,
-                                condition: LootCondition::None,
-                            }],
-                        },
-                        LootEntry {
-                            kind: LootEntryKind::Item("minecraft:snowball"),
-                            weight: 1i32,
-                            quality: 0i32,
-                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_421),
-                            functions: &[LootFunction {
-                                kind: LootFunctionKind::SetCount {
-                                    count: LootNumberProvider::Constant(5f64),
-                                    add: false,
-                                },
-                                enchantment: None,
-                                condition: LootCondition::None,
-                            }],
-                        },
-                        LootEntry {
-                            kind: LootEntryKind::Item("minecraft:snowball"),
-                            weight: 1i32,
-                            quality: 0i32,
                             condition: LootCondition::MatchBlock(&LOOT_PREDICATE_422),
                             functions: &[LootFunction {
                                 kind: LootFunctionKind::SetCount {
-                                    count: LootNumberProvider::Constant(6f64),
+                                    count: LootNumberProvider::Constant(1f64),
                                     add: false,
                                 },
                                 enchantment: None,
@@ -38338,7 +38856,7 @@ pub static BLOCKS_SNOW: LootTable = LootTable {
                             condition: LootCondition::MatchBlock(&LOOT_PREDICATE_423),
                             functions: &[LootFunction {
                                 kind: LootFunctionKind::SetCount {
-                                    count: LootNumberProvider::Constant(7f64),
+                                    count: LootNumberProvider::Constant(2f64),
                                     add: false,
                                 },
                                 enchantment: None,
@@ -38352,6 +38870,76 @@ pub static BLOCKS_SNOW: LootTable = LootTable {
                             condition: LootCondition::MatchBlock(&LOOT_PREDICATE_424),
                             functions: &[LootFunction {
                                 kind: LootFunctionKind::SetCount {
+                                    count: LootNumberProvider::Constant(3f64),
+                                    add: false,
+                                },
+                                enchantment: None,
+                                condition: LootCondition::None,
+                            }],
+                        },
+                        LootEntry {
+                            kind: LootEntryKind::Item("minecraft:snowball"),
+                            weight: 1i32,
+                            quality: 0i32,
+                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_425),
+                            functions: &[LootFunction {
+                                kind: LootFunctionKind::SetCount {
+                                    count: LootNumberProvider::Constant(4f64),
+                                    add: false,
+                                },
+                                enchantment: None,
+                                condition: LootCondition::None,
+                            }],
+                        },
+                        LootEntry {
+                            kind: LootEntryKind::Item("minecraft:snowball"),
+                            weight: 1i32,
+                            quality: 0i32,
+                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_426),
+                            functions: &[LootFunction {
+                                kind: LootFunctionKind::SetCount {
+                                    count: LootNumberProvider::Constant(5f64),
+                                    add: false,
+                                },
+                                enchantment: None,
+                                condition: LootCondition::None,
+                            }],
+                        },
+                        LootEntry {
+                            kind: LootEntryKind::Item("minecraft:snowball"),
+                            weight: 1i32,
+                            quality: 0i32,
+                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_427),
+                            functions: &[LootFunction {
+                                kind: LootFunctionKind::SetCount {
+                                    count: LootNumberProvider::Constant(6f64),
+                                    add: false,
+                                },
+                                enchantment: None,
+                                condition: LootCondition::None,
+                            }],
+                        },
+                        LootEntry {
+                            kind: LootEntryKind::Item("minecraft:snowball"),
+                            weight: 1i32,
+                            quality: 0i32,
+                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_428),
+                            functions: &[LootFunction {
+                                kind: LootFunctionKind::SetCount {
+                                    count: LootNumberProvider::Constant(7f64),
+                                    add: false,
+                                },
+                                enchantment: None,
+                                condition: LootCondition::None,
+                            }],
+                        },
+                        LootEntry {
+                            kind: LootEntryKind::Item("minecraft:snowball"),
+                            weight: 1i32,
+                            quality: 0i32,
+                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_429),
+                            functions: &[LootFunction {
+                                kind: LootFunctionKind::SetCount {
                                     count: LootNumberProvider::Constant(8f64),
                                     add: false,
                                 },
@@ -38363,7 +38951,7 @@ pub static BLOCKS_SNOW: LootTable = LootTable {
                     weight: 1i32,
                     quality: 0i32,
                     condition: LootCondition::Inverted(&LootCondition::MatchTool(
-                        &LOOT_PREDICATE_425,
+                        &LOOT_PREDICATE_430,
                     )),
                     functions: &[],
                 },
@@ -38373,7 +38961,7 @@ pub static BLOCKS_SNOW: LootTable = LootTable {
                             kind: LootEntryKind::Item("minecraft:snow"),
                             weight: 1i32,
                             quality: 0i32,
-                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_426),
+                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_431),
                             functions: &[LootFunction {
                                 kind: LootFunctionKind::SetCount {
                                     count: LootNumberProvider::Constant(1f64),
@@ -38387,7 +38975,7 @@ pub static BLOCKS_SNOW: LootTable = LootTable {
                             kind: LootEntryKind::Item("minecraft:snow"),
                             weight: 1i32,
                             quality: 0i32,
-                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_427),
+                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_432),
                             functions: &[LootFunction {
                                 kind: LootFunctionKind::SetCount {
                                     count: LootNumberProvider::Constant(2f64),
@@ -38401,7 +38989,7 @@ pub static BLOCKS_SNOW: LootTable = LootTable {
                             kind: LootEntryKind::Item("minecraft:snow"),
                             weight: 1i32,
                             quality: 0i32,
-                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_428),
+                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_433),
                             functions: &[LootFunction {
                                 kind: LootFunctionKind::SetCount {
                                     count: LootNumberProvider::Constant(3f64),
@@ -38415,7 +39003,7 @@ pub static BLOCKS_SNOW: LootTable = LootTable {
                             kind: LootEntryKind::Item("minecraft:snow"),
                             weight: 1i32,
                             quality: 0i32,
-                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_429),
+                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_434),
                             functions: &[LootFunction {
                                 kind: LootFunctionKind::SetCount {
                                     count: LootNumberProvider::Constant(4f64),
@@ -38429,7 +39017,7 @@ pub static BLOCKS_SNOW: LootTable = LootTable {
                             kind: LootEntryKind::Item("minecraft:snow"),
                             weight: 1i32,
                             quality: 0i32,
-                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_430),
+                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_435),
                             functions: &[LootFunction {
                                 kind: LootFunctionKind::SetCount {
                                     count: LootNumberProvider::Constant(5f64),
@@ -38443,7 +39031,7 @@ pub static BLOCKS_SNOW: LootTable = LootTable {
                             kind: LootEntryKind::Item("minecraft:snow"),
                             weight: 1i32,
                             quality: 0i32,
-                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_431),
+                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_436),
                             functions: &[LootFunction {
                                 kind: LootFunctionKind::SetCount {
                                     count: LootNumberProvider::Constant(6f64),
@@ -38457,7 +39045,7 @@ pub static BLOCKS_SNOW: LootTable = LootTable {
                             kind: LootEntryKind::Item("minecraft:snow"),
                             weight: 1i32,
                             quality: 0i32,
-                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_432),
+                            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_437),
                             functions: &[LootFunction {
                                 kind: LootFunctionKind::SetCount {
                                     count: LootNumberProvider::Constant(7f64),
@@ -38490,7 +39078,7 @@ pub static BLOCKS_SNOW: LootTable = LootTable {
         bonus_rolls: LootNumberProvider::Constant(0f64),
         condition: LootCondition::EntityProperties {
             target: LootEntityTarget::This,
-            predicate: &LOOT_PREDICATE_433,
+            predicate: &LOOT_PREDICATE_438,
         },
         functions: &[],
     }],
@@ -38505,7 +39093,7 @@ pub static BLOCKS_SNOW_BLOCK: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:snow_block"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_434),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_439),
                     functions: &[],
                 },
                 LootEntry {
@@ -38543,6 +39131,88 @@ pub static BLOCKS_SNOW_BLOCK: LootTable = LootTable {
     functions: &[],
     random_sequence: Some("minecraft:blocks/snow_block"),
 };
+pub static BLOCKS_SNOW_BRICK_SLAB: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:snow_brick_slab"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[
+                LootFunction {
+                    kind: LootFunctionKind::SetCount {
+                        count: LootNumberProvider::Constant(2f64),
+                        add: false,
+                    },
+                    enchantment: None,
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_440),
+                },
+                LootFunction {
+                    kind: LootFunctionKind::ExplosionDecay,
+                    enchantment: None,
+                    condition: LootCondition::None,
+                },
+            ],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::None,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/snow_brick_slab"),
+};
+pub static BLOCKS_SNOW_BRICK_STAIRS: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:snow_brick_stairs"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::SurvivesExplosion,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/snow_brick_stairs"),
+};
+pub static BLOCKS_SNOW_BRICK_WALL: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:snow_brick_wall"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::SurvivesExplosion,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/snow_brick_wall"),
+};
+pub static BLOCKS_SNOW_BRICKS: LootTable = LootTable {
+    pools: &[LootPool {
+        entries: &[LootEntry {
+            kind: LootEntryKind::Item("minecraft:snow_bricks"),
+            weight: 1i32,
+            quality: 0i32,
+            condition: LootCondition::None,
+            functions: &[],
+        }],
+        rolls: LootNumberProvider::Constant(1f64),
+        bonus_rolls: LootNumberProvider::Constant(0f64),
+        condition: LootCondition::SurvivesExplosion,
+        functions: &[],
+    }],
+    functions: &[],
+    random_sequence: Some("minecraft:blocks/snow_bricks"),
+};
 pub static BLOCKS_SOUL_CAMPFIRE: LootTable = LootTable {
     pools: &[LootPool {
         entries: &[LootEntry {
@@ -38551,7 +39221,7 @@ pub static BLOCKS_SOUL_CAMPFIRE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:soul_campfire"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_435),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_441),
                     functions: &[],
                 },
                 LootEntry {
@@ -38717,7 +39387,7 @@ pub static BLOCKS_SPRUCE_DOOR: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:spruce_door"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_436),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_442),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -38789,8 +39459,8 @@ pub static BLOCKS_SPRUCE_LEAVES: LootTable = LootTable {
                         weight: 1i32,
                         quality: 0i32,
                         condition: LootCondition::AnyOf(&[
-                            LootCondition::MatchTool(&LOOT_PREDICATE_437),
-                            LootCondition::MatchTool(&LOOT_PREDICATE_438),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_443),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_444),
                         ]),
                         functions: &[],
                     },
@@ -38849,8 +39519,8 @@ pub static BLOCKS_SPRUCE_LEAVES: LootTable = LootTable {
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
             condition: LootCondition::Inverted(&LootCondition::AnyOf(&[
-                LootCondition::MatchTool(&LOOT_PREDICATE_439),
-                LootCondition::MatchTool(&LOOT_PREDICATE_440),
+                LootCondition::MatchTool(&LOOT_PREDICATE_445),
+                LootCondition::MatchTool(&LOOT_PREDICATE_446),
             ])),
             functions: &[],
         },
@@ -38974,7 +39644,7 @@ pub static BLOCKS_SPRUCE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_441),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_447),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -39067,7 +39737,7 @@ pub static BLOCKS_STONE: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:stone"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_442),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_448),
                     functions: &[],
                 },
                 LootEntry {
@@ -39105,7 +39775,7 @@ pub static BLOCKS_STONE_BRICK_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_443),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_449),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -39221,7 +39891,7 @@ pub static BLOCKS_STONE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_444),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_450),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -39278,7 +39948,7 @@ pub static BLOCKS_STRAW_BED: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:straw_bed"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_445),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_451),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -39762,7 +40432,7 @@ pub static BLOCKS_SULFUR_BRICK_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_446),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_452),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -39844,7 +40514,7 @@ pub static BLOCKS_SULFUR_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_447),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_453),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -39918,7 +40588,7 @@ pub static BLOCKS_SUNFLOWER: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:sunflower"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_448),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_454),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -39951,7 +40621,7 @@ pub static BLOCKS_SWEET_BERRY_BUSH: LootTable = LootTable {
             }],
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_449),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_455),
             functions: &[
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -39981,7 +40651,7 @@ pub static BLOCKS_SWEET_BERRY_BUSH: LootTable = LootTable {
             }],
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_450),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_456),
             functions: &[
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -40021,8 +40691,8 @@ pub static BLOCKS_TALL_DRY_GRASS: LootTable = LootTable {
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
         condition: LootCondition::AnyOf(&[
-            LootCondition::MatchTool(&LOOT_PREDICATE_451),
-            LootCondition::MatchTool(&LOOT_PREDICATE_452),
+            LootCondition::MatchTool(&LOOT_PREDICATE_457),
+            LootCondition::MatchTool(&LOOT_PREDICATE_458),
         ]),
         functions: &[],
     }],
@@ -40038,7 +40708,7 @@ pub static BLOCKS_TALL_GRASS: LootTable = LootTable {
                         kind: LootEntryKind::Item("minecraft:short_grass"),
                         weight: 1i32,
                         quality: 0i32,
-                        condition: LootCondition::MatchTool(&LOOT_PREDICATE_453),
+                        condition: LootCondition::MatchTool(&LOOT_PREDICATE_459),
                         functions: &[LootFunction {
                             kind: LootFunctionKind::SetCount {
                                 count: LootNumberProvider::Constant(2f64),
@@ -40067,10 +40737,10 @@ pub static BLOCKS_TALL_GRASS: LootTable = LootTable {
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
             condition: LootCondition::AllOf(&[
-                LootCondition::MatchBlock(&LOOT_PREDICATE_454),
+                LootCondition::MatchBlock(&LOOT_PREDICATE_460),
                 LootCondition::LocationCheck {
                     offset: [0i32, 1i32, 0i32],
-                    predicate: &LOOT_PREDICATE_455,
+                    predicate: &LOOT_PREDICATE_461,
                 },
             ]),
             functions: &[],
@@ -40082,7 +40752,7 @@ pub static BLOCKS_TALL_GRASS: LootTable = LootTable {
                         kind: LootEntryKind::Item("minecraft:short_grass"),
                         weight: 1i32,
                         quality: 0i32,
-                        condition: LootCondition::MatchTool(&LOOT_PREDICATE_456),
+                        condition: LootCondition::MatchTool(&LOOT_PREDICATE_462),
                         functions: &[LootFunction {
                             kind: LootFunctionKind::SetCount {
                                 count: LootNumberProvider::Constant(2f64),
@@ -40111,10 +40781,10 @@ pub static BLOCKS_TALL_GRASS: LootTable = LootTable {
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
             condition: LootCondition::AllOf(&[
-                LootCondition::MatchBlock(&LOOT_PREDICATE_457),
+                LootCondition::MatchBlock(&LOOT_PREDICATE_463),
                 LootCondition::LocationCheck {
                     offset: [0i32, -1i32, 0i32],
-                    predicate: &LOOT_PREDICATE_458,
+                    predicate: &LOOT_PREDICATE_464,
                 },
             ]),
             functions: &[],
@@ -40141,7 +40811,7 @@ pub static BLOCKS_TALL_SEAGRASS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_459),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_465),
         functions: &[],
     }],
     functions: &[],
@@ -40204,7 +40874,7 @@ pub static BLOCKS_TNT: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:tnt"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_460),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_466),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -40337,7 +41007,7 @@ pub static BLOCKS_TUBE_CORAL: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_461),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_467),
         functions: &[],
     }],
     functions: &[],
@@ -40351,7 +41021,7 @@ pub static BLOCKS_TUBE_CORAL_BLOCK: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:tube_coral_block"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_462),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_468),
                     functions: &[],
                 },
                 LootEntry {
@@ -40386,7 +41056,7 @@ pub static BLOCKS_TUBE_CORAL_FAN: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_463),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_469),
         functions: &[],
     }],
     functions: &[],
@@ -40423,7 +41093,7 @@ pub static BLOCKS_TUFF_BRICK_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_464),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_470),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -40505,7 +41175,7 @@ pub static BLOCKS_TUFF_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_465),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_471),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -40567,7 +41237,7 @@ pub static BLOCKS_TURTLE_EGG: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_466),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_472),
         functions: &[],
     }],
     functions: &[],
@@ -40582,8 +41252,8 @@ pub static BLOCKS_TWISTING_VINES: LootTable = LootTable {
                     weight: 1i32,
                     quality: 0i32,
                     condition: LootCondition::AnyOf(&[
-                        LootCondition::MatchTool(&LOOT_PREDICATE_467),
-                        LootCondition::MatchTool(&LOOT_PREDICATE_468),
+                        LootCondition::MatchTool(&LOOT_PREDICATE_473),
+                        LootCondition::MatchTool(&LOOT_PREDICATE_474),
                     ]),
                     functions: &[],
                 },
@@ -40620,8 +41290,8 @@ pub static BLOCKS_TWISTING_VINES_PLANT: LootTable = LootTable {
                     weight: 1i32,
                     quality: 0i32,
                     condition: LootCondition::AnyOf(&[
-                        LootCondition::MatchTool(&LOOT_PREDICATE_469),
-                        LootCondition::MatchTool(&LOOT_PREDICATE_470),
+                        LootCondition::MatchTool(&LOOT_PREDICATE_475),
+                        LootCondition::MatchTool(&LOOT_PREDICATE_476),
                     ]),
                     functions: &[],
                 },
@@ -40682,7 +41352,7 @@ pub static BLOCKS_VINE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_471),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_477),
         functions: &[],
     }],
     functions: &[],
@@ -40711,7 +41381,7 @@ pub static BLOCKS_WARPED_DOOR: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:warped_door"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_472),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_478),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -40815,7 +41485,7 @@ pub static BLOCKS_WARPED_NYLIUM: LootTable = LootTable {
                     kind: LootEntryKind::Item("minecraft:warped_nylium"),
                     weight: 1i32,
                     quality: 0i32,
-                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_473),
+                    condition: LootCondition::MatchTool(&LOOT_PREDICATE_479),
                     functions: &[],
                 },
                 LootEntry {
@@ -40938,7 +41608,7 @@ pub static BLOCKS_WARPED_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_474),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_480),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -41148,7 +41818,7 @@ pub static BLOCKS_WAXED_COPPER_DOOR: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:waxed_copper_door"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_475),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_481),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -41258,7 +41928,7 @@ pub static BLOCKS_WAXED_CUT_COPPER_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_476),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_482),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -41400,7 +42070,7 @@ pub static BLOCKS_WAXED_EXPOSED_COPPER_DOOR: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:waxed_exposed_copper_door"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_477),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_483),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -41510,7 +42180,7 @@ pub static BLOCKS_WAXED_EXPOSED_CUT_COPPER_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_478),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_484),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -41686,7 +42356,7 @@ pub static BLOCKS_WAXED_OXIDIZED_COPPER_DOOR: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:waxed_oxidized_copper_door"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_479),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_485),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -41796,7 +42466,7 @@ pub static BLOCKS_WAXED_OXIDIZED_CUT_COPPER_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_480),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_486),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -41955,7 +42625,7 @@ pub static BLOCKS_WAXED_WEATHERED_COPPER_DOOR: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:waxed_weathered_copper_door"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_481),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_487),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -42065,7 +42735,7 @@ pub static BLOCKS_WAXED_WEATHERED_CUT_COPPER_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_482),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_488),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -42224,7 +42894,7 @@ pub static BLOCKS_WEATHERED_COPPER_DOOR: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:weathered_copper_door"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_483),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_489),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -42334,7 +43004,7 @@ pub static BLOCKS_WEATHERED_CUT_COPPER_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_484),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_490),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -42394,8 +43064,8 @@ pub static BLOCKS_WEEPING_VINES: LootTable = LootTable {
                     weight: 1i32,
                     quality: 0i32,
                     condition: LootCondition::AnyOf(&[
-                        LootCondition::MatchTool(&LOOT_PREDICATE_485),
-                        LootCondition::MatchTool(&LOOT_PREDICATE_486),
+                        LootCondition::MatchTool(&LOOT_PREDICATE_491),
+                        LootCondition::MatchTool(&LOOT_PREDICATE_492),
                     ]),
                     functions: &[],
                 },
@@ -42432,8 +43102,8 @@ pub static BLOCKS_WEEPING_VINES_PLANT: LootTable = LootTable {
                     weight: 1i32,
                     quality: 0i32,
                     condition: LootCondition::AnyOf(&[
-                        LootCondition::MatchTool(&LOOT_PREDICATE_487),
-                        LootCondition::MatchTool(&LOOT_PREDICATE_488),
+                        LootCondition::MatchTool(&LOOT_PREDICATE_493),
+                        LootCondition::MatchTool(&LOOT_PREDICATE_494),
                     ]),
                     functions: &[],
                 },
@@ -42487,7 +43157,7 @@ pub static BLOCKS_WHEAT: LootTable = LootTable {
                         kind: LootEntryKind::Item("minecraft:wheat"),
                         weight: 1i32,
                         quality: 0i32,
-                        condition: LootCondition::MatchBlock(&LOOT_PREDICATE_489),
+                        condition: LootCondition::MatchBlock(&LOOT_PREDICATE_495),
                         functions: &[],
                     },
                     LootEntry {
@@ -42525,7 +43195,7 @@ pub static BLOCKS_WHEAT: LootTable = LootTable {
             }],
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_490),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_496),
             functions: &[],
         },
     ],
@@ -42559,7 +43229,7 @@ pub static BLOCKS_WHITE_BED: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:white_bed"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_491),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_497),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -42584,7 +43254,7 @@ pub static BLOCKS_WHITE_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_492),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_498),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -42592,7 +43262,7 @@ pub static BLOCKS_WHITE_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_493),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_499),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -42600,7 +43270,7 @@ pub static BLOCKS_WHITE_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_494),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_500),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -42699,7 +43369,7 @@ pub static BLOCKS_WHITE_CONCRETE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_495),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_501),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -42778,7 +43448,7 @@ pub static BLOCKS_WHITE_STAINED_GLASS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_496),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_502),
         functions: &[],
     }],
     functions: &[],
@@ -42795,7 +43465,7 @@ pub static BLOCKS_WHITE_STAINED_GLASS_PANE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_497),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_503),
         functions: &[],
     }],
     functions: &[],
@@ -42866,7 +43536,7 @@ pub static BLOCKS_WHITE_WOOL_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_498),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_504),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -42914,7 +43584,7 @@ pub static BLOCKS_WILDFLOWERS: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_499),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_505),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -42922,7 +43592,7 @@ pub static BLOCKS_WILDFLOWERS: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_500),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_506),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -42930,7 +43600,7 @@ pub static BLOCKS_WILDFLOWERS: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_501),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_507),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -42938,7 +43608,7 @@ pub static BLOCKS_WILDFLOWERS: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_502),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_508),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -43012,7 +43682,7 @@ pub static BLOCKS_YELLOW_BED: LootTable = LootTable {
             kind: LootEntryKind::Item("minecraft:yellow_bed"),
             weight: 1i32,
             quality: 0i32,
-            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_503),
+            condition: LootCondition::MatchBlock(&LOOT_PREDICATE_509),
             functions: &[],
         }],
         rolls: LootNumberProvider::Constant(1f64),
@@ -43037,7 +43707,7 @@ pub static BLOCKS_YELLOW_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_504),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_510),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -43045,7 +43715,7 @@ pub static BLOCKS_YELLOW_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_505),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_511),
                 },
                 LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -43053,7 +43723,7 @@ pub static BLOCKS_YELLOW_CANDLE: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_506),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_512),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -43152,7 +43822,7 @@ pub static BLOCKS_YELLOW_CONCRETE_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_507),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_513),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -43213,8 +43883,8 @@ pub static BLOCKS_YELLOW_POPLAR_LEAVES: LootTable = LootTable {
                         weight: 1i32,
                         quality: 0i32,
                         condition: LootCondition::AnyOf(&[
-                            LootCondition::MatchTool(&LOOT_PREDICATE_508),
-                            LootCondition::MatchTool(&LOOT_PREDICATE_509),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_514),
+                            LootCondition::MatchTool(&LOOT_PREDICATE_515),
                         ]),
                         functions: &[],
                     },
@@ -43273,8 +43943,8 @@ pub static BLOCKS_YELLOW_POPLAR_LEAVES: LootTable = LootTable {
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
             condition: LootCondition::Inverted(&LootCondition::AnyOf(&[
-                LootCondition::MatchTool(&LOOT_PREDICATE_510),
-                LootCondition::MatchTool(&LOOT_PREDICATE_511),
+                LootCondition::MatchTool(&LOOT_PREDICATE_516),
+                LootCondition::MatchTool(&LOOT_PREDICATE_517),
             ])),
             functions: &[],
         },
@@ -43310,7 +43980,7 @@ pub static BLOCKS_YELLOW_STAINED_GLASS: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_512),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_518),
         functions: &[],
     }],
     functions: &[],
@@ -43327,7 +43997,7 @@ pub static BLOCKS_YELLOW_STAINED_GLASS_PANE: LootTable = LootTable {
         }],
         rolls: LootNumberProvider::Constant(1f64),
         bonus_rolls: LootNumberProvider::Constant(0f64),
-        condition: LootCondition::MatchTool(&LOOT_PREDICATE_513),
+        condition: LootCondition::MatchTool(&LOOT_PREDICATE_519),
         functions: &[],
     }],
     functions: &[],
@@ -43381,7 +44051,7 @@ pub static BLOCKS_YELLOW_WOOL_SLAB: LootTable = LootTable {
                         add: false,
                     },
                     enchantment: None,
-                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_514),
+                    condition: LootCondition::MatchBlock(&LOOT_PREDICATE_520),
                 },
                 LootFunction {
                     kind: LootFunctionKind::ExplosionDecay,
@@ -43517,7 +44187,7 @@ pub static CHARGED_CREEPER_ROOT: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_515,
+                        predicate: &LOOT_PREDICATE_521,
                     },
                     functions: &[],
                 },
@@ -43527,7 +44197,7 @@ pub static CHARGED_CREEPER_ROOT: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_516,
+                        predicate: &LOOT_PREDICATE_522,
                     },
                     functions: &[],
                 },
@@ -43537,7 +44207,7 @@ pub static CHARGED_CREEPER_ROOT: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_517,
+                        predicate: &LOOT_PREDICATE_523,
                     },
                     functions: &[],
                 },
@@ -43547,7 +44217,7 @@ pub static CHARGED_CREEPER_ROOT: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_518,
+                        predicate: &LOOT_PREDICATE_524,
                     },
                     functions: &[],
                 },
@@ -43557,7 +44227,7 @@ pub static CHARGED_CREEPER_ROOT: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_519,
+                        predicate: &LOOT_PREDICATE_525,
                     },
                     functions: &[],
                 },
@@ -44043,7 +44713,7 @@ pub static CHESTS_ABANDONED_CAMP_COMMON_CHEST: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::Inverted(&LootCondition::LocationCheck {
                         offset: [0i32, 0i32, 0i32],
-                        predicate: &LOOT_PREDICATE_520,
+                        predicate: &LOOT_PREDICATE_526,
                     }),
                     functions: &[
                         LootFunction {
@@ -44068,7 +44738,7 @@ pub static CHESTS_ABANDONED_CAMP_COMMON_CHEST: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::Inverted(&LootCondition::LocationCheck {
                         offset: [0i32, 0i32, 0i32],
-                        predicate: &LOOT_PREDICATE_521,
+                        predicate: &LOOT_PREDICATE_527,
                     }),
                     functions: &[
                         LootFunction {
@@ -44093,7 +44763,7 @@ pub static CHESTS_ABANDONED_CAMP_COMMON_CHEST: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::Inverted(&LootCondition::LocationCheck {
                         offset: [0i32, 0i32, 0i32],
-                        predicate: &LOOT_PREDICATE_522,
+                        predicate: &LOOT_PREDICATE_528,
                     }),
                     functions: &[
                         LootFunction {
@@ -44118,7 +44788,7 @@ pub static CHESTS_ABANDONED_CAMP_COMMON_CHEST: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::Inverted(&LootCondition::LocationCheck {
                         offset: [0i32, 0i32, 0i32],
-                        predicate: &LOOT_PREDICATE_523,
+                        predicate: &LOOT_PREDICATE_529,
                     }),
                     functions: &[
                         LootFunction {
@@ -44143,7 +44813,7 @@ pub static CHESTS_ABANDONED_CAMP_COMMON_CHEST: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::Inverted(&LootCondition::LocationCheck {
                         offset: [0i32, 0i32, 0i32],
-                        predicate: &LOOT_PREDICATE_524,
+                        predicate: &LOOT_PREDICATE_530,
                     }),
                     functions: &[
                         LootFunction {
@@ -44168,7 +44838,7 @@ pub static CHESTS_ABANDONED_CAMP_COMMON_CHEST: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::Inverted(&LootCondition::LocationCheck {
                         offset: [0i32, 0i32, 0i32],
-                        predicate: &LOOT_PREDICATE_525,
+                        predicate: &LOOT_PREDICATE_531,
                     }),
                     functions: &[
                         LootFunction {
@@ -44193,7 +44863,7 @@ pub static CHESTS_ABANDONED_CAMP_COMMON_CHEST: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::Inverted(&LootCondition::LocationCheck {
                         offset: [0i32, 0i32, 0i32],
-                        predicate: &LOOT_PREDICATE_526,
+                        predicate: &LOOT_PREDICATE_532,
                     }),
                     functions: &[
                         LootFunction {
@@ -44218,7 +44888,7 @@ pub static CHESTS_ABANDONED_CAMP_COMMON_CHEST: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::Inverted(&LootCondition::LocationCheck {
                         offset: [0i32, 0i32, 0i32],
-                        predicate: &LOOT_PREDICATE_527,
+                        predicate: &LOOT_PREDICATE_533,
                     }),
                     functions: &[
                         LootFunction {
@@ -44955,7 +45625,7 @@ pub static CHESTS_ABANDONED_MINESHAFT: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::LocationCheck {
                         offset: [0i32, 0i32, 0i32],
-                        predicate: &LOOT_PREDICATE_528,
+                        predicate: &LOOT_PREDICATE_534,
                     },
                     functions: &[],
                 },
@@ -45257,6 +45927,13 @@ pub static CHESTS_ANCIENT_CITY: LootTable = LootTable {
                         enchantment: None,
                         condition: LootCondition::None,
                     }],
+                },
+                LootEntry {
+                    kind: LootEntryKind::Item("minecraft:chiseled_soulshale"),
+                    weight: 3i32,
+                    quality: 0i32,
+                    condition: LootCondition::None,
+                    functions: &[],
                 },
                 LootEntry {
                     kind: LootEntryKind::Item("minecraft:echo_shard"),
@@ -48706,6 +49383,19 @@ pub static CHESTS_IGLOO_CHEST: LootTable = LootTable {
             rolls: LootNumberProvider::Constant(1f64),
             bonus_rolls: LootNumberProvider::Constant(0f64),
             condition: LootCondition::None,
+            functions: &[],
+        },
+        LootPool {
+            entries: &[LootEntry {
+                kind: LootEntryKind::Item("minecraft:music_disc_flurry"),
+                weight: 1i32,
+                quality: 0i32,
+                condition: LootCondition::None,
+                functions: &[],
+            }],
+            rolls: LootNumberProvider::Constant(1f64),
+            bonus_rolls: LootNumberProvider::Constant(0f64),
+            condition: LootCondition::RandomChance { chance: 0.3f32 },
             functions: &[],
         },
     ],
@@ -57550,7 +58240,7 @@ pub static ENTITIES_CREEPER: LootTable = LootTable {
             bonus_rolls: LootNumberProvider::Constant(0f64),
             condition: LootCondition::EntityProperties {
                 target: LootEntityTarget::Attacker,
-                predicate: &LOOT_PREDICATE_529,
+                predicate: &LOOT_PREDICATE_535,
             },
             functions: &[],
         },
@@ -57990,6 +58680,84 @@ pub static ENTITIES_FROG: LootTable = LootTable {
     functions: &[],
     random_sequence: Some("minecraft:entities/frog"),
 };
+pub static ENTITIES_FROSTBITE: LootTable = LootTable {
+    pools: &[
+        LootPool {
+            entries: &[LootEntry {
+                kind: LootEntryKind::Item("minecraft:rotten_flesh"),
+                weight: 1i32,
+                quality: 0i32,
+                condition: LootCondition::None,
+                functions: &[
+                    LootFunction {
+                        kind: LootFunctionKind::SetCount {
+                            count: LootNumberProvider::Uniform {
+                                min: 0f64,
+                                max: 2f64,
+                            },
+                            add: false,
+                        },
+                        enchantment: None,
+                        condition: LootCondition::None,
+                    },
+                    LootFunction {
+                        kind: LootFunctionKind::EnchantedCountIncrease {
+                            count: LootNumberProvider::Uniform {
+                                min: 0f64,
+                                max: 1f64,
+                            },
+                            limit: 0i32,
+                        },
+                        enchantment: Some("minecraft:looting"),
+                        condition: LootCondition::None,
+                    },
+                ],
+            }],
+            rolls: LootNumberProvider::Constant(1f64),
+            bonus_rolls: LootNumberProvider::Constant(0f64),
+            condition: LootCondition::None,
+            functions: &[],
+        },
+        LootPool {
+            entries: &[LootEntry {
+                kind: LootEntryKind::Item("minecraft:ice_ball"),
+                weight: 1i32,
+                quality: 0i32,
+                condition: LootCondition::None,
+                functions: &[
+                    LootFunction {
+                        kind: LootFunctionKind::SetCount {
+                            count: LootNumberProvider::Uniform {
+                                min: 0f64,
+                                max: 3f64,
+                            },
+                            add: false,
+                        },
+                        enchantment: None,
+                        condition: LootCondition::None,
+                    },
+                    LootFunction {
+                        kind: LootFunctionKind::EnchantedCountIncrease {
+                            count: LootNumberProvider::Uniform {
+                                min: 0f64,
+                                max: 1f64,
+                            },
+                            limit: 0i32,
+                        },
+                        enchantment: Some("minecraft:looting"),
+                        condition: LootCondition::None,
+                    },
+                ],
+            }],
+            rolls: LootNumberProvider::Constant(1f64),
+            bonus_rolls: LootNumberProvider::Constant(0f64),
+            condition: LootCondition::None,
+            functions: &[],
+        },
+    ],
+    functions: &[],
+    random_sequence: Some("minecraft:entities/frostbite"),
+};
 pub static ENTITIES_GHAST: LootTable = LootTable {
     pools: &[
         LootPool {
@@ -58078,7 +58846,7 @@ pub static ENTITIES_GHAST: LootTable = LootTable {
                 LootCondition::AllOf(&[
                     LootCondition::EntityProperties {
                         target: LootEntityTarget::DirectAttacker,
-                        predicate: &LOOT_PREDICATE_530,
+                        predicate: &LOOT_PREDICATE_536,
                     },
                     LootCondition::DamageSourceTag {
                         tag: "minecraft:is_projectile",
@@ -58457,7 +59225,7 @@ pub static ENTITIES_HUSK: LootTable = LootTable {
                 quality: 0i32,
                 condition: LootCondition::EntityProperties {
                     target: LootEntityTarget::This,
-                    predicate: &LOOT_PREDICATE_531,
+                    predicate: &LOOT_PREDICATE_537,
                 },
                 functions: &[
                     LootFunction {
@@ -58644,11 +59412,11 @@ pub static ENTITIES_MAGMA_CUBE: LootTable = LootTable {
                 condition: LootCondition::AllOf(&[
                     LootCondition::Inverted(&LootCondition::EntityProperties {
                         target: LootEntityTarget::Attacker,
-                        predicate: &LOOT_PREDICATE_532,
+                        predicate: &LOOT_PREDICATE_538,
                     }),
                     LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_533,
+                        predicate: &LOOT_PREDICATE_539,
                     },
                 ]),
                 functions: &[
@@ -58682,7 +59450,7 @@ pub static ENTITIES_MAGMA_CUBE: LootTable = LootTable {
                 quality: 0i32,
                 condition: LootCondition::EntityProperties {
                     target: LootEntityTarget::Attacker,
-                    predicate: &LOOT_PREDICATE_534,
+                    predicate: &LOOT_PREDICATE_540,
                 },
                 functions: &[LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -58699,7 +59467,7 @@ pub static ENTITIES_MAGMA_CUBE: LootTable = LootTable {
                 quality: 0i32,
                 condition: LootCondition::EntityProperties {
                     target: LootEntityTarget::Attacker,
-                    predicate: &LOOT_PREDICATE_535,
+                    predicate: &LOOT_PREDICATE_541,
                 },
                 functions: &[LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -58716,7 +59484,7 @@ pub static ENTITIES_MAGMA_CUBE: LootTable = LootTable {
                 quality: 0i32,
                 condition: LootCondition::EntityProperties {
                     target: LootEntityTarget::Attacker,
-                    predicate: &LOOT_PREDICATE_536,
+                    predicate: &LOOT_PREDICATE_542,
                 },
                 functions: &[LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -59209,7 +59977,7 @@ pub static ENTITIES_PILLAGER: LootTable = LootTable {
         bonus_rolls: LootNumberProvider::Constant(0f64),
         condition: LootCondition::EntityProperties {
             target: LootEntityTarget::This,
-            predicate: &LOOT_PREDICATE_537,
+            predicate: &LOOT_PREDICATE_543,
         },
         functions: &[],
     }],
@@ -59570,7 +60338,7 @@ pub static ENTITIES_SHEEP: LootTable = LootTable {
                         quality: 0i32,
                         condition: LootCondition::EntityProperties {
                             target: LootEntityTarget::This,
-                            predicate: &LOOT_PREDICATE_538,
+                            predicate: &LOOT_PREDICATE_544,
                         },
                         functions: &[],
                     },
@@ -59580,7 +60348,7 @@ pub static ENTITIES_SHEEP: LootTable = LootTable {
                         quality: 0i32,
                         condition: LootCondition::EntityProperties {
                             target: LootEntityTarget::This,
-                            predicate: &LOOT_PREDICATE_539,
+                            predicate: &LOOT_PREDICATE_545,
                         },
                         functions: &[],
                     },
@@ -59590,7 +60358,7 @@ pub static ENTITIES_SHEEP: LootTable = LootTable {
                         quality: 0i32,
                         condition: LootCondition::EntityProperties {
                             target: LootEntityTarget::This,
-                            predicate: &LOOT_PREDICATE_540,
+                            predicate: &LOOT_PREDICATE_546,
                         },
                         functions: &[],
                     },
@@ -59600,7 +60368,7 @@ pub static ENTITIES_SHEEP: LootTable = LootTable {
                         quality: 0i32,
                         condition: LootCondition::EntityProperties {
                             target: LootEntityTarget::This,
-                            predicate: &LOOT_PREDICATE_541,
+                            predicate: &LOOT_PREDICATE_547,
                         },
                         functions: &[],
                     },
@@ -59610,7 +60378,7 @@ pub static ENTITIES_SHEEP: LootTable = LootTable {
                         quality: 0i32,
                         condition: LootCondition::EntityProperties {
                             target: LootEntityTarget::This,
-                            predicate: &LOOT_PREDICATE_542,
+                            predicate: &LOOT_PREDICATE_548,
                         },
                         functions: &[],
                     },
@@ -59620,7 +60388,7 @@ pub static ENTITIES_SHEEP: LootTable = LootTable {
                         quality: 0i32,
                         condition: LootCondition::EntityProperties {
                             target: LootEntityTarget::This,
-                            predicate: &LOOT_PREDICATE_543,
+                            predicate: &LOOT_PREDICATE_549,
                         },
                         functions: &[],
                     },
@@ -59630,7 +60398,7 @@ pub static ENTITIES_SHEEP: LootTable = LootTable {
                         quality: 0i32,
                         condition: LootCondition::EntityProperties {
                             target: LootEntityTarget::This,
-                            predicate: &LOOT_PREDICATE_544,
+                            predicate: &LOOT_PREDICATE_550,
                         },
                         functions: &[],
                     },
@@ -59640,7 +60408,7 @@ pub static ENTITIES_SHEEP: LootTable = LootTable {
                         quality: 0i32,
                         condition: LootCondition::EntityProperties {
                             target: LootEntityTarget::This,
-                            predicate: &LOOT_PREDICATE_545,
+                            predicate: &LOOT_PREDICATE_551,
                         },
                         functions: &[],
                     },
@@ -59650,7 +60418,7 @@ pub static ENTITIES_SHEEP: LootTable = LootTable {
                         quality: 0i32,
                         condition: LootCondition::EntityProperties {
                             target: LootEntityTarget::This,
-                            predicate: &LOOT_PREDICATE_546,
+                            predicate: &LOOT_PREDICATE_552,
                         },
                         functions: &[],
                     },
@@ -59660,7 +60428,7 @@ pub static ENTITIES_SHEEP: LootTable = LootTable {
                         quality: 0i32,
                         condition: LootCondition::EntityProperties {
                             target: LootEntityTarget::This,
-                            predicate: &LOOT_PREDICATE_547,
+                            predicate: &LOOT_PREDICATE_553,
                         },
                         functions: &[],
                     },
@@ -59670,7 +60438,7 @@ pub static ENTITIES_SHEEP: LootTable = LootTable {
                         quality: 0i32,
                         condition: LootCondition::EntityProperties {
                             target: LootEntityTarget::This,
-                            predicate: &LOOT_PREDICATE_548,
+                            predicate: &LOOT_PREDICATE_554,
                         },
                         functions: &[],
                     },
@@ -59680,7 +60448,7 @@ pub static ENTITIES_SHEEP: LootTable = LootTable {
                         quality: 0i32,
                         condition: LootCondition::EntityProperties {
                             target: LootEntityTarget::This,
-                            predicate: &LOOT_PREDICATE_549,
+                            predicate: &LOOT_PREDICATE_555,
                         },
                         functions: &[],
                     },
@@ -59690,7 +60458,7 @@ pub static ENTITIES_SHEEP: LootTable = LootTable {
                         quality: 0i32,
                         condition: LootCondition::EntityProperties {
                             target: LootEntityTarget::This,
-                            predicate: &LOOT_PREDICATE_550,
+                            predicate: &LOOT_PREDICATE_556,
                         },
                         functions: &[],
                     },
@@ -59700,7 +60468,7 @@ pub static ENTITIES_SHEEP: LootTable = LootTable {
                         quality: 0i32,
                         condition: LootCondition::EntityProperties {
                             target: LootEntityTarget::This,
-                            predicate: &LOOT_PREDICATE_551,
+                            predicate: &LOOT_PREDICATE_557,
                         },
                         functions: &[],
                     },
@@ -59710,7 +60478,7 @@ pub static ENTITIES_SHEEP: LootTable = LootTable {
                         quality: 0i32,
                         condition: LootCondition::EntityProperties {
                             target: LootEntityTarget::This,
-                            predicate: &LOOT_PREDICATE_552,
+                            predicate: &LOOT_PREDICATE_558,
                         },
                         functions: &[],
                     },
@@ -59720,7 +60488,7 @@ pub static ENTITIES_SHEEP: LootTable = LootTable {
                         quality: 0i32,
                         condition: LootCondition::EntityProperties {
                             target: LootEntityTarget::This,
-                            predicate: &LOOT_PREDICATE_553,
+                            predicate: &LOOT_PREDICATE_559,
                         },
                         functions: &[],
                     },
@@ -60165,7 +60933,7 @@ pub static ENTITIES_SLIME: LootTable = LootTable {
                 quality: 0i32,
                 condition: LootCondition::Inverted(&LootCondition::EntityProperties {
                     target: LootEntityTarget::Attacker,
-                    predicate: &LOOT_PREDICATE_554,
+                    predicate: &LOOT_PREDICATE_560,
                 }),
                 functions: &[
                     LootFunction {
@@ -60198,7 +60966,7 @@ pub static ENTITIES_SLIME: LootTable = LootTable {
                 quality: 0i32,
                 condition: LootCondition::EntityProperties {
                     target: LootEntityTarget::Attacker,
-                    predicate: &LOOT_PREDICATE_555,
+                    predicate: &LOOT_PREDICATE_561,
                 },
                 functions: &[LootFunction {
                     kind: LootFunctionKind::SetCount {
@@ -60214,7 +60982,7 @@ pub static ENTITIES_SLIME: LootTable = LootTable {
         bonus_rolls: LootNumberProvider::Constant(0f64),
         condition: LootCondition::EntityProperties {
             target: LootEntityTarget::This,
-            predicate: &LOOT_PREDICATE_556,
+            predicate: &LOOT_PREDICATE_562,
         },
         functions: &[],
     }],
@@ -61178,7 +61946,7 @@ pub static ENTITIES_ZOMBIE: LootTable = LootTable {
                 quality: 0i32,
                 condition: LootCondition::EntityProperties {
                     target: LootEntityTarget::This,
-                    predicate: &LOOT_PREDICATE_557,
+                    predicate: &LOOT_PREDICATE_563,
                 },
                 functions: &[
                     LootFunction {
@@ -61268,7 +62036,7 @@ pub static ENTITIES_ZOMBIE: LootTable = LootTable {
                 LootCondition::KilledByPlayer,
                 LootCondition::EntityProperties {
                     target: LootEntityTarget::This,
-                    predicate: &LOOT_PREDICATE_558,
+                    predicate: &LOOT_PREDICATE_564,
                 },
             ]),
             functions: &[],
@@ -61997,7 +62765,7 @@ pub static GAMEPLAY_CHICKEN_LAY: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_559,
+                        predicate: &LOOT_PREDICATE_565,
                     },
                     functions: &[],
                 },
@@ -62007,7 +62775,7 @@ pub static GAMEPLAY_CHICKEN_LAY: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_560,
+                        predicate: &LOOT_PREDICATE_566,
                     },
                     functions: &[],
                 },
@@ -62017,7 +62785,7 @@ pub static GAMEPLAY_CHICKEN_LAY: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_561,
+                        predicate: &LOOT_PREDICATE_567,
                     },
                     functions: &[],
                 },
@@ -62051,7 +62819,7 @@ pub static GAMEPLAY_FISHING: LootTable = LootTable {
                 quality: 2i32,
                 condition: LootCondition::EntityProperties {
                     target: LootEntityTarget::This,
-                    predicate: &LOOT_PREDICATE_562,
+                    predicate: &LOOT_PREDICATE_568,
                 },
                 functions: &[],
             },
@@ -62229,7 +62997,7 @@ pub static GAMEPLAY_FISHING_JUNK: LootTable = LootTable {
                 quality: 0i32,
                 condition: LootCondition::LocationCheck {
                     offset: [0i32, 0i32, 0i32],
-                    predicate: &LOOT_PREDICATE_563,
+                    predicate: &LOOT_PREDICATE_569,
                 },
                 functions: &[],
             },
@@ -63578,7 +64346,7 @@ pub static HARVEST_SWEET_BERRY_BUSH: LootTable = LootTable {
                 kind: LootEntryKind::Item("minecraft:sweet_berries"),
                 weight: 1i32,
                 quality: 0i32,
-                condition: LootCondition::MatchBlock(&LOOT_PREDICATE_564),
+                condition: LootCondition::MatchBlock(&LOOT_PREDICATE_570),
                 functions: &[LootFunction {
                     kind: LootFunctionKind::SetCount {
                         count: LootNumberProvider::Constant(1f64),
@@ -63799,7 +64567,7 @@ pub static SHEARING_MOOSHROOM: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_565,
+                        predicate: &LOOT_PREDICATE_571,
                     },
                     functions: &[],
                 },
@@ -63809,7 +64577,7 @@ pub static SHEARING_MOOSHROOM: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_566,
+                        predicate: &LOOT_PREDICATE_572,
                     },
                     functions: &[],
                 },
@@ -63871,7 +64639,7 @@ pub static SHEARING_SHEEP: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_567,
+                        predicate: &LOOT_PREDICATE_573,
                     },
                     functions: &[],
                 },
@@ -63881,7 +64649,7 @@ pub static SHEARING_SHEEP: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_568,
+                        predicate: &LOOT_PREDICATE_574,
                     },
                     functions: &[],
                 },
@@ -63891,7 +64659,7 @@ pub static SHEARING_SHEEP: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_569,
+                        predicate: &LOOT_PREDICATE_575,
                     },
                     functions: &[],
                 },
@@ -63901,7 +64669,7 @@ pub static SHEARING_SHEEP: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_570,
+                        predicate: &LOOT_PREDICATE_576,
                     },
                     functions: &[],
                 },
@@ -63911,7 +64679,7 @@ pub static SHEARING_SHEEP: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_571,
+                        predicate: &LOOT_PREDICATE_577,
                     },
                     functions: &[],
                 },
@@ -63921,7 +64689,7 @@ pub static SHEARING_SHEEP: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_572,
+                        predicate: &LOOT_PREDICATE_578,
                     },
                     functions: &[],
                 },
@@ -63931,7 +64699,7 @@ pub static SHEARING_SHEEP: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_573,
+                        predicate: &LOOT_PREDICATE_579,
                     },
                     functions: &[],
                 },
@@ -63941,7 +64709,7 @@ pub static SHEARING_SHEEP: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_574,
+                        predicate: &LOOT_PREDICATE_580,
                     },
                     functions: &[],
                 },
@@ -63951,7 +64719,7 @@ pub static SHEARING_SHEEP: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_575,
+                        predicate: &LOOT_PREDICATE_581,
                     },
                     functions: &[],
                 },
@@ -63961,7 +64729,7 @@ pub static SHEARING_SHEEP: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_576,
+                        predicate: &LOOT_PREDICATE_582,
                     },
                     functions: &[],
                 },
@@ -63971,7 +64739,7 @@ pub static SHEARING_SHEEP: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_577,
+                        predicate: &LOOT_PREDICATE_583,
                     },
                     functions: &[],
                 },
@@ -63981,7 +64749,7 @@ pub static SHEARING_SHEEP: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_578,
+                        predicate: &LOOT_PREDICATE_584,
                     },
                     functions: &[],
                 },
@@ -63991,7 +64759,7 @@ pub static SHEARING_SHEEP: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_579,
+                        predicate: &LOOT_PREDICATE_585,
                     },
                     functions: &[],
                 },
@@ -64001,7 +64769,7 @@ pub static SHEARING_SHEEP: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_580,
+                        predicate: &LOOT_PREDICATE_586,
                     },
                     functions: &[],
                 },
@@ -64011,7 +64779,7 @@ pub static SHEARING_SHEEP: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_581,
+                        predicate: &LOOT_PREDICATE_587,
                     },
                     functions: &[],
                 },
@@ -64021,7 +64789,7 @@ pub static SHEARING_SHEEP: LootTable = LootTable {
                     quality: 0i32,
                     condition: LootCondition::EntityProperties {
                         target: LootEntityTarget::This,
-                        predicate: &LOOT_PREDICATE_582,
+                        predicate: &LOOT_PREDICATE_588,
                     },
                     functions: &[],
                 },
@@ -65023,7 +65791,7 @@ static LOOT_NAMED_PREDICATE_2: std::sync::LazyLock<LootPredicateValue> =
             .collect(),
         )
     });
-static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2894usize] = [
+static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2946usize] = [
     ("archaeology/desert_pyramid", &ARCHAEOLOGY_DESERT_PYRAMID),
     ("archaeology/desert_well", &ARCHAEOLOGY_DESERT_WELL),
     ("archaeology/ocean_ruin_cold", &ARCHAEOLOGY_OCEAN_RUIN_COLD),
@@ -65192,6 +65960,7 @@ static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2894usize] = [
     ("blocks/brick_stairs", &BLOCKS_BRICK_STAIRS),
     ("blocks/brick_wall", &BLOCKS_BRICK_WALL),
     ("blocks/bricks", &BLOCKS_BRICKS),
+    ("blocks/brittle_ice", &BLOCKS_BRITTLE_ICE),
     ("blocks/brown_banner", &BLOCKS_BROWN_BANNER),
     ("blocks/brown_bed", &BLOCKS_BROWN_BED),
     ("blocks/brown_candle", &BLOCKS_BROWN_CANDLE),
@@ -65232,6 +66001,10 @@ static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2894usize] = [
     ("blocks/cactus_flower", &BLOCKS_CACTUS_FLOWER),
     ("blocks/cake", &BLOCKS_CAKE),
     ("blocks/calcite", &BLOCKS_CALCITE),
+    ("blocks/calcite_pillar", &BLOCKS_CALCITE_PILLAR),
+    ("blocks/calcite_slab", &BLOCKS_CALCITE_SLAB),
+    ("blocks/calcite_stairs", &BLOCKS_CALCITE_STAIRS),
+    ("blocks/calcite_wall", &BLOCKS_CALCITE_WALL),
     (
         "blocks/calibrated_sculk_sensor",
         &BLOCKS_CALIBRATED_SCULK_SENSOR,
@@ -65274,6 +66047,7 @@ static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2894usize] = [
         "blocks/chiseled_nether_bricks",
         &BLOCKS_CHISELED_NETHER_BRICKS,
     ),
+    ("blocks/chiseled_packed_ice", &BLOCKS_CHISELED_PACKED_ICE),
     (
         "blocks/chiseled_polished_blackstone",
         &BLOCKS_CHISELED_POLISHED_BLACKSTONE,
@@ -65291,6 +66065,7 @@ static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2894usize] = [
         &BLOCKS_CHISELED_RESIN_BRICKS,
     ),
     ("blocks/chiseled_sandstone", &BLOCKS_CHISELED_SANDSTONE),
+    ("blocks/chiseled_soulshale", &BLOCKS_CHISELED_SOULSHALE),
     (
         "blocks/chiseled_stone_bricks",
         &BLOCKS_CHISELED_STONE_BRICKS,
@@ -65687,6 +66462,8 @@ static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2894usize] = [
     ("blocks/horn_coral_block", &BLOCKS_HORN_CORAL_BLOCK),
     ("blocks/horn_coral_fan", &BLOCKS_HORN_CORAL_FAN),
     ("blocks/ice", &BLOCKS_ICE),
+    ("blocks/ice_crystal", &BLOCKS_ICE_CRYSTAL),
+    ("blocks/icicle", &BLOCKS_ICICLE),
     (
         "blocks/infested_chiseled_stone_bricks",
         &BLOCKS_INFESTED_CHISELED_STONE_BRICKS,
@@ -66082,6 +66859,19 @@ static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2894usize] = [
         &BLOCKS_OXIDIZED_LIGHTNING_ROD,
     ),
     ("blocks/packed_ice", &BLOCKS_PACKED_ICE),
+    (
+        "blocks/packed_ice_brick_slab",
+        &BLOCKS_PACKED_ICE_BRICK_SLAB,
+    ),
+    (
+        "blocks/packed_ice_brick_stairs",
+        &BLOCKS_PACKED_ICE_BRICK_STAIRS,
+    ),
+    (
+        "blocks/packed_ice_brick_wall",
+        &BLOCKS_PACKED_ICE_BRICK_WALL,
+    ),
+    ("blocks/packed_ice_bricks", &BLOCKS_PACKED_ICE_BRICKS),
     ("blocks/packed_mud", &BLOCKS_PACKED_MUD),
     ("blocks/pale_hanging_moss", &BLOCKS_PALE_HANGING_MOSS),
     ("blocks/pale_moss_block", &BLOCKS_PALE_MOSS_BLOCK),
@@ -66192,6 +66982,35 @@ static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2894usize] = [
     (
         "blocks/polished_blackstone_wall",
         &BLOCKS_POLISHED_BLACKSTONE_WALL,
+    ),
+    ("blocks/polished_calcite", &BLOCKS_POLISHED_CALCITE),
+    (
+        "blocks/polished_calcite_brick_slab",
+        &BLOCKS_POLISHED_CALCITE_BRICK_SLAB,
+    ),
+    (
+        "blocks/polished_calcite_brick_stairs",
+        &BLOCKS_POLISHED_CALCITE_BRICK_STAIRS,
+    ),
+    (
+        "blocks/polished_calcite_brick_wall",
+        &BLOCKS_POLISHED_CALCITE_BRICK_WALL,
+    ),
+    (
+        "blocks/polished_calcite_bricks",
+        &BLOCKS_POLISHED_CALCITE_BRICKS,
+    ),
+    (
+        "blocks/polished_calcite_slab",
+        &BLOCKS_POLISHED_CALCITE_SLAB,
+    ),
+    (
+        "blocks/polished_calcite_stairs",
+        &BLOCKS_POLISHED_CALCITE_STAIRS,
+    ),
+    (
+        "blocks/polished_calcite_wall",
+        &BLOCKS_POLISHED_CALCITE_WALL,
     ),
     ("blocks/polished_cinnabar", &BLOCKS_POLISHED_CINNABAR),
     (
@@ -66527,6 +67346,10 @@ static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2894usize] = [
     ("blocks/sniffer_egg", &BLOCKS_SNIFFER_EGG),
     ("blocks/snow", &BLOCKS_SNOW),
     ("blocks/snow_block", &BLOCKS_SNOW_BLOCK),
+    ("blocks/snow_brick_slab", &BLOCKS_SNOW_BRICK_SLAB),
+    ("blocks/snow_brick_stairs", &BLOCKS_SNOW_BRICK_STAIRS),
+    ("blocks/snow_brick_wall", &BLOCKS_SNOW_BRICK_WALL),
+    ("blocks/snow_bricks", &BLOCKS_SNOW_BRICKS),
     ("blocks/soul_campfire", &BLOCKS_SOUL_CAMPFIRE),
     ("blocks/soul_fire", &BLOCKS_SOUL_FIRE),
     ("blocks/soul_lantern", &BLOCKS_SOUL_LANTERN),
@@ -67233,6 +68056,7 @@ static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2894usize] = [
     ("entities/evoker", &ENTITIES_EVOKER),
     ("entities/fox", &ENTITIES_FOX),
     ("entities/frog", &ENTITIES_FROG),
+    ("entities/frostbite", &ENTITIES_FROSTBITE),
     ("entities/ghast", &ENTITIES_GHAST),
     ("entities/giant", &ENTITIES_GIANT),
     ("entities/glow_squid", &ENTITIES_GLOW_SQUID),
@@ -67657,6 +68481,7 @@ static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2894usize] = [
     ("minecraft:blocks/brick_stairs", &BLOCKS_BRICK_STAIRS),
     ("minecraft:blocks/brick_wall", &BLOCKS_BRICK_WALL),
     ("minecraft:blocks/bricks", &BLOCKS_BRICKS),
+    ("minecraft:blocks/brittle_ice", &BLOCKS_BRITTLE_ICE),
     ("minecraft:blocks/brown_banner", &BLOCKS_BROWN_BANNER),
     ("minecraft:blocks/brown_bed", &BLOCKS_BROWN_BED),
     ("minecraft:blocks/brown_candle", &BLOCKS_BROWN_CANDLE),
@@ -67727,6 +68552,10 @@ static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2894usize] = [
     ("minecraft:blocks/cactus_flower", &BLOCKS_CACTUS_FLOWER),
     ("minecraft:blocks/cake", &BLOCKS_CAKE),
     ("minecraft:blocks/calcite", &BLOCKS_CALCITE),
+    ("minecraft:blocks/calcite_pillar", &BLOCKS_CALCITE_PILLAR),
+    ("minecraft:blocks/calcite_slab", &BLOCKS_CALCITE_SLAB),
+    ("minecraft:blocks/calcite_stairs", &BLOCKS_CALCITE_STAIRS),
+    ("minecraft:blocks/calcite_wall", &BLOCKS_CALCITE_WALL),
     (
         "minecraft:blocks/calibrated_sculk_sensor",
         &BLOCKS_CALIBRATED_SCULK_SENSOR,
@@ -67791,6 +68620,10 @@ static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2894usize] = [
         &BLOCKS_CHISELED_NETHER_BRICKS,
     ),
     (
+        "minecraft:blocks/chiseled_packed_ice",
+        &BLOCKS_CHISELED_PACKED_ICE,
+    ),
+    (
         "minecraft:blocks/chiseled_polished_blackstone",
         &BLOCKS_CHISELED_POLISHED_BLACKSTONE,
     ),
@@ -67809,6 +68642,10 @@ static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2894usize] = [
     (
         "minecraft:blocks/chiseled_sandstone",
         &BLOCKS_CHISELED_SANDSTONE,
+    ),
+    (
+        "minecraft:blocks/chiseled_soulshale",
+        &BLOCKS_CHISELED_SOULSHALE,
     ),
     (
         "minecraft:blocks/chiseled_stone_bricks",
@@ -68428,6 +69265,8 @@ static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2894usize] = [
     ),
     ("minecraft:blocks/horn_coral_fan", &BLOCKS_HORN_CORAL_FAN),
     ("minecraft:blocks/ice", &BLOCKS_ICE),
+    ("minecraft:blocks/ice_crystal", &BLOCKS_ICE_CRYSTAL),
+    ("minecraft:blocks/icicle", &BLOCKS_ICICLE),
     (
         "minecraft:blocks/infested_chiseled_stone_bricks",
         &BLOCKS_INFESTED_CHISELED_STONE_BRICKS,
@@ -68994,6 +69833,22 @@ static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2894usize] = [
         &BLOCKS_OXIDIZED_LIGHTNING_ROD,
     ),
     ("minecraft:blocks/packed_ice", &BLOCKS_PACKED_ICE),
+    (
+        "minecraft:blocks/packed_ice_brick_slab",
+        &BLOCKS_PACKED_ICE_BRICK_SLAB,
+    ),
+    (
+        "minecraft:blocks/packed_ice_brick_stairs",
+        &BLOCKS_PACKED_ICE_BRICK_STAIRS,
+    ),
+    (
+        "minecraft:blocks/packed_ice_brick_wall",
+        &BLOCKS_PACKED_ICE_BRICK_WALL,
+    ),
+    (
+        "minecraft:blocks/packed_ice_bricks",
+        &BLOCKS_PACKED_ICE_BRICKS,
+    ),
     ("minecraft:blocks/packed_mud", &BLOCKS_PACKED_MUD),
     (
         "minecraft:blocks/pale_hanging_moss",
@@ -69152,6 +70007,38 @@ static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2894usize] = [
     (
         "minecraft:blocks/polished_blackstone_wall",
         &BLOCKS_POLISHED_BLACKSTONE_WALL,
+    ),
+    (
+        "minecraft:blocks/polished_calcite",
+        &BLOCKS_POLISHED_CALCITE,
+    ),
+    (
+        "minecraft:blocks/polished_calcite_brick_slab",
+        &BLOCKS_POLISHED_CALCITE_BRICK_SLAB,
+    ),
+    (
+        "minecraft:blocks/polished_calcite_brick_stairs",
+        &BLOCKS_POLISHED_CALCITE_BRICK_STAIRS,
+    ),
+    (
+        "minecraft:blocks/polished_calcite_brick_wall",
+        &BLOCKS_POLISHED_CALCITE_BRICK_WALL,
+    ),
+    (
+        "minecraft:blocks/polished_calcite_bricks",
+        &BLOCKS_POLISHED_CALCITE_BRICKS,
+    ),
+    (
+        "minecraft:blocks/polished_calcite_slab",
+        &BLOCKS_POLISHED_CALCITE_SLAB,
+    ),
+    (
+        "minecraft:blocks/polished_calcite_stairs",
+        &BLOCKS_POLISHED_CALCITE_STAIRS,
+    ),
+    (
+        "minecraft:blocks/polished_calcite_wall",
+        &BLOCKS_POLISHED_CALCITE_WALL,
     ),
     (
         "minecraft:blocks/polished_cinnabar",
@@ -69673,6 +70560,13 @@ static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2894usize] = [
     ("minecraft:blocks/sniffer_egg", &BLOCKS_SNIFFER_EGG),
     ("minecraft:blocks/snow", &BLOCKS_SNOW),
     ("minecraft:blocks/snow_block", &BLOCKS_SNOW_BLOCK),
+    ("minecraft:blocks/snow_brick_slab", &BLOCKS_SNOW_BRICK_SLAB),
+    (
+        "minecraft:blocks/snow_brick_stairs",
+        &BLOCKS_SNOW_BRICK_STAIRS,
+    ),
+    ("minecraft:blocks/snow_brick_wall", &BLOCKS_SNOW_BRICK_WALL),
+    ("minecraft:blocks/snow_bricks", &BLOCKS_SNOW_BRICKS),
     ("minecraft:blocks/soul_campfire", &BLOCKS_SOUL_CAMPFIRE),
     ("minecraft:blocks/soul_fire", &BLOCKS_SOUL_FIRE),
     ("minecraft:blocks/soul_lantern", &BLOCKS_SOUL_LANTERN),
@@ -70613,6 +71507,7 @@ static LOOT_TABLES_BY_KEY: [(&str, &LootTable); 2894usize] = [
     ("minecraft:entities/evoker", &ENTITIES_EVOKER),
     ("minecraft:entities/fox", &ENTITIES_FOX),
     ("minecraft:entities/frog", &ENTITIES_FROG),
+    ("minecraft:entities/frostbite", &ENTITIES_FROSTBITE),
     ("minecraft:entities/ghast", &ENTITIES_GHAST),
     ("minecraft:entities/giant", &ENTITIES_GIANT),
     ("minecraft:entities/glow_squid", &ENTITIES_GLOW_SQUID),

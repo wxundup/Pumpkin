@@ -1,6 +1,7 @@
 use std::sync::{Arc, Mutex};
 
 use pumpkin_command::argument_types::FromStringReader;
+use pumpkin_data::command_registry::context_key_set;
 use pumpkin_data::data_component_impl::EquipmentSlot;
 use pumpkin_data::item_stack::ItemStack;
 use pumpkin_data::slot_ranges::{SLOT_RANGE_ALL_NAMES, get_slot_range};
@@ -100,7 +101,9 @@ impl ArgumentType<CommandSource> for SlotSourceArgumentType {
     }
 
     fn client_side_parser(&'_ self) -> JavaClientArgumentType {
-        JavaClientArgumentType::SlotSource
+        JavaClientArgumentType::SlotSource {
+            context: context_key_set::COMMAND_SLOT_SOURCE,
+        }
     }
 
     fn list_suggestions(

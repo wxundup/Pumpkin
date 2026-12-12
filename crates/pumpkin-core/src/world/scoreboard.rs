@@ -712,7 +712,7 @@ impl Scoreboard {
 }
 
 fn text_to_nbt(text: &TextComponent) -> NbtTag {
-    text.to_nbt_tag_for_version(&JavaMinecraftVersion::V_26_3)
+    text.to_nbt_tag_for_version(&JavaMinecraftVersion::V_26_4)
 }
 
 /// Vanilla `NumberFormatTypes.CODEC`.

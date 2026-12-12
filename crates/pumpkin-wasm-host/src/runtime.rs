@@ -515,8 +515,6 @@ pub fn v0_2_disabled() -> wasmtime::Error {
 #[cfg(feature = "v0_2")]
 fn setup_linker_v0_2(engine: &Engine) -> wasmtime::Result<Linker<PluginHostState>> {
     let mut linker = Linker::<PluginHostState>::new(engine);
-    wasmtime_wasi::p2::add_to_linker_async(&mut linker)?;
-    wasmtime_wasi_http::p2::add_only_http_to_linker_async(&mut linker)?;
     wasmtime_wasi::p3::add_to_linker(&mut linker)?;
     wasmtime_wasi_http::p3::add_to_linker(&mut linker)?;
     pumpkin_wasm_host_v0_2::add_to_linker(&mut linker)?;
