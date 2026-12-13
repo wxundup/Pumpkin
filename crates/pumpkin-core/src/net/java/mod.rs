@@ -60,6 +60,7 @@ pub type JavaWriteHalf = Box<dyn AsyncWrite + Send + Sync + Unpin>;
 pub mod chunk_data;
 pub mod handshake;
 pub mod login;
+pub mod mask;
 pub mod multiversion;
 mod outgoing;
 pub mod pending;
@@ -399,6 +400,7 @@ impl JavaClient {
             .map(|chunk| Vector2::new(chunk.x, chunk.z))
             .collect();
 
+        let mask = player.block_mask.load_full();
         let (tx, rx) = oneshot::channel();
         server.compute_pool.spawn(move || {
             let mut serialized = Vec::with_capacity(valid_chunks.len());
@@ -411,9 +413,12 @@ impl JavaClient {
                     serialized.push((pos, None));
                     continue;
                 }
-                if let Err(err) =
-                    CChunkData(&chunk).write_packet_data(&mut buf, &CURRENT_MC_VERSION)
-                {
+                if let Err(err) = chunk_data::v1_18::write_chunk_data(
+                    &chunk,
+                    &mut buf,
+                    &CURRENT_MC_VERSION,
+                    mask.as_deref(),
+                ) {
                     error!("Failed to write chunk data: {err:?}");
                     serialized.push((pos, None));
                     continue;
@@ -535,6 +540,18 @@ impl JavaClient {
     /// Clients of a version the server translates itself count as current here. Their packet
     /// and the extra packets are rewritten after the event, so plugins see 26.3 for them too.
     fn translate_outgoing(&self, packet_data: Bytes, observe: bool) -> (Option<Bytes>, Vec<Bytes>) {
+        let packet_data =
+            if observe && matches!(self.connection_state.load(), ConnectionState::Play) {
+                let player = self.player.load();
+                Option::as_ref(&player)
+                    .and_then(|player| {
+                        let mask = player.block_mask.load();
+                        Option::as_ref(&mask).and_then(|mask| mask.filter_update(&packet_data))
+                    })
+                    .unwrap_or(packet_data)
+            } else {
+                packet_data
+            };
         let (packet_data, extras) = self.fire_outgoing(packet_data, observe);
         let version = self.version.load();
         if !multiversion::translates(version) {

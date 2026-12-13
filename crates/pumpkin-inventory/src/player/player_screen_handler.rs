@@ -49,7 +49,7 @@ impl CraftingScreenHandler<CraftingInventory> for PlayerScreenHandler {}
 // TODO: Fully implement this
 impl PlayerScreenHandler {
     /// Equipment slot order for armor display.
-    const EQUIPMENT_SLOT_ORDER: [EquipmentSlot; 4] = [
+    pub(crate) const EQUIPMENT_SLOT_ORDER: [EquipmentSlot; 4] = [
         EquipmentSlot::HEAD,
         EquipmentSlot::CHEST,
         EquipmentSlot::LEGS,

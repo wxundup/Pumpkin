@@ -1040,7 +1040,8 @@ pub fn match_crafting_recipe(
             top_y,
             count,
             inventory,
-        ) {
+        ) && !provider.is_some_and(|p| p.replaces_vanilla_result(&result.item_id))
+        {
             return Some(result);
         }
     }

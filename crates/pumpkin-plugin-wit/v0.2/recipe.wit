@@ -75,6 +75,8 @@ interface recipe {
 
     /// Common interface for registering recipes.
     resource recipe-manager {
+        /// Replace one namespace's shaped recipes and suppress vanilla crafting of their outputs.
+        replace-shaped: async func(namespace: string, recipes: list<tuple<string, shaped-recipe>>);
         /// Registers a shaped crafting recipe.
         register-shaped: async func(id: string, recipe: shaped-recipe);
         

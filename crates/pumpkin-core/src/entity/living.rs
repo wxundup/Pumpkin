@@ -1672,6 +1672,9 @@ impl LivingEntity {
             return false;
         }
 
+        let mut effect = effect;
+        effect.duration = effect_event.duration;
+        effect.amplifier = effect_event.amplifier;
         let effect_type = effect.effect_type;
         let amplifier = effect.amplifier;
         let merged = self.merge_effect(effect);
@@ -4493,6 +4496,7 @@ impl LivingEntity {
             return false;
         }
         amount = damage_event.damage;
+        let mut limits = damage_event.limits;
 
         if let Some(damager) = source.or(cause) {
             let shooter_uuid = cause
@@ -4506,6 +4510,8 @@ impl LivingEntity {
                     entity_id: self.entity.entity_id,
                     damager_id: damager.get_entity().entity_id,
                     damager_type: Some(damager.get_entity().entity_type),
+                    damager_age: damager.get_entity().tick_count.load(Relaxed),
+                    limits,
                     cause_id: cause.map(|cause| cause.get_entity().entity_id),
                     shooter_uuid,
                     damage: amount,
@@ -4521,6 +4527,7 @@ impl LivingEntity {
                 return false;
             }
             amount = by_entity_event.damage;
+            limits = by_entity_event.limits;
         } else if position.is_some()
             || matches!(
                 damage_type,
@@ -4683,6 +4690,7 @@ impl LivingEntity {
                 cause,
                 incoming,
                 true_damage,
+                limits,
             ),
             None => self.actually_hurt(
                 caller,
@@ -4692,6 +4700,7 @@ impl LivingEntity {
                 cause,
                 incoming,
                 true_damage,
+                limits,
             ),
         }
         let play_sound = took_full_damage && self.health.load() > 0.0;
@@ -4812,6 +4821,7 @@ impl LivingEntity {
         cause: Option<&dyn EntityBase>,
         damage: f32,
         true_damage: bool,
+        limits: crate::plugin::events::entity::DamageLimits,
     ) {
         let world = self.entity.world.load();
         let effective_amount = if true_damage {
@@ -4826,12 +4836,12 @@ impl LivingEntity {
                 cause.or(source),
             )
         };
-        let damage_amount = effective_amount.max(0.0);
         let current_abs = if true_damage {
             0.0
         } else {
             self.absorption.load()
         };
+        let damage_amount = limits.apply(effective_amount, current_abs).max(0.0);
         let dmg_to_health = (damage_amount - current_abs).max(0.0);
 
         let original_damage = damage_amount;
@@ -5195,7 +5205,12 @@ impl EntityBase for LivingEntity {
                 .lock()
                 .unwrap_or_else(std::sync::PoisonError::into_inner)
                 .clone();
-            if let Some(item) = item_in_use.as_ref() {
+            if item_in_use
+                .as_ref()
+                .is_some_and(|item| !Self::allow_consume(caller, item))
+            {
+                self.clear_active_hand();
+            } else if let Some(item) = item_in_use.as_ref() {
                 // Consume item
                 self.consume_food_and_effects(caller, item);
 
@@ -5367,6 +5382,28 @@ impl LivingEntity {
         let efficiency = self.get_attribute_value(&Attributes::MOVEMENT_EFFICIENCY) as f32;
         let super_factor = self.entity.get_block_speed_factor();
         super_factor + efficiency * (1.0 - super_factor)
+    }
+
+    /// Whether plugins let a player finish consuming `item`.
+    fn allow_consume(caller: &dyn EntityBase, item: &ItemStack) -> bool {
+        let world = caller.get_entity().world.load();
+        let (Some(player), Some(server)) = (
+            caller
+                .get_player()
+                .and_then(|player| world.get_player_by_uuid(player.gameprofile.id)),
+            world.server.upgrade(),
+        ) else {
+            return true;
+        };
+        let event =
+            crate::plugin::api::events::player::player_item_consume::PlayerItemConsumeEvent::new(
+                player,
+                item.item.registry_key.to_string(),
+            );
+        !server
+            .plugin_manager
+            .fire_blocking(&server, event)
+            .cancelled
     }
 
     pub(crate) fn consume_food_and_effects(&self, caller: &dyn EntityBase, item: &ItemStack) {

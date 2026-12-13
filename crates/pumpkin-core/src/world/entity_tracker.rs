@@ -701,13 +701,17 @@ impl TrackedEntity {
 
         if let ClientPlatform::Java(client) = player.client.as_ref() {
             let version = CURRENT_MC_VERSION;
-            if let Some(non_default) = self
+            let hide = self.entity.get_entity().entity_type == &EntityType::PLAYER
+                && self.entity_id != player.entity_id()
+                && player.hide_player_health.load(Relaxed);
+            if let Some((non_default, masked)) = self
                 .entity
                 .get_entity()
                 .synched_data
-                .get_non_default_values_for_version(&version)
+                .pack_with_mask(&version, false, hide)
             {
-                let packet = CSetEntityMetadata::new(self.entity_id.into(), non_default);
+                let packet =
+                    CSetEntityMetadata::new(self.entity_id.into(), masked.unwrap_or(non_default));
                 if let Ok(packet_data) = JavaClient::serialize_packet_for_version(&packet, version)
                 {
                     client.try_enqueue_packet(packet_data);
@@ -996,6 +1000,18 @@ impl TrackedEntity {
         if removed && matches!(player.client.as_ref(), ClientPlatform::Bedrock(_)) {
             self.bedrock_watchers.fetch_sub(1, Relaxed);
         }
+    }
+
+    pub(crate) fn send_player_metadata(
+        &self,
+        packet: &CSetEntityMetadata,
+        masked: &CSetEntityMetadata,
+    ) {
+        let seen_by = self
+            .seen_by
+            .read()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        Entity::broadcast_player_metadata(packet, masked, seen_by.values());
     }
 
     pub fn send_to_tracking_players<P: ClientPacket + Sync>(&self, packet: &P, _world: &World) {

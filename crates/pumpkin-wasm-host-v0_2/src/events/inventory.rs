@@ -33,6 +33,7 @@ use pumpkin_core::plugin::inventory::{
     prepare_item_craft::PrepareItemCraftEvent, prepare_smithing::PrepareSmithingEvent,
     smith_item::SmithItemEvent, trade_select::TradeSelectEvent,
 };
+use pumpkin_data::item_stack::ItemStack;
 use pumpkin_wasm_host_common::state::PluginHostState;
 
 impl ToFromWasmEvent for InventoryOpenEvent {
@@ -382,11 +383,18 @@ impl ToFromWasmEvent for PrepareAnvilEvent {
         }
     }
 
+    fn apply_wasm_event(&mut self, data: Self::Wit, state: &mut PluginHostState) {
+        let result = self.result.clone();
+        *self = Self::from_wasm_event(data, state);
+        self.result = result;
+    }
+
     fn from_wasm_event(data: Self::Wit, state: &mut PluginHostState) -> Self {
         Self {
             player: consume_player(state, &data.player),
             rename_text: data.rename_text,
             repair_cost: data.repair_cost,
+            result: ItemStack::EMPTY.clone(),
         }
     }
 }

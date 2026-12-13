@@ -1,6 +1,9 @@
 use pumpkin_protocol::codec::recipe::DynamicRecipe;
 
 pub trait RecipeProvider: Send + Sync {
+    fn replaces_vanilla_result(&self, _item: &str) -> bool {
+        false
+    }
     fn get_dynamic_recipes(&self) -> Vec<DynamicRecipe>;
 }
 

@@ -156,11 +156,18 @@ impl ToFromWasmEvent for EntityDamageEvent {
         }
     }
 
+    fn apply_wasm_event(&mut self, data: Self::Wit, state: &mut PluginHostState) {
+        let limits = self.limits;
+        *self = Self::from_wasm_event(data, state);
+        self.limits = limits;
+    }
+
     fn from_wasm_event(data: Self::Wit, state: &mut PluginHostState) -> Self {
         Self {
             world: consume_world(state, &data.target_world),
             entity_id: data.entity_id,
             damage: data.damage,
+            limits: Default::default(),
             damage_type: from_wit_damage_type(data.damage_type),
             cancelled: data.cancelled,
         }
@@ -906,6 +913,8 @@ impl ToFromWasmEvent for EntityDamageByEntityEvent {
             entity_id: data.entity_id,
             damager_id: data.damager_id,
             damager_type: None,
+            damager_age: 0,
+            limits: Default::default(),
             cause_id: None,
             shooter_uuid: data.shooter_uuid.as_ref().map(
                 <crate::bindings::pumpkin::plugin::uuid::Uuid as crate::uuid::UuidExt>::from_wit,
@@ -2166,6 +2175,7 @@ impl ToFromWasmEvent for PotionSplashEvent {
     fn apply_wasm_event(&mut self, data: Self::Wit, state: &mut PluginHostState) {
         data.cleanup_event(state);
         self.cancelled = data.cancelled;
+        self.affected_entities = data.affected_entities;
     }
 
     fn from_wasm_event(data: Self::Wit, _state: &mut PluginHostState) -> Self {
@@ -2174,6 +2184,8 @@ impl ToFromWasmEvent for PotionSplashEvent {
             location: from_wasm_block_position(data.location),
             potion_item: data.potion_item,
             affected_entities: data.affected_entities,
+            thrower: None,
+            effects: Vec::new(),
             cancelled: data.cancelled,
         }
     }

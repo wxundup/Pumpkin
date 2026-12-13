@@ -23,37 +23,64 @@ impl HostRecipeManager for PluginHostState {
     }
 }
 
+async fn shaped_recipe(
+    accessor: &Accessor<PluginHostState, HasSelf<PluginHostState>>,
+    id: String,
+    recipe: WitShapedRecipe,
+) -> wasmtime::Result<OwnedCraftingRecipe> {
+    let result_stack = accessor.take_res(recipe.output)?;
+    let result_stack = result_stack.lock().await;
+
+    let category = recipe
+        .category
+        .map_or(RecipeCategoryTypes::Misc, to_data_category);
+
+    let owned_recipe = OwnedCraftingRecipe::Shaped {
+        recipe_id: Some(id),
+        category,
+        group: recipe.group,
+        show_notification: recipe.show_notification.unwrap_or(true),
+        key: recipe
+            .key
+            .into_iter()
+            .map(|(k, ing)| (k.chars().next().unwrap_or(' '), to_owned_ingredient(ing)))
+            .collect(),
+        pattern: recipe.pattern,
+        result: OwnedRecipeResult {
+            item_id: result_stack.item.registry_key.to_string(),
+            count: result_stack.item_count,
+        },
+    };
+
+    Ok(owned_recipe)
+}
+
 impl HostRecipeManagerWithStore<PluginHostState> for HasSelf<PluginHostState> {
+    async fn replace_shaped(
+        accessor: &Accessor<PluginHostState, Self>,
+        _res: Resource<WitRecipeManager>,
+        namespace: String,
+        recipes: Vec<(String, WitShapedRecipe)>,
+    ) -> wasmtime::Result<()> {
+        let mut overrides = Vec::with_capacity(recipes.len());
+        for (id, recipe) in recipes {
+            let owned = shaped_recipe(accessor, format!("{namespace}:{id}"), recipe).await?;
+            overrides.push(DynamicRecipe::Crafting(owned));
+        }
+        accessor
+            .server()?
+            .recipe_manager
+            .replace_shaped(namespace, overrides);
+        Ok(())
+    }
+
     async fn register_shaped(
         accessor: &Accessor<PluginHostState, Self>,
         _res: Resource<WitRecipeManager>,
         id: String,
         recipe: WitShapedRecipe,
     ) -> wasmtime::Result<()> {
-        let result_stack = accessor.take_res(recipe.output)?;
-        let result_stack = result_stack.lock().await;
-
-        let category = recipe
-            .category
-            .map_or(RecipeCategoryTypes::Misc, to_data_category);
-
-        let owned_recipe = OwnedCraftingRecipe::Shaped {
-            recipe_id: Some(id),
-            category,
-            group: recipe.group,
-            show_notification: recipe.show_notification.unwrap_or(true),
-            key: recipe
-                .key
-                .into_iter()
-                .map(|(k, ing)| (k.chars().next().unwrap_or(' '), to_owned_ingredient(ing)))
-                .collect(),
-            pattern: recipe.pattern,
-            result: OwnedRecipeResult {
-                item_id: result_stack.item.registry_key.to_string(),
-                count: result_stack.item_count,
-            },
-        };
-
+        let owned_recipe = shaped_recipe(accessor, id, recipe).await?;
         let server = accessor.server()?;
         server
             .recipe_manager

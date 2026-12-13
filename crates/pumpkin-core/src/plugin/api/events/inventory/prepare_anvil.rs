@@ -1,4 +1,5 @@
 use crate::entity::player::Player;
+use pumpkin_data::item_stack::ItemStack;
 use pumpkin_macros::Event;
 use std::sync::Arc;
 
@@ -13,15 +14,24 @@ pub struct PrepareAnvilEvent {
 
     /// The repair cost in experience levels.
     pub repair_cost: u32,
+
+    /// The item the anvil offers. Empty when there is no result.
+    pub result: ItemStack,
 }
 
 impl PrepareAnvilEvent {
     #[must_use]
-    pub const fn new(player: Arc<Player>, rename_text: String, repair_cost: u32) -> Self {
+    pub const fn new(
+        player: Arc<Player>,
+        rename_text: String,
+        repair_cost: u32,
+        result: ItemStack,
+    ) -> Self {
         Self {
             player,
             rename_text,
             repair_cost,
+            result,
         }
     }
 }

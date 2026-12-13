@@ -1277,6 +1277,20 @@ impl pumpkin::plugin::player::HostPlayer for PluginHostState {
         Ok(player.config.load().locale.clone())
     }
 
+    fn set_view_mask(
+        &mut self,
+        player: Resource<Player>,
+        hide_health: bool,
+        blocks: Vec<String>,
+        show_radius: u32,
+        ray_radius: u32,
+        occluding: u32,
+    ) -> wasmtime::Result<()> {
+        self.get(&player)?
+            .set_view_mask(hide_health, &blocks, show_radius, ray_radius, occluding);
+        Ok(())
+    }
+
     fn get_last_attack_strength(&mut self, player: Resource<Player>) -> wasmtime::Result<f64> {
         Ok(self.get(&player)?.last_attack_strength.load())
     }
@@ -3501,6 +3515,24 @@ impl pumpkin::plugin::player::HostPlayerWithStore<PluginHostState> for HasSelf<P
     ) -> wasmtime::Result<bool> {
         let player = accessor.get_res(&player)?;
         run_blocking(accessor, move || player.transfer(&host, port).is_some()).await
+    }
+
+    async fn open_offline_storage(
+        accessor: &Accessor<PluginHostState, Self>,
+        player: Resource<Player>,
+        target: Uuid,
+        ender: bool,
+    ) -> wasmtime::Result<bool> {
+        let viewer = accessor.get_res(&player)?;
+        let target = Uuid::from_wit(&target);
+        run_blocking(accessor, move || {
+            viewer.world().server.upgrade().is_some_and(|server| {
+                server
+                    .player_data_storage
+                    .open_offline_storage(&viewer, target, ender)
+            })
+        })
+        .await
     }
 
     async fn open_player_storage(

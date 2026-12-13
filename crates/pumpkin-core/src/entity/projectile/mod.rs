@@ -63,6 +63,18 @@ pub fn apply_on_projectile_spawned(
     }
 }
 
+/// Reports a projectile its shooter is about to fire.
+pub fn fire_launch_event(entity: &Entity, shooter: &Entity) {
+    if let Some(server) = entity.world.load().server.upgrade() {
+        let event =
+            crate::plugin::api::events::entity::projectile_launch::ProjectileLaunchEvent::new(
+                entity.entity_id,
+                Some(shooter.entity_id),
+            );
+        server.plugin_manager.fire_blocking(&server, event);
+    }
+}
+
 pub struct ThrownItemEntity {
     pub entity: Entity,
     pub owner: owner::ProjectileOwner,
@@ -75,6 +87,7 @@ impl ThrownItemEntity {
         let mut owner_pos = owner.pos.load();
         owner_pos.y += owner.get_eye_height() - f64::from(0.1f32);
         entity.set_pos(owner_pos);
+        fire_launch_event(&entity, owner);
         Self::owned(entity, owner, gravity)
     }
 

@@ -17,6 +17,7 @@ pub fn write_chunk_data(
     chunk: &ChunkData,
     mut write: impl Write,
     version: &JavaMinecraftVersion,
+    mask: Option<&crate::net::java::mask::BlockMask>,
 ) -> Result<(), WritingError> {
     write.write_i32_be(chunk.x)?;
     write.write_i32_be(chunk.z)?;
@@ -85,7 +86,11 @@ pub fn write_chunk_data(
 
         let mut zero_bytes_count = 0;
 
-        for (block_palette, biome_palette) in block_sections.iter().zip(biome_sections.iter()) {
+        for (index, (block_palette, biome_palette)) in
+            block_sections.iter().zip(biome_sections.iter()).enumerate()
+        {
+            let filtered = mask.and_then(|m| m.filter_section(chunk, index, block_palette));
+            let block_palette = filtered.as_ref().unwrap_or(block_palette);
             let non_empty_block_count = block_palette.non_air_block_count() as i16;
             blocks_and_biomes_buf.write_i16_be(non_empty_block_count)?;
             if version >= &JavaMinecraftVersion::V_26_1 {

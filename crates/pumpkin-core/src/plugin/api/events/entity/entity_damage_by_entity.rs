@@ -29,6 +29,8 @@ pub struct EntityDamageByEntityEvent {
 
     /// The amount of damage dealt.
     pub damage: f32,
+    pub limits: super::DamageLimits,
+    pub damager_age: i32,
 
     /// The damage cause.
     pub cause: String,

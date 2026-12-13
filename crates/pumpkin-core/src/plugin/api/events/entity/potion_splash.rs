@@ -13,6 +13,10 @@ pub struct PotionSplashEvent {
     pub potion_item: String,
     /// Affected entity IDs.
     pub affected_entities: Vec<i32>,
+    /// Entity that threw the potion.
+    pub thrower: Option<uuid::Uuid>,
+    /// Registry names of the potion's effects.
+    pub effects: Vec<&'static str>,
 }
 
 impl PotionSplashEvent {
@@ -28,6 +32,8 @@ impl PotionSplashEvent {
             location,
             potion_item,
             affected_entities,
+            thrower: None,
+            effects: Vec::new(),
             cancelled: false,
         }
     }
