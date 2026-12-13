@@ -237,8 +237,7 @@ impl HostInventory for PluginHostState {
     ) -> wasmtime::Result<u32> {
         let provider = self.get(&res)?;
         let mut total = 0u32;
-        let is_matching =
-            |key: &str| key == item_id || key.strip_prefix("minecraft:") == Some(&item_id);
+        let is_matching = |key: &str| item_id_matches(key, &item_id);
         match provider {
             InventoryProvider::Generic(inv) => {
                 for slot in 0..inv.size() {
