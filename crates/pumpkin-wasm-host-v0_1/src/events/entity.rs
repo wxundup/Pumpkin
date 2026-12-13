@@ -451,6 +451,13 @@ impl ToFromWasmEvent
         })
     }
 
+    fn apply_wasm_event(&mut self, event: Event, _state: &mut PluginHostState) {
+        if let Event::EntityPickupItemEvent(data) = event {
+            self.cancelled = data.cancelled;
+            self.count = data.count;
+        }
+    }
+
     fn from_wasm_event(event: Event, _state: &mut PluginHostState) -> Self {
         match event {
             Event::EntityPickupItemEvent(data) => Self {
