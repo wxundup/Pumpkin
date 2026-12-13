@@ -864,6 +864,7 @@ interface player {
         /// Returns the player's locale (e.g., \"en_us\").
         get-locale: func () -> string;
         /// Returns the player's current ping in milliseconds.
+        get-last-attack-strength: func() -> f64;
         get-ping: func () -> u32;
 
         // Permissions & metadata
