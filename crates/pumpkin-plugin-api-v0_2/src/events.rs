@@ -87,6 +87,7 @@ pub struct EventRef<'a, E> {
 
 impl EventRef<'_, EntityDamageByEntityEvent> {
     /// Returns the direct damage source's type and age at impact.
+    #[must_use]
     pub fn damager_info(&self) -> Option<(String, i32)> {
         self.event.get_damager_info()
     }
@@ -94,6 +95,7 @@ impl EventRef<'_, EntityDamageByEntityEvent> {
 
 impl EventRef<'_, PrepareAnvilEvent> {
     /// Returns the item the anvil offers, or `None` when there is no result.
+    #[must_use]
     pub fn result(&self) -> Option<ItemStack> {
         self.event.get_anvil_result()
     }
@@ -109,8 +111,17 @@ impl EventRef<'_, PrepareAnvilEvent> {
     }
 }
 
+impl EventRef<'_, EntityPickupItemEvent> {
+    /// Returns the picked up stack, or `None` for entities such as experience orbs.
+    #[must_use]
+    pub fn item(&self) -> Option<ItemStack> {
+        self.event.get_pickup_item()
+    }
+}
+
 impl EventRef<'_, PotionSplashEvent> {
     /// Returns the thrower and the effect names of the potion.
+    #[must_use]
     pub fn splash_info(&self) -> Option<(Option<Uuid>, Vec<String>)> {
         self.event.get_splash_info()
     }

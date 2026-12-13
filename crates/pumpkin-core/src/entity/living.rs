@@ -1009,6 +1009,7 @@ impl LivingEntity {
                 self.entity.entity_id,
                 approved.item.registry_key.to_string(),
                 planned,
+                Some(approved.clone()),
             )
         }) {
             return None;
@@ -1078,6 +1079,7 @@ impl LivingEntity {
                 self.entity.entity_id,
                 item.entity_type.id.to_string(),
                 stack_amount as u8,
+                None,
             )
         }) {
             return false;

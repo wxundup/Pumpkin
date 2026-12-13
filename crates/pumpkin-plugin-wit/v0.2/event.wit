@@ -2507,6 +2507,8 @@ interface event {
         get-anvil-result: func() -> option<item-stack>;
         /// Replaces the item an anvil offers. None clears the result.
         set-anvil-result: func(item: option<item-stack>) -> result;
+        /// The stack an entity is about to pick up. Empty for entities such as experience orbs.
+        get-pickup-item: func() -> option<item-stack>;
         /// The thrower and effect names of a splash potion.
         get-splash-info: func() -> option<tuple<option<uuid>, list<string>>>;
         /// Direct source type and age in ticks at impact, even after it has been removed.

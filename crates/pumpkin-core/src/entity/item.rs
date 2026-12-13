@@ -814,7 +814,7 @@ impl EntityBase for ItemEntity {
         }
 
         // No event while the pickup cannot happen, this runs every tick of contact.
-        let (item_name, count) = {
+        let offered = {
             let stack = self
                 .item_stack
                 .lock()
@@ -823,17 +823,20 @@ impl EntityBase for ItemEntity {
             {
                 return;
             }
-            (stack.item.registry_key.to_string(), stack.item_count)
+            stack.clone()
         };
-        if self.entity.world.load().cancelled_by_plugin(|| {
+        let event = self.entity.world.load().plugin_event(|| {
             crate::plugin::api::events::entity::entity_pickup_item::EntityPickupItemEvent::new(
                 player.entity_id(),
-                item_name,
-                count,
+                offered.item.registry_key.to_string(),
+                offered.item_count,
+                Some(offered),
             )
-        }) {
+        });
+        if event.as_ref().is_some_and(|event| event.cancelled) {
             return;
         }
+        let limit = event.map_or(u8::MAX, |event| event.count);
 
         // Inserted in place under the lock; an empty stack was already destroyed or merged away.
         let (item_id, count_before, inserted, count_after, is_empty) = {
@@ -846,11 +849,19 @@ impl EntityBase for ItemEntity {
                 return;
             }
             let (item_id, count_before) = (stack.item.id, stack.item_count);
+            let held_back = (stack.item_count > limit).then(|| {
+                let count = stack.item_count - limit;
+                stack.split(count)
+            });
             let inserted = player.inventory.insert_stack_anywhere(&mut stack);
             // Vanilla `Inventory.add`: the loop ends on a pass that inserts nothing, so creative
             // voids whatever is left of a stack that did not fully fit, even after a partial insert.
             if !stack.is_empty() && player.is_creative() {
                 stack.set_count(0);
+            }
+            if let Some(mut held_back) = held_back {
+                held_back.set_count(held_back.item_count + stack.item_count);
+                *stack = held_back;
             }
             (
                 item_id,
