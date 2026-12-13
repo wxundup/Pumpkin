@@ -13,6 +13,7 @@ pub struct DamageLimits {
 }
 
 impl DamageLimits {
+    #[must_use]
     pub fn apply(self, damage: f32, absorption: f32) -> f32 {
         let capped = self.combined.map_or(damage, |cap| damage.min(cap));
         self.health

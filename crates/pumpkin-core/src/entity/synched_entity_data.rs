@@ -55,6 +55,9 @@ pub struct DataItem {
     pub is_default: bool,
 }
 
+/// The packed values and, when they hold a health value, a copy showing full health.
+type MaskedMetadata = (Box<[u8]>, Option<Box<[u8]>>);
+
 pub struct SynchedEntityData {
     items: Mutex<HashMap<TrackedData, DataItem>>,
     is_dirty: AtomicBool,
@@ -167,15 +170,15 @@ impl SynchedEntityData {
     /// Serializes the values that changed since the last [`Self::clear_dirty`], or
     /// `None` when nothing changed.
     pub fn pack_dirty_for_version(&self, version: &JavaMinecraftVersion) -> Option<Box<[u8]>> {
-        self.pack_with_mask(version, true, false).map(|p| p.0)
+        self.pack_with_mask(*version, true, false).map(|p| p.0)
     }
 
     pub(crate) fn pack_with_mask(
         &self,
-        version: &JavaMinecraftVersion,
+        version: JavaMinecraftVersion,
         dirty: bool,
         mask: bool,
-    ) -> Option<(Box<[u8]>, Option<Box<[u8]>>)> {
+    ) -> Option<MaskedMetadata> {
         if dirty && !self.is_dirty.load(Ordering::Acquire) {
             return None;
         }
@@ -192,7 +195,7 @@ impl SynchedEntityData {
             let start = buf.len();
             if item
                 .serializer
-                .write(item.tracked.id, item.tracked.r#type, &mut buf, version)
+                .write(item.tracked.id, item.tracked.r#type, &mut buf, &version)
                 .is_err()
             {
                 buf.truncate(start);
@@ -235,7 +238,7 @@ impl SynchedEntityData {
         &self,
         version: &JavaMinecraftVersion,
     ) -> Option<Box<[u8]>> {
-        self.pack_with_mask(version, false, false).map(|p| p.0)
+        self.pack_with_mask(*version, false, false).map(|p| p.0)
     }
 }
 

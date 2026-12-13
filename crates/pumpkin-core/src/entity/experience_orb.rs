@@ -402,7 +402,12 @@ impl EntityBase for ExperienceOrbEntity {
             false
         };
         if can_pickup {
-            let xp = std::mem::take(&mut *self.amount.lock().unwrap_or_else(|e| e.into_inner()));
+            let xp = std::mem::take(
+                &mut *self
+                    .amount
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner),
+            );
             if xp == 0 {
                 return;
             }

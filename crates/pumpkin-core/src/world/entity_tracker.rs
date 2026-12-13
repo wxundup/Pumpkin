@@ -708,7 +708,7 @@ impl TrackedEntity {
                 .entity
                 .get_entity()
                 .synched_data
-                .pack_with_mask(&version, false, hide)
+                .pack_with_mask(version, false, hide)
             {
                 let packet =
                     CSetEntityMetadata::new(self.entity_id.into(), masked.unwrap_or(non_default));

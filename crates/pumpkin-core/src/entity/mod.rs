@@ -4782,7 +4782,7 @@ impl Entity {
 
     fn send_sync_values(&self, world: &World, dirty: bool) {
         if let Some((buf, hidden)) = self.synched_data.pack_with_mask(
-            &CURRENT_MC_VERSION,
+            CURRENT_MC_VERSION,
             dirty,
             self.entity_type == &EntityType::PLAYER,
         ) {
