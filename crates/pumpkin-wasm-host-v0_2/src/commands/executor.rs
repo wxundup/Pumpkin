@@ -171,7 +171,15 @@ impl SuggestionProvider for WasmCommandSuggestionProvider {
                                 .await;
                             guest.with(|mut store| {
                                 response.map(|response| {
-                                    let mut builder = builder;
+                                    let mut builder = match usize::try_from(response.start) {
+                                        Ok(start)
+                                            if start > builder.start
+                                                && builder.input.is_char_boundary(start) =>
+                                        {
+                                            builder.create_offset(start)
+                                        }
+                                        _ => builder,
+                                    };
                                     for suggestion in response.values {
                                         if let Some(tooltip) = suggestion.tooltip {
                                             let text = store
