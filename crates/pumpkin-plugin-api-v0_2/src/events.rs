@@ -375,6 +375,8 @@ mod tests {
         let resource = wit.split("resource event {").nth(1).unwrap_or_default();
         let in_wit: BTreeSet<String> = resource
             .lines()
+            // Helpers for part of an event return an option instead.
+            .filter(|line| line.contains("-> result<"))
             .filter_map(|line| line.trim().strip_prefix("get-"))
             .filter_map(|rest| rest.split(':').next())
             .map(|name| format!("get_{}", name.replace('-', "_")))
