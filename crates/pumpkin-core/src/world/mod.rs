@@ -6303,7 +6303,7 @@ impl World {
     pub fn spawn_entity(self: &Arc<Self>, entity: Arc<dyn EntityBase>) -> bool {
         let mut event = crate::plugin::api::events::entity::entity_spawn::EntitySpawnEvent::new(
             entity.get_entity().entity_id,
-            entity.get_entity().entity_type.id.to_string(),
+            entity.get_entity().entity_type.resource_name.to_string(),
             entity.get_entity().pos.load(),
             self.clone(),
         );
