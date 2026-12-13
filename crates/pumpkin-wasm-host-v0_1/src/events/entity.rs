@@ -457,6 +457,7 @@ impl ToFromWasmEvent
                 entity_id: data.entity_id,
                 item_name: data.item_name,
                 count: data.count,
+                stack: None,
                 cancelled: data.cancelled,
             },
             _ => panic!("unexpected event type"),

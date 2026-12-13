@@ -167,7 +167,7 @@ impl ToFromWasmEvent for EntityDamageEvent {
             world: consume_world(state, &data.target_world),
             entity_id: data.entity_id,
             damage: data.damage,
-            limits: Default::default(),
+            limits: pumpkin_core::plugin::events::entity::DamageLimits::default(),
             damage_type: from_wit_damage_type(data.damage_type),
             cancelled: data.cancelled,
         }
@@ -489,11 +489,17 @@ impl ToFromWasmEvent
         }
     }
 
+    fn apply_wasm_event(&mut self, data: Self::Wit, _state: &mut PluginHostState) {
+        self.cancelled = data.cancelled;
+        self.count = data.count;
+    }
+
     fn from_wasm_event(data: Self::Wit, _state: &mut PluginHostState) -> Self {
         Self {
             entity_id: data.entity_id,
             item_name: data.item_name,
             count: data.count,
+            stack: None,
             cancelled: data.cancelled,
         }
     }
@@ -914,7 +920,7 @@ impl ToFromWasmEvent for EntityDamageByEntityEvent {
             damager_id: data.damager_id,
             damager_type: None,
             damager_age: 0,
-            limits: Default::default(),
+            limits: pumpkin_core::plugin::events::entity::DamageLimits::default(),
             cause_id: None,
             shooter_uuid: data.shooter_uuid.as_ref().map(
                 <crate::bindings::pumpkin::plugin::uuid::Uuid as crate::uuid::UuidExt>::from_wit,

@@ -216,6 +216,21 @@ impl pumpkin::plugin::event::HostEvent for PluginHostState {
         Ok(Ok(()))
     }
 
+    fn get_pickup_item(
+        &mut self,
+        event: Resource<WasmEvent>,
+    ) -> wasmtime::Result<Option<Resource<pumpkin::plugin::item_stack::ItemStack>>> {
+        use pumpkin_core::plugin::events::entity::EntityPickupItemEvent;
+        let stack = self
+            .get_mut(&event)?
+            .as_ref()
+            .and_then(|handle| handle.read::<EntityPickupItemEvent>())
+            .and_then(|e| e.stack.clone());
+        stack
+            .map(|stack| self.add(Arc::new(tokio::sync::Mutex::new(stack))))
+            .transpose()
+    }
+
     fn get_splash_info(
         &mut self,
         event: Resource<WasmEvent>,
