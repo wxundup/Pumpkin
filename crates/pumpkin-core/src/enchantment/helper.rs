@@ -13,7 +13,7 @@ use pumpkin_data::enchantment::{Enchantment, EnchantmentEntityEffect, Enchantmen
 use pumpkin_data::entity::EntityType;
 use pumpkin_data::item::Item;
 use pumpkin_data::item_stack::ItemStack;
-use pumpkin_data::tag::{self, Taggable};
+use pumpkin_data::tag::{self, Tag, Taggable};
 use pumpkin_inventory::Inventory;
 use pumpkin_util::loot_table::LootCondition;
 use pumpkin_util::math::position::BlockPos;
@@ -181,6 +181,16 @@ impl EnchantmentHelper {
         }
     }
 
+    /// Whether any enchantment on the item is in `tag`.
+    #[must_use]
+    pub fn has_tag(item_stack: &ItemStack, tag: &'static Tag) -> bool {
+        let mut found = false;
+        Self::run_iteration_on_item(item_stack, |enchantment, _| {
+            found |= enchantment.has_tag(tag);
+        });
+        found
+    }
+
     /// Applies projectile-spawned enchantment effects (e.g. Flame ignites the projectile for 100s).
     pub fn on_projectile_spawned(
         weapon: &ItemStack,
@@ -221,6 +231,46 @@ impl EnchantmentHelper {
             Some(weapon),
             Some(attacker),
             Some(attacker),
+            damage_type,
+        );
+    }
+
+    pub fn do_post_attack_effects(
+        victim: &dyn EntityBase,
+        attacker: Option<&dyn EntityBase>,
+        direct_entity: Option<&dyn EntityBase>,
+        damage_type: DamageType,
+    ) {
+        let weapon = attacker.and_then(|attacker| {
+            attacker
+                .get_living_entity()
+                .map(|living| living.weapon_item(attacker))
+        });
+        Self::on_post_attack_with_item_source(
+            victim,
+            weapon.as_ref(),
+            attacker,
+            direct_entity,
+            damage_type,
+        );
+    }
+
+    pub fn on_post_attack_with_item_source(
+        victim: &dyn EntityBase,
+        weapon: Option<&ItemStack>,
+        attacker: Option<&dyn EntityBase>,
+        direct_entity: Option<&dyn EntityBase>,
+        damage_type: DamageType,
+    ) {
+        let world = victim.get_entity().world.load_full();
+        let weapon = weapon
+            .filter(|_| attacker.is_some_and(|attacker| attacker.get_living_entity().is_some()));
+        Self::apply_post_attack_effects(
+            &world,
+            victim,
+            weapon,
+            attacker,
+            direct_entity,
             damage_type,
         );
     }
@@ -507,23 +557,22 @@ impl EnchantmentHelper {
         damage
     }
 
-    /// Applies post-attack enchantment effects for a projectile hitting `victim`.
-    pub fn on_projectile_post_attack(
+    /// Applies post-attack enchantment effects for a thrown trident hitting `victim`.
+    pub fn on_trident_post_attack(
         world: &Arc<World>,
-        projectile: &Entity,
+        trident: &Entity,
         owner: Option<&dyn EntityBase>,
         victim: &dyn EntityBase,
-        weapon: Option<&ItemStack>,
-        damage_type: DamageType,
+        weapon: &ItemStack,
     ) {
-        let attacker = owner.unwrap_or(projectile);
+        let attacker = owner.unwrap_or(trident);
         Self::apply_post_attack_effects(
             world,
             victim,
-            weapon,
+            Some(weapon),
             Some(attacker),
-            Some(projectile),
-            damage_type,
+            Some(trident),
+            DamageType::TRIDENT,
         );
     }
 

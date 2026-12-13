@@ -1,6 +1,7 @@
 //! Item stacks, their data components, particles and the id holders they share.
 
 use pumpkin_data::data_component::DataComponent;
+use pumpkin_data::particle::Particle;
 use pumpkin_protocol::codec::data_component::deserialize;
 
 use super::super::tables as t;
@@ -20,6 +21,19 @@ pub fn sound_holder(tx: &mut Tx) -> Res<()> {
     let mapped = lookup(t::SOUND, id - 1).ok_or(Malformed)?;
     tx.put_var_int(mapped + 1);
     Ok(())
+}
+
+/// Before 26.4 the client always takes a sound.
+fn optional_sound(tx: &mut Tx) -> Res<()> {
+    if tx.read_bool()? {
+        return sound_holder(tx);
+    }
+    silent_sound(tx);
+    Ok(())
+}
+
+pub fn silent_sound(tx: &mut Tx) {
+    tx.put_var_int(t::SILENT_SOUND + 1);
 }
 
 /// A holder set: zero and a tag name, or a count plus one and that many ids. Ids the client
@@ -179,6 +193,8 @@ pub const fn holds_ids(kind: DataComponent) -> bool {
             | C::KineticWeapon
             | C::Instrument
             | C::JukeboxPlayable
+            | C::BlockTransformer
+            | C::MobVisibility
     )
 }
 
@@ -221,20 +237,22 @@ fn component(kind: DataComponent, tx: &mut Tx) -> Res<bool> {
             Ok(known)
         })?,
         C::TooltipDisplay => {
+            // Whether a line is split. Only 26.4 has it.
+            tx.read_bool()?;
             tx.copy_bool()?;
             tx.filter_list(|tx| Ok(tx.map_var_int(t::DATA_COMPONENT)?.is_some()))?;
         }
         C::Consumable => {
             tx.copy(4)?;
             tx.copy_var_int()?;
-            sound_holder(tx)?;
+            optional_sound(tx)?;
             tx.copy_bool()?;
             tx.copy_list(consume_effect)?;
         }
         C::DeathProtection => tx.copy_list(consume_effect)?,
         C::Equippable => {
             tx.copy_var_int()?;
-            sound_holder(tx)?;
+            optional_sound(tx)?;
             tx.copy_optional(|tx| tx.copy_string().map(drop))?;
             tx.copy_optional(|tx| tx.copy_string().map(drop))?;
             tx.copy_optional(|tx| {
@@ -313,13 +331,36 @@ fn component(kind: DataComponent, tx: &mut Tx) -> Res<bool> {
             tx.copy_optional(sound_holder)?;
             tx.copy_optional(sound_holder)?;
         }
+        C::PotionContents => {
+            tx.copy_optional(|tx| tx.map_id(t::POTION).map(drop))?;
+            tx.copy_optional(|tx| tx.copy(4).map(drop))?;
+            tx.copy_list(|tx| {
+                tx.map_id(t::MOB_EFFECT)?;
+                effect_details(tx, 0)
+            })?;
+            tx.copy_optional(|tx| tx.copy_string().map(drop))?;
+        }
+        C::SuspiciousStewEffects => tx.copy_list(|tx| {
+            tx.map_id(t::MOB_EFFECT)?;
+            tx.copy_var_int().map(drop)
+        })?,
+        C::MobVisibility => {
+            holder_set(tx, t::ENTITY_TYPE, t::ENTITY_TYPE_REVERSE)?;
+            tx.copy(4)?;
+        }
+        // shortcut: 26.4 changed its layout, and only an item with its own value is sent one;
+        // rewrite it when a server item has one.
+        C::BlockTransformer => return Ok(false),
         // An instrument by registry id plus one, or zero and its sound, use time, range,
         // durability cost and description. 26.2 has no durability cost.
         C::Instrument => {
             if tx.copy_var_int()? == 0 {
                 sound_holder(tx)?;
                 tx.copy(8)?;
-                tx.read_var_int()?;
+                let cost = tx.read_var_int()?;
+                if t::LAYOUT_26_3 {
+                    tx.put_var_int(cost);
+                }
                 text::nbt(tx)?;
             }
         }
@@ -343,13 +384,13 @@ fn consume_effect(tx: &mut Tx) -> Res<()> {
         // apply_effects
         0 => {
             tx.copy_list(|tx| {
-                tx.copy_var_int()?;
+                tx.map_id(t::MOB_EFFECT)?;
                 effect_details(tx, 0)
             })?;
             tx.copy(4)?;
         }
         // remove_effects
-        1 => same_set(tx)?,
+        1 => drop(holder_set(tx, t::MOB_EFFECT, t::MOB_EFFECT_REVERSE)?),
         // clear_all_effects
         2 => {}
         // teleport_randomly
@@ -390,29 +431,33 @@ pub fn particle(tx: &mut Tx) -> Res<()> {
     options(id, tx)
 }
 
-/// The options of a particle by its 26.3 id.
 fn options(id: i32, tx: &mut Tx) -> Res<()> {
-    match id {
-        // block, block_marker, falling_dust, dust_pillar, block_crumble
-        1 | 2 | 36 | 121 | 125 => {
+    use Particle as P;
+    let Some(particle) = u16::try_from(id).ok().and_then(P::from_id) else {
+        return Err(Malformed);
+    };
+    match particle {
+        P::Block | P::BlockMarker | P::FallingDust | P::DustPillar | P::BlockCrumble => {
             tx.map_id(t::BLOCK_STATE)?;
         }
-        // geyser, geyser_plume, dragon_breath, entity_effect, tinted_leaves, sculk_charge, flash
-        7 | 10 | 15 | 28 | 46 | 48 | 52 => {
+        P::Geyser
+        | P::GeyserPlume
+        | P::DragonBreath
+        | P::EntityEffect
+        | P::TintedLeaves
+        | P::SculkCharge
+        | P::Flash => {
             tx.copy(4)?;
         }
-        // geyser_base, geyser_poof, dust, effect, instant_effect
-        8 | 9 | 21 | 23 | 56 => {
+        P::GeyserBase | P::GeyserPoof | P::Dust | P::Effect | P::InstantEffect => {
             tx.copy(8)?;
         }
-        // dust_color_transition
-        22 => {
+        P::DustColorTransition => {
             tx.copy(12)?;
         }
-        // item
-        57 => template(tx)?,
-        // vibration: a block position or an entity with a height, then the travel time
-        58 => {
+        P::Item => template(tx)?,
+        // A block position or an entity with a height, then the travel time.
+        P::Vibration => {
             match tx.copy_var_int()? {
                 0 => {
                     tx.copy(8)?;
@@ -425,14 +470,16 @@ fn options(id: i32, tx: &mut Tx) -> Res<()> {
             }
             tx.copy_var_int()?;
         }
-        // trail
-        59 => {
+        P::Trail => {
             tx.copy(28)?;
             tx.copy_var_int()?;
         }
-        // shriek
-        115 => {
+        P::Shriek => {
             tx.copy_var_int()?;
+        }
+        // The pop chance and the radius. Only 26.4 has them.
+        P::BubbleColumnUp | P::CurrentDown => {
+            tx.take(4)?;
         }
         _ => {}
     }
@@ -470,20 +517,23 @@ mod tests {
 
     #[test]
     fn stack_gets_the_item_id_of_the_client() {
-        let poplar = item("poplar_planks");
+        let bricks = item("snow_bricks");
         let mut input = vec![3];
-        input.extend(var_int(poplar));
+        input.extend(var_int(bricks));
         input.extend([0, 0]);
         let out = run(&input, stack).unwrap_or_default();
         let mut expected = vec![3];
-        expected.extend(var_int(lookup(t::ITEM, poplar).unwrap_or(-1)));
+        expected.extend(var_int(lookup(t::ITEM, bricks).unwrap_or(-1)));
         expected.extend([0, 0]);
         assert_eq!(out, expected);
-        assert_ne!(lookup(t::ITEM, poplar), Some(poplar));
+        assert_ne!(lookup(t::ITEM, bricks), Some(bricks));
     }
 
     #[test]
     fn component_only_the_server_has_is_left_out() {
+        if t::LAYOUT_26_3 {
+            return;
+        }
         // One added component, `waxed`, which has no value bytes and no 26.2 id.
         let waxed = i32::from(DataComponent::Waxed.to_id());
         assert_eq!(lookup(t::DATA_COMPONENT, waxed), None);
@@ -521,7 +571,6 @@ mod tests {
 
     #[test]
     fn weapon_and_song_components_get_the_sound_ids_of_the_client() {
-        // The last sound of 26.3 has another id in 26.2.
         let sound = (0..4000)
             .rev()
             .find_map(|id| lookup(t::SOUND, id).map(|old| (id, old)));
@@ -536,7 +585,7 @@ mod tests {
         expected.extend(holder(old));
         expected.push(0);
         assert_eq!(value(DataComponent::PiercingWeapon, &input), Some(expected));
-        // A song by id is unchanged. An inline instrument loses its durability cost.
+        // An inline instrument has no durability cost before 26.3.
         assert_eq!(value(DataComponent::JukeboxPlayable, &[3]), Some(vec![3]));
         let mut input = vec![0];
         input.extend(holder(new));
@@ -545,6 +594,9 @@ mod tests {
         let mut expected = vec![0];
         expected.extend(holder(old));
         expected.extend([0; 8]);
+        if t::LAYOUT_26_3 {
+            expected.push(5);
+        }
         expected.extend([8, 0, 0]);
         assert_eq!(value(DataComponent::Instrument, &input), Some(expected));
     }
@@ -557,12 +609,12 @@ mod tests {
                 lookup(t::BLOCK, *id).is_some_and(|old| lookup(t::BLOCK_REVERSE, old) != Some(*id))
             })
             .unwrap_or(0);
-        let (poplar, stone) = (new, 1);
+        let (bricks, stone) = (new, 1);
         assert_ne!(new, 0);
         // One predicate: the blocks `new` and stone, nothing else.
         let mut input = vec![1, 1];
         input.extend(var_int(3));
-        input.extend(var_int(poplar));
+        input.extend(var_int(bricks));
         input.extend(var_int(stone));
         input.extend([0, 0, 0, 0]);
         let mut expected = vec![1, 1, 2];
@@ -584,10 +636,10 @@ mod tests {
 
     #[test]
     fn holder_set_drops_ids_without_an_exact_match() {
-        let poplar = item("poplar_planks");
+        let bricks = item("snow_bricks");
         let stone = item("stone");
         let mut input = var_int(3);
-        input.extend(var_int(poplar));
+        input.extend(var_int(bricks));
         input.extend(var_int(stone));
         let mut expected = var_int(2);
         expected.extend(var_int(lookup(t::ITEM, stone).unwrap_or(-1)));

@@ -103,9 +103,11 @@ use pumpkin_data::{BlockDirection, BlockState, HorizontalFacingExt, translation}
 use pumpkin_inventory::crafting::recipe_provider::RecipeProvider;
 use pumpkin_inventory::screen_handler::InventoryPlayer;
 use pumpkin_inventory::{Clearable, Inventory};
-use pumpkin_nbt::compound::NbtCompound;
+use pumpkin_nbt::{compound::NbtCompound, nbt_compress::read_gzip_compound_tag, tag::NbtTag};
 use pumpkin_protocol::bedrock::client::set_actor_data::{CSetActorData, PropertySyncData};
-use pumpkin_protocol::bedrock::client::start_game::{CStartGame, ServerTelemetryData};
+use pumpkin_protocol::bedrock::client::start_game::{
+    BlockProperty, CStartGame, ServerTelemetryData,
+};
 use pumpkin_protocol::java::client::play::{
     CBlockUpdate, CDisguisedChatMessage, CExplosion, CRespawn, CSetBlockDestroyStage, CWorldEvent,
     PlayerSpawnData,
@@ -188,6 +190,8 @@ pub mod dragon_fight;
 pub mod end_podium;
 pub mod entity_tracker;
 pub mod environment;
+#[cfg(test)]
+mod late_peaceful_tests;
 pub mod natural_spawner;
 mod player_touch;
 #[cfg(test)]
@@ -2676,7 +2680,7 @@ impl World {
             // Auto-save logic
             if level_time.world_age % 100 == 0 {
                 self.level.should_unload.store(true, Relaxed);
-                let mut cleaned_chunks = self.level.clean_memory();
+                let mut cleaned_chunks = self.entity_chunks_to_clean();
                 if !cleaned_chunks.is_empty() {
                     let world_clone = self.clone();
                     if let Some(server) = self.server.upgrade() {
@@ -3290,12 +3294,11 @@ impl World {
     }
 
     pub fn no_border_collision(&self, source: &dyn EntityBase, bounding_box: BoundingBox) -> bool {
-        let border = self
-            .worldborder
+        let pos = source.get_entity().pos.load();
+        self.worldborder
             .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner);
-        !border.is_inside_close_to_border(source.get_entity(), &bounding_box)
-            || border.collision_shape_contains(&bounding_box)
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .no_border_collision(pos.x, pos.z, &bounding_box)
     }
 
     /// Vanilla's `BlockView.getDismountHeight()`.
@@ -3871,6 +3874,8 @@ impl World {
             Vec<CreativeGroupInfoPayload>,
             Vec<CreativeItemEntryPayload>,
         )> = std::sync::OnceLock::new();
+        static DATA_DRIVEN_BLOCKS: std::sync::OnceLock<Vec<BlockProperty>> =
+            std::sync::OnceLock::new();
 
         let level_info = server.level_info.load();
         let (rain_level, lightning_level) = {
@@ -4016,7 +4021,23 @@ impl World {
             server_authoritative_block_breaking: true,
             current_level_time: self.get_world_age() as _,
             enchantment_seed: VarInt(0),
-            block_properties: Vec::new(),
+            block_properties: DATA_DRIVEN_BLOCKS
+                .get_or_init(|| {
+                    let data = include_bytes!("../../../../assets/bedrock/data_driven_blocks.nbt");
+                    let mut blocks: Vec<_> = read_gzip_compound_tag(std::io::Cursor::new(data))
+                        .into_iter()
+                        .flatten()
+                        .filter_map(|(name, tag)| match tag {
+                            NbtTag::Compound(properties) => {
+                                Some(BlockProperty::new(name, properties))
+                            }
+                            _ => None,
+                        })
+                        .collect();
+                    blocks.sort_unstable_by(|a, b| a.name.cmp(&b.name));
+                    blocks
+                })
+                .clone(),
             // TODO Make this unique
             multiplayer_correlation_id: Uuid::default().to_string(),
             enable_itemstack_net_manager: true,
@@ -5020,7 +5041,7 @@ impl World {
     pub fn run_explosion(self: &Arc<Self>, explosion: &Explosion<'_>) {
         let position = explosion.center();
         let power = explosion.power();
-        let Some((block_count, hit_players)) = explosion.explode_inner(self) else {
+        let Some(block_count) = explosion.explode_inner(self) else {
             return;
         };
         let particle = explosion.particle();
@@ -5029,16 +5050,11 @@ impl World {
             if player.position().squared_distance_to_vec(&position) >= 4096.0 {
                 continue;
             }
-            // Vanilla's client adds this to its own motion
-            let knockback = hit_players
-                .iter()
-                .find(|(id, _)| *id == player.entity_id())
-                .map(|(_, knockback)| *knockback);
             player.try_send_client_packet(&CExplosion::new(
                 position,
                 power,
                 block_count as i32,
-                knockback,
+                None,
                 VarInt(particle as i32),
                 sound.clone(),
             ));
@@ -6074,8 +6090,8 @@ impl World {
             .level
             .get_or_fetch_chunk(center_chunk, std::clone::Clone::clone)
             .await;
-        // A cancelled `ChunkSend` keeps the chunk pending -> the batch path fires it again,
-        // and parks it for a later retry if cancelled there too.
+        // A cancelled or deferred center send keeps the chunk pending. The batch path
+        // fires `ChunkSend` again and parks the chunk for a later retry if cancelled there.
         if java_client
             .send_chunks(&[chunk])
             .await
@@ -6389,6 +6405,7 @@ impl World {
         {
             return false;
         }
+        entity.on_remove(RemovalReason::Discarded);
         base_entity.removed.store(true, Ordering::Release);
 
         if let Some(vehicle) = base_entity.get_vehicle() {
@@ -6418,14 +6435,43 @@ impl World {
         true
     }
 
+    pub(crate) fn entity_chunks_to_clean(&self) -> Vec<Vector2<i32>> {
+        let active = self
+            .active_chunks
+            .read()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone();
+        let mut chunks = self.level.clean_memory();
+        chunks.retain(|pos| !active.contains(pos));
+        // Worldgen can spawn mobs before their entity chunk has ever been loaded.
+        let mut missing = FxHashSet::default();
+        for entity in self.entities.load().iter() {
+            let pos = saved_chunk_pos(entity.as_ref());
+            if !active.contains(&pos)
+                && !self.level.is_chunk_loaded(&pos)
+                && self.level.get_entity_chunk_sync(&pos).is_none()
+                && !self.level.is_chunk_retained(&pos)
+            {
+                missing.insert(pos);
+            }
+        }
+        chunks.extend(missing);
+        chunks
+    }
+
     pub async fn remove_entities_in_chunks(
-        &self,
+        self: &Arc<Self>,
         chunks: impl IntoIterator<Item = impl std::borrow::Borrow<Vector2<i32>>>,
     ) {
+        let active = self
+            .active_chunks
+            .read()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone();
         let chunks_set: FxHashSet<_> = chunks
             .into_iter()
             .map(|c| *c.borrow())
-            .filter(|pos| !self.level.is_chunk_retained(pos))
+            .filter(|pos| !active.contains(pos) && !self.level.is_chunk_retained(pos))
             .collect();
         if chunks_set.is_empty() {
             return;
@@ -6467,6 +6513,13 @@ impl World {
         }
 
         for chunk_pos in &chunks_set {
+            // A watcher may have activated the chunk while its entities were being saved.
+            if self.level.is_chunk_watched(chunk_pos) {
+                if let Some(chunk) = self.level.get_entity_chunk_sync(chunk_pos) {
+                    self.activate_entity_chunk(&chunk);
+                }
+                continue;
+            }
             self.level.read_chunk_sync(chunk_pos, |chunk| {
                 self.sync_block_entities_to_chunk(chunk, true);
             });
@@ -6889,6 +6942,14 @@ impl World {
         Some(broken_state_id)
     }
 
+    fn destroy_particles_event(block: &Block) -> WorldEvent {
+        if block == &Block::STRAW_BED {
+            WorldEvent::ParticlesDestroyBlock
+        } else {
+            WorldEvent::ParticlesAndSoundDestroyBlock
+        }
+    }
+
     fn broadcast_destroy_block_particles(
         &self,
         position: &BlockPos,
@@ -6897,15 +6958,16 @@ impl World {
         cause: Option<&Arc<Player>>,
     ) {
         let broken_block = Block::from_state_id(broken_state_id);
-        if !broken_block.is_air()
-            && broken_state_id != new_state_id
-            && broken_block != &Block::FIRE
-            && broken_block != &Block::SOUL_FIRE
-        {
+        if !broken_block.is_air() && broken_state_id != new_state_id {
+            let event = if cause.is_some() {
+                WorldEvent::ParticlesAndSoundDestroyBlock
+            } else {
+                Self::destroy_particles_event(broken_block)
+            };
             // Java predicts its own break effect; Bedrock needs the server event.
             self.sync_world_event_from(
                 cause.map(AsRef::as_ref),
-                WorldEvent::ParticlesDestroyBlock,
+                event,
                 *position,
                 broken_state_id.as_u16().into(),
             );
@@ -6996,14 +7058,9 @@ impl World {
 
         let broken_state_id = self.set_block_state(position, new_state_id, flags);
         let broken_block = Block::from_state_id(broken_state_id);
-        if trigger_effect
-            && !broken_block.is_air()
-            && broken_state_id != new_state_id
-            && broken_block != &Block::FIRE
-            && broken_block != &Block::SOUL_FIRE
-        {
+        if trigger_effect && !broken_block.is_air() && broken_state_id != new_state_id {
             let je_packet = CWorldEvent::new(
-                WorldEvent::ParticlesDestroyBlock as i32,
+                Self::destroy_particles_event(broken_block) as i32,
                 *position,
                 broken_state_id.as_u16().into(),
                 false,
@@ -10064,6 +10121,86 @@ mod tests {
         assert!(cow.mob_entity.is_no_ai());
         Ok(())
     }
+
+    #[tokio::test]
+    async fn unwatched_worldgen_entity_survives_unload() -> Result<(), Box<dyn std::error::Error>> {
+        use crate::entity::{
+            Entity, EntityBase, ai::test_support::world as test_world, passive::cow::CowEntity,
+        };
+        use pumpkin_data::entity::EntityType;
+        use pumpkin_util::math::vector3::Vector3;
+
+        let folder = tempfile::tempdir()?;
+        let world = test_world(&folder);
+        let cow = CowEntity::new(Entity::new(
+            world.clone(),
+            Vector3::new(352.5, 64.0, -43.5),
+            &EntityType::COW,
+        ));
+        let pos = cow.get_entity().chunk_pos.load();
+        let uuid = cow.get_entity().entity_uuid;
+        world.spawn_entity_non_save(cow);
+        *world.active_chunks.write().map_err(|_| "active chunks")? =
+            std::sync::Arc::new(std::iter::once(pos).collect());
+        assert!(world.entity_chunks_to_clean().is_empty());
+        world.remove_entities_in_chunks([pos]).await;
+        assert_eq!(world.entities.load().len(), 1);
+        *world.active_chunks.write().map_err(|_| "active chunks")? = std::sync::Arc::default();
+
+        let chunks = world.entity_chunks_to_clean();
+        world.remove_entities_in_chunks(&chunks).await;
+        world.level.clean_entity_chunks(&chunks);
+        assert!(world.entities.load().is_empty());
+        world.level.shutdown().await;
+
+        let reopened = test_world(&folder);
+        let chunk = reopened.level.get_entity_chunk(pos).await;
+        let loaded = reopened.activate_entity_chunk(&chunk).unwrap_or_default();
+        assert!(matches!(&loaded[..], [entity] if entity.get_entity().entity_uuid == uuid));
+        reopened.level.shutdown().await;
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn watching_during_entity_unload_restores_mobs_once()
+    -> Result<(), Box<dyn std::error::Error>> {
+        use crate::entity::{
+            Entity, EntityBase, ai::test_support::world as test_world, passive::cow::CowEntity,
+        };
+        use pumpkin_data::entity::EntityType;
+        use pumpkin_util::math::vector3::Vector3;
+
+        let folder = tempfile::tempdir()?;
+        let world = test_world(&folder);
+        let cow = CowEntity::new(Entity::new(
+            world.clone(),
+            Vector3::new(0.5, 64.0, 0.5),
+            &EntityType::COW,
+        ));
+        let pos = cow.get_entity().chunk_pos.load();
+        let uuid = cow.get_entity().entity_uuid;
+        world.spawn_entity_non_save(cow);
+
+        // Pause the unload at the first read of the uncached entity chunk.
+        let mut unload = std::pin::pin!(world.remove_entities_in_chunks([pos]));
+        assert!(futures::poll!(&mut unload).is_pending());
+        world.level.mark_chunks_as_newly_watched(&[pos]);
+        world.level.spawn_entity_generation(pos);
+        let chunk = world
+            .level
+            .get_entity_chunk_sync(&pos)
+            .ok_or("missing chunk")?;
+        world.activate_entity_chunk(&chunk);
+        unload.await;
+
+        assert!(
+            matches!(&world.entities.load()[..], [entity] if entity.get_entity().entity_uuid == uuid)
+        );
+        assert!(world.activate_entity_chunk(&chunk).is_none());
+        world.level.shutdown().await;
+        Ok(())
+    }
+
     #[tokio::test]
     async fn repeated_entity_unload_preserves_saved_records()
     -> Result<(), Box<dyn std::error::Error>> {
@@ -10475,7 +10612,9 @@ mod tests {
             BlockEntity, furnace::FurnaceBlockEntity,
             furnace_like_block_entity::CookingBlockEntityBase, jukebox::JukeboxBlockEntity,
         };
-        use pumpkin_data::{item::Item, item_stack::ItemStack};
+        use pumpkin_data::{
+            Block, block_properties::JukeboxLikeProperties, item::Item, item_stack::ItemStack,
+        };
         use pumpkin_inventory::Inventory;
         use pumpkin_nbt::tag::NbtTag;
         use pumpkin_world::chunk::ChunkData;
@@ -10502,6 +10641,13 @@ mod tests {
         playing.put_long("ticks_since_song_started", 1);
         let jukebox = Arc::new(JukeboxBlockEntity::from_nbt(&playing, jukebox_pos));
         world.add_block_entity(jukebox.clone());
+        let mut jukebox_props = JukeboxLikeProperties::default(&Block::JUKEBOX);
+        jukebox_props.has_record = true;
+        world.write_block_state_if(
+            &jukebox_pos,
+            jukebox_props.to_state_id(&Block::JUKEBOX),
+            |_| true,
+        );
 
         world.sync_block_entities_to_chunk(&chunk, false);
         chunk.mark_dirty(false);

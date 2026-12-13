@@ -4,8 +4,11 @@ use super::super::tables as t;
 use super::text;
 use crate::net::java::multiversion::buf::{Malformed, Res, Tx, lookup};
 
-/// A bit set. 26.3 sends its bytes, lowest bits first. 26.2 takes 64-bit words.
+/// A bit set. 26.3 and newer send its bytes, lowest bits first. 26.2 takes 64-bit words.
 pub fn bit_set(tx: &mut Tx) -> Res<()> {
+    if t::LAYOUT_26_3 {
+        return tx.copy_byte_array().map(drop);
+    }
     let len = tx.read_len()?;
     let bytes = tx.take(len)?;
     tx.put_var_int(len.div_ceil(8) as i32);
@@ -143,19 +146,72 @@ fn section(tx: &mut Tx, number: i32, beds: &mut Vec<(i32, usize)>) -> Res<()> {
             }
         }
     }
-    // Biomes come from a synchronised registry, so their ids are the same for the client.
-    let bits = u32::from(tx.copy_u8()?);
-    match bits {
-        0 => {
-            tx.copy_var_int()?;
+    biomes(tx)
+}
+
+/// The biomes of a section. 26.4 has one for each block, older clients one for each 4x4x4 cell.
+/// They come from a synchronised registry, so their ids are the same for the client.
+fn biomes(tx: &mut Tx) -> Res<()> {
+    let bits = u32::from(tx.read_u8()?);
+    if bits == 0 {
+        tx.put_u8(0);
+        return tx.copy_var_int().map(drop);
+    }
+    let mut server_palette = Vec::new();
+    if bits <= 8 {
+        for _ in 0..tx.read_len()? {
+            server_palette.push(tx.read_var_int()?);
         }
-        1..=3 => {
-            tx.copy_list(|tx| tx.copy_var_int().map(drop))?;
-            tx.copy(words(64, bits)? * 8)?;
+    }
+    let data = tx.take(words(4096, bits)? * 8)?;
+    let per_word = (64 / bits) as usize;
+    let mask = 1u64.checked_shl(bits).ok_or(Malformed)?.wrapping_sub(1);
+    let mut palette = Vec::new();
+    let mut cells = [0; 64];
+    for (index, cell) in cells.iter_mut().enumerate() {
+        // The client blends between the centres of the cells, and block 2 is at the centre.
+        let block = |shift: usize| (index >> shift & 3) * 4 + 2;
+        let block = block(4) << 8 | block(2) << 4 | block(0);
+        let word = data.as_chunks::<8>().0[block / per_word];
+        let value = u64::from_be_bytes(word) >> ((block % per_word) as u32 * bits) & mask;
+        let biome = if bits <= 8 {
+            *server_palette.get(value as usize).ok_or(Malformed)?
+        } else {
+            value as i32
+        };
+        *cell = palette
+            .iter()
+            .position(|known| *known == biome)
+            .unwrap_or_else(|| {
+                palette.push(biome);
+                palette.len() - 1
+            });
+    }
+    let bits_for = |count: usize| (count - 1).bit_width();
+    let mut bits = bits_for(palette.len());
+    if bits == 0 {
+        tx.put_u8(0);
+        tx.put_var_int(palette[0]);
+        return Ok(());
+    }
+    if bits <= 3 {
+        tx.put_u8(bits as u8);
+        tx.put_var_int(palette.len() as i32);
+        for biome in &palette {
+            tx.put_var_int(*biome);
         }
-        _ => {
-            tx.copy(words(64, bits)? * 8)?;
+    } else {
+        bits = bits_for(pumpkin_data::biome::Biome::ALL.len());
+        tx.put_u8(bits as u8);
+        for cell in &mut cells {
+            *cell = palette[*cell] as usize;
         }
+    }
+    for group in cells.chunks((64 / bits) as usize) {
+        let word = group.iter().enumerate().fold(0u64, |word, (slot, cell)| {
+            word | (*cell as u64) << (slot as u32 * bits)
+        });
+        tx.put(&word.to_be_bytes());
     }
     Ok(())
 }
@@ -204,6 +260,9 @@ mod tests {
 
     #[test]
     fn bit_set_bytes_become_words() {
+        if t::LAYOUT_26_3 {
+            return;
+        }
         // Bits 0 and 9 set: bytes 0x01, 0x02 become the word 0x0201.
         assert_eq!(
             run(&[2, 0x01, 0x02], bit_set),
@@ -222,7 +281,6 @@ mod tests {
 
     #[test]
     fn single_state_section_is_mapped() {
-        // 26.3 has block states that 26.2 lacks, so the highest id must change.
         let (server_bits, _) = t::STATE_BITS;
         assert_eq!(server_bits, 16);
         let stone = [0, 1, 0, 0, 0, 1, 0, 0];
@@ -234,6 +292,9 @@ mod tests {
 
     #[test]
     fn section_without_palette_is_repacked() {
+        if t::LAYOUT_26_3 {
+            return;
+        }
         let mut input = vec![0, 1, 0, 0, 16];
         for _ in 0..1024 {
             // Four states of id 1 in 16 bits each.
@@ -254,7 +315,6 @@ mod tests {
             assert!(!is_bed(0));
             return;
         };
-        // The 26.3 state that the client sees as its first bed state.
         let bed = (0..1 << t::STATE_BITS.0)
             .find(|state| lookup(t::BLOCK_STATE, *state) == Some(*first as i32))
             .unwrap_or(0);
@@ -268,6 +328,30 @@ mod tests {
         let mut beds = Vec::new();
         assert!(run(&input, |tx| section(tx, 3, &mut beds)).is_ok());
         assert_eq!(beds, vec![(3, 17)]);
+    }
+
+    #[test]
+    fn block_biomes_become_cells() {
+        let mut input = vec![1, 2, 5, 7];
+        input.extend([0; 256]);
+        input.extend([0xff; 256]);
+        let mut expected = vec![1, 2, 5, 7];
+        expected.extend([0xff, 0xff, 0xff, 0xff, 0, 0, 0, 0]);
+        assert_eq!(run(&input, biomes), Ok(expected));
+
+        // Sixteen columns with a biome each do not fit a client palette.
+        let mut input = vec![4, 16];
+        input.extend(0..16);
+        for index in 0..256u64 {
+            let row = index & 15;
+            let word = (0..16).fold(0u64, |word, x| word | (row / 4 * 4 + x / 4) << (x * 4));
+            input.extend(word.to_be_bytes());
+        }
+        let out = run(&input, biomes).unwrap_or_default();
+        assert_eq!(out.first(), Some(&7));
+        let first = (0..9).fold(0u64, |word, cell| word | cell << (cell * 7));
+        assert_eq!(out.get(1..9), Some(&first.to_be_bytes()[..]));
+        assert_eq!(out.len(), 1 + 64usize.div_ceil(9) * 8);
     }
 
     #[test]

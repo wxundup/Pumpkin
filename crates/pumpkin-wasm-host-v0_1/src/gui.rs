@@ -12,8 +12,8 @@ use pumpkin_data::screen::WindowType;
 use pumpkin_wasm_host_common::state::PluginHostState;
 
 #[must_use]
-pub const fn to_wit_screen(window_type: WindowType) -> WitScreen {
-    match window_type {
+pub const fn to_wit_screen(window_type: WindowType) -> Option<WitScreen> {
+    Some(match window_type {
         WindowType::Generic9x1 => WitScreen::Generic9x1,
         WindowType::Generic9x2 => WitScreen::Generic9x2,
         WindowType::Generic9x3 => WitScreen::Generic9x3,
@@ -39,7 +39,9 @@ pub const fn to_wit_screen(window_type: WindowType) -> WitScreen {
         WindowType::Smoker => WitScreen::Smoker,
         WindowType::CartographyTable => WitScreen::CartographyTable,
         WindowType::Stonecutter => WitScreen::Stonecutter,
-    }
+        // The v0.1 ABI does not define this screen.
+        WindowType::Jukebox => return None,
+    })
 }
 
 #[must_use]
@@ -162,7 +164,8 @@ impl gui::HostGui for PluginHostState {
 
     async fn get_type(&mut self, res: Resource<Gui>) -> wasmtime::Result<WitScreen> {
         let gui = self.get(&res)?.lock().await;
-        Ok(to_wit_screen(gui.window_type))
+        to_wit_screen(gui.window_type)
+            .ok_or_else(|| wasmtime::Error::msg("screen type is not in API v0.1"))
     }
 
     async fn get_title(

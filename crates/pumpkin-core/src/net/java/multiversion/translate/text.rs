@@ -190,8 +190,8 @@ mod tests {
     #[test]
     fn hover_item_gets_the_stand_in_and_loses_components() {
         assert_eq!(
-            run(&hover_text("show_item", "minecraft:poplar_planks", true)),
-            Ok(hover_text("show_item", "minecraft:birch_planks", false))
+            run(&hover_text("show_item", "minecraft:calcite_pillar", true)),
+            Ok(hover_text("show_item", "minecraft:calcite", false))
         );
         let known = hover_text("show_item", "minecraft:stone", false);
         assert_eq!(run(&known), Ok(known.clone()));
@@ -200,8 +200,8 @@ mod tests {
     #[test]
     fn hover_entity_gets_the_stand_in() {
         assert_eq!(
-            run(&hover_text("show_entity", "minecraft:cushion", false)),
-            Ok(hover_text("show_entity", "minecraft:item_display", false))
+            run(&hover_text("show_entity", "minecraft:frostbite", false)),
+            Ok(hover_text("show_entity", "minecraft:zombie", false))
         );
         assert_eq!(stand_in(&[("a", "")], b"minecraft:a"), Some(""));
     }

@@ -41,7 +41,7 @@ pub(super) fn open(
     let Some(server) = viewer.world().server.upgrade() else {
         return false;
     };
-    if server.get_player_by_uuid(id).is_some() || path.with_extension("dat.edit").exists() {
+    if server.get_player_by_uuid(id).is_some() {
         return false;
     }
     let Ok(file) = File::open(&path) else {
@@ -187,7 +187,7 @@ fn update_slots(data: &mut NbtCompound, ender: bool, changes: Vec<(usize, Option
 }
 fn replace(path: &Path, data: NbtCompound) -> io::Result<()> {
     let pending = path.with_extension("dat.edit");
-    let file = File::create_new(&pending)?;
+    let file = File::create(&pending)?;
     write_gzip_compound_tag(data, &file).map_err(io::Error::other)?;
     file.sync_all()?;
     drop(file);

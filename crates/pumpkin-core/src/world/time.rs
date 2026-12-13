@@ -103,6 +103,15 @@ impl LevelTime {
         }
     }
 
+    #[must_use]
+    pub fn for_dimension(dimension: &Dimension, level_data: &LevelData) -> Self {
+        let mut level_time = Self::new();
+        if *dimension == Dimension::OVERWORLD {
+            level_time.load_from(level_data.day_time, 0);
+        }
+        level_time
+    }
+
     pub const fn load_from(&mut self, time_of_day: i64, world_age: i64) {
         self.time_of_day = time_of_day;
         self.world_age = world_age;

@@ -14,9 +14,11 @@ use pumpkin_data::{
     sound::Sound,
     tag::{Tag, Taggable},
 };
+use pumpkin_protocol::java::client::play::CAddEntityMotion;
 use pumpkin_util::math::{
     boundingbox::BoundingBox, position::BlockPos, vector2::Vector2, vector3::Vector3,
 };
+use pumpkin_util::version::JavaMinecraftVersion;
 use pumpkin_world::chunk::ChunkData;
 use pumpkin_world::world::BlockAccessor;
 use rand::seq::SliceRandom;
@@ -373,9 +375,6 @@ struct RayCell {
     added: bool,
 }
 
-/// Each hit player's entity id and the knockback for its explode packet.
-pub type HitPlayers = Vec<(i32, Vector3<f64>)>;
-
 pub struct Explosion<'a> {
     power: f32,
     pos: Vector3<f64>,
@@ -694,11 +693,10 @@ impl<'a> Explosion<'a> {
     }
 
     /// Vanilla `ServerExplosion.hurtEntities`.
-    fn damage_entities(&self, world: &Arc<World>, blocks: &ExplosionChunks<'_>) -> HitPlayers {
-        let mut hit_players = Vec::new();
+    fn damage_entities(&self, world: &Arc<World>, blocks: &ExplosionChunks<'_>) {
         // Explosion is too small
         if self.power < 1.0e-5 {
-            return hit_players;
+            return;
         }
 
         let radius = self.power as f64 * 2.0;
@@ -792,23 +790,45 @@ impl<'a> Explosion<'a> {
             });
             let knockback_power =
                 (1.0 - distance) * exposure * knockback_multiplier * (1.0 - knockback_resistance);
-            let mut knockback = direction * knockback_power;
-            // Paper: a cancelled knockback event pushes by zero
-            if entity_base.get_living_entity().is_some() {
-                knockback = entity
-                    .fire_knockback_events(knockback_power, knockback, None)
-                    .unwrap_or_default();
-            }
-            entity_base.push_from_explosion(knockback);
-            if let Some(player) = entity_base.get_player()
-                && !(player.is_creative() && player.is_flying())
-            {
-                hit_players.push((entity.entity_id, knockback));
+            let knockback = direction * knockback_power;
+            // Vanilla `isPushedByExplosions`: passengers and creative flyers get no knockback.
+            let pushed = !entity.has_vehicle()
+                && !entity_base
+                    .get_player()
+                    .is_some_and(|player| player.is_creative() && player.is_flying());
+            if pushed {
+                // A living entity's goes through `EntityKnockbackEvent`
+                let knockback = if entity_base.get_living_entity().is_some() {
+                    entity.fire_knockback_events(knockback_power, knockback, None)
+                } else {
+                    Some(knockback)
+                };
+                if let Some(knockback) = knockback {
+                    Self::push(entity_base.as_ref(), knockback);
+                }
             }
 
             self.on_explosion_hit(entity_base.as_ref());
         }
-        hit_players
+    }
+
+    /// A player moves what it controls itself, so it gets the impulse to add instead.
+    fn push(entity_base: &dyn EntityBase, knockback: Vector3<f64>) {
+        let controller = entity_base.get_controlling_passenger();
+        let controller = controller.as_deref().unwrap_or(entity_base);
+        let entity = entity_base.get_entity();
+        let Some(player) = controller.get_player() else {
+            entity_base.push_from_explosion(knockback);
+            return;
+        };
+        if player.client.java_version() < JavaMinecraftVersion::V_26_4 {
+            entity.add_velocity(knockback);
+            return;
+        }
+        player.try_send_client_packet(&CAddEntityMotion::new(entity.entity_id.into(), knockback));
+        if entity_base.get_player().is_some() {
+            entity_base.push_from_explosion(knockback);
+        }
     }
 
     /// A pushed redirectable projectile now belongs to whoever caused the explosion, and a player remembers the
@@ -895,8 +915,8 @@ impl<'a> Explosion<'a> {
     }
 
     /// Vanilla `ServerExplosion.explode`: returns the count of affected positions, also for `Keep`.
-    pub fn explode(&self, world: &Arc<World>) -> (u32, HitPlayers) {
-        self.explode_inner(world).unwrap_or_default()
+    pub fn explode(&self, world: &Arc<World>) -> u32 {
+        self.explode_inner(world).unwrap_or(0)
     }
 
     fn fire_entity_explode_event(
@@ -955,7 +975,7 @@ impl<'a> Explosion<'a> {
     }
 
     /// Runs the explosion, returning `None` if cancelled by a plugin explosion event.
-    pub(crate) fn explode_inner(&self, world: &Arc<World>) -> Option<(u32, HitPlayers)> {
+    pub(crate) fn explode_inner(&self, world: &Arc<World>) -> Option<u32> {
         // Vanilla collects the positions before `hurtEntities`: a crystal set off by the damage
         // must not change which blocks this explosion breaks. `Keep` counts them too, for the packet.
         // Covers the rays (at most 1.74 × power long) and the entity search box (2 × power + 1).
@@ -971,7 +991,7 @@ impl<'a> Explosion<'a> {
             pumpkin_data::game_event::GameEvent::Explode.name(),
             self.pos,
         );
-        let hit_players = self.damage_entities(world, &chunks);
+        self.damage_entities(world, &chunks);
         drop(chunks);
 
         let count = match self.block_interaction {
@@ -1044,7 +1064,7 @@ impl<'a> Explosion<'a> {
                 blocks.len() as u32
             }
         };
-        Some((count, hit_players))
+        Some(count)
     }
 }
 

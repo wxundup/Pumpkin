@@ -1,20 +1,39 @@
-//! Play packets whose bytes differ between 26.3 and 26.2.
+use std::collections::HashSet;
 
+use pumpkin_data::command_registry::{argument_type as arg, suggestion_type};
 use pumpkin_data::data_component::DataComponent;
 use pumpkin_data::entity::EntityType;
 use pumpkin_data::packet::{PacketId, clientbound as cb, serverbound as sb};
 
 use super::super::tables as t;
-use super::item::{exact_components, holds_ids, particle, sound_holder, stack};
+use super::item::{exact_components, holds_ids, particle, silent_sound, sound_holder, stack};
 use super::{chunk, map_packet, recipe, tags, text};
 use crate::net::java::multiversion::buf::{Malformed, Res, Tx, lookup, put_var_int};
 
 /// The metadata index of the item an item display shows.
 const ITEM_DISPLAY_ITEM: u8 = 23;
 
-/// Rewrites one clientbound packet. `mapped` is its 26.2 id. `None` drops the packet.
+/// The metadata index of the frostbite conversion, which 26.4 added to every zombie. Older
+/// clients have the fields of the zombie villager from this index on.
+const FROSTBITE_CONVERSION: u8 = 19;
+
+const ZOMBIES: &[&EntityType] = &[
+    &EntityType::ZOMBIE,
+    &EntityType::HUSK,
+    &EntityType::DROWNED,
+    &EntityType::FROSTBITE,
+    &EntityType::ZOMBIE_VILLAGER,
+    &EntityType::ZOMBIFIED_PIGLIN,
+];
+
+/// `mapped` is the packet's id for the client. `None` drops the packet.
 #[expect(clippy::too_many_lines)]
-pub fn clientbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>> {
+pub fn clientbound(
+    id: i32,
+    mapped: Option<i32>,
+    tx: &mut Tx,
+    zombies: &mut HashSet<i32>,
+) -> Res<Option<i32>> {
     use cb::play as p;
     match PacketId(id) {
         p::LOGIN => {
@@ -27,12 +46,16 @@ pub fn clientbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>
             tx.copy(3)?;
             spawn_info(tx)?;
         }
-        p::RESPAWN => spawn_info(tx)?,
+        p::RESPAWN => {
+            zombies.clear();
+            spawn_info(tx)?;
+        }
+        p::TRANSFER => transfer(tx)?,
         p::COMMANDS => {
             tx.copy_list(command_node)?;
             tx.copy_var_int()?;
         }
-        p::ANIMATE => {
+        p::ANIMATE if !t::LAYOUT_26_3 => {
             tx.copy_var_int()?;
             // 26.2 still has the two arm swings in this list: wake up, critical hit, magic hit.
             let action = match tx.read_u8()? {
@@ -43,7 +66,7 @@ pub fn clientbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>
             };
             tx.put_u8(action);
         }
-        p::SWING_ANIMATION => {
+        p::SWING_ANIMATION if !t::LAYOUT_26_3 => {
             tx.copy_var_int()?;
             let off_hand = tx.read_var_int()? == 1;
             // Animation type and duration have no 26.2 counterpart.
@@ -54,22 +77,46 @@ pub fn clientbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>
         }
         p::ENTITY_POSITION_SYNC => {
             tx.copy_var_int()?;
-            let position = match tx.read_var_int()? {
-                0 => tx.take(24)?,
-                // A path of steps. 26.2 takes only where it ends.
-                1 => {
-                    let mut last = None;
-                    for _ in 0..tx.read_len()? {
-                        last = Some(tx.take(24)?);
-                        tx.read_var_int()?;
+            let (linear, path) = tx.sub(|tx| {
+                let linear = match tx.copy_var_int()? {
+                    0 => {
+                        tx.copy(24)?;
+                        true
                     }
-                    last.ok_or(Malformed)?
+                    1 => {
+                        tx.copy_list(|tx| {
+                            tx.copy(24)?;
+                            tx.copy_var_int().map(drop)
+                        })?;
+                        // Whether the steps start at once.
+                        tx.read_bool()?;
+                        false
+                    }
+                    _ => return Err(Malformed),
+                };
+                Ok(linear)
+            })?;
+            if t::LAYOUT_26_3 {
+                tx.put(&path);
+            } else {
+                // 26.2 takes only where a path ends. A step is a position and its ticks.
+                let mut steps = Tx::new(path.get(1..).ok_or(Malformed)?);
+                let mut last = None;
+                let count = if linear { 1 } else { steps.read_len()? };
+                for _ in 0..count {
+                    last = Some(steps.take(24)?);
+                    if !linear {
+                        steps.read_var_int()?;
+                    }
                 }
-                _ => return Err(Malformed),
-            };
-            tx.put(position);
-            tx.put(&[0; 24]);
+                tx.put(last.ok_or(Malformed)?);
+                tx.put(&[0; 24]);
+            }
+            tx.copy(8)?;
+            // The head rotation. `rotate_head` still carries it too.
+            tx.take(4)?;
         }
+        p::MOVE_ENTITY_POS | p::MOVE_ENTITY_POS_ROT if t::LAYOUT_26_3 => steps(tx)?,
         p::MOVE_ENTITY_POS => {
             let on_ground = entity_delta(tx)?;
             tx.put_u8(on_ground);
@@ -79,16 +126,19 @@ pub fn clientbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>
             tx.copy(2)?;
             tx.put_u8(on_ground);
         }
-        p::MOVE_ENTITY_ROT => {
+        p::MOVE_ENTITY_ROT if !t::LAYOUT_26_3 => {
             tx.copy_var_int()?;
             let on_ground = tx.read_u8()?;
             tx.copy(2)?;
             tx.put_u8(on_ground);
         }
         p::ADD_ENTITY => {
-            tx.copy_var_int()?;
+            let entity = tx.copy_var_int()?;
             tx.copy(16)?;
             let kind = tx.read_var_int()?;
+            if ZOMBIES.iter().any(|zombie| i32::from(zombie.id) == kind) {
+                zombies.insert(entity);
+            }
             let Some(client_kind) = lookup(t::ENTITY_TYPE, kind) else {
                 tx.input = &[];
                 return Ok(None);
@@ -109,8 +159,16 @@ pub fn clientbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>
             }
         }
         p::SET_ENTITY_DATA => {
+            let entity = tx.copy_var_int()?;
+            entity_data(tx, zombies.contains(&entity))?;
+        }
+        p::REMOVE_ENTITIES => tx.copy_list(|tx| {
+            zombies.remove(&tx.copy_var_int()?);
+            Ok(())
+        })?,
+        p::UPDATE_MOB_EFFECT | p::REMOVE_MOB_EFFECT => {
             tx.copy_var_int()?;
-            entity_data(tx)?;
+            tx.map_id(t::MOB_EFFECT)?;
         }
         p::SET_EQUIPMENT => {
             tx.copy_var_int()?;
@@ -180,6 +238,7 @@ pub fn clientbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>
             tx.copy_var_int()?;
             chunk::light(tx)?;
         }
+        p::LEVEL_PARTICLES if t::LAYOUT_26_3 => particle(tx)?,
         p::LEVEL_PARTICLES => {
             let ((), particle) = tx.sub(particle)?;
             // Two flags, the position and the spread.
@@ -196,16 +255,27 @@ pub fn clientbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>
         p::EXPLODE => {
             // Centre, radius and block count.
             tx.copy(32)?;
-            tx.copy_optional(|tx| tx.copy(24).map(drop))?;
-            particle(tx)?;
-            sound_holder(tx)?;
+            // The knockback. 26.4 sends it as a packet of its own.
+            tx.put_u8(0);
+            if tx.read_bool()? {
+                particle(tx)?;
+            } else {
+                tx.put_var_int(t::PARTICLE_FALLBACK);
+            }
+            let audible = tx.read_bool()?;
+            if audible {
+                sound_holder(tx)?;
+            } else {
+                silent_sound(tx);
+            }
             tx.copy_list(|tx| {
                 particle(tx)?;
                 tx.copy(8)?;
                 tx.copy_var_int().map(drop)
             })?;
-            // Whether to play the sound. 26.2 always plays it.
-            tx.read_bool()?;
+            if t::LAYOUT_26_3 {
+                tx.put_u8(u8::from(audible));
+            }
         }
         p::SOUND | p::SOUND_ENTITY => sound_holder(tx)?,
         p::AWARD_STATS => tx.filter_list(|tx| {
@@ -250,7 +320,7 @@ pub fn clientbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>
         }
         p::OPEN_SCREEN => {
             tx.copy_var_int()?;
-            tx.copy_var_int()?;
+            tx.map_id(t::MENU)?;
             text::nbt(tx)?;
         }
         p::BOSS_EVENT => {
@@ -309,7 +379,14 @@ pub fn clientbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>
                 };
                 let options = tx.read_u8()?;
                 tx.put(&display);
-                if t::VERSION_NAMES.contains(&"26.2") {
+                if t::VERSION_NAMES.contains(&"26.1") {
+                    tx.put_u8(options);
+                    tx.put_var_int(visibility);
+                    tx.put_var_int(collision);
+                    tx.put_var_int(if color < 0 { 21 } else { color });
+                    tx.put(&prefix);
+                    tx.put(&suffix);
+                } else {
                     tx.put(&prefix);
                     tx.put(&suffix);
                     tx.put_var_int(visibility);
@@ -319,13 +396,6 @@ pub fn clientbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>
                         tx.put_var_int(color);
                     }
                     tx.put_u8(options);
-                } else {
-                    tx.put_u8(options);
-                    tx.put_var_int(visibility);
-                    tx.put_var_int(collision);
-                    tx.put_var_int(if color < 0 { 21 } else { color });
-                    tx.put(&prefix);
-                    tx.put(&suffix);
                 }
             }
         }
@@ -360,11 +430,11 @@ pub fn clientbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>
     Ok(mapped)
 }
 
-/// Rewrites one serverbound packet. `id` is its 26.2 id and `mapped` its 26.3 id.
+/// `id` is the packet's id for the client and `mapped` for the server.
 pub fn serverbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>> {
     use sb::play as p;
-    if id == t::SWING {
-        // 26.3 takes no hand here. An off-hand swing reaches the server as a main-hand one.
+    if t::SWING == Some(id) {
+        // The server takes no hand here. An off-hand swing reaches the server as a main-hand one.
         tx.read_var_int()?;
         return Ok(Some(p::PUNCH.0));
     }
@@ -373,10 +443,23 @@ pub fn serverbound(id: i32, mapped: Option<i32>, tx: &mut Tx) -> Res<Option<i32>
         return Ok(None);
     };
     match PacketId(mapped) {
-        p::ACCEPT_TELEPORTATION => {
+        p::ACCEPT_TELEPORTATION if !t::LAYOUT_26_3 => {
             tx.copy_var_int()?;
-            // 26.3 adds the position and rotation the client ended at. Pumpkin does not read them.
+            // 26.3 added the position and rotation the client ended at.
             tx.put(&[0; 32]);
+        }
+        p::PLAYER_ACTION => {
+            // 26.4 put `cancel_use_item` before the hand swap and the stab.
+            let action = tx.read_var_int()?;
+            tx.put_var_int(if action < 6 { action } else { action + 1 });
+        }
+        p::SIGN_UPDATE if !t::LAYOUT_26_3 => {
+            tx.copy(8)?;
+            let slot = tx.take(1)?;
+            for _ in 0..4 {
+                tx.copy_string()?;
+            }
+            tx.put(slot);
         }
         p::SET_CREATIVE_MODE_SLOT => {
             tx.copy(2)?;
@@ -452,16 +535,23 @@ fn hashed_stack(tx: &mut Tx) -> Res<()> {
     })
 }
 
-/// The start of the spawn info in `login` and `respawn`, up to the game modes. 26.3 sends them
-/// as var ints with an optional previous mode, 26.2 as bytes with -1 for none.
+/// The start of the spawn info in `login` and `respawn`, up to the game modes. They are var ints
+/// with an optional previous mode, and before 26.3 bytes with -1 for none. 26.4 took out the seed
+/// before them and the debug flag after them.
 fn spawn_info(tx: &mut Tx) -> Res<()> {
     tx.copy_var_int()?;
     tx.copy_string()?;
-    tx.copy(8)?;
-    let mode = tx.read_var_int()?;
-    let previous = tx.read_var_int()? - 1;
-    tx.put_u8(mode as u8);
-    tx.put_u8(previous as u8);
+    tx.put(&[0; 8]);
+    if t::LAYOUT_26_3 {
+        tx.copy_var_int()?;
+        tx.copy_var_int()?;
+    } else {
+        let mode = tx.read_var_int()?;
+        let previous = tx.read_var_int()? - 1;
+        tx.put_u8(mode as u8);
+        tx.put_u8(previous as u8);
+    }
+    tx.put_u8(0);
     Ok(())
 }
 
@@ -478,17 +568,23 @@ fn command_node(tx: &mut Tx) -> Res<()> {
         2 => {
             tx.copy_string()?;
             let parser = tx.read_var_int()?;
+            let ((), properties) = tx.sub(|tx| parser_properties(parser, tx))?;
             if let Some(mapped) = lookup(t::COMMAND_ARGUMENT, parser) {
                 tx.put_var_int(mapped);
-                parser_properties(parser, tx)?;
+                tx.put(&properties);
             } else {
-                // The parsers 26.3 added have no properties. The client gets a greedy string,
-                // which takes any input, and the server still parses what it sends.
-                tx.put_var_int(5);
-                tx.put_var_int(2);
+                // The string parsers are one parser with a kind in the client. A parser the
+                // client lacks becomes a greedy string, which takes any input, and the server
+                // still parses what it sends.
+                tx.put_var_int(STRING_PARSER);
+                tx.put_var_int(match parser {
+                    arg::WORD => 0,
+                    arg::QUOTED_STRING => 1,
+                    _ => 2,
+                });
             }
             if flags & 0x10 != 0 {
-                tx.copy_string()?;
+                suggestions(tx)?;
             }
         }
         _ => {}
@@ -496,7 +592,29 @@ fn command_node(tx: &mut Tx) -> Res<()> {
     Ok(())
 }
 
-/// The properties of an argument parser, by its 26.3 id.
+/// The id of `brigadier:string`, which every translated version shares.
+const STRING_PARSER: i32 = 5;
+
+/// Suggestions by registry id. The client takes a name. 26.4 also sends fixed lists, which an
+/// older client asks the server for.
+fn suggestions(tx: &mut Tx) -> Res<()> {
+    let name = match tx.read_var_int()? {
+        suggestion_type::AVAILABLE_SOUNDS => "minecraft:available_sounds",
+        suggestion_type::SUMMONABLE_ENTITIES => "minecraft:summonable_entities",
+        suggestion_type::LITERAL => {
+            for _ in 0..tx.read_len()? {
+                tx.read_string()?;
+            }
+            "minecraft:ask_server"
+        }
+        _ => "minecraft:ask_server",
+    };
+    tx.put_string(name);
+    Ok(())
+}
+
+/// The properties of an argument parser, by its id for the server. Those the client's parser
+/// does not have are read and left out.
 fn parser_properties(parser: i32, tx: &mut Tx) -> Res<()> {
     let bounds = |tx: &mut Tx, size: usize| -> Res<()> {
         let flags = tx.copy_u8()?;
@@ -509,20 +627,57 @@ fn parser_properties(parser: i32, tx: &mut Tx) -> Res<()> {
         Ok(())
     };
     match parser {
-        // float, integer
-        1 | 3 => bounds(tx, 4),
-        // double, long
-        2 | 4 => bounds(tx, 8),
-        // string
-        5 => tx.copy_var_int().map(drop),
-        // entity, score_holder
-        6 | 31 => tx.copy(1).map(drop),
-        // time
-        43 => tx.copy(4).map(drop),
-        // resource_or_tag, resource_or_tag_key, resource, resource_key, resource_selector
-        44..=48 => tx.copy_string().map(drop),
-        _ => Ok(()),
+        arg::FLOAT | arg::INTEGER => bounds(tx, 4)?,
+        arg::DOUBLE | arg::LONG => bounds(tx, 8)?,
+        arg::ENTITY | arg::SCORE_HOLDER => {
+            tx.copy(1)?;
+        }
+        arg::RESOURCE | arg::RESOURCE_OR_TAG | arg::RESOURCE_SELECTOR => {
+            tx.copy_string()?;
+        }
+        arg::TIME => {
+            // Older clients have only a minimum, and always.
+            let flags = tx.read_u8()?;
+            let min = if flags & 1 != 0 {
+                tx.read_i32()?
+            } else {
+                i32::MIN
+            };
+            if flags & 2 != 0 {
+                tx.read_i32()?;
+            }
+            tx.put(&min.to_be_bytes());
+        }
+        arg::VEC2 | arg::VEC3 => {
+            tx.read_bool()?;
+        }
+        arg::PATTERN => {
+            tx.read_string()?;
+            if tx.read_bool()? {
+                tx.skip_nbt()?;
+            }
+        }
+        // The loot context the value is checked in.
+        arg::LOOT_MODIFIER
+        | arg::LOOT_PREDICATE
+        | arg::LOOT_TABLE
+        | arg::CONTEXT_FLOAT_PROVIDER
+        | arg::CONTEXT_INT_PROVIDER
+        | arg::SLOT_SOURCE => {
+            tx.read_var_int()?;
+        }
+        _ => {}
     }
+    Ok(())
+}
+
+/// Entity id, flags with the step count, and since 26.4 whether the steps start at once.
+fn steps(tx: &mut Tx) -> Res<()> {
+    tx.copy_var_int()?;
+    if tx.copy_var_int()? >> 1 > 0 {
+        tx.read_bool()?;
+    }
+    Ok(())
 }
 
 /// Entity id, flags with the step count, and the steps. 26.2 takes one move, their sum.
@@ -531,6 +686,9 @@ fn entity_delta(tx: &mut Tx) -> Res<u8> {
     tx.copy_var_int()?;
     let properties = tx.read_var_int()?;
     let steps = usize::try_from(properties >> 1).map_err(|_| Malformed)?;
+    if steps > 0 {
+        tx.read_bool()?;
+    }
     let mut sum = [0i16; 3];
     for _ in 0..steps.max(1) {
         if steps > 0 {
@@ -557,9 +715,9 @@ fn trade_cost(tx: &mut Tx) -> Res<()> {
 }
 
 /// The entries of an entity's metadata up to the end marker.
-fn entity_data(tx: &mut Tx) -> Res<()> {
+fn entity_data(tx: &mut Tx, zombie: bool) -> Res<()> {
     loop {
-        let index = tx.read_u8()?;
+        let mut index = tx.read_u8()?;
         if index == 0xff {
             tx.put_u8(index);
             return Ok(());
@@ -567,7 +725,7 @@ fn entity_data(tx: &mut Tx) -> Res<()> {
         let kind = tx.read_var_int()?;
         // A dye colour. Only the cushion has one, and the client sees a cushion as an item
         // display, so the colour becomes the item it shows: a carpet.
-        if kind == 43 {
+        if kind == 43 && !t::LAYOUT_26_3 {
             let colour = usize::try_from(tx.read_var_int()?).map_err(|_| Malformed)?;
             let carpet = *t::CARPETS.get(colour).ok_or(Malformed)?;
             tx.put(&[ITEM_DISPLAY_ITEM, 7, 1]);
@@ -576,6 +734,12 @@ fn entity_data(tx: &mut Tx) -> Res<()> {
             continue;
         }
         let (keep, value) = tx.sub(|tx| entity_data_value(kind, tx))?;
+        if zombie && index >= FROSTBITE_CONVERSION {
+            if index == FROSTBITE_CONVERSION {
+                continue;
+            }
+            index -= 1;
+        }
         if keep {
             tx.put_u8(index);
             tx.put_var_int(kind);
@@ -584,7 +748,7 @@ fn entity_data(tx: &mut Tx) -> Res<()> {
     }
 }
 
-/// One metadata value by its serializer id, which 26.2 shares up to 42. `false` leaves it out.
+/// One metadata value by its serializer id. Clients before 26.3 have ids up to 42. `false` leaves it out.
 fn entity_data_value(kind: i32, tx: &mut Tx) -> Res<bool> {
     match kind {
         // byte, boolean
@@ -592,7 +756,7 @@ fn entity_data_value(kind: i32, tx: &mut Tx) -> Res<bool> {
             tx.copy(1)?;
         }
         // Var ints: int, direction, optional unsigned int, pose, the variants and states, arm.
-        1 | 12 | 19..=32 | 35..=38 | 42 => {
+        1 | 12 | 19..=32 | 35..=38 | 42 | 43 => {
             tx.copy_var_int()?;
         }
         2 => tx.copy_var_long()?,
@@ -729,6 +893,14 @@ pub fn resource_pack(tx: &mut Tx) -> Res<()> {
     tx.copy_optional(text::nbt)
 }
 
+/// Host, port and the properties that only 26.4 takes.
+pub fn transfer(tx: &mut Tx) -> Res<()> {
+    tx.copy_string()?;
+    tx.copy_var_int()?;
+    tx.input = &[];
+    Ok(())
+}
+
 /// Links with a known label by id or a label of their own.
 pub fn server_links(tx: &mut Tx) -> Res<()> {
     tx.copy_list(|tx| {
@@ -741,7 +913,7 @@ pub fn server_links(tx: &mut Tx) -> Res<()> {
     })
 }
 
-/// Finds the filter mask of a chat message, the one part of it that 26.2 reads another way.
+/// Finds the filter mask of a chat message, the one part of it that older clients read another way.
 fn player_chat(tx: &mut Tx) -> Res<()> {
     let signature = |tx: &mut Tx| tx.copy(256).map(drop);
     tx.copy_var_int()?;
@@ -771,7 +943,7 @@ mod tests {
     fn client(packet: PacketId, input: &[u8]) -> Res<Option<(i32, Vec<u8>)>> {
         let mut tx = Tx::new(input);
         let mapped = map_packet(t::CLIENTBOUND_PLAY, packet.0);
-        let id = clientbound(packet.0, mapped, &mut tx)?;
+        let id = clientbound(packet.0, mapped, &mut tx, &mut HashSet::new())?;
         Ok(id.map(|id| (id, tx.out)))
     }
 
@@ -792,6 +964,9 @@ mod tests {
 
     #[test]
     fn animate_actions_move_past_the_swings() {
+        if t::LAYOUT_26_3 {
+            return;
+        }
         assert_eq!(body(cb::play::ANIMATE, &[9, 0]), vec![9, 2]);
         assert_eq!(body(cb::play::ANIMATE, &[9, 2]), vec![9, 5]);
         assert_eq!(client(cb::play::ANIMATE, &[9, 3]), Err(Malformed));
@@ -799,6 +974,9 @@ mod tests {
 
     #[test]
     fn swing_animation_becomes_animate() {
+        if t::LAYOUT_26_3 {
+            return;
+        }
         let animate = map_packet(t::CLIENTBOUND_PLAY, cb::play::ANIMATE.0);
         assert_eq!(
             client(cb::play::SWING_ANIMATION, &[9, 1, 0, 6]),
@@ -812,69 +990,169 @@ mod tests {
 
     #[test]
     fn move_steps_are_summed() {
-        // Entity 5, on ground, two steps of (1, -1, 2) and (2, 0, -3).
+        // Entity 5, on ground, two steps of (1, -1, 2) and (2, 0, -3) that start at once.
         let input = [
-            5, 0b101, 1, 0, 1, 0xff, 0xff, 0, 2, 1, 0, 2, 0, 0, 0xff, 0xfd,
+            5, 0b101, 1, 1, 0, 1, 0xff, 0xff, 0, 2, 1, 0, 2, 0, 0, 0xff, 0xfd,
         ];
-        assert_eq!(
-            body(cb::play::MOVE_ENTITY_POS, &input),
+        let expected = if t::LAYOUT_26_3 {
+            vec![
+                5, 0b101, 1, 0, 1, 0xff, 0xff, 0, 2, 1, 0, 2, 0, 0, 0xff, 0xfd,
+            ]
+        } else {
             vec![5, 0, 3, 0xff, 0xff, 0xff, 0xff, 1]
-        );
+        };
+        assert_eq!(body(cb::play::MOVE_ENTITY_POS, &input), expected);
         // No steps: one delta, not on ground, then the rotation.
         let input = [5, 0, 0, 1, 0, 2, 0, 3, 40, 50];
-        assert_eq!(
-            body(cb::play::MOVE_ENTITY_POS_ROT, &input),
+        let expected = if t::LAYOUT_26_3 {
+            input.to_vec()
+        } else {
             vec![5, 0, 1, 0, 2, 0, 3, 40, 50, 0]
-        );
-        assert_eq!(
-            body(cb::play::MOVE_ENTITY_ROT, &[5, 1, 40, 50]),
-            vec![5, 40, 50, 1]
-        );
+        };
+        assert_eq!(body(cb::play::MOVE_ENTITY_POS_ROT, &input), expected);
     }
 
     #[test]
-    fn position_sync_takes_the_end_of_a_path() {
+    fn position_sync_loses_the_head_rotation() {
+        // Two steps, which start at once, two rotations, the head rotation, on ground.
         let mut input = vec![5, 1, 2];
         input.extend([1; 24]);
         input.push(1);
         input.extend([2; 24]);
-        input.push(2);
-        input.extend([7; 9]);
+        input.extend([2, 1]);
+        input.extend([7; 8]);
+        input.extend([9; 4]);
+        input.push(1);
         let mut expected = vec![5];
-        expected.extend([2; 24]);
-        expected.extend([0; 24]);
-        expected.extend([7; 9]);
+        if t::LAYOUT_26_3 {
+            expected.extend([1, 2]);
+            expected.extend([1; 24]);
+            expected.push(1);
+            expected.extend([2; 24]);
+            expected.push(2);
+        } else {
+            expected.extend([2; 24]);
+            expected.extend([0; 24]);
+        }
+        expected.extend([7; 8]);
+        expected.push(1);
         assert_eq!(body(cb::play::ENTITY_POSITION_SYNC, &input), expected);
     }
 
     #[test]
-    fn spawn_info_game_modes_become_bytes() {
-        // Dimension type 0, name "a", seed, survival, no previous mode, then the rest.
-        let mut input = vec![0, 1, b'a'];
-        input.extend([0; 8]);
-        input.extend([0, 0, 9, 9]);
+    fn spawn_info_gets_a_seed_and_a_debug_flag() {
+        // Dimension type 0, name "a", survival, no previous mode, then the rest.
+        let input = [0, 1, b'a', 0, 0, 9, 9];
         let mut expected = vec![0, 1, b'a'];
         expected.extend([0; 8]);
-        expected.extend([0, 0xff, 9, 9]);
+        expected.extend([0, if t::LAYOUT_26_3 { 0 } else { 0xff }, 0, 9, 9]);
         assert_eq!(body(cb::play::RESPAWN, &input), expected);
     }
 
     #[test]
-    fn new_command_parser_becomes_a_greedy_string() {
-        // One argument node named "a" with the 26.3 parser 60 and no children, then the root.
-        let input = [1, 2, 0, 1, b'a', 60, 0];
-        assert_eq!(lookup(t::COMMAND_ARGUMENT, 60), None);
+    fn explosions_without_a_particle_or_sound_get_stand_ins() {
+        let mut input = vec![1; 32];
+        input.extend([0, 0, 0]);
+        let mut expected = vec![1; 32];
+        expected.push(0);
+        put_var_int(&mut expected, t::PARTICLE_FALLBACK);
+        put_var_int(&mut expected, t::SILENT_SOUND + 1);
+        expected.push(0);
+        if t::LAYOUT_26_3 {
+            expected.push(0);
+        }
+        assert_eq!(body(cb::play::EXPLODE, &input), expected);
+    }
+
+    #[test]
+    fn command_parsers_get_the_ids_and_properties_of_the_client() {
+        let argument = |parser: i32, properties: &[u8]| {
+            let mut out = vec![1, 2, 0, 1, b'a', parser as u8];
+            out.extend(properties);
+            out.push(0);
+            out
+        };
+        for (parser, properties, client, client_properties) in [
+            (arg::SWING_ANIMATION, &[][..], STRING_PARSER, &[2][..]),
+            (arg::WORD, &[], STRING_PARSER, &[0]),
+            (arg::INTEGER, &[1, 0, 0, 0, 7], 3, &[1, 0, 0, 0, 7]),
+            (arg::TIME, &[3, 0, 0, 0, 7, 0, 0, 0, 9], 43, &[0, 0, 0, 7]),
+            (arg::VEC3, &[1], 10, &[]),
+        ] {
+            if parser == arg::SWING_ANIMATION && t::LAYOUT_26_3 {
+                continue;
+            }
+            assert_eq!(
+                body(cb::play::COMMANDS, &argument(parser, properties)),
+                argument(client, client_properties)
+            );
+        }
+    }
+
+    #[test]
+    fn suggestions_go_by_name() {
+        let word = arg::WORD as u8;
+        let input = [
+            1,
+            0x12,
+            0,
+            1,
+            b'a',
+            word,
+            suggestion_type::LITERAL as u8,
+            1,
+            1,
+            b'x',
+            0,
+        ];
+        let mut expected = vec![1, 0x12, 0, 1, b'a', STRING_PARSER as u8, 0, 20];
+        expected.extend(b"minecraft:ask_server");
+        expected.push(0);
+        assert_eq!(body(cb::play::COMMANDS, &input), expected);
+    }
+
+    #[test]
+    fn zombie_metadata_skips_the_frostbite_conversion() {
+        let mut zombies = HashSet::new();
+        let mut send = |packet: PacketId, input: &[u8]| {
+            let mut tx = Tx::new(input);
+            clientbound(packet.0, Some(0), &mut tx, &mut zombies).map(|_| tx.out)
+        };
+        let mut spawn = vec![7];
+        spawn.extend([0; 16]);
+        put_var_int(&mut spawn, i32::from(EntityType::ZOMBIE_VILLAGER.id));
+        spawn.extend([0; 24]);
+        spawn.extend([0; 5]);
+        assert!(send(cb::play::ADD_ENTITY, &spawn).is_ok());
+        // The frostbite conversion at 19 and the villager conversion at 20.
+        let data = [19, 8, 1, 20, 8, 1, 0xff];
+        let packet = |entity: u8| [&[entity], &data[..]].concat();
         assert_eq!(
-            body(cb::play::COMMANDS, &input),
-            vec![1, 2, 0, 1, b'a', 5, 2, 0]
+            send(cb::play::SET_ENTITY_DATA, &packet(7)),
+            Ok(vec![7, 19, 8, 1, 0xff])
         );
-        // An integer with a minimum keeps its bounds.
-        let input = [1, 2, 0, 1, b'a', 3, 1, 0, 0, 0, 7, 0];
-        assert_eq!(body(cb::play::COMMANDS, &input), input.to_vec());
+        assert_eq!(send(cb::play::SET_ENTITY_DATA, &packet(8)), Ok(packet(8)));
+        assert_eq!(send(cb::play::REMOVE_ENTITIES, &[1, 7]), Ok(vec![1, 7]));
+        assert_eq!(send(cb::play::SET_ENTITY_DATA, &packet(7)), Ok(packet(7)));
+    }
+
+    #[test]
+    fn hand_swap_moves_past_the_cancelled_item_use() {
+        let action = t::SERVERBOUND_PLAY
+            .iter()
+            .position(|&mapped| i32::from(mapped) == sb::play::PLAYER_ACTION.0)
+            .and_then(|id| i32::try_from(id).ok())
+            .unwrap_or(-1);
+        let mapped = |input| server(action, input).ok().flatten().map(|(_, out)| out);
+        assert_eq!(mapped(&[5, 9]), Some(vec![5, 9]));
+        assert_eq!(mapped(&[6, 9]), Some(vec![7, 9]));
     }
 
     #[test]
     fn cushion_colour_becomes_the_carpet_of_an_item_display() {
+        if t::LAYOUT_26_3 {
+            return;
+        }
         // Index 0 byte 1, index 8 dye colour 14 (red), end.
         let input = [4, 0, 0, 1, 8, 43, 14, 0xff];
         let mut expected = vec![4, 0, 0, 1, ITEM_DISPLAY_ITEM, 7, 1];
@@ -889,6 +1167,9 @@ mod tests {
 
     #[test]
     fn cushion_spawns_as_an_item_display() {
+        if t::LAYOUT_26_3 {
+            return;
+        }
         let cushion = i32::from(EntityType::CUSHION.id);
         let display = i32::from(EntityType::ITEM_DISPLAY.id);
         assert_eq!(
@@ -913,7 +1194,7 @@ mod tests {
             out.extend([0, 0]);
             out
         };
-        let (hover, shown) = (text("cushion"), text("minecraft:item_display"));
+        let (hover, shown) = (text("frostbite"), text("minecraft:zombie"));
         // Objective "o", create, title, render type 0, no number format.
         let mut input = vec![1, b'o', 0];
         input.extend(&hover);
@@ -964,6 +1245,9 @@ mod tests {
 
     #[test]
     fn particles_packet_is_reordered() {
+        if t::LAYOUT_26_3 {
+            return;
+        }
         // Particle 0 without options, flags, position and spread, three speeds, count 3, type 1.
         let mut input = vec![0, 1, 0];
         input.extend([4; 36]);
@@ -979,14 +1263,19 @@ mod tests {
 
     #[test]
     fn swing_becomes_punch() {
-        assert_eq!(
-            server(t::SWING, &[1]),
-            Ok(Some((sb::play::PUNCH.0, Vec::new())))
-        );
+        if let Some(swing) = t::SWING {
+            assert_eq!(
+                server(swing, &[1]),
+                Ok(Some((sb::play::PUNCH.0, Vec::new())))
+            );
+        }
     }
 
     #[test]
     fn teleport_confirmation_is_padded() {
+        if t::LAYOUT_26_3 {
+            return;
+        }
         let mut expected = vec![7];
         expected.extend([0; 32]);
         assert_eq!(

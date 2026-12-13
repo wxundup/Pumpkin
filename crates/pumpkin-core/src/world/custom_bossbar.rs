@@ -52,7 +52,7 @@ impl CustomBossbar {
         nbt.put(
             "Name",
             data.title
-                .to_nbt_tag_for_version(&JavaMinecraftVersion::V_26_3),
+                .to_nbt_tag_for_version(&JavaMinecraftVersion::V_26_4),
         );
         if self.visible {
             nbt.put_bool("Visible", true);

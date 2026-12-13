@@ -86,6 +86,15 @@ pub fn serialize_java_packet(
                 .ok()?;
             Some(buf.into())
         }
+        ClientboundPacket::LoginCApplyOptions(data) => {
+            let p = pumpkin_protocol::java::client::login::CApplyOptions {
+                options: data.options.try_into().ok()?,
+            };
+            let mut buf = Vec::new();
+            pumpkin_core::net::java::JavaClient::write_packet_for_version(&p, version, &mut buf)
+                .ok()?;
+            Some(buf.into())
+        }
         ClientboundPacket::LoginCLoginDisconnect(data) => {
             let p = pumpkin_protocol::java::client::login::CLoginDisconnect {
                 json_reason: data.json_reason.clone(),
@@ -129,6 +138,23 @@ pub fn serialize_java_packet(
                 pumpkin_util::text::TextComponent::text(data.action_bar.clone());
             let p = pumpkin_protocol::java::client::play::CActionBar {
                 action_bar: &component_action_bar,
+            };
+            let mut buf = Vec::new();
+            pumpkin_core::net::java::JavaClient::write_packet_for_version(&p, version, &mut buf)
+                .ok()?;
+            Some(buf.into())
+        }
+        ClientboundPacket::CAddEntityMotion(data) => {
+            let parsed_impulse: [f64; 3] = serde_json::from_str(&data.impulse).ok()?;
+            let p = pumpkin_protocol::java::client::play::CAddEntityMotion {
+                entity_id: VarInt(data.entity_id),
+                impulse: pumpkin_protocol::codec::lp_vector_3d::LpVector3d(
+                    pumpkin_util::math::vector3::Vector3::new(
+                        parsed_impulse[0],
+                        parsed_impulse[1],
+                        parsed_impulse[2],
+                    ),
+                ),
             };
             let mut buf = Vec::new();
             pumpkin_core::net::java::JavaClient::write_packet_for_version(&p, version, &mut buf)
@@ -413,6 +439,24 @@ pub fn serialize_java_packet(
                 color: data.color.try_into().ok()?,
                 label: &data.label,
                 duration_ms: data.duration_ms.try_into().ok()?,
+            };
+            let mut buf = Vec::new();
+            pumpkin_core::net::java::JavaClient::write_packet_for_version(&p, version, &mut buf)
+                .ok()?;
+            Some(buf.into())
+        }
+        ClientboundPacket::CGameTestRelativePos(data) => {
+            let p = pumpkin_protocol::java::client::play::CGameTestRelativePos {
+                absolute_pos: pumpkin_util::math::position::BlockPos::new(
+                    data.absolute_pos.0,
+                    data.absolute_pos.1,
+                    data.absolute_pos.2,
+                ),
+                relative_pos: pumpkin_util::math::position::BlockPos::new(
+                    data.relative_pos.0,
+                    data.relative_pos.1,
+                    data.relative_pos.2,
+                ),
             };
             let mut buf = Vec::new();
             pumpkin_core::net::java::JavaClient::write_packet_for_version(&p, version, &mut buf)
@@ -1870,6 +1914,18 @@ impl ToWitClientboundJava for pumpkin_protocol::java::client::config::CTransfer<
     }
 }
 
+impl ToWitClientboundJava for pumpkin_protocol::java::client::login::CApplyOptions {
+    fn to_wit(&self) -> Option<ClientboundPacket> {
+        Some({
+            ClientboundPacket::LoginCApplyOptions(
+                crate::pumpkin::plugin::java_packets::LoginCApplyOptions {
+                    options: self.options.try_into().ok()?,
+                },
+            )
+        })
+    }
+}
+
 impl ToWitClientboundJava for pumpkin_protocol::java::client::login::CLoginDisconnect {
     fn to_wit(&self) -> Option<ClientboundPacket> {
         Some({
@@ -1926,6 +1982,24 @@ impl ToWitClientboundJava for pumpkin_protocol::java::client::play::CActionBar<'
             ClientboundPacket::CActionBar(crate::pumpkin::plugin::java_packets::CActionBar {
                 action_bar: serde_json::to_string(&self.action_bar).unwrap_or_default(),
             })
+        })
+    }
+}
+
+impl ToWitClientboundJava for pumpkin_protocol::java::client::play::CAddEntityMotion {
+    fn to_wit(&self) -> Option<ClientboundPacket> {
+        Some({
+            ClientboundPacket::CAddEntityMotion(
+                crate::pumpkin::plugin::java_packets::CAddEntityMotion {
+                    entity_id: self.entity_id.0.try_into().ok()?,
+                    impulse: serde_json::to_string(&[
+                        self.impulse.0.x,
+                        self.impulse.0.y,
+                        self.impulse.0.z,
+                    ])
+                    .unwrap_or_default(),
+                },
+            )
         })
     }
 }
@@ -2237,6 +2311,27 @@ impl ToWitClientboundJava for pumpkin_protocol::java::client::play::CGameTestHig
                     color: self.color.try_into().ok()?,
                     label: self.label.to_string(),
                     duration_ms: self.duration_ms.try_into().ok()?,
+                },
+            )
+        })
+    }
+}
+
+impl ToWitClientboundJava for pumpkin_protocol::java::client::play::CGameTestRelativePos {
+    fn to_wit(&self) -> Option<ClientboundPacket> {
+        Some({
+            ClientboundPacket::CGameTestRelativePos(
+                crate::pumpkin::plugin::java_packets::CGameTestRelativePos {
+                    absolute_pos: (
+                        self.absolute_pos.0.x,
+                        self.absolute_pos.0.y,
+                        self.absolute_pos.0.z,
+                    ),
+                    relative_pos: (
+                        self.relative_pos.0.x,
+                        self.relative_pos.0.y,
+                        self.relative_pos.0.z,
+                    ),
                 },
             )
         })
@@ -3024,6 +3119,9 @@ pub fn clientbound_java_any_to_wit(any: &dyn Any) -> Option<ClientboundPacket> {
     if let Some(p) = any.downcast_ref::<pumpkin_protocol::java::client::config::CTransfer>() {
         return p.to_wit();
     }
+    if let Some(p) = any.downcast_ref::<pumpkin_protocol::java::client::login::CApplyOptions>() {
+        return p.to_wit();
+    }
     if let Some(p) = any.downcast_ref::<pumpkin_protocol::java::client::login::CLoginDisconnect>() {
         return p.to_wit();
     }
@@ -3041,6 +3139,9 @@ pub fn clientbound_java_any_to_wit(any: &dyn Any) -> Option<ClientboundPacket> {
         return p.to_wit();
     }
     if let Some(p) = any.downcast_ref::<pumpkin_protocol::java::client::play::CActionBar>() {
+        return p.to_wit();
+    }
+    if let Some(p) = any.downcast_ref::<pumpkin_protocol::java::client::play::CAddEntityMotion>() {
         return p.to_wit();
     }
     if let Some(p) =
@@ -3122,6 +3223,11 @@ pub fn clientbound_java_any_to_wit(any: &dyn Any) -> Option<ClientboundPacket> {
     }
     if let Some(p) =
         any.downcast_ref::<pumpkin_protocol::java::client::play::CGameTestHighlightPos>()
+    {
+        return p.to_wit();
+    }
+    if let Some(p) =
+        any.downcast_ref::<pumpkin_protocol::java::client::play::CGameTestRelativePos>()
     {
         return p.to_wit();
     }
@@ -4049,36 +4155,16 @@ impl ToWitClientboundBedrock for pumpkin_protocol::bedrock::client::CPlayStatus 
     fn to_wit(&self) -> Option<BClientboundPacket> {
         Some({
             match self {
-            Self::LoginSuccess => BClientboundPacket::CPlayStatus(
-                crate::pumpkin::plugin::bedrock_packets::CPlayStatus::LoginSuccess,
-            ),
-            Self::OutdatedClient => BClientboundPacket::CPlayStatus(
-                crate::pumpkin::plugin::bedrock_packets::CPlayStatus::OutdatedClient,
-            ),
-            Self::OutdatedServer => BClientboundPacket::CPlayStatus(
-                crate::pumpkin::plugin::bedrock_packets::CPlayStatus::OutdatedServer,
-            ),
-            Self::PlayerSpawn => BClientboundPacket::CPlayStatus(
-                crate::pumpkin::plugin::bedrock_packets::CPlayStatus::PlayerSpawn,
-            ),
-            Self::InvalidTenant => BClientboundPacket::CPlayStatus(
-                crate::pumpkin::plugin::bedrock_packets::CPlayStatus::InvalidTenant,
-            ),
-            Self::EditionMismatchEduToVanilla => BClientboundPacket::CPlayStatus(
-                crate::pumpkin::plugin::bedrock_packets::CPlayStatus::EditionMismatchEduToVanilla,
-            ),
-            Self::EditionMismatchVanillaToEdu => BClientboundPacket::CPlayStatus(
-                crate::pumpkin::plugin::bedrock_packets::CPlayStatus::EditionMismatchVanillaToEdu,
-            ),
-            Self::ServerFullSubClient => BClientboundPacket::CPlayStatus(
-                crate::pumpkin::plugin::bedrock_packets::CPlayStatus::ServerFullSubClient,
-            ),
-            Self::EditorMismatchEditorToVanilla => BClientboundPacket::CPlayStatus(
-                crate::pumpkin::plugin::bedrock_packets::CPlayStatus::EditorMismatchEditorToVanilla,
-            ),
-            Self::EditorMismatchVanillaToEditor => BClientboundPacket::CPlayStatus(
-                crate::pumpkin::plugin::bedrock_packets::CPlayStatus::EditorMismatchVanillaToEditor,
-            ),
+            Self::LoginSuccess => BClientboundPacket::CPlayStatus(crate::pumpkin::plugin::bedrock_packets::CPlayStatus::LoginSuccess),
+            Self::OutdatedClient => BClientboundPacket::CPlayStatus(crate::pumpkin::plugin::bedrock_packets::CPlayStatus::OutdatedClient),
+            Self::OutdatedServer => BClientboundPacket::CPlayStatus(crate::pumpkin::plugin::bedrock_packets::CPlayStatus::OutdatedServer),
+            Self::PlayerSpawn => BClientboundPacket::CPlayStatus(crate::pumpkin::plugin::bedrock_packets::CPlayStatus::PlayerSpawn),
+            Self::InvalidTenant => BClientboundPacket::CPlayStatus(crate::pumpkin::plugin::bedrock_packets::CPlayStatus::InvalidTenant),
+            Self::EditionMismatchEduToVanilla => BClientboundPacket::CPlayStatus(crate::pumpkin::plugin::bedrock_packets::CPlayStatus::EditionMismatchEduToVanilla),
+            Self::EditionMismatchVanillaToEdu => BClientboundPacket::CPlayStatus(crate::pumpkin::plugin::bedrock_packets::CPlayStatus::EditionMismatchVanillaToEdu),
+            Self::ServerFullSubClient => BClientboundPacket::CPlayStatus(crate::pumpkin::plugin::bedrock_packets::CPlayStatus::ServerFullSubClient),
+            Self::EditorMismatchEditorToVanilla => BClientboundPacket::CPlayStatus(crate::pumpkin::plugin::bedrock_packets::CPlayStatus::EditorMismatchEditorToVanilla),
+            Self::EditorMismatchVanillaToEditor => BClientboundPacket::CPlayStatus(crate::pumpkin::plugin::bedrock_packets::CPlayStatus::EditorMismatchVanillaToEditor),
         }
         })
     }

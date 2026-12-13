@@ -89,8 +89,7 @@ impl HostEntity for PluginHostState {
 
     fn get_type(&mut self, entity: Resource<Entity>) -> wasmtime::Result<entity_types::EntityType> {
         let entity = self.get(&entity)?;
-        let original_name = entity.get_entity().entity_type.resource_name;
-        to_wit_entity_type(original_name)
+        to_wit_entity_type(entity.get_entity().entity_type)
     }
 
     fn get_position(&mut self, entity: Resource<Entity>) -> wasmtime::Result<Position> {
@@ -990,22 +989,34 @@ impl crate::pumpkin::plugin::world::HostEntityWithStore<PluginHostState>
     }
 }
 
-pub(crate) fn to_wit_entity_type(name: &str) -> wasmtime::Result<entity_types::EntityType> {
-    let name = name.strip_prefix("minecraft:").unwrap_or(name);
-    let index = pumpkin_data::entity::EntityType::ALL
-        .binary_search_by_key(&name, |e| e.resource_name)
-        .map_err(|_| wasmtime::Error::msg(format!("Unknown entity type: {name}")))?;
+pub(crate) fn to_wit_entity_type(
+    entity_type: &pumpkin_data::entity::EntityType,
+) -> wasmtime::Result<entity_types::EntityType> {
+    use pumpkin_data::entity::EntityType;
 
-    // SAFETY: The WIT enum is generated with variants matching EntityType::ALL in alphabetical order.
+    // API 0.1 has no case for what 26.4 added.
+    let entity_type = match entity_type.id {
+        id if id == EntityType::FROSTBITE.id => &EntityType::ZOMBIE,
+        id if id == EntityType::ICE_BALL.id => &EntityType::SNOWBALL,
+        _ => entity_type,
+    };
+    let index = crate::names::ENTITY_TYPES
+        .iter()
+        .position(|known| known.is_some_and(|known| known.id == entity_type.id))
+        .ok_or_else(|| {
+            wasmtime::Error::msg(format!(
+                "Unknown entity type: {}",
+                entity_type.resource_name
+            ))
+        })?;
+
+    // SAFETY: `ENTITY_TYPES` has one entry for each case of the WIT enum, in order.
     Ok(unsafe { std::mem::transmute::<u8, entity_types::EntityType>(index as u8) })
 }
 
 pub(crate) fn from_wit_entity_type(
     entity_type: entity_types::EntityType,
 ) -> wasmtime::Result<&'static pumpkin_data::entity::EntityType> {
-    let index = entity_type as usize;
-    pumpkin_data::entity::EntityType::ALL
-        .get(index)
-        .copied()
-        .ok_or_else(|| wasmtime::Error::msg(format!("Invalid entity type index: {index}")))
+    crate::names::ENTITY_TYPES[entity_type as usize]
+        .ok_or_else(|| wasmtime::Error::msg(format!("Unknown entity type: {entity_type:?}")))
 }
