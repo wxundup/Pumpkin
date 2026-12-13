@@ -5049,9 +5049,24 @@ impl Player {
         self.set_experience_points(points);
     }
 
+    /// Resends the inventory after a plugin cancelled an action the client already predicted.
+    pub fn resync_inventory(&self) {
+        self.player_screen_handler
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .sync_state();
+    }
+
+    /// Takes back an item use the client predicted, including the eating animation.
+    pub(crate) fn undo_predicted_use(&self) {
+        self.living_entity.clear_active_hand();
+        self.resync_inventory();
+    }
+
     // --- Item Cooldown System ---
+    /// Cooldown groups of items are keyed by the registry name without its namespace.
     pub fn set_item_cooldown(&self, item_id: &str, ticks: i32) {
-        self.start_cooldown(item_id.to_string(), ticks);
+        self.start_cooldown(item_id.trim_start_matches("minecraft:").to_string(), ticks);
     }
 
     pub fn get_item_cooldown(&self, item_id: &str) -> Option<i32> {
@@ -5059,7 +5074,7 @@ impl Player {
             .item_cooldowns
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
-        if let Some(cooldown) = cooldowns.get(item_id) {
+        if let Some(cooldown) = cooldowns.get(item_id.trim_start_matches("minecraft:")) {
             let current_tick = self.tick_counter.load(Ordering::Relaxed);
             let elapsed = current_tick - cooldown.start_tick;
             if elapsed < cooldown.duration {
@@ -5070,7 +5085,7 @@ impl Player {
     }
 
     pub fn has_item_cooldown(&self, item_id: &str) -> bool {
-        self.is_on_cooldown(item_id)
+        self.is_on_cooldown(item_id.trim_start_matches("minecraft:"))
     }
 
     // --- Tab List & Display Names ---

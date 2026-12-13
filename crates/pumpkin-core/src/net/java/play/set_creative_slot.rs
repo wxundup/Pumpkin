@@ -26,6 +26,8 @@ impl JavaClient {
             creative_event = server.plugin_manager.fire_blocking(&server, creative_event);
         }
         if creative_event.cancelled {
+            // The client already placed the item.
+            player.resync_inventory();
             return Ok(());
         }
 

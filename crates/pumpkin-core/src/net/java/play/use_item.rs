@@ -73,23 +73,25 @@ impl JavaClient {
         } else {
             player.rotation()
         };
-        Self::prepare_hand_item_for_use(player, hand, &mut item_in_hand);
-
-        if !Self::should_continue_use_after_fish_event(server, player, hand, item_for_use) {
-            player.swing_for_interaction(
-                hand,
-                crate::entity::player::interact_swing_duration(&stack_for_use),
-            );
-            return;
-        }
-
         send_cancellable_blocking! {{
             server;
             event;
             'after: {
+                Self::prepare_hand_item_for_use(player, hand, &mut item_in_hand);
+                if !Self::should_continue_use_after_fish_event(server, player, hand, item_for_use) {
+                    player.swing_for_interaction(
+                        hand,
+                        crate::entity::player::interact_swing_duration(&stack_for_use),
+                    );
+                    return;
+                }
                 server
                     .item_registry
                     .on_use_with_rotation(&stack_for_use, player, use_yaw, use_pitch, hand);
+            }
+            'cancelled: {
+                player.undo_predicted_use();
+                return;
             }
         }}
         player.swing_for_interaction(
