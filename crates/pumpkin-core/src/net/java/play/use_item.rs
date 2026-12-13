@@ -37,16 +37,6 @@ impl JavaClient {
             });
         }
 
-        let mut consume_event =
-            crate::plugin::api::events::player::player_item_consume::PlayerItemConsumeEvent::new(
-                player.clone(),
-                item_in_hand.item.registry_key.to_string(),
-            );
-        consume_event = server.plugin_manager.fire_blocking(server, consume_event);
-        if consume_event.cancelled {
-            return;
-        }
-
         let hit = player.world().clip(&pumpkin_world::clip::ClipContext::new(
             player.eye_position(),
             player.eye_position().add(

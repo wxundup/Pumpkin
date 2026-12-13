@@ -2237,6 +2237,8 @@ impl ToFromWasmEvent for PotionSplashEvent {
                 location: from_wasm_block_position(data.location),
                 potion_item: data.potion_item,
                 affected_entities: data.affected_entities,
+                thrower: None,
+                effects: Vec::new(),
                 cancelled: data.cancelled,
             },
             _ => panic!("unexpected event type"),

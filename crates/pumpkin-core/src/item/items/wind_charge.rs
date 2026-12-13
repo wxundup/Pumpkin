@@ -9,8 +9,8 @@ use pumpkin_data::statistic::StatisticCategory;
 
 use crate::entity::Entity;
 use crate::entity::EntityBase;
-use crate::entity::projectile::ThrownItemEntity;
 use crate::entity::projectile::wind_charge::{WIND_CHARGE_GRAVITY, WindChargeEntity};
+use crate::entity::projectile::{ThrownItemEntity, fire_launch_event};
 use crate::item::{ItemBehaviour, ItemMetadata};
 
 pub struct WindChargeItem;
@@ -49,6 +49,7 @@ impl ItemBehaviour for WindChargeItem {
         let world = player.world();
         let position = player.eye_position();
         let entity = Entity::new(world.clone(), position, &EntityType::WIND_CHARGE);
+        fire_launch_event(&entity, player.get_entity());
         let wind_charge = ThrownItemEntity::owned(entity, player.get_entity(), WIND_CHARGE_GRAVITY);
         wind_charge.shoot_from_rotation(player.get_entity(), pitch, yaw, 0.0, POWER, 1.0);
         world.spawn_entity(Arc::new(WindChargeEntity::new_normal(wind_charge)));

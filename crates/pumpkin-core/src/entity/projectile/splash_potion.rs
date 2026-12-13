@@ -359,6 +359,12 @@ impl EntityBase for SplashPotionEntity {
                     stack.item.registry_key.to_string(),
                     affected_ids,
                 );
+            event.thrower = self
+                .thrown
+                .owner
+                .get(&world)
+                .map(|owner| owner.get_entity().entity_uuid);
+            event.effects = effects.iter().map(|e| e.0.minecraft_name).collect();
             event = server.plugin_manager.fire_blocking(&server, event);
             if event.cancelled {
                 return;

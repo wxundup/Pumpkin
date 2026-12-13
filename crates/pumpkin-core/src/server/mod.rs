@@ -1017,7 +1017,12 @@ impl Server {
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .gamemode;
 
-        let (world, nbt) = self.load_player_world(&profile.id)?;
+        let session = self.player_data_storage.reserve(profile.id, false);
+        let (world, nbt) = if session.is_some() {
+            self.load_player_world(&profile.id)?
+        } else {
+            (self.worlds.load().first().cloned()?, None)
+        };
 
         let mut player = Player::new(
             client,
@@ -1027,6 +1032,14 @@ impl Server {
             gamemode,
         );
 
+        if session.is_none() {
+            player.kick(
+                DisconnectReason::Kicked,
+                &TextComponent::text("Your inventory is being edited. Please reconnect shortly."),
+            );
+            return None;
+        }
+        player.storage_session = session;
         if let Some(mut nbt_data) = nbt {
             player.read_nbt(&mut nbt_data);
             // The data file itself proves this is a returning player. Older Bedrock
@@ -1188,6 +1201,11 @@ impl Server {
             gamemode,
         );
         if persistent {
+            player.storage_session = Some(
+                self.player_data_storage
+                    .reserve(id, false)
+                    .ok_or_else(|| "Player inventory is being edited".to_string())?,
+            );
             let server = self.clone();
             player = self
                 .runtime

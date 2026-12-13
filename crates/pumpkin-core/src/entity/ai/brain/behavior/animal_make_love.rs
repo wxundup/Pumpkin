@@ -427,6 +427,7 @@ mod tests {
             None,
             1.0,
             false,
+            Default::default(),
         );
         let in_love = pig.mob_entity.is_in_love();
         world.level.shutdown().await;

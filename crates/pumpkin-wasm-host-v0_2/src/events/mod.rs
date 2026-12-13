@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use pumpkin_data::{Block, entity::EntityType};
+use pumpkin_data::{Block, entity::EntityType, item_stack::ItemStack};
 use pumpkin_inventory::screen_handler::ClickType;
 use pumpkin_protocol::java::server::play::ActionType;
 use pumpkin_util::{
@@ -131,6 +131,110 @@ macro_rules! impl_event_getter_setter {
 }
 
 impl pumpkin::plugin::event::HostEvent for PluginHostState {
+    fn cap_final_damage(
+        &mut self,
+        event: Resource<WasmEvent>,
+        amount: f32,
+        include_absorption: bool,
+    ) -> wasmtime::Result<Result<(), ()>> {
+        use pumpkin_core::plugin::events::entity::{EntityDamageByEntityEvent, EntityDamageEvent};
+        if !amount.is_finite() || amount < 0.0 {
+            return Ok(Err(()));
+        }
+        let Some(handle) = self.get_mut(&event)?.as_mut() else {
+            return Ok(Err(()));
+        };
+        let limits = if let Some(e) = handle.write::<EntityDamageEvent>() {
+            &mut e.limits
+        } else if let Some(e) = handle.write::<EntityDamageByEntityEvent>() {
+            &mut e.limits
+        } else {
+            return Ok(Err(()));
+        };
+        let cap = if include_absorption {
+            &mut limits.combined
+        } else {
+            &mut limits.health
+        };
+        *cap = Some(cap.map_or(amount, |previous| previous.min(amount)));
+        Ok(Ok(()))
+    }
+
+    fn get_damager_info(
+        &mut self,
+        event: Resource<WasmEvent>,
+    ) -> wasmtime::Result<Option<(String, i32)>> {
+        use pumpkin_core::plugin::events::entity::EntityDamageByEntityEvent;
+        Ok(self
+            .get_mut(&event)?
+            .as_ref()
+            .and_then(|handle| handle.read::<EntityDamageByEntityEvent>())
+            .and_then(|e| {
+                e.damager_type
+                    .map(|kind| (kind.resource_name.to_owned(), e.damager_age))
+            }))
+    }
+
+    fn get_anvil_result(
+        &mut self,
+        event: Resource<WasmEvent>,
+    ) -> wasmtime::Result<Option<Resource<pumpkin::plugin::item_stack::ItemStack>>> {
+        use pumpkin_core::plugin::events::inventory::PrepareAnvilEvent;
+        let stack = self
+            .get_mut(&event)?
+            .as_ref()
+            .and_then(|handle| handle.read::<PrepareAnvilEvent>())
+            .map(|e| e.result.clone())
+            .filter(|stack| !stack.is_empty());
+        stack
+            .map(|stack| self.add(Arc::new(tokio::sync::Mutex::new(stack))))
+            .transpose()
+    }
+
+    fn set_anvil_result(
+        &mut self,
+        event: Resource<WasmEvent>,
+        item: Option<Resource<pumpkin::plugin::item_stack::ItemStack>>,
+    ) -> wasmtime::Result<Result<(), ()>> {
+        use pumpkin_core::plugin::events::inventory::PrepareAnvilEvent;
+        let stack = match item {
+            Some(item) => self
+                .resource_table
+                .delete::<Arc<tokio::sync::Mutex<ItemStack>>>(Resource::new_own(item.rep()))?
+                .try_lock()?
+                .clone(),
+            None => ItemStack::EMPTY.clone(),
+        };
+        let Some(e) = self
+            .get_mut(&event)?
+            .as_mut()
+            .and_then(|handle| handle.write::<PrepareAnvilEvent>())
+        else {
+            return Ok(Err(()));
+        };
+        e.result = stack;
+        Ok(Ok(()))
+    }
+
+    fn get_splash_info(
+        &mut self,
+        event: Resource<WasmEvent>,
+    ) -> wasmtime::Result<Option<(Option<pumpkin::plugin::uuid::Uuid>, Vec<String>)>> {
+        use pumpkin_core::plugin::events::entity::PotionSplashEvent;
+        Ok(self
+            .get_mut(&event)?
+            .as_ref()
+            .and_then(|handle| handle.read::<PotionSplashEvent>())
+            .map(|e| {
+                (
+                    e.thrower
+                        .as_ref()
+                        .map(<pumpkin::plugin::uuid::Uuid as crate::uuid::UuidExt>::to_wit),
+                    e.effects.iter().map(ToString::to_string).collect(),
+                )
+            }))
+    }
+
     fn drop(&mut self, rep: Resource<WasmEvent>) -> wasmtime::Result<()> {
         self.drop(rep)
     }

@@ -17,7 +17,7 @@ use pumpkin_data::{item_stack::ItemStack, screen::WindowType};
 use crate::{
     player::player_inventory::PlayerInventory,
     screen_handler::{InventoryPlayer, ScreenHandler, ScreenHandlerBehaviour},
-    slot::NormalSlot,
+    slot::{ArmorSlot, NormalSlot, Slot},
 };
 
 /// Creates a generic 9x3 container (single chest).
@@ -114,6 +114,7 @@ pub struct GenericContainerScreenHandler {
     /// Whether the opener is in spectator mode.
     pub is_spectator: bool,
     viewer_registered: bool,
+    storage_save: Option<Box<dyn FnOnce() + Send + Sync>>,
     /// Core screen handler behavior (slots, sync ID, listeners).
     behaviour: ScreenHandlerBehaviour,
 }
@@ -126,11 +127,11 @@ impl GenericContainerScreenHandler {
         spectator: bool,
     ) -> Self {
         Self::new(
-            WindowType::Generic9x4,
+            WindowType::Generic9x6,
             sync_id,
             viewer,
             target,
-            4,
+            6,
             9,
             spectator,
         )
@@ -161,6 +162,7 @@ impl GenericContainerScreenHandler {
             columns,
             is_spectator,
             viewer_registered: !is_spectator,
+            storage_save: None,
             behaviour: ScreenHandlerBehaviour::new(sync_id, Some(screen_type)),
         };
 
@@ -168,10 +170,38 @@ impl GenericContainerScreenHandler {
             handler.inventory.on_open();
         }
 
-        if screen_type == WindowType::Generic9x4
+        if screen_type == WindowType::Generic9x6
             && handler.inventory.as_any().is::<PlayerInventory>()
         {
             handler.add_player_slots(&handler.inventory.clone());
+            for (offset, slot) in
+                crate::player::player_screen_handler::PlayerScreenHandler::EQUIPMENT_SLOT_ORDER
+                    .into_iter()
+                    .enumerate()
+            {
+                handler.add_slot(Arc::new(ArmorSlot::new(
+                    handler.inventory.clone(),
+                    39 - offset,
+                    slot,
+                )));
+            }
+            handler.add_slot(Arc::new(NormalSlot::new(
+                handler.inventory.clone(),
+                PlayerInventory::OFF_HAND_SLOT,
+            )));
+            let padding = Arc::new(crate::inventory::SimpleInventory::new(13));
+            for index in 0..13 {
+                let icon = if index == 12 {
+                    &pumpkin_data::item::Item::ENDER_CHEST
+                } else {
+                    &pumpkin_data::item::Item::GRAY_STAINED_GLASS_PANE
+                };
+                padding.set_stack(index, ItemStack::new(1, icon));
+                handler.add_slot(Arc::new(StoragePadding(NormalSlot::new(
+                    padding.clone(),
+                    index,
+                ))));
+            }
         } else {
             handler.add_inventory_slots();
         }
@@ -179,6 +209,10 @@ impl GenericContainerScreenHandler {
         handler.add_player_slots(&player_inventory);
 
         handler
+    }
+
+    pub fn save_storage_on_close(&mut self, save: impl FnOnce() + Send + Sync + 'static) {
+        self.storage_save = Some(Box::new(save));
     }
 
     /// Adds slots for the container's inventory grid.
@@ -191,6 +225,29 @@ impl GenericContainerScreenHandler {
                 )));
             }
         }
+    }
+}
+
+struct StoragePadding(NormalSlot);
+
+impl Slot for StoragePadding {
+    fn get_inventory(&self) -> Arc<dyn Inventory> {
+        self.0.get_inventory()
+    }
+    fn get_index(&self) -> usize {
+        self.0.get_index()
+    }
+    fn set_id(&self, id: usize) {
+        self.0.set_id(id);
+    }
+    fn mark_dirty(&self) {
+        self.0.mark_dirty();
+    }
+    fn can_insert(&self, _: &ItemStack) -> bool {
+        false
+    }
+    fn can_take_items(&self, _: &dyn InventoryPlayer) -> bool {
+        false
     }
 }
 
@@ -213,6 +270,9 @@ impl ScreenHandler for GenericContainerScreenHandler {
 
     fn on_closed(&mut self, player: &dyn InventoryPlayer) {
         self.default_on_closed(player);
+        if let Some(save) = self.storage_save.take() {
+            save();
+        }
         if std::mem::take(&mut self.viewer_registered) {
             self.inventory.on_close();
         }
@@ -222,12 +282,12 @@ impl ScreenHandler for GenericContainerScreenHandler {
     ///
     /// - From container: Move to player inventory (end first)
     /// - From player inventory: Move to container (start first)
-    fn quick_move(&mut self, _player: &dyn InventoryPlayer, slot_index: i32) -> ItemStack {
+    fn quick_move(&mut self, player: &dyn InventoryPlayer, slot_index: i32) -> ItemStack {
         let mut stack_left = ItemStack::EMPTY.clone();
         // Assuming bounds check passed for slot_index by caller or within quick_move spec
         let slot = self.get_behaviour().slots[slot_index as usize].clone();
 
-        if slot.has_stack() {
+        if slot.has_stack() && slot.can_take_items(player) {
             let mut slot_stack = slot.get_stack();
             stack_left = slot_stack.clone();
 

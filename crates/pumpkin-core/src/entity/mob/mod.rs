@@ -2581,6 +2581,7 @@ pub trait Mob: EntityBase + Send + Sync {
         cause: Option<&dyn EntityBase>,
         damage: f32,
         true_damage: bool,
+        limits: crate::plugin::events::entity::DamageLimits,
     ) {
         if self.as_animal().is_some() {
             self.get_mob_entity().reset_love_ticks();
@@ -2593,6 +2594,7 @@ pub trait Mob: EntityBase + Send + Sync {
             cause,
             damage,
             true_damage,
+            limits,
         );
     }
 

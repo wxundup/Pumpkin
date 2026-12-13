@@ -385,12 +385,21 @@ impl ToFromWasmEvent for PrepareAnvilEvent {
         })
     }
 
+    fn apply_wasm_event(&mut self, event: Event, state: &mut PluginHostState) {
+        cleanup_event(&event, state);
+        if let Event::PrepareAnvilEvent(data) = event {
+            self.rename_text = data.rename_text;
+            self.repair_cost = data.repair_cost;
+        }
+    }
+
     fn from_wasm_event(event: Event, state: &mut PluginHostState) -> Self {
         match event {
             Event::PrepareAnvilEvent(data) => Self {
                 player: consume_player(state, &data.player),
                 rename_text: data.rename_text,
                 repair_cost: data.repair_cost,
+                result: pumpkin_data::item_stack::ItemStack::EMPTY.clone(),
             },
             _ => panic!("unexpected event type"),
         }

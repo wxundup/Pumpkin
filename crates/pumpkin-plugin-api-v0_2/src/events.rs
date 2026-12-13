@@ -31,6 +31,7 @@ use std::{fmt, marker::PhantomData, sync::Arc};
 pub use crate::host::event::{Event, EventPriority, EventType};
 use crate::{
     Context, Server,
+    host::{item_stack::ItemStack, uuid::Uuid},
     registry::{LocalBoxFuture, Registry},
 };
 
@@ -83,6 +84,59 @@ pub struct EventRef<'a, E> {
     event: &'a Event,
     _kind: PhantomData<fn() -> E>,
 }
+
+impl EventRef<'_, EntityDamageByEntityEvent> {
+    /// Returns the direct damage source's type and age at impact.
+    pub fn damager_info(&self) -> Option<(String, i32)> {
+        self.event.get_damager_info()
+    }
+}
+
+impl EventRef<'_, PrepareAnvilEvent> {
+    /// Returns the item the anvil offers, or `None` when there is no result.
+    pub fn result(&self) -> Option<ItemStack> {
+        self.event.get_anvil_result()
+    }
+
+    /// Replaces the item the anvil offers. `None` clears it.
+    ///
+    /// # Errors
+    /// Returns an error for read-only events.
+    pub fn set_result(&self, item: Option<ItemStack>) -> Result<(), EventAccessError> {
+        self.event
+            .set_anvil_result(item)
+            .map_err(|()| EventAccessError)
+    }
+}
+
+impl EventRef<'_, PotionSplashEvent> {
+    /// Returns the thrower and the effect names of the potion.
+    pub fn splash_info(&self) -> Option<(Option<Uuid>, Vec<String>)> {
+        self.event.get_splash_info()
+    }
+}
+
+macro_rules! damage_limits {
+    ($kind:ty) => {
+        impl EventRef<'_, $kind> {
+            /// Caps final damage to health, optionally including absorption.
+            ///
+            /// # Errors
+            /// Returns an error for invalid amounts or read-only events.
+            pub fn cap_final_damage(
+                &self,
+                amount: f32,
+                include_absorption: bool,
+            ) -> Result<(), EventAccessError> {
+                self.event
+                    .cap_final_damage(amount, include_absorption)
+                    .map_err(|()| EventAccessError)
+            }
+        }
+    };
+}
+damage_limits!(EntityDamageEvent);
+damage_limits!(EntityDamageByEntityEvent);
 
 impl<'a, E: EventKind> EventRef<'a, E> {
     fn new(event: &'a Event) -> Self {

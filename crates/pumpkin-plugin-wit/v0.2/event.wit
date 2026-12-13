@@ -2501,6 +2501,16 @@ interface event {
         get-chunk-send: func() -> result<chunk-send-event>;
         set-chunk-send: func(data: chunk-send-event) -> result;
 
+        /// Caps damage after defences. Including absorption limits the sum of absorbed and lost health.
+        cap-final-damage: func(amount: f32, include-absorption: bool) -> result;
+        /// The item an anvil offers. Empty when there is no result.
+        get-anvil-result: func() -> option<item-stack>;
+        /// Replaces the item an anvil offers. None clears the result.
+        set-anvil-result: func(item: option<item-stack>) -> result;
+        /// The thrower and effect names of a splash potion.
+        get-splash-info: func() -> option<tuple<option<uuid>, list<string>>>;
+        /// Direct source type and age in ticks at impact, even after it has been removed.
+        get-damager-info: func() -> option<tuple<string, s32>>;
         get-entity-damage: func() -> result<entity-damage-event>;
         set-entity-damage: func(data: entity-damage-event) -> result;
 

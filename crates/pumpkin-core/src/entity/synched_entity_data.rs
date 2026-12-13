@@ -167,37 +167,54 @@ impl SynchedEntityData {
     /// Serializes the values that changed since the last [`Self::clear_dirty`], or
     /// `None` when nothing changed.
     pub fn pack_dirty_for_version(&self, version: &JavaMinecraftVersion) -> Option<Box<[u8]>> {
-        if !self.is_dirty.load(Ordering::Acquire) {
+        self.pack_with_mask(version, true, false).map(|p| p.0)
+    }
+
+    pub(crate) fn pack_with_mask(
+        &self,
+        version: &JavaMinecraftVersion,
+        dirty: bool,
+        mask: bool,
+    ) -> Option<(Box<[u8]>, Option<Box<[u8]>>)> {
+        if dirty && !self.is_dirty.load(Ordering::Acquire) {
             return None;
         }
-
         let items = self
             .items
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
         let mut buf = Vec::new();
-        let mut has_any = false;
-
+        let mut health = None;
         for item in items.values() {
-            if item.dirty {
-                let before_len = buf.len();
-                if item
-                    .serializer
-                    .write(item.tracked.id, item.tracked.r#type, &mut buf, version)
-                    .is_ok()
-                    && buf.len() > before_len
-                {
-                    has_any = true;
-                }
+            if if dirty { !item.dirty } else { item.is_default } {
+                continue;
+            }
+            let start = buf.len();
+            if item
+                .serializer
+                .write(item.tracked.id, item.tracked.r#type, &mut buf, version)
+                .is_err()
+            {
+                buf.truncate(start);
+                continue;
+            }
+            if mask
+                && item.tracked == pumpkin_data::tracked_data::living_entity::DATA_HEALTH_ID
+                && buf.len() >= start + size_of::<f32>()
+            {
+                health = Some(buf.len() - size_of::<f32>()..buf.len());
             }
         }
-
-        if !has_any {
+        if buf.is_empty() {
             return None;
         }
-
         buf.put_u8(255);
-        Some(buf.into_boxed_slice())
+        let masked = health.map(|range| {
+            let mut copy = buf.clone();
+            copy[range].copy_from_slice(&20.0f32.to_be_bytes());
+            copy.into_boxed_slice()
+        });
+        Some((buf.into_boxed_slice(), masked))
     }
 
     /// Marks every value as sent.
@@ -218,33 +235,7 @@ impl SynchedEntityData {
         &self,
         version: &JavaMinecraftVersion,
     ) -> Option<Box<[u8]>> {
-        let items = self
-            .items
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner);
-        let mut buf = Vec::new();
-        let mut has_any = false;
-
-        for item in items.values() {
-            if !item.is_default {
-                let before_len = buf.len();
-                if item
-                    .serializer
-                    .write(item.tracked.id, item.tracked.r#type, &mut buf, version)
-                    .is_ok()
-                    && buf.len() > before_len
-                {
-                    has_any = true;
-                }
-            }
-        }
-
-        if !has_any {
-            return None;
-        }
-
-        buf.put_u8(255);
-        Some(buf.into_boxed_slice())
+        self.pack_with_mask(version, false, false).map(|p| p.0)
     }
 }
 

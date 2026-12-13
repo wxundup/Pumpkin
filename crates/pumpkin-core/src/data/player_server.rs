@@ -21,15 +21,54 @@ pub struct ServerPlayerData {
     storage: Arc<PlayerDataStorage>,
     save_interval: Duration,
     last_save: AtomicCell<Instant>,
+    sessions: std::sync::Mutex<
+        std::collections::HashMap<uuid::Uuid, std::sync::Weak<PlayerStorageSession>>,
+    >,
+}
+
+pub(crate) struct PlayerStorageSession {
+    editing: bool,
 }
 
 impl ServerPlayerData {
+    pub(crate) fn reserve(
+        &self,
+        id: uuid::Uuid,
+        editing: bool,
+    ) -> Option<Arc<PlayerStorageSession>> {
+        let mut sessions = self
+            .sessions
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        if let Some(session) = sessions.get(&id).and_then(std::sync::Weak::upgrade) {
+            return (!editing && !session.editing).then_some(session);
+        }
+        if sessions.len() > 1024 {
+            sessions.retain(|_, v| v.strong_count() > 0);
+        }
+        let session = Arc::new(PlayerStorageSession { editing });
+        sessions.insert(id, Arc::downgrade(&session));
+        Some(session)
+    }
+
+    pub fn open_offline_storage(&self, viewer: &Arc<Player>, id: uuid::Uuid, ender: bool) -> bool {
+        if !self.storage.is_save_enabled() {
+            return false;
+        }
+        let Some(session) = self.reserve(id, true) else {
+            return false;
+        };
+        let path = self.storage.get_player_data_path(&id);
+        super::offline_storage::open(viewer, id, ender, path, session)
+    }
+
     /// Creates a new `ServerPlayerData` with specified configuration.
     pub fn new(data_path: impl Into<PathBuf>, save_interval: Duration, enabled: bool) -> Self {
         Self {
             storage: Arc::new(PlayerDataStorage::new(data_path, enabled)),
             save_interval,
             last_save: AtomicCell::new(Instant::now()),
+            sessions: std::sync::Mutex::default(),
         }
     }
 
@@ -77,7 +116,7 @@ impl ServerPlayerData {
                     }
                     let mut nbt = NbtCompound::new();
                     player.write_nbt(&mut nbt);
-                    snapshots.push((player.gameprofile.id, nbt));
+                    snapshots.push((player.gameprofile.id, nbt, player.storage_session.clone()));
                 }
             }
 
@@ -89,7 +128,7 @@ impl ServerPlayerData {
             // The tick runs on a simulation thread with no Tokio context, so use the
             // server's runtime handle instead of `tokio::task::spawn_blocking`.
             server.runtime.spawn_blocking(move || {
-                for (uuid, nbt) in snapshots {
+                for (uuid, nbt, _session) in snapshots {
                     if let Err(e) = storage.save_player_data(&uuid, nbt) {
                         error!("Failed to save player data for {uuid}: {e}");
                     }

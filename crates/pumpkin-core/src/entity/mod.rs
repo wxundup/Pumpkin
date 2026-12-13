@@ -4684,9 +4684,30 @@ impl Entity {
         }
     }
 
-    fn send_java_metadata_packet(&self, world: &World, packet: &CSetEntityMetadata) {
+    pub(crate) fn broadcast_player_metadata<'a>(
+        packet: &CSetEntityMetadata,
+        masked: &CSetEntityMetadata,
+        players: impl Iterator<Item = &'a Arc<Player>> + Clone,
+    ) {
+        let hide = |p: &&Arc<Player>| {
+            p.entity_id() != packet.entity_id.0 && p.hide_player_health.load(Ordering::Relaxed)
+        };
+        World::broadcast_java_players(packet, players.clone().filter(|p| !hide(p)));
+        World::broadcast_java_players(masked, players.filter(hide));
+    }
+
+    fn send_java_metadata_packet(
+        &self,
+        world: &World,
+        packet: &CSetEntityMetadata,
+        masked: Option<&CSetEntityMetadata>,
+    ) {
         if let Some(tracked) = world.entity_tracker.get_tracked_entity(self.entity_id) {
-            tracked.send_to_tracking_players(packet, world);
+            if let Some(masked) = masked {
+                tracked.send_player_metadata(packet, masked);
+            } else {
+                tracked.send_to_tracking_players(packet, world);
+            }
             if let Some(player) = tracked.entity.get_player() {
                 player.try_send_client_packet(packet);
             } else if self.entity_type == &EntityType::PLAYER
@@ -4697,16 +4718,18 @@ impl Entity {
         } else {
             let players = world.players.load();
             let chunk_pos = self.chunk_pos.load();
-            World::broadcast_java_players(
-                packet,
-                players.iter().filter(|player| {
-                    player.entity_id() == self.entity_id
-                        || player
-                            .watched_section
-                            .load()
-                            .is_within_distance(chunk_pos.x, chunk_pos.y)
-                }),
-            );
+            let recipients = players.iter().filter(|player| {
+                player.entity_id() == self.entity_id
+                    || player
+                        .watched_section
+                        .load()
+                        .is_within_distance(chunk_pos.x, chunk_pos.y)
+            });
+            if let Some(masked) = masked {
+                Self::broadcast_player_metadata(packet, masked, recipients);
+            } else {
+                World::broadcast_java_players(packet, recipients);
+            }
         }
     }
 
@@ -4726,7 +4749,7 @@ impl Entity {
         if !buf.is_empty() {
             buf.put_u8(255);
             let packet = CSetEntityMetadata::new(self.entity_id.into(), buf.into());
-            self.send_java_metadata_packet(&world, &packet);
+            self.send_java_metadata_packet(&world, &packet, None);
         }
 
         if let Some(bedrock_meta) = bedrock_meta {
@@ -4754,10 +4777,18 @@ impl Entity {
             return;
         }
 
-        let version = CURRENT_MC_VERSION;
-        if let Some(buf) = self.synched_data.pack_dirty_for_version(&version) {
+        self.send_sync_values(&world, true);
+    }
+
+    fn send_sync_values(&self, world: &World, dirty: bool) {
+        if let Some((buf, hidden)) = self.synched_data.pack_with_mask(
+            &CURRENT_MC_VERSION,
+            dirty,
+            self.entity_type == &EntityType::PLAYER,
+        ) {
             let packet = CSetEntityMetadata::new(self.entity_id.into(), buf);
-            self.send_java_metadata_packet(&world, &packet);
+            let masked = hidden.map(|data| CSetEntityMetadata::new(self.entity_id.into(), data));
+            self.send_java_metadata_packet(world, &packet, masked.as_ref());
         }
         self.synched_data.clear_dirty();
     }
@@ -4771,15 +4802,7 @@ impl Entity {
     /// again even though nothing became dirty on our side.
     pub fn refresh_synced_data(&self) {
         let world = self.world.load();
-        let version = CURRENT_MC_VERSION;
-        if let Some(buf) = self
-            .synched_data
-            .get_non_default_values_for_version(&version)
-        {
-            let packet = CSetEntityMetadata::new(self.entity_id.into(), buf);
-            self.send_java_metadata_packet(&world, &packet);
-        }
-        self.synched_data.clear_dirty();
+        self.send_sync_values(&world, false);
     }
 
     pub fn set_pose(&self, pose: EntityPose) {

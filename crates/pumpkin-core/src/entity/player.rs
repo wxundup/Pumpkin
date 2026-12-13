@@ -21,6 +21,7 @@ use crate::entity::ai::brain::memory::codec::{block_pos_from_tag, block_pos_to_t
 use crate::entity::attributes::{Modifier, ModifierOperation};
 use crate::entity::passive::abstract_horse::player_jump_pending_scale;
 use crate::plugin::api::events::enchantment::{EnchantItemEvent, PrepareItemEnchantEvent};
+use crate::plugin::api::events::inventory::prepare_anvil::PrepareAnvilEvent;
 use crate::world::scoreboard::{BedrockScoreboard, Scoreboard};
 use advancement::PlayerAdvancement;
 use arc_swap::ArcSwap;
@@ -262,6 +263,7 @@ use pumpkin_data::sound::{Sound, SoundCategory};
 use pumpkin_data::statistic::StatisticCategory;
 use pumpkin_data::tag::Taggable;
 use pumpkin_data::{Block, BlockState, Enchantment, screen::WindowType, tag, translation};
+use pumpkin_inventory::anvil::AnvilScreenHandler;
 use pumpkin_inventory::mount_screen_handler::MountScreenHandler;
 use pumpkin_inventory::player::{
     player_inventory::PlayerInventory, player_screen_handler::PlayerScreenHandler,
@@ -602,6 +604,7 @@ pub struct Player {
     pub living_entity: LivingEntity,
     /// The player's game profile information, including their username and UUID.
     pub gameprofile: GameProfile,
+    pub(crate) storage_session: Option<Arc<crate::data::player_server::PlayerStorageSession>>,
     /// The client connection associated with the player.
     pub client: Arc<ClientPlatform>,
     /// The player's inventory.
@@ -681,8 +684,10 @@ pub struct Player {
     pub last_action_time: AtomicCell<Instant>,
     /// The ping in millis.
     pub ping: AtomicU32,
-    /// The amount of ticks since the player's last attack.
+    pub hide_player_health: AtomicBool,
+    pub block_mask: arc_swap::ArcSwapOption<crate::net::java::mask::BlockMask>,
     pub last_attack_strength: AtomicCell<f64>,
+    /// The amount of ticks since the player's last attack.
     pub last_attacked_ticks: AtomicU32,
     last_item_in_main_hand: Mutex<ItemStack>,
     /// The player's last known experience level.
@@ -988,6 +993,7 @@ impl Player {
                     .new_player_advancement(gameprofile.id),
             )),
             gameprofile,
+            storage_session: None,
             client,
             awaiting_teleport: Mutex::new(None),
             breath_manager: BreathManager::default(),
@@ -1041,6 +1047,8 @@ impl Player {
             )),
             last_action_time: AtomicCell::new(std::time::Instant::now()),
             ping: AtomicU32::new(0),
+            hide_player_health: AtomicBool::new(false),
+            block_mask: arc_swap::ArcSwapOption::empty(),
             last_attack_strength: AtomicCell::new(0.0),
             last_attacked_ticks: AtomicU32::new(0),
             last_item_in_main_hand: Mutex::new(ItemStack::EMPTY.clone()),
@@ -7474,16 +7482,6 @@ impl Player {
     pub fn on_rename_item(self: &Arc<Self>, packet: &SRenameItem<'_>) {
         self.update_last_action_time();
 
-        let prepare_event =
-            crate::plugin::api::events::inventory::prepare_anvil::PrepareAnvilEvent::new(
-                self.clone(),
-                packet.item_name.to_string(),
-                1,
-            );
-        if let Some(server) = self.world().server.upgrade() {
-            server.plugin_manager.fire_blocking(&server, prepare_event);
-        }
-
         let screen_handler_arc = self
             .current_screen_handler
             .lock()
@@ -7499,6 +7497,45 @@ impl Player {
         {
             anvil_handler.set_item_name(packet.item_name, self.has_infinite_materials());
         }
+        drop(screen_handler);
+        self.prepare_anvil(&screen_handler_arc);
+    }
+
+    /// Lets plugins replace the result the anvil just computed. The screen handler is unlocked
+    /// while the event runs, since handlers may read or close the inventory.
+    fn prepare_anvil(self: &Arc<Self>, screen_handler: &std::sync::Mutex<dyn ScreenHandler>) {
+        let with_anvil = |op: &mut dyn FnMut(&mut AnvilScreenHandler)| {
+            let mut handler = screen_handler
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            if let Some(anvil) = handler.as_any_mut().downcast_mut() {
+                op(anvil);
+            }
+        };
+        let mut event = None;
+        with_anvil(&mut |anvil| {
+            event = Some(PrepareAnvilEvent::new(
+                self.clone(),
+                anvil.item_name.clone().unwrap_or_default(),
+                anvil.get_cost().max(0) as u32,
+                anvil.inventory.get_stack(2),
+            ));
+        });
+        let (Some(event), Some(server)) = (event, self.world().server.upgrade()) else {
+            return;
+        };
+        let before = event.result.clone();
+        let result = server.plugin_manager.fire_blocking(&server, event).result;
+        if before.are_equal(&result) {
+            return;
+        }
+        with_anvil(&mut |anvil| {
+            anvil.inventory.set_stack(2, result.clone());
+            if result.is_empty() {
+                anvil.set_repair_cost(0);
+            }
+            anvil.send_content_updates();
+        });
     }
 
     pub fn open_handled_screen(
@@ -8109,6 +8146,13 @@ impl Player {
         }
 
         screen_handler.set_received_cursor_hash(packet.carried_item);
+        if window_type == Some(WindowType::Anvil) {
+            drop(screen_handler);
+            self.prepare_anvil(&screen_handler_arc);
+            screen_handler = screen_handler_arc
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+        }
         screen_handler.enable_sync();
 
         if not_in_sync {
