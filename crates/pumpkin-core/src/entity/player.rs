@@ -682,6 +682,7 @@ pub struct Player {
     /// The ping in millis.
     pub ping: AtomicU32,
     /// The amount of ticks since the player's last attack.
+    pub last_attack_strength: AtomicCell<f64>,
     pub last_attacked_ticks: AtomicU32,
     last_item_in_main_hand: Mutex<ItemStack>,
     /// The player's last known experience level.
@@ -1040,6 +1041,7 @@ impl Player {
             )),
             last_action_time: AtomicCell::new(std::time::Instant::now()),
             ping: AtomicU32::new(0),
+            last_attack_strength: AtomicCell::new(0.0),
             last_attacked_ticks: AtomicU32::new(0),
             last_item_in_main_hand: Mutex::new(ItemStack::EMPTY.clone()),
             client_loaded: AtomicBool::new(initially_loaded),
@@ -1749,6 +1751,7 @@ impl Player {
         } else {
             self.get_attack_cooldown_progress(f64::from(server.basic_config.tps), 0.5, attack_speed)
         };
+        self.last_attack_strength.store(attack_cooldown_progress);
         self.last_attacked_ticks.store(0, Ordering::Relaxed);
 
         if self.deflect_projectile(victim.as_ref()) {

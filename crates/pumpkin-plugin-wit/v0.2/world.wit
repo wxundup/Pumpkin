@@ -480,6 +480,7 @@ interface %world {
         get-eye-height: func() -> f32;
         get-eye-position: func() -> position;
 
+        merge-experience: func(source: borrow<entity>) -> bool;
         get-nearby-entities: func(x: f64, y: f64, z: f64) -> list<entity>;
 
         get-vehicle: func() -> option<entity>;

@@ -24,7 +24,7 @@ use super::{Entity, EntityBase, living::LivingEntity, player::Player, weak_slot:
 
 pub struct ExperienceOrbEntity {
     entity: Entity,
-    amount: u32,
+    amount: std::sync::Mutex<u32>,
     health: AtomicI32,
     orb_age: AtomicU32,
     following_player: WeakSlot<Player>,
@@ -34,11 +34,32 @@ impl ExperienceOrbEntity {
     const AIR_DRAG: f32 = 0.98;
     const DEFAULT_HEALTH: i32 = 5;
 
+    pub fn merge_experience(&self, source: &Self) -> bool {
+        let Ok(mut target) = self.amount.lock() else {
+            return false;
+        };
+        let Ok(mut other) = source.amount.try_lock() else {
+            return false;
+        };
+        let Some(sum) = target.checked_add(*other) else {
+            return false;
+        };
+        if *other == 0 || *target == 0 || sum > i32::MAX as u32 {
+            return false;
+        }
+        *target = sum;
+        *other = 0;
+        drop(other);
+        drop(target);
+        source.entity.remove();
+        true
+    }
+
     pub fn new(entity: Entity, amount: u32) -> Self {
         entity.yaw.store(rand::random::<f32>() * 360.0);
         Self {
             entity,
-            amount,
+            amount: std::sync::Mutex::new(amount),
             health: AtomicI32::new(Self::DEFAULT_HEALTH),
             orb_age: AtomicU32::new(0),
             following_player: WeakSlot::new(),
@@ -381,9 +402,13 @@ impl EntityBase for ExperienceOrbEntity {
             false
         };
         if can_pickup {
+            let xp = std::mem::take(&mut *self.amount.lock().unwrap_or_else(|e| e.into_inner()));
+            if xp == 0 {
+                return;
+            }
             player.living_entity.pickup(&self.entity, 1);
             self.entity.remove();
-            let amount = i32::try_from(self.amount).unwrap_or(i32::MAX);
+            let amount = i32::try_from(xp).unwrap_or(i32::MAX);
             let remaining = player.apply_mending_from_xp(amount);
             if remaining > 0 {
                 player.add_experience_points(remaining);

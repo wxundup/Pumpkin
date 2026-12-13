@@ -89,6 +89,23 @@ impl HostEntity for PluginHostState {
         Ok(Uuid::to_wit(&entity.get_entity().entity_uuid))
     }
 
+    fn merge_experience(
+        &mut self,
+        entity: Resource<Entity>,
+        source: Resource<Entity>,
+    ) -> wasmtime::Result<bool> {
+        use pumpkin_core::entity::experience_orb::ExperienceOrbEntity;
+        let target = self.get(&entity)?;
+        let source = self.get(&source)?;
+        let (Some(target), Some(source)) = (
+            target.cast_any().downcast_ref::<ExperienceOrbEntity>(),
+            source.cast_any().downcast_ref::<ExperienceOrbEntity>(),
+        ) else {
+            return Ok(false);
+        };
+        Ok(target.merge_experience(source))
+    }
+
     fn get_type(&mut self, entity: Resource<Entity>) -> wasmtime::Result<entity_types::EntityType> {
         let entity = self.get(&entity)?;
         let original_name = entity.get_entity().entity_type.resource_name;

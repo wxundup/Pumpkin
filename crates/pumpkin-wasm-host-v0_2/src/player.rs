@@ -1277,6 +1277,10 @@ impl pumpkin::plugin::player::HostPlayer for PluginHostState {
         Ok(player.config.load().locale.clone())
     }
 
+    fn get_last_attack_strength(&mut self, player: Resource<Player>) -> wasmtime::Result<f64> {
+        Ok(self.get(&player)?.last_attack_strength.load())
+    }
+
     fn get_ping(&mut self, player: Resource<Player>) -> wasmtime::Result<u32> {
         let player = self.get(&player)?;
         Ok(player.ping.load(Ordering::Relaxed))
