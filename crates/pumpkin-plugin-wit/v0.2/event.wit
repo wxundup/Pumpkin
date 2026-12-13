@@ -2509,6 +2509,9 @@ interface event {
         set-anvil-result: func(item: option<item-stack>) -> result;
         /// The stack an entity is about to pick up. Empty for entities such as experience orbs.
         get-pickup-item: func() -> option<item-stack>;
+        /// The raw slots a dragging click fills, with the count each one gets. Empty until the drag
+        /// ends, and none for clicks that aren't part of a drag.
+        get-click-drag: func() -> option<list<tuple<u32, u8>>>;
         /// The thrower and effect names of a splash potion.
         get-splash-info: func() -> option<tuple<option<uuid>, list<string>>>;
         /// Direct source type and age in ticks at impact, even after it has been removed.

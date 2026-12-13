@@ -1054,6 +1054,8 @@ interface player {
         close-inventory: async func ();
         /// Returns whether the player currently has an external container or GUI screen open.
         has-open-inventory: func () -> bool;
+        /// Returns the inventory behind the open container, or none when no container is open.
+        get-open-inventory: func () -> option<inventory>;
         /// Drops the item currently held in the player's main hand into the world.
         /// If `drop-all` is true, drops the entire stack; otherwise drops a single item.
         drop-held-item: async func (drop-all: bool);

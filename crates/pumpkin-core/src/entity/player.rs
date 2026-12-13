@@ -7555,14 +7555,10 @@ impl Player {
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .clone();
 
-        let window_type = {
-            let mut handler = current_screen_handler
-                .lock()
-                .unwrap_or_else(std::sync::PoisonError::into_inner);
-            let wt = handler.window_type();
-            handler.on_closed(self);
-            wt
-        };
+        let window_type = current_screen_handler
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .window_type();
 
         let world = self.living_entity.entity.world.load();
         let server = world.server.upgrade();
@@ -7576,6 +7572,12 @@ impl Player {
                 );
             server.plugin_manager.fire_blocking(&server, event);
         }
+
+        // Plugins see the open container before it returns the cursor and grid items.
+        current_screen_handler
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .on_closed(self);
 
         let player_screen_handler: Arc<std::sync::Mutex<dyn ScreenHandler>> =
             self.player_screen_handler.clone();
@@ -7964,6 +7966,7 @@ impl Player {
             clicked_item,
             cursor_item,
             window_type,
+            drag,
         ) = {
             let screen_handler_arc = self
                 .current_screen_handler
@@ -7991,6 +7994,14 @@ impl Player {
             );
 
             let window_type = screen_handler.window_type();
+            let drag = (packet.mode == SlotActionType::QuickCraft).then(|| {
+                let button = i32::from(packet.button);
+                if button & 3 == 2 {
+                    b.drag_amounts((button >> 2) & 3)
+                } else {
+                    Vec::new()
+                }
+            });
 
             (
                 sync_id,
@@ -8000,6 +8011,7 @@ impl Player {
                 clicked_item,
                 cursor_item,
                 window_type,
+                drag,
             )
         };
 
@@ -8059,6 +8071,7 @@ impl Player {
                     None,
                     cursor_item,
                     i32::from(hotbar_button),
+                    None,
                 );
                 'after: {}
                 'cancelled: {}
@@ -8118,6 +8131,7 @@ impl Player {
                 clicked_item.clone(),
                 cursor_item,
                 i32::from(hotbar_button),
+                drag,
             );
             'after: {}
             'cancelled: {

@@ -196,6 +196,13 @@ impl ToFromWasmEvent for InventoryClickEvent {
         })
     }
 
+    fn apply_wasm_event(&mut self, event: Event, state: &mut PluginHostState) {
+        cleanup_event(&event, state);
+        if let Event::InventoryClickEvent(data) = event {
+            self.cancelled = data.cancelled;
+        }
+    }
+
     fn from_wasm_event(event: Event, state: &mut PluginHostState) -> Self {
         match event {
             Event::InventoryClickEvent(data) => Self {
@@ -207,6 +214,7 @@ impl ToFromWasmEvent for InventoryClickEvent {
                 clicked_item: None, // We don't change clicked_item from WASM
                 cursor: None,       // We don't change cursor from WASM
                 hotbar_button: data.hotbar_button,
+                drag: None,
                 cancelled: data.cancelled,
             },
             _ => panic!("unexpected event type"),
