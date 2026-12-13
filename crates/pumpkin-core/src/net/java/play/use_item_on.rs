@@ -74,6 +74,7 @@ impl JavaClient {
                 server;
                 event;
                 'cancelled: {
+                    player.undo_predicted_use();
                     return Ok(());
                 }
             }}
@@ -113,6 +114,7 @@ impl JavaClient {
             server;
             event;
             'cancelled: {
+                player.undo_predicted_use();
                 return Ok(());
             }
         }}
