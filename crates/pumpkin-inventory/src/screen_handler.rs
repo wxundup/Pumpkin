@@ -894,6 +894,7 @@ pub trait ScreenHandler: Send + Sync {
                 let slot = &behaviour.slots[slot_index as usize];
                 let stack = slot.get_stack();
                 if behaviour.can_put_in_slot(slot_index as usize)
+                    && !behaviour.drag_slots.contains(&(slot_index as u32))
                     && !cursor_stack.is_empty()
                     && slot.can_insert(&cursor_stack)
                     && (stack.are_items_and_components_equal(&cursor_stack) || stack.is_empty())
@@ -914,55 +915,25 @@ pub trait ScreenHandler: Send + Sync {
                     return; // Only creative
                 }
 
+                let amounts = behaviour.drag_amounts(drag_button);
                 let mut cursor_stack = behaviour
                     .cursor_stack
                     .lock()
                     .unwrap_or_else(std::sync::PoisonError::into_inner);
-                let initial_count = cursor_stack.item_count;
-                let slots_count = behaviour.drag_slots.len();
-                for slot_index in &behaviour.drag_slots {
-                    let Some(slot) = behaviour.slots.get(*slot_index as usize).cloned() else {
-                        continue;
-                    };
-                    let stack = slot.get_stack();
-
-                    if behaviour.can_put_in_slot(*slot_index as usize)
-                        && (stack.are_items_and_components_equal(&cursor_stack) || stack.is_empty())
-                        && slot.can_insert(&cursor_stack)
-                    {
-                        let mut inserting_count = match drag_button {
-                            0 => (initial_count as usize)
-                                .checked_div(slots_count)
-                                .map_or(0, |c| c as u8),
-                            1 => 1,
-                            2 => {
-                                cursor_stack.item_count = cursor_stack.get_max_stack_size();
-                                cursor_stack.item_count
-                            }
-                            _ => 0,
-                        };
-                        inserting_count = inserting_count
-                            .min(
-                                slot.get_max_item_count_for_stack(&cursor_stack)
-                                    .saturating_sub(stack.item_count),
-                            )
-                            .min(cursor_stack.item_count);
-                        if inserting_count > 0 {
-                            let mut new_stack = stack;
-                            if new_stack.is_empty() {
-                                new_stack = cursor_stack.copy_with_count(0);
-                            }
-                            new_stack.increment(inserting_count);
-                            slot.set_stack(new_stack);
-                            if drag_button != 2 {
-                                cursor_stack.decrement(inserting_count);
-                            }
-                            if cursor_stack.is_empty() {
-                                *cursor_stack = ItemStack::EMPTY.clone();
-                                break;
-                            }
-                        }
+                for (slot_index, count) in amounts {
+                    let slot = &behaviour.slots[slot_index as usize];
+                    let mut new_stack = slot.get_stack();
+                    if new_stack.is_empty() {
+                        new_stack = cursor_stack.copy_with_count(0);
                     }
+                    new_stack.increment(count);
+                    slot.set_stack(new_stack);
+                    if drag_button != 2 {
+                        cursor_stack.decrement(count);
+                    }
+                }
+                if cursor_stack.is_empty() {
+                    *cursor_stack = ItemStack::EMPTY.clone();
                 }
 
                 if drag_button == 2 {
@@ -1510,6 +1481,52 @@ impl ScreenHandlerBehaviour {
             allow_put_items: true,
             container_slots: 0,
         }
+    }
+
+    /// The slots a finished drag fills, with how many items each one gets.
+    #[must_use]
+    pub fn drag_amounts(&self, drag_button: i32) -> Vec<(u32, u8)> {
+        let cursor_stack = self
+            .cursor_stack
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let mut left = cursor_stack.item_count;
+        let share = match drag_button {
+            0 => (left as usize)
+                .checked_div(self.drag_slots.len())
+                .map_or(0, |count| count as u8),
+            1 => 1,
+            2 => {
+                left = cursor_stack.get_max_stack_size();
+                left
+            }
+            _ => 0,
+        };
+        let mut amounts = Vec::new();
+        for slot_index in &self.drag_slots {
+            let Some(slot) = self.slots.get(*slot_index as usize) else {
+                continue;
+            };
+            let stack = slot.get_stack();
+            if !self.can_put_in_slot(*slot_index as usize)
+                || !(stack.is_empty() || stack.are_items_and_components_equal(&cursor_stack))
+                || !slot.can_insert(&cursor_stack)
+            {
+                continue;
+            }
+            let room = slot
+                .get_max_item_count_for_stack(&cursor_stack)
+                .saturating_sub(stack.item_count);
+            let count = share.min(room).min(left);
+            if count == 0 {
+                continue;
+            }
+            amounts.push((*slot_index, count));
+            if drag_button != 2 {
+                left -= count;
+            }
+        }
+        amounts
     }
 
     const fn can_put_in_slot(&self, index: usize) -> bool {

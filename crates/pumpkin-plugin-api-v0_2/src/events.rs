@@ -119,6 +119,16 @@ impl EventRef<'_, EntityPickupItemEvent> {
     }
 }
 
+impl EventRef<'_, InventoryClickEvent> {
+    /// Returns the raw slots a drag fills and the count each one gets.
+    ///
+    /// The list is empty until the drag ends. Clicks outside a drag return `None`.
+    #[must_use]
+    pub fn drag(&self) -> Option<Vec<(u32, u8)>> {
+        self.event.get_click_drag()
+    }
+}
+
 impl EventRef<'_, PotionSplashEvent> {
     /// Returns the thrower and the effect names of the potion.
     #[must_use]

@@ -2506,6 +2506,34 @@ impl pumpkin::plugin::player::HostPlayer for PluginHostState {
         Ok(!Arc::ptr_eq(&current, &player_screen_handler))
     }
 
+    fn get_open_inventory(
+        &mut self,
+        player: Resource<Player>,
+    ) -> wasmtime::Result<Option<Resource<crate::pumpkin::plugin::inventory::Inventory>>> {
+        let current = {
+            let player = self.get(&player)?;
+            player.current_screen_handler.lock_ignore_poison().clone()
+        };
+        let inventory = {
+            let handler = current.lock_ignore_poison();
+            if handler.window_type().is_none() {
+                return Ok(None);
+            }
+            handler
+                .get_behaviour()
+                .slots
+                .first()
+                .map(|slot| slot.get_inventory())
+        };
+        inventory
+            .map(|inventory| {
+                self.add(pumpkin_wasm_host_common::state::InventoryProvider::Generic(
+                    inventory,
+                ))
+            })
+            .transpose()
+    }
+
     fn get_health(&mut self, player: Resource<Player>) -> wasmtime::Result<f32> {
         let player = self.get(&player)?;
         Ok(player.living_entity.health.load())

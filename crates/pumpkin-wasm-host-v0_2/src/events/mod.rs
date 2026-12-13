@@ -231,6 +231,18 @@ impl pumpkin::plugin::event::HostEvent for PluginHostState {
             .transpose()
     }
 
+    fn get_click_drag(
+        &mut self,
+        event: Resource<WasmEvent>,
+    ) -> wasmtime::Result<Option<Vec<(u32, u8)>>> {
+        use pumpkin_core::plugin::events::player::InventoryClickEvent;
+        Ok(self
+            .get_mut(&event)?
+            .as_ref()
+            .and_then(|handle| handle.read::<InventoryClickEvent>())
+            .and_then(|e| e.drag.clone()))
+    }
+
     fn get_splash_info(
         &mut self,
         event: Resource<WasmEvent>,

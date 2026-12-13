@@ -35,6 +35,10 @@ pub struct InventoryClickEvent {
 
     /// If the `ClickType` is `NUMBER_KEY`, this field will return the index of the pressed key (0-8).
     pub hotbar_button: i32,
+
+    /// The raw slots a drag fills, with the count each one gets. Empty until the drag ends, and
+    /// `None` for clicks that aren't part of a drag.
+    pub drag: Option<Vec<(u32, u8)>>,
 }
 
 impl InventoryClickEvent {
@@ -50,6 +54,7 @@ impl InventoryClickEvent {
     /// - `clicked_item`: The item stack that was in the slot being clicked.
     /// - `cursor`: The item stack on the cursor.
     /// - `hotbar_button`: The hotbar button pressed (0-8).
+    /// - `drag`: What each slot gets when the click is part of a drag.
     ///
     /// # Returns
     ///
@@ -64,6 +69,7 @@ impl InventoryClickEvent {
         clicked_item: Option<ItemStack>,
         cursor: Option<ItemStack>,
         hotbar_button: i32,
+        drag: Option<Vec<(u32, u8)>>,
     ) -> Self {
         Self {
             player: Arc::clone(player),
@@ -74,6 +80,7 @@ impl InventoryClickEvent {
             clicked_item,
             cursor,
             hotbar_button,
+            drag,
             cancelled: false,
         }
     }
