@@ -22,7 +22,7 @@ pub struct BlockMask {
     visible: HashSet<BlockPos>,
 }
 
-fn section_pos(chunk: &ChunkData, section: usize, index: usize) -> BlockPos {
+const fn section_pos(chunk: &ChunkData, section: usize, index: usize) -> BlockPos {
     BlockPos::new(
         chunk.x * 16 + (index % 16) as i32,
         chunk.section.min_y + section as i32 * 16 + (index / 256) as i32,
@@ -164,10 +164,10 @@ fn visible(
     let mut covered = 0;
     let mut traveled = 0.;
     while traveled < dist - STEP {
-        cur = cur + step;
+        cur += step;
         if world
             .get_block_state_if_loaded(&BlockPos::floored_v(cur))
-            .is_none_or(|s| s.can_occlude())
+            .is_none_or(pumpkin_data::BlockState::can_occlude)
         {
             covered += 1;
             if covered >= occluding {

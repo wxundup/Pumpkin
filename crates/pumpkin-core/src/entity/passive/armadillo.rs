@@ -638,7 +638,7 @@ mod tests {
                 Some(attacker.as_ref()),
                 damage,
                 false,
-                Default::default(),
+                crate::plugin::events::entity::DamageLimits::default(),
             );
         }
         let after_kill = (killed.get_state(), killed.get_entity().velocity.load());
