@@ -10,7 +10,7 @@ use crate::entity::{NBTStorage, player::Player};
 use pumpkin_inventory::{
     Inventory, build_equipment_slots,
     entity_equipment::EntityEquipment,
-    generic_container_screen_handler::{GenericContainerScreenHandler, create_generic_9x3},
+    generic_container_screen_handler::GenericContainerScreenHandler,
     player::{ender_chest_inventory::EnderChestInventory, player_inventory::PlayerInventory},
     screen_handler::{InventoryPlayer, ScreenHandlerFactory, SharedScreenHandler},
 };
@@ -23,8 +23,8 @@ use pumpkin_util::text::TextComponent;
 use uuid::Uuid;
 
 struct Editor {
-    id: Uuid,
     ender: bool,
+    title: TextComponent,
     path: PathBuf,
     data: Mutex<Option<NbtCompound>>,
     session: Arc<PlayerStorageSession>,
@@ -35,6 +35,7 @@ pub(super) fn open(
     viewer: &Arc<Player>,
     id: Uuid,
     ender: bool,
+    title: TextComponent,
     path: PathBuf,
     session: Arc<PlayerStorageSession>,
 ) -> bool {
@@ -57,8 +58,8 @@ pub(super) fn open(
         return false;
     }
     let editor = Editor {
-        id,
         ender,
+        title,
         path,
         data: Mutex::new(Some(data)),
         session,
@@ -79,30 +80,24 @@ impl ScreenHandlerFactory for Editor {
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner)
             .take()?;
-        let (mut handler, target): (GenericContainerScreenHandler, Arc<dyn Inventory>) =
-            if self.ender {
-                let target = Arc::new(EnderChestInventory::new());
-                target.read_nbt_non_mut(&data);
-                (
-                    create_generic_9x3(sync_id, viewer, target.clone(), player),
-                    target,
-                )
-            } else {
-                let target = Arc::new(PlayerInventory::new(
-                    Arc::new(Mutex::new(EntityEquipment::new())),
-                    Arc::new(build_equipment_slots()),
-                ));
-                target.read_nbt_non_mut(&data);
-                (
-                    GenericContainerScreenHandler::player_storage(
-                        sync_id,
-                        viewer,
-                        target.clone(),
-                        player.is_spectator(),
-                    ),
-                    target,
-                )
-            };
+        let target: Arc<dyn Inventory> = if self.ender {
+            let target = Arc::new(EnderChestInventory::new());
+            target.read_nbt_non_mut(&data);
+            target
+        } else {
+            let target = Arc::new(PlayerInventory::new(
+                Arc::new(Mutex::new(EntityEquipment::new())),
+                Arc::new(build_equipment_slots()),
+            ));
+            target.read_nbt_non_mut(&data);
+            target
+        };
+        let mut handler = GenericContainerScreenHandler::storage_view(
+            sync_id,
+            viewer,
+            target.clone(),
+            player.is_spectator(),
+        );
         let count = if self.ender {
             EnderChestInventory::INVENTORY_SIZE
         } else {
@@ -128,25 +123,17 @@ impl ScreenHandlerFactory for Editor {
                 return;
             }
             runtime.spawn_blocking(move || {
-                let _session = session;
                 update_slots(&mut data, ender, changes);
                 if let Err(error) = replace(&path, data) {
                     tracing::error!("Failed to save offline storage {}: {error}", path.display());
                 }
+                drop(session);
             });
         });
         Some(Arc::new(Mutex::new(handler)))
     }
     fn get_display_name(&self) -> TextComponent {
-        TextComponent::text(format!(
-            "Offline {}: {}",
-            if self.ender {
-                "ender chest"
-            } else {
-                "inventory"
-            },
-            self.id
-        ))
+        self.title.clone()
     }
 }
 

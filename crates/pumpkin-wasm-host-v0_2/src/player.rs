@@ -3522,14 +3522,16 @@ impl pumpkin::plugin::player::HostPlayerWithStore<PluginHostState> for HasSelf<P
         player: Resource<Player>,
         target: Uuid,
         ender: bool,
+        title: Resource<pumpkin::plugin::text::TextComponent>,
     ) -> wasmtime::Result<bool> {
+        let title = accessor.take_res(title)?;
         let viewer = accessor.get_res(&player)?;
         let target = Uuid::from_wit(&target);
         run_blocking(accessor, move || {
             viewer.world().server.upgrade().is_some_and(|server| {
                 server
                     .player_data_storage
-                    .open_offline_storage(&viewer, target, ender)
+                    .open_offline_storage(&viewer, target, ender, title)
             })
         })
         .await
@@ -3540,11 +3542,16 @@ impl pumpkin::plugin::player::HostPlayerWithStore<PluginHostState> for HasSelf<P
         player: Resource<Player>,
         target: Resource<Player>,
         ender: bool,
+        title: Resource<pumpkin::plugin::text::TextComponent>,
     ) -> wasmtime::Result<bool> {
         use pumpkin_inventory::screen_handler::{
             InventoryPlayer, ScreenHandlerFactory, SharedScreenHandler,
         };
-        struct Storage(Arc<pumpkin_core::entity::player::Player>, bool);
+        struct Storage(
+            Arc<pumpkin_core::entity::player::Player>,
+            bool,
+            pumpkin_util::text::TextComponent,
+        );
 
         impl ScreenHandlerFactory for Storage {
             fn create_screen_handler(
@@ -3553,36 +3560,33 @@ impl pumpkin::plugin::player::HostPlayerWithStore<PluginHostState> for HasSelf<P
                 inventory: &Arc<PlayerInventory>,
                 viewer: &dyn InventoryPlayer,
             ) -> Option<SharedScreenHandler> {
-                let handler = if self.1 {
-                    pumpkin_inventory::generic_container_screen_handler::create_generic_9x3(
-                        sync_id,
-                        inventory,
-                        self.0.ender_chest_inventory().clone(),
-                        viewer,
-                    )
+                let target: Arc<dyn pumpkin_inventory::Inventory> = if self.1 {
+                    self.0.ender_chest_inventory().clone()
                 } else {
-                    GenericContainerScreenHandler::player_storage(
-                        sync_id,
-                        inventory,
-                        self.0.inventory().clone(),
-                        viewer.is_spectator(),
-                    )
+                    self.0.inventory().clone()
                 };
+                let handler = GenericContainerScreenHandler::storage_view(
+                    sync_id,
+                    inventory,
+                    target,
+                    viewer.is_spectator(),
+                );
                 Some(Arc::new(std::sync::Mutex::new(handler)))
             }
 
             fn get_display_name(&self) -> pumpkin_util::text::TextComponent {
-                pumpkin_util::text::TextComponent::text(self.0.gameprofile.name.clone())
+                self.2.clone()
             }
         }
+        let title = accessor.take_res(title)?;
         let viewer = accessor.get_res(&player)?;
-        let target = accessor.get_res(&target)?;
+        let target = accessor.take_res(target)?;
         if viewer.gameprofile.id == target.gameprofile.id {
             return Ok(false);
         }
         run_blocking(accessor, move || {
             viewer
-                .open_handled_screen(&Storage(target, ender), None)
+                .open_handled_screen(&Storage(target, ender, title), None)
                 .is_some()
         })
         .await

@@ -51,7 +51,13 @@ impl ServerPlayerData {
         Some(session)
     }
 
-    pub fn open_offline_storage(&self, viewer: &Arc<Player>, id: uuid::Uuid, ender: bool) -> bool {
+    pub fn open_offline_storage(
+        &self,
+        viewer: &Arc<Player>,
+        id: uuid::Uuid,
+        ender: bool,
+        title: pumpkin_util::text::TextComponent,
+    ) -> bool {
         if !self.storage.is_save_enabled() {
             return false;
         }
@@ -59,7 +65,7 @@ impl ServerPlayerData {
             return false;
         };
         let path = self.storage.get_player_data_path(&id);
-        super::offline_storage::open(viewer, id, ender, path, session)
+        super::offline_storage::open(viewer, id, ender, title, path, session)
     }
 
     /// Creates a new `ServerPlayerData` with specified configuration.

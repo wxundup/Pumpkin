@@ -1198,9 +1198,9 @@ interface player {
         /// Opens the player's ender chest inventory screen for them.
         open-ender-chest: async func ();
         /// Opens another online player's live storage or ender chest. Self-views are rejected.
-        open-player-storage: async func (target: player, ender: bool) -> bool;
+        open-player-storage: async func (target: player, ender: bool, title: text-component) -> bool;
         /// Opens a saved inventory exclusively until the viewer closes it.
-        open-offline-storage: async func (target: uuid, ender: bool) -> bool;
+        open-offline-storage: async func (target: uuid, ender: bool, title: text-component) -> bool;
 
         // Status
 
