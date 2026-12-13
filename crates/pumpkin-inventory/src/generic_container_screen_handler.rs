@@ -12,7 +12,14 @@
 use std::{any::Any, sync::Arc};
 
 use crate::inventory::Inventory;
-use pumpkin_data::{item_stack::ItemStack, screen::WindowType};
+use pumpkin_data::{
+    data_component::DataComponent,
+    data_component_impl::{CustomNameImpl, DataComponentImpl},
+    item::Item,
+    item_stack::ItemStack,
+    screen::WindowType,
+};
+use pumpkin_util::text::{TextComponent, color::NamedColor};
 
 use crate::{
     player::player_inventory::PlayerInventory,
@@ -141,21 +148,79 @@ pub struct GenericContainerScreenHandler {
 }
 
 impl GenericContainerScreenHandler {
-    pub fn player_storage(
+    /// Shows another player's inventory or ender chest, padded with locked slots.
+    ///
+    /// The last slot is a button that plugins can use to switch between the two.
+    pub fn storage_view(
         sync_id: u8,
         viewer: &Arc<PlayerInventory>,
-        target: Arc<PlayerInventory>,
+        target: Arc<dyn Inventory>,
         spectator: bool,
     ) -> Self {
-        Self::new(
-            WindowType::Generic9x6,
-            sync_id,
-            viewer,
-            target,
-            6,
-            9,
-            spectator,
-        )
+        let full = target.as_any().is::<PlayerInventory>();
+        let (screen_type, rows) = if full {
+            (WindowType::Generic9x6, 6)
+        } else {
+            (WindowType::Generic9x4, 4)
+        };
+        let mut handler = Self::empty(screen_type, sync_id, target.clone(), rows, 9, spectator);
+        if full {
+            handler.add_player_slots(&target);
+            for (offset, slot) in
+                crate::player::player_screen_handler::PlayerScreenHandler::EQUIPMENT_SLOT_ORDER
+                    .into_iter()
+                    .enumerate()
+            {
+                handler.add_slot(Arc::new(ArmorSlot::new(target.clone(), 39 - offset, slot)));
+            }
+            handler.add_slot(Arc::new(NormalSlot::new(
+                target,
+                PlayerInventory::OFF_HAND_SLOT,
+            )));
+        } else {
+            for slot in 0..target.size() {
+                handler.add_slot(Arc::new(NormalSlot::new(target.clone(), slot)));
+            }
+        }
+        let count = usize::from(rows) * 9 - handler.behaviour.slots.len();
+        let padding = Arc::new(crate::inventory::SimpleInventory::new(count));
+        for index in 0..count {
+            let (icon, name) = if index + 1 < count {
+                (&Item::GRAY_STAINED_GLASS_PANE, TextComponent::text(" "))
+            } else if full {
+                (
+                    &Item::ENDER_CHEST,
+                    TextComponent::text("Open Ender Chest").color_named(NamedColor::LightPurple),
+                )
+            } else {
+                (
+                    &Item::CHEST,
+                    TextComponent::text("Open Inventory").color_named(NamedColor::Gold),
+                )
+            };
+            let mut stack = ItemStack::new(1, icon);
+            stack.patch.push((
+                DataComponent::CustomName,
+                Some(
+                    CustomNameImpl {
+                        name: if index + 1 == count {
+                            name.bold()
+                        } else {
+                            name
+                        },
+                    }
+                    .to_dyn(),
+                ),
+            ));
+            padding.set_stack(index, stack);
+            handler.add_slot(Arc::new(StoragePadding(NormalSlot::new(
+                padding.clone(),
+                index,
+            ))));
+        }
+        let viewer: Arc<dyn Inventory> = viewer.clone();
+        handler.add_player_slots(&viewer);
+        handler
     }
 
     /// Creates a new generic container screen handler.
@@ -177,7 +242,26 @@ impl GenericContainerScreenHandler {
         columns: u8,
         is_spectator: bool,
     ) -> Self {
-        let mut handler = Self {
+        let mut handler = Self::empty(screen_type, sync_id, inventory, rows, columns, is_spectator);
+        handler.add_inventory_slots();
+        let player_inventory: Arc<dyn Inventory> = player_inventory.clone();
+        handler.add_player_slots(&player_inventory);
+
+        handler
+    }
+
+    fn empty(
+        screen_type: WindowType,
+        sync_id: u8,
+        inventory: Arc<dyn Inventory>,
+        rows: u8,
+        columns: u8,
+        is_spectator: bool,
+    ) -> Self {
+        if !is_spectator {
+            inventory.on_open();
+        }
+        Self {
             inventory,
             rows,
             columns,
@@ -185,51 +269,7 @@ impl GenericContainerScreenHandler {
             viewer_registered: !is_spectator,
             storage_save: None,
             behaviour: ScreenHandlerBehaviour::new(sync_id, Some(screen_type)),
-        };
-
-        if !is_spectator {
-            handler.inventory.on_open();
         }
-
-        if screen_type == WindowType::Generic9x6
-            && handler.inventory.as_any().is::<PlayerInventory>()
-        {
-            handler.add_player_slots(&handler.inventory.clone());
-            for (offset, slot) in
-                crate::player::player_screen_handler::PlayerScreenHandler::EQUIPMENT_SLOT_ORDER
-                    .into_iter()
-                    .enumerate()
-            {
-                handler.add_slot(Arc::new(ArmorSlot::new(
-                    handler.inventory.clone(),
-                    39 - offset,
-                    slot,
-                )));
-            }
-            handler.add_slot(Arc::new(NormalSlot::new(
-                handler.inventory.clone(),
-                PlayerInventory::OFF_HAND_SLOT,
-            )));
-            let padding = Arc::new(crate::inventory::SimpleInventory::new(13));
-            for index in 0..13 {
-                let icon = if index == 12 {
-                    &pumpkin_data::item::Item::ENDER_CHEST
-                } else {
-                    &pumpkin_data::item::Item::GRAY_STAINED_GLASS_PANE
-                };
-                padding.set_stack(index, ItemStack::new(1, icon));
-                handler.add_slot(Arc::new(StoragePadding(NormalSlot::new(
-                    padding.clone(),
-                    index,
-                ))));
-            }
-        } else {
-            handler.add_inventory_slots();
-        }
-        let player_inventory: Arc<dyn Inventory> = player_inventory.clone();
-        handler.add_player_slots(&player_inventory);
-
-        handler
     }
 
     pub fn save_storage_on_close(&mut self, save: impl FnOnce() + Send + Sync + 'static) {
