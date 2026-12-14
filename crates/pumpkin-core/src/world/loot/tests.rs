@@ -33,7 +33,7 @@ fn entity_predicates_do_not_match_a_missing_entity() {
 use crate::entity::{
     Entity,
     ai::test_support::world,
-    mob::{Mob, magma_cube::MagmaCubeEntity},
+    mob::{Mob, cube_mob::CubeMob, magma_cube::MagmaCubeEntity},
     passive::{
         chicken::ChickenEntity, frog::FrogEntity, mooshroom::MooshroomEntity, sheep::SheepEntity,
     },
@@ -219,7 +219,7 @@ async fn damage_source_predicates_use_the_attackers_components() {
         "../../../../../assets/datapack/data/minecraft/loot_table/entities/magma_cube.json"
     );
     for size in [1, 2] {
-        cube.slime.set_size(size, true);
+        cube.set_size(size, true);
         for (variant, light) in [
             (FrogVariant::Temperate, &Item::OCHRE_FROGLIGHT),
             (FrogVariant::Warm, &Item::PEARLESCENT_FROGLIGHT),
@@ -868,7 +868,7 @@ async fn entity_properties_evaluates_flags_distance_and_type_specific() {
         Vector3::new(10.0, 0.0, 0.0),
         &EntityType::MAGMA_CUBE,
     ));
-    cube.slime.set_size(4, false);
+    cube.set_size(4, false);
 
     // Test flags: is_sneaking
     sheep
@@ -917,7 +917,7 @@ async fn entity_properties_evaluates_flags_distance_and_type_specific() {
         1
     );
 
-    cube.slime.set_size(1, false);
+    cube.set_size(1, false);
     assert!(generate_dynamic_loot_with_context(&table_size, Some(0), &params_cube).is_empty());
 }
 

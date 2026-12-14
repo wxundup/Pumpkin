@@ -343,6 +343,15 @@ impl Worldborder {
 
     /// Vanilla `WorldBorder.clampToBounds(BlockPos)`.
     #[must_use]
+    pub fn contains_chunk(&self, chunk_x: i32, chunk_z: i32) -> bool {
+        let min_x = f64::from(chunk_x << 4);
+        let min_z = f64::from(chunk_z << 4);
+        let max_x = f64::from((chunk_x << 4) + 15);
+        let max_z = f64::from((chunk_z << 4) + 15);
+        self.contains(min_x, min_z) && self.contains(max_x, max_z)
+    }
+
+    #[must_use]
     pub fn clamp_block(&self, x: i32, z: i32) -> (i32, i32) {
         let (x, z) = self.clamp_to_bound(f64::from(x), f64::from(z));
         (x.floor() as i32, z.floor() as i32)
@@ -452,5 +461,19 @@ mod tests {
 
         assert_eq!(border.max_x(), 29_999_984.0);
         assert_eq!(border.min_z(), -29_999_984.0);
+    }
+
+    #[test]
+    fn contains_chunk_matches_chunk_edges() {
+        let border = border(0.0, 32.0); // [-16.0, 16.0): chunks (-1..=0, -1..=0)
+        assert!(border.contains_chunk(0, 0));
+        assert!(border.contains_chunk(-1, -1));
+        assert!(!border.contains_chunk(1, 0));
+        assert!(!border.contains_chunk(-2, 0));
+
+        let border = self::border(0.0, 200.0); // [-100, 100)
+        assert!(border.contains_chunk(5, -6));
+        assert!(!border.contains_chunk(6, 0)); // X = 96..=111
+        assert!(!border.contains_chunk(0, -7)); // Z = -112..=-97
     }
 }
