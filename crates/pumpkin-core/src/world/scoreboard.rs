@@ -945,9 +945,9 @@ impl Scoreboard {
             score.locked = nbt.get_bool("Locked").unwrap_or(false);
             scoreboard
                 .scores
-                .entry(owner.to_string())
+                .entry(objective.to_string())
                 .or_default()
-                .insert(objective.to_string(), score);
+                .insert(owner.to_string(), score);
         }
 
         if let Some(slots) = data.get_compound("DisplaySlots") {
@@ -2079,9 +2079,9 @@ mod tests {
         score.locked = false;
         scoreboard
             .scores
-            .entry("Bob".to_string())
+            .entry("hp".to_string())
             .or_default()
-            .insert("hp".to_string(), score);
+            .insert("Bob".to_string(), score);
         scoreboard
             .display_slots
             .insert(ScoreboardDisplaySlot::Sidebar, "hp".to_string());
@@ -2126,6 +2126,7 @@ mod tests {
         let loaded = Scoreboard::from_nbt(&data).expect("valid save data");
         assert_eq!(loaded.objectives, scoreboard.objectives);
         assert_eq!(loaded.scores, scoreboard.scores);
+        assert_eq!(loaded.get_score_value("Bob", "hp"), Some(7));
         assert_eq!(loaded.display_slots, scoreboard.display_slots);
         assert_eq!(loaded.to_nbt(), data);
     }
