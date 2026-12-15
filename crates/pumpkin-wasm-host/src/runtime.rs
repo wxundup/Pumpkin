@@ -140,15 +140,15 @@ impl PluginRuntime {
         }
     }
 
-    pub async fn init_plugin<P: AsRef<Path>>(
+    pub async fn init_plugin(
         &self,
-        path: P,
+        path: &Path,
+        wasm_bytes: &[u8],
         verify_signatures: bool,
     ) -> Result<(Arc<WasmPlugin>, PluginMetadata), PluginInitError> {
-        let wasm_bytes = std::fs::read(&path).map_err(PluginInitError::FileReadFailed)?;
         let marketplace_metadata = maybe_verify_wasm_plugin(
-            &wasm_bytes,
-            &path.as_ref().to_string_lossy(),
+            wasm_bytes,
+            &path.to_string_lossy(),
             verify_signatures,
             |bytes, path_str| {
                 let verification = signature::verify_wasm_plugin(bytes, path_str);
@@ -159,11 +159,12 @@ impl PluginRuntime {
         )
         .flatten();
 
-        let wasm_bytes = signature::strip_pumpkin_sections(&wasm_bytes).unwrap_or(wasm_bytes);
+        let stripped = signature::strip_pumpkin_sections(wasm_bytes);
+        let wasm_bytes = stripped.as_deref().unwrap_or(wasm_bytes);
 
-        let (api_version, binding_language) = inspect_plugin(&wasm_bytes)?;
+        let (api_version, binding_language) = inspect_plugin(wasm_bytes)?;
         let engine = self.engine(api_version);
-        let component = load_component(engine, &wasm_bytes, &self.cache_dir)?;
+        let component = load_component(engine, wasm_bytes, &self.cache_dir)?;
 
         let (plugin_instance, store, metadata) = match api_version {
             PluginApiVersion::V0_1 => {
@@ -466,6 +467,7 @@ fn new_engine(cache_dir: &Path, mode: StoreMode) -> Result<Engine, PluginInitErr
     config.wasm_component_model(true);
     if mode == StoreMode::Concurrent {
         config.wasm_component_model_async(true);
+        config.wasm_component_model_async_stackful(true);
     }
     config.concurrency_support(mode == StoreMode::Concurrent);
 

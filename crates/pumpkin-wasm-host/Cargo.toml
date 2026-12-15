@@ -21,7 +21,13 @@ pumpkin-wasm-host-common.workspace = true
 pumpkin-wasm-host-v0_1.workspace = true
 pumpkin-wasm-host-v0_2 = { workspace = true, optional = true }
 pumpkin-plugin-runtime.workspace = true
-tokio = { workspace = true, features = ["macros", "rt-multi-thread", "sync", "time"] }
+tokio = { workspace = true, features = [
+    "fs",
+    "macros",
+    "rt-multi-thread",
+    "sync",
+    "time",
+] }
 tracing.workspace = true
 wasmtime = { workspace = true }
 wasmtime-wasi = { workspace = true }

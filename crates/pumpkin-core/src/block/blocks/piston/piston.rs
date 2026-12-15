@@ -61,10 +61,10 @@ impl PistonBlock {
             return !props.extended;
         }
         #[expect(clippy::float_cmp)]
-        if state.hardness == -1.0 {
+        if block.hardness == -1.0 {
             return false;
         }
-        match state.piston_behavior {
+        match block.piston_behavior {
             pumpkin_data::block_state::PistonBehavior::Destroy => return can_break,
             pumpkin_data::block_state::PistonBehavior::Block => return false,
             pumpkin_data::block_state::PistonBehavior::PushOnly => return dir == piston_dir,
@@ -209,7 +209,7 @@ impl PistonBlock {
                 let pushed_block = Block::from_state_id(pushed_state.id);
                 if !pushed_state.is_air()
                     && Self::is_movable(pushed_block, pushed_state, dir.opposite(), false, dir)
-                    && (pushed_state.piston_behavior == PistonBehavior::Normal
+                    && (pushed_block.piston_behavior == PistonBehavior::Normal
                         || pushed_block == &Block::PISTON
                         || pushed_block == &Block::STICKY_PISTON)
                 {
@@ -272,15 +272,13 @@ impl PistonBlock {
             .unwrap_or(BlockDirection::North)
             .to_facing();
 
-        world.add_block_entity(Arc::new(PistonBlockEntity {
-            position: *pos,
-            facing: dir,
-            pushed_block_state: BlockState::from_id(props.to_state_id(block)),
-            current_progress: 0.0.into(),
-            last_progress: 0.0.into(),
-            extending: false,
-            source: true,
-        }));
+        world.add_block_entity(Arc::new(PistonBlockEntity::new(
+            *pos,
+            BlockState::from_id(props.to_state_id(block)),
+            dir,
+            false,
+            true,
+        )));
 
         world.update_neighbors(pos, None);
         world
@@ -306,7 +304,7 @@ impl PistonBlock {
                 if r#type == 1
                     && !state.is_air()
                     && Self::is_movable(block, state, dir.opposite(), false, dir)
-                    && (state.piston_behavior == PistonBehavior::Normal
+                    && (block.piston_behavior == PistonBehavior::Normal
                         || block == &Block::PISTON
                         || block == &Block::STICKY_PISTON)
                 {
@@ -467,15 +465,13 @@ fn move_piston(
         );
 
         if let Some(moved_state) = moved_block_states.get(moved_blocks.len() - 1 - index) {
-            world.add_block_entity(Arc::new(PistonBlockEntity {
-                position: target_pos,
-                facing: dir.to_facing().to_block_direction(),
-                pushed_block_state: moved_state,
-                current_progress: 0.0.into(),
-                last_progress: 0.0.into(),
-                extending: extend,
-                source: false,
-            }));
+            world.add_block_entity(Arc::new(PistonBlockEntity::new(
+                target_pos,
+                moved_state,
+                dir.to_facing().to_block_direction(),
+                extend,
+                false,
+            )));
         }
         affected_block_states.push(block_state);
     }
@@ -498,15 +494,13 @@ fn move_piston(
         let mut props = PistonHeadLikeProperties::default(&Block::PISTON_HEAD);
         props.facing = dir.to_facing();
         props.r#type = pistion_type;
-        world.add_block_entity(Arc::new(PistonBlockEntity {
-            position: extended_pos,
-            facing: dir.to_facing().to_block_direction(),
-            pushed_block_state: BlockState::from_id(props.to_state_id(&Block::PISTON_HEAD)),
-            current_progress: 0.0.into(),
-            last_progress: 0.0.into(),
-            extending: true,
-            source: true,
-        }));
+        world.add_block_entity(Arc::new(PistonBlockEntity::new(
+            extended_pos,
+            BlockState::from_id(props.to_state_id(&Block::PISTON_HEAD)),
+            dir.to_facing().to_block_direction(),
+            true,
+            true,
+        )));
     }
 
     let air_state = Block::AIR.default_state.id;

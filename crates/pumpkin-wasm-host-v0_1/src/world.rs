@@ -73,6 +73,7 @@ use pumpkin_core::block::entities::test_instance_block::TestInstanceBlockBlockEn
 use pumpkin_core::block::entities::trapped_chest::TrappedChestBlockEntity as InternalTrappedChestBlockEntity;
 use pumpkin_core::block::entities::trial_spawner::TrialSpawnerBlockEntity as InternalTrialSpawnerBlockEntity;
 use pumpkin_core::block::entities::vault::VaultBlockEntity as InternalVaultBlockEntity;
+use pumpkin_core::entity::mob::spawn::{EntitySpawnReason, finalize_spawn};
 use pumpkin_core::world::explosion::ExplosionInteraction;
 use pumpkin_data::game_rules::{GameRule, GameRuleValue};
 use pumpkin_wasm_host_common::state::ChunkBuffer;
@@ -266,13 +267,13 @@ pub(crate) fn to_wit_block_state(
         block_name: block.name.to_string(),
         luminance: state.luminance,
         opacity: state.opacity,
-        hardness: state.hardness,
+        hardness: block.hardness,
         is_air: state.is_air(),
         is_liquid: state.is_liquid(),
         is_solid: state.is_solid(),
         is_full_cube: state.is_full_cube(),
         has_random_ticks: state.has_random_ticks(),
-        piston_behavior: match state.piston_behavior {
+        piston_behavior: match block.piston_behavior {
             PistonBehavior::Normal => WitPistonBehavior::Normal,
             PistonBehavior::Destroy => WitPistonBehavior::Destroy,
             PistonBehavior::Block => WitPistonBehavior::Block,
@@ -284,8 +285,8 @@ pub(crate) fn to_wit_block_state(
         sided_transparency: state.sided_transparency(),
         replaceable: state.replaceable(),
         is_solid_block: state.is_solid_block(),
-        block_entity_type: state.block_entity_type,
-        instrument: to_wit_noteblock_instrument(state.instrument),
+        block_entity_type: block.block_entity_type,
+        instrument: to_wit_noteblock_instrument(block.instrument),
         collision_shapes: state
             .get_block_collision_shapes_at(internal_pos)
             .map(to_wit_bounding_box)
@@ -1175,6 +1176,19 @@ impl pumpkin::plugin::world::HostWorld for PluginHostState {
     }
 }
 
+/// Cubes only get their size and matching stats when their spawn is finalized.
+fn size_cube_mob(
+    entity: &Arc<dyn pumpkin_core::entity::EntityBase>,
+    world: &Arc<pumpkin_core::world::World>,
+) {
+    if entity
+        .get_mob()
+        .is_some_and(|mob| mob.as_cube_mob().is_some())
+    {
+        finalize_spawn(entity, world, EntitySpawnReason::Command, None);
+    }
+}
+
 impl pumpkin::plugin::world::HostWorldWithStore<PluginHostState> for HasSelf<PluginHostState> {
     async fn set_raining(
         mut host: Access<'_, PluginHostState, Self>,
@@ -1239,6 +1253,7 @@ impl pumpkin::plugin::world::HostWorldWithStore<PluginHostState> for HasSelf<Plu
             &world,
             uuid::Uuid::new_v4(),
         );
+        size_cube_mob(&entity, &world);
         let spawned_entity = Arc::clone(&entity);
         plugin
             .store

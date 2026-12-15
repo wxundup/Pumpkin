@@ -363,6 +363,15 @@ impl pumpkin::plugin::game_events::Host for PluginHostState {}
 impl pumpkin::plugin::potions::Host for PluginHostState {}
 impl pumpkin::plugin::entity_statuses::Host for PluginHostState {}
 
+/// Lets a packet callback send to the writer that is waiting for it.
+async fn in_packet_writer_scope<R>(future: impl Future<Output = R>) -> R {
+    if let Some(writer) = pumpkin_wasm_host_common::concurrent_store::current_packet_writer() {
+        pumpkin_core::net::bedrock::scope_packet_writer(writer, future).await
+    } else {
+        future.await
+    }
+}
+
 pub fn add_to_linker(linker: &mut Linker<PluginHostState>) -> wasmtime::Result<()> {
     Plugin::add_to_linker::<_, HasSelf<_>>(linker, |state: &mut PluginHostState| state)?;
     Ok(())

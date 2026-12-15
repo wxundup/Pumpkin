@@ -281,9 +281,10 @@ impl WasmPluginEventHandler {
             .instance::<crate::Plugin>()
             .func_handle_event()
             .func();
+        let packet_writer = pumpkin_core::net::bedrock::current_packet_writer();
         self.plugin
             .store
-            .call_guest(move |mut guest| {
+            .call_guest_from_packet_writer(packet_writer, move |mut guest| {
                 Box::pin(async move {
                     let (wasm_event, server_res) = guest.with(|mut store| {
                         let wasm_event = event.to_wasm(store.data_mut());

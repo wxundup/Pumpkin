@@ -16,6 +16,7 @@ use super::trial_spawner::{SpawnData, WeightedSpawnData};
 use crate::block::entities::BlockEntity;
 use crate::entity::EntityBase;
 use crate::entity::mob::spawn::{EntitySpawnReason, finalize_spawn};
+use crate::entity::r#type::self_and_passengers;
 use crate::world::World;
 use crate::world::game_event::GameEventContext;
 
@@ -79,6 +80,7 @@ pub(super) fn spawn_position(
             .map(|((x, y), z)| Vector3::new(x, y, z)),
         _ => None,
     }
+    .filter(|pos| pos.x.is_finite() && pos.y.is_finite() && pos.z.is_finite())
     .unwrap_or_else(|| {
         let range = f64::from(spawn_range);
         Vector3::new(
@@ -94,17 +96,26 @@ pub(super) fn try_add_fresh_entity_with_passengers(
     world: &Arc<World>,
     entity: &Arc<dyn EntityBase>,
 ) -> bool {
-    let entities = crate::entity::r#type::self_and_passengers(entity);
-    let loaded = world.entities.load();
-    if entities.iter().any(|new| {
-        loaded
-            .iter()
-            .any(|old| old.get_entity().entity_uuid == new.get_entity().entity_uuid)
-    }) {
+    let entities = self_and_passengers(entity);
+    if entities.iter().any(|entity| {
+        world
+            .get_entity_by_uuid(entity.get_entity().entity_uuid)
+            .is_some()
+    }) || !world.spawn_entity(entity.clone())
+    {
         return false;
     }
-    for new in entities {
-        world.spawn_entity(new);
+    // Parents come first. A cancelled spawn must not leave a saved rider or spawn its children.
+    for passenger in &entities[1..] {
+        let Some(vehicle) = passenger.get_entity().get_vehicle() else {
+            continue;
+        };
+        let parent = vehicle.get_entity();
+        if world.get_entity_by_id(parent.entity_id).is_some()
+            && !world.spawn_entity(passenger.clone())
+        {
+            parent.remove_passenger_sync(passenger.get_entity().entity_id);
+        }
     }
     true
 }
@@ -282,14 +293,15 @@ impl BaseSpawner {
                 return true;
             };
             let spawn_pos = spawn_position(&entity_tag, pos, self.spawn_range, &mut rng);
-            if !world.is_space_empty(entity_type.get_spawn_bounding_box(
-                spawn_pos.x,
-                spawn_pos.y,
-                spawn_pos.z,
-            )) {
+            let spawn_block_pos = BlockPos::floored_v(spawn_pos);
+            let spawn_box =
+                entity_type.get_spawn_bounding_box(spawn_pos.x, spawn_pos.y, spawn_pos.z);
+            if !World::is_valid(spawn_block_pos)
+                || !world.is_space_empty(spawn_box)
+                || !world.no_entity_collision(None, spawn_box)
+            {
                 continue;
             }
-            let spawn_block_pos = BlockPos::floored_v(spawn_pos);
             if let Some(rules) = &spawn_data.custom_spawn_rules {
                 if !entity_type.category.is_friendly
                     && world.level_info.load().difficulty == Difficulty::Peaceful
@@ -312,31 +324,14 @@ impl BaseSpawner {
             let entity =
                 crate::entity::r#type::load_entity(entity_type, spawn_pos, &entity_tag, world);
             let base = entity.get_entity();
-            base.set_pos(spawn_pos);
+            for loaded in self_and_passengers(&entity) {
+                loaded.get_entity().set_pos(spawn_pos);
+            }
 
-            let range = f64::from(self.spawn_range);
-            let search_box = BoundingBox::new(
-                Vector3::new(
-                    f64::from(pos.0.x) - range,
-                    f64::from(pos.0.y) - range,
-                    f64::from(pos.0.z) - range,
-                ),
-                Vector3::new(
-                    f64::from(pos.0.x + 1) + range,
-                    f64::from(pos.0.y + 1) + range,
-                    f64::from(pos.0.z + 1) + range,
-                ),
-            );
+            let search_box = BoundingBox::from_block(&pos).expand_all(f64::from(self.spawn_range));
             let nearby = world
-                .entities
-                .load()
-                .iter()
-                .filter(|other| {
-                    let other = other.get_entity();
-                    other.entity_type.id == entity_type.id
-                        && other.bounding_box.load().intersects(&search_box)
-                })
-                .count();
+                .get_entities_of_type_at_box(&search_box, |other| other.id == entity_type.id)
+                .len();
             if nearby as i32 >= self.max_nearby_entities {
                 self.delay();
                 return true;
@@ -503,7 +498,7 @@ impl BlockEntity for MobSpawnerBlockEntity {
     fn chunk_data_nbt(&self) -> Option<NbtCompound> {
         let mut nbt = NbtCompound::new();
         self.spawner.try_lock().ok()?.save(&mut nbt);
-        nbt.child_tags.remove("SpawnPotentials");
+        nbt.child_tags.shift_remove("SpawnPotentials");
         Some(nbt)
     }
 

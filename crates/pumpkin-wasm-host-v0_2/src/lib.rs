@@ -437,7 +437,15 @@ pub(crate) async fn in_active_context<R>(
 ) -> wasmtime::Result<R> {
     active_plugin(accessor)?
         .store
-        .in_active_context(future)
+        .in_active_context(async {
+            if let Some(writer) =
+                pumpkin_wasm_host_common::concurrent_store::current_packet_writer()
+            {
+                pumpkin_core::net::bedrock::scope_packet_writer(writer, future).await
+            } else {
+                future.await
+            }
+        })
         .await
 }
 

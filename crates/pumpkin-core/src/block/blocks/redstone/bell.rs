@@ -4,9 +4,9 @@ use crate::block::blocks::redstone::block_receives_redstone_power;
 use crate::block::entities::bell::BellBlockEntity;
 use crate::block::registry::BlockActionResult;
 use crate::block::{
-    BlockBehaviour, BlockHitResult, BrokenArgs, CanPlaceAtArgs, GetStateForNeighborUpdateArgs,
-    NormalUseArgs, OnNeighborUpdateArgs, OnPlaceArgs, OnProjectileHitArgs, OnSyncedBlockEventArgs,
-    PathComputationType, PlacedArgs,
+    BlockBehaviour, BlockHitResult, BrokenArgs, CanPlaceAtArgs, ExplodeArgs,
+    GetStateForNeighborUpdateArgs, NormalUseArgs, OnNeighborUpdateArgs, OnPlaceArgs,
+    OnProjectileHitArgs, OnSyncedBlockEventArgs, PathComputationType, PlacedArgs,
 };
 use crate::entity::EntityBase;
 use crate::world::World;
@@ -41,18 +41,20 @@ pub(crate) fn ring_bell(
         return false;
     }
 
-    let (_block, state_id) = world.get_block_and_state_id(&position);
-
-    let props = BellLikeProperties::from_state_id(state_id);
-    let direction = hit_direction.unwrap_or(props.facing);
-
+    let (block, state_id) = world.get_block_and_state_id(&position);
+    if block != &Block::BELL {
+        return false;
+    }
     let Some(block_entity) = world.get_block_entity(&position) else {
         return false;
     };
-    let Some(be) = block_entity.as_any().downcast_ref::<BellBlockEntity>() else {
+    let Some(bell) = block_entity.as_any().downcast_ref::<BellBlockEntity>() else {
         return false;
     };
-    be.activate(world, direction);
+
+    let props = BellLikeProperties::from_state_id(state_id);
+    let direction = hit_direction.unwrap_or(props.facing);
+    bell.activate(world, direction);
 
     world.play_sound_fine(
         Sound::BlockBellUse,
@@ -127,6 +129,12 @@ impl WallMountedBlock for BellBlock {
 }
 
 impl BlockBehaviour for BellBlock {
+    fn explode(&self, args: ExplodeArgs<'_>) {
+        if args.explosion.can_trigger_blocks(args.world) {
+            ring_bell(*args.position, args.world, None, None);
+        }
+    }
+
     fn can_place_at(&self, args: CanPlaceAtArgs<'_>) -> bool {
         let direction = args
             .direction
