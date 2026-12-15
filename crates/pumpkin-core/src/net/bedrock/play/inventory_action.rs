@@ -185,6 +185,8 @@ impl BedrockClient {
                     // Click block
                     let client_stack = descriptor_to_stack(&data.item_in_hand);
 
+                    // TODO: don't use the client's stack; it can name an item the player doesn't
+                    // hold. `used_hand_stack` keeps it out of the slot, but uses still run with it.
                     let mut held_item = player.inventory().held_item();
                     if !client_stack.is_empty()
                         && (held_item.is_empty() || held_item.item.id != client_stack.item.id)
@@ -208,8 +210,17 @@ impl BedrockClient {
                     );
 
                     if result.consumes_action() {
-                        if !held_item.are_equal(&before_use) {
-                            if before_use.is_damageable() && held_item.is_empty() {
+                        let inventory = player.inventory();
+                        let selected = inventory.get_selected_slot() as usize;
+                        let used = || {
+                            Player::used_hand_stack(
+                                &inventory.get_stack(selected),
+                                &before_use,
+                                &held_item,
+                            )
+                        };
+                        if let Some(used_stack) = used() {
+                            if before_use.is_damageable() && used_stack.is_empty() {
                                 player.increment_stat(
                                     pumpkin_data::statistic::StatisticCategory::Broken,
                                     i32::from(before_use.item.id),
@@ -223,14 +234,19 @@ impl BedrockClient {
                                     ActorEventID::None,
                                 );
                             }
-                            let selected = player.inventory().get_selected_slot() as usize;
-                            player.inventory().set_held_item(held_item.clone());
-                            player.sync_hand_slot(selected, held_item);
+                            // the Broken statistic event may change the slot
+                            if let Some(used_stack) = used() {
+                                inventory.set_stack(selected, used_stack.clone());
+                                player.sync_hand_slot(selected, used_stack);
+                            }
                         }
                         return;
                     }
 
                     if matches!(result, BlockActionResult::PassToDefaultBlockAction) {
+                        if !Arc::ptr_eq(&player.world(), &world) {
+                            return;
+                        }
                         let result = server.block_registry.on_use(
                             block,
                             player,
@@ -253,6 +269,10 @@ impl BedrockClient {
                         let item_id = stack.item.id;
                         let before = stack.clone();
                         let mut placed = false;
+                        let slot_index = player.inventory().get_selected_slot() as usize;
+                        // TODO: reject unloaded target (get_block_state_id_if_loaded), teleport may unload it
+                        // block handlers may change it
+                        let block = world.get_block(&data.block_position);
                         let item_result = server.item_registry.use_on_block(
                             &mut stack,
                             player,
@@ -263,7 +283,9 @@ impl BedrockClient {
                             &server,
                         );
 
-                        if should_try_block_placement(&item_result) {
+                        if should_try_block_placement(&item_result)
+                            && Arc::ptr_eq(&world, &player.world())
+                        {
                             let item_id = stack.item.id;
                             if let Some(placed_block) = pumpkin_data::Block::from_item_id(item_id) {
                                 let dummy_use_item_on =
@@ -284,6 +306,7 @@ impl BedrockClient {
                                     &dummy_use_item_on,
                                     data.block_position,
                                     face,
+                                    &stack,
                                 ) {
                                     placed = true;
                                     if player.gamemode.load() != GameMode::Creative {
@@ -304,19 +327,34 @@ impl BedrockClient {
                                 1,
                             );
                         }
-                        if before.is_damageable() && stack.is_empty() {
-                            player.increment_stat(
-                                pumpkin_data::statistic::StatisticCategory::Broken,
-                                item_id as i32,
-                                1,
-                            );
-                            player.world().send_entity_status(
-                                player.get_entity(),
-                                crate::entity::equipment_break_status(&EquipmentSlot::MAIN_HAND),
-                                ActorEventID::None,
-                            );
+                        let inventory = player.inventory();
+                        let used = || {
+                            Player::used_hand_stack(
+                                &inventory.get_stack(slot_index),
+                                &before,
+                                &stack,
+                            )
+                        };
+                        if let Some(used_stack) = used() {
+                            if before.is_damageable() && used_stack.is_empty() {
+                                player.increment_stat(
+                                    pumpkin_data::statistic::StatisticCategory::Broken,
+                                    item_id as i32,
+                                    1,
+                                );
+                                player.world().send_entity_status(
+                                    player.get_entity(),
+                                    crate::entity::equipment_break_status(
+                                        &EquipmentSlot::MAIN_HAND,
+                                    ),
+                                    ActorEventID::None,
+                                );
+                            }
+                            // the Broken statistic event may change the slot
+                            if let Some(used_stack) = used() {
+                                inventory.set_stack(slot_index, used_stack);
+                            }
                         }
-                        player.inventory().set_held_item(stack);
                     }
                 } else if data.action_type.0 == 1 {
                     // Click air / Use item
@@ -522,6 +560,7 @@ impl BedrockClient {
                                 ActorEventID::None,
                             );
                         }
+                        // TODO: interaction and statistic listeners may change the hand, this write-back overwrites it
                         player.inventory().set_held_item(stack);
                     }
                     ActionType::Attack => player.attack(&event.target),
