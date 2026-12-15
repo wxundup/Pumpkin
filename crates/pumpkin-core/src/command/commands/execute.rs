@@ -60,6 +60,7 @@ use crate::command::node::{
 };
 use crate::data::datapack::function_loader;
 use crate::entity::EntityBase;
+use crate::entity::mob::spawn::{EntitySpawnReason, finalize_spawn};
 use crate::entity::r#type::from_type;
 use crate::world::scoreboard::Scoreboard;
 use crate::world::stopwatches::Stopwatches;
@@ -1075,6 +1076,12 @@ fn execute_summon_modifier(
         context.source.position,
         context.source.world(),
         Uuid::new_v4(),
+    );
+    finalize_spawn(
+        &entity,
+        context.source.world(),
+        EntitySpawnReason::Command,
+        None,
     );
     context.source.world().spawn_entity(entity.clone());
     let mut source = context.source.as_ref().clone();

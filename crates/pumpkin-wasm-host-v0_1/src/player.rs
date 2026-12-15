@@ -1,4 +1,4 @@
-use crate::forms::FormsHostStateExt;
+use crate::{forms::FormsHostStateExt, in_packet_writer_scope};
 use pumpkin_protocol::bedrock::client::PackIdVersion;
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
@@ -4191,7 +4191,7 @@ impl pumpkin::plugin::player::HostBedrockPlayer for PluginHostState {
         };
 
         if let pumpkin_core::net::ClientPlatform::Bedrock(client) = player.client.as_ref() {
-            client.send_packet(&packet).await;
+            in_packet_writer_scope(client.send_packet(&packet)).await;
         }
 
         Ok(())
@@ -4247,7 +4247,7 @@ impl pumpkin::plugin::player::HostBedrockPlayer for PluginHostState {
         let player = self.get(&player)?.clone();
 
         if let Some(bytes) = crate::generated_packets::serialize_bedrock_packet(&packet) {
-            player.client.send_packet_now_data(bytes).await;
+            in_packet_writer_scope(player.client.send_packet_now_data(bytes)).await;
         }
         Ok(())
     }
@@ -4271,12 +4271,11 @@ impl pumpkin::plugin::player::HostBedrockPlayer for PluginHostState {
                 Form::Custom(custom) => self.serialize_custom_form(custom, locale),
             };
 
-            client
-                .send_packet(&CModalFormRequest {
-                    form_id: pumpkin_protocol::codec::var_uint::VarUInt(form_id),
-                    form_ui_json: form_json.to_string(),
-                })
-                .await;
+            let packet = CModalFormRequest {
+                form_id: pumpkin_protocol::codec::var_uint::VarUInt(form_id),
+                form_ui_json: form_json.to_string(),
+            };
+            in_packet_writer_scope(client.send_packet(&packet)).await;
 
             Ok(form_id)
         } else {
@@ -4344,7 +4343,7 @@ impl pumpkin::plugin::player::HostBedrockPlayer for PluginHostState {
                     resource_packs: entries,
                 };
 
-            client.send_packet(&packs_info).await;
+            in_packet_writer_scope(client.send_packet(&packs_info)).await;
         }
         Ok(())
     }

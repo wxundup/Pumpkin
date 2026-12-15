@@ -289,14 +289,7 @@ impl SpearItem {
             return false;
         }
 
-        player
-            .living_entity
-            .last_attacking_id
-            .store(target_entity.entity_id, Ordering::Relaxed);
-        player.living_entity.last_attack_time.store(
-            player.get_entity().tick_count.load(Ordering::Relaxed),
-            Ordering::Relaxed,
-        );
+        player.living_entity.set_last_hurt_mob(target.as_ref());
         if was_hurt {
             // Vanilla `stabAttack` takes the weapon effects from `getWeaponItem()`, the main hand.
             EnchantmentHelper::on_post_attack(
@@ -474,13 +467,7 @@ impl SpearItem {
         if !affected {
             return false;
         }
-        living
-            .last_attacking_id
-            .store(target_entity.entity_id, Ordering::Relaxed);
-        living.last_attack_time.store(
-            attacker.tick_count.load(Ordering::Relaxed),
-            Ordering::Relaxed,
-        );
+        living.set_last_hurt_mob(target.as_ref());
         true
     }
 

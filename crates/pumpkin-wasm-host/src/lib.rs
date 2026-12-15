@@ -9,7 +9,7 @@ use std::{any::Any, path::Path, sync::Arc};
 use pumpkin_core::server::Server;
 use pumpkin_wasm_host_common::{
     concurrent_store::{LegacySyncReentry, TokioSpawner},
-    plugin::WasmPlugin,
+    plugin::{PluginInitError, WasmPlugin},
     scheduler::TaskScheduler,
     signature::is_wasm_signed,
 };
@@ -18,7 +18,7 @@ use tracing::warn;
 
 use pumpkin_core::plugin::{
     Context, Plugin, PluginFuture,
-    loader::{LoaderError, PluginLoadFuture, PluginLoader, PluginUnloadFuture},
+    loader::{HashedPluginData, LoaderError, PluginLoadFuture, PluginLoader, PluginUnloadFuture},
 };
 
 mod runtime;
@@ -201,8 +201,13 @@ impl PluginLoader for WasmPluginLoader {
                 spawner,
             )
             .map_err(|error| LoaderError::WasmInitializationError(Box::new(error)))?;
+            let bytes = tokio::fs::read(&path).await.map_err(|error| {
+                LoaderError::WasmInitializationError(Box::new(PluginInitError::FileReadFailed(
+                    error,
+                )))
+            })?;
             let (plugin, metadata) = runtime
-                .init_plugin(&path, self.verify_signatures)
+                .init_plugin(&path, &bytes, self.verify_signatures)
                 .await
                 .map_err(|error| LoaderError::WasmInitializationError(Box::new(error)))?;
 
@@ -214,7 +219,8 @@ impl PluginLoader for WasmPluginLoader {
             Ok((
                 Arc::new(WasmPluginHandle(plugin)) as Arc<dyn Plugin>,
                 metadata,
-                Box::new(language) as Box<dyn Any + Send + Sync>,
+                Box::new(HashedPluginData::new(&bytes, Box::new(language)))
+                    as Box<dyn Any + Send + Sync>,
             ))
         })
     }

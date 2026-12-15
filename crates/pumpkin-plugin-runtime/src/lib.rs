@@ -4,6 +4,7 @@ mod lifecycle;
 mod policy;
 mod spawn;
 
+pub use chain::current_packet_writer;
 pub use executor::{
     LegacyGuestScope, LegacyStore, StoreDataMut, StoreExecutor, StoreFuture, StoreHandle, StoreMode,
 };
@@ -637,6 +638,67 @@ mod tests {
             .await
             .expect_err("new work should be rejected after shutdown");
         assert!(rejected.to_string().contains("shutting down"));
+    }
+
+    #[tokio::test]
+    async fn packet_writer_context_reaches_wasm_host_import() -> wasmtime::Result<()> {
+        for mode in MODES {
+            packet_writer_context_reaches_wasm_host_import_in(mode).await?;
+        }
+        Ok(())
+    }
+
+    async fn packet_writer_context_reaches_wasm_host_import_in(
+        mode: StoreMode,
+    ) -> wasmtime::Result<()> {
+        let engine = test_engine(mode);
+        let concurrent = mode == StoreMode::Concurrent;
+        let component = Component::new(&engine, host_call_component(concurrent))?;
+        let handle = Arc::new(std::sync::OnceLock::new());
+        let host_handle = Arc::clone(&handle);
+        let mut linker = Linker::<TestHostState>::new(&engine);
+        if concurrent {
+            linker.root().func_wrap_concurrent("host", move |_, ()| {
+                let host_handle = Arc::clone(&host_handle);
+                Box::pin(async move {
+                    let store: &super::StoreHandle<TestHostState, LegacySyncReentry> =
+                        host_handle.get().expect("installed host store handle");
+                    store
+                        .in_active_context(async {
+                            assert_eq!(super::current_packet_writer(), Some(42));
+                        })
+                        .await
+                })
+            })?;
+        } else {
+            linker.root().func_wrap_async("host", |_, ()| {
+                Box::new(async {
+                    assert_eq!(super::current_packet_writer(), Some(42));
+                    Ok(())
+                })
+            })?;
+        }
+        let mut wasm_store = Store::new(&engine, TestHostState);
+        let instance = linker
+            .instantiate_async(&mut wasm_store, &component)
+            .await?;
+        let run = instance.get_typed_func::<(), ()>(&mut wasm_store, "run")?;
+        let store = TestStore::new(wasm_store, mode).await;
+        assert!(handle.set(store.handle()).is_ok());
+        store
+            .call_guest_from_packet_writer(Some(42), move |mut context| {
+                Box::pin(async move { context.call(run, ()).await })
+            })
+            .await?;
+        store
+            .call_guest(|_| {
+                Box::pin(async {
+                    assert_eq!(super::current_packet_writer(), None);
+                    Ok(())
+                })
+            })
+            .await?;
+        store.shutdown(|_| Box::pin(async { Ok(()) })).await
     }
 
     async fn shutdown_waits_for_background_component_call() {

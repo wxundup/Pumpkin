@@ -5,7 +5,9 @@ use wasmtime::Store;
 
 use super::state::PluginHostState;
 
-pub use pumpkin_plugin_runtime::{LegacyGuestScope, LegacySyncReentry, StoreMode};
+pub use pumpkin_plugin_runtime::{
+    LegacyGuestScope, LegacySyncReentry, StoreMode, current_packet_writer,
+};
 
 pub type LegacyStore = StoreExecutor<PluginHostState, LegacySyncReentry>;
 

@@ -228,7 +228,7 @@ pub fn tick<A: AbstractArrow + ?Sized>(arrow: &A, caller: &dyn EntityBase, serve
         }
         flight.in_ground_time.fetch_add(1, Ordering::Relaxed);
         if entity.is_alive() {
-            entity.tick_block_collisions(caller);
+            entity.apply_effects_from_blocks(caller);
         }
         // A stuck arrow skips the base tick, so it keeps burning until it is picked up.
         entity.update_last_pos();
@@ -264,7 +264,7 @@ pub fn tick<A: AbstractArrow + ?Sized>(arrow: &A, caller: &dyn EntityBase, serve
         step_move_and_hit(arrow, caller, server, block_hit);
     } else {
         entity.set_pos(original + movement);
-        entity.tick_block_collisions(caller);
+        entity.apply_effects_from_blocks(caller);
     }
 
     if !in_water {
@@ -299,7 +299,7 @@ fn step_move_and_hit<A: AbstractArrow + ?Sized>(
             .first()
             .map_or(block_hit.location, |(_, location)| *location);
         entity.set_pos(next);
-        entity.tick_block_collisions(caller);
+        entity.apply_effects_from_blocks(caller);
 
         if hits.is_empty() {
             if entity.is_alive() && block_hit.is_hit() {
