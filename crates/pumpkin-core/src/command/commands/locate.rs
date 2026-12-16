@@ -388,9 +388,9 @@ pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistr
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::world::structure_set_containing;
     use pumpkin_data::structures::StructureSet;
     use pumpkin_util::identifier::Identifier;
+    use pumpkin_world::generation::generator::structure_finder::structure_set_containing;
 
     fn resource(path: &'static str) -> ResourceOrTag {
         ResourceOrTag::Resource(Identifier::vanilla_static(path))

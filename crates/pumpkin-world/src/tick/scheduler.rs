@@ -62,9 +62,9 @@ impl<'a, T: std::hash::Hash + Eq> ChunkTickScheduler<&'a T> {
         });
 
         if inner.queued_ticks.insert((tick.position, tick.value)) {
-            // `offset` is the next slot `step_tick` takes, which vanilla's trigger time of
-            // `gameTime + delay` reaches after `delay - 1` more steps
-            let index = (offset + (tick.delay as usize).saturating_sub(1)) % MAX_TICK_DELAY;
+            // `offset` already points to the slot drained by the next `step_tick()`,
+            // so a tick with delay `d >= 1` fires on the `d`-th subsequent step.
+            let index = (offset + usize::from(tick.delay.saturating_sub(1))) % MAX_TICK_DELAY;
 
             inner.tick_queue[index].push(OrderedTick {
                 priority: tick.priority,

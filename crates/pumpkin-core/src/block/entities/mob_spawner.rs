@@ -378,9 +378,7 @@ impl BaseSpawner {
             world.emit_game_event_with_context(
                 GameEvent::EntityPlace.name(),
                 spawn_block_pos.to_centered_f64(),
-                &GameEventContext {
-                    source_entity: Some(entity.as_ref()),
-                },
+                &GameEventContext::new(Some(entity.as_ref()), None),
             );
             if entity.get_mob().is_some() {
                 world.send_entity_status(base, EntityStatus::Poof, ActorEventID::None);

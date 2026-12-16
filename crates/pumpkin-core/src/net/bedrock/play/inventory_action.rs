@@ -1,6 +1,7 @@
 #[allow(clippy::wildcard_imports)]
 use super::*;
 use crate::item::registry::should_try_block_placement;
+use pumpkin_data::tag::{self, Taggable};
 use pumpkin_protocol::bedrock::server::inventory_transaction::HandSlot;
 
 impl BedrockClient {
@@ -264,95 +265,109 @@ impl BedrockClient {
                         }
                     }
 
-                    let mut stack = held_item;
-                    if !stack.is_empty() {
-                        let item_id = stack.item.id;
-                        let before = stack.clone();
-                        let mut placed = false;
-                        let slot_index = player.inventory().get_selected_slot() as usize;
-                        // TODO: reject unloaded target (get_block_state_id_if_loaded), teleport may unload it
-                        // block handlers may change it
-                        let block = world.get_block(&data.block_position);
-                        let item_result = server.item_registry.use_on_block(
-                            &mut stack,
-                            player,
-                            data.block_position,
-                            face,
-                            data.click_position,
-                            block,
-                            &server,
-                        );
-
-                        if should_try_block_placement(&item_result)
-                            && Arc::ptr_eq(&world, &player.world())
-                        {
+                    let server_held = player.inventory().held_item();
+                    if !server_held.is_empty()
+                        && server_held.item.has_tag(&tag::Item::MINECRAFT_BOATS)
+                    {
+                        // Bedrock sends ClickBlock (not ClickAir) when placing a boat on a block.
+                        if Arc::ptr_eq(&world, &player.world()) {
+                            server
+                                .item_registry
+                                .on_use(&server_held, player, Hand::Right);
+                        }
+                    } else {
+                        let mut stack = held_item;
+                        if !stack.is_empty() {
                             let item_id = stack.item.id;
-                            if let Some(placed_block) = pumpkin_data::Block::from_item_id(item_id) {
-                                let dummy_use_item_on =
-                                    pumpkin_protocol::java::server::play::SUseItemOn {
-                                        hand: VarInt(0),
-                                        position: data.block_position,
-                                        face: VarInt(i32::from(data.block_face)),
-                                        cursor_pos: data.click_position,
-                                        inside_block: false,
-                                        is_against_world_border: false,
-                                        sequence: VarInt(0),
-                                    };
+                            let before = stack.clone();
+                            let mut placed = false;
+                            let slot_index = player.inventory().get_selected_slot() as usize;
+                            // TODO: reject unloaded target (get_block_state_id_if_loaded), teleport may unload it
+                            // block handlers may change it
+                            let block = world.get_block(&data.block_position);
+                            let item_result = server.item_registry.use_on_block(
+                                &mut stack,
+                                player,
+                                data.block_position,
+                                face,
+                                data.click_position,
+                                block,
+                                &server,
+                            );
 
-                                if let Ok(Some(_)) = server.block_registry.place_block(
-                                    player,
-                                    placed_block,
-                                    &server,
-                                    &dummy_use_item_on,
-                                    data.block_position,
-                                    face,
-                                    &stack,
-                                ) {
-                                    placed = true;
-                                    if player.gamemode.load() != GameMode::Creative {
-                                        stack.decrement(1);
+                            if should_try_block_placement(&item_result)
+                                && Arc::ptr_eq(&world, &player.world())
+                            {
+                                let item_id = stack.item.id;
+                                if let Some(placed_block) =
+                                    pumpkin_data::Block::from_item_id(item_id)
+                                {
+                                    let dummy_use_item_on =
+                                        pumpkin_protocol::java::server::play::SUseItemOn {
+                                            hand: VarInt(0),
+                                            position: data.block_position,
+                                            face: VarInt(i32::from(data.block_face)),
+                                            cursor_pos: data.click_position,
+                                            inside_block: false,
+                                            is_against_world_border: false,
+                                            sequence: VarInt(0),
+                                        };
+
+                                    if let Ok(Some(_)) = server.block_registry.place_block(
+                                        player,
+                                        placed_block,
+                                        &server,
+                                        &dummy_use_item_on,
+                                        data.block_position,
+                                        face,
+                                        &stack,
+                                    ) {
+                                        placed = true;
+                                        if player.gamemode.load() != GameMode::Creative {
+                                            stack.decrement(1);
+                                        }
                                     }
                                 }
                             }
-                        }
-                        if placed
-                            || matches!(
-                                item_result,
-                                BlockActionResult::Success | BlockActionResult::SuccessServer
-                            )
-                        {
-                            player.increment_stat(
-                                pumpkin_data::statistic::StatisticCategory::Used,
-                                item_id as i32,
-                                1,
-                            );
-                        }
-                        let inventory = player.inventory();
-                        let used = || {
-                            Player::used_hand_stack(
-                                &inventory.get_stack(slot_index),
-                                &before,
-                                &stack,
-                            )
-                        };
-                        if let Some(used_stack) = used() {
-                            if before.is_damageable() && used_stack.is_empty() {
+                            if placed
+                                || matches!(
+                                    item_result,
+                                    BlockActionResult::Success | BlockActionResult::SuccessServer
+                                )
+                            {
                                 player.increment_stat(
-                                    pumpkin_data::statistic::StatisticCategory::Broken,
+                                    pumpkin_data::statistic::StatisticCategory::Used,
                                     item_id as i32,
                                     1,
                                 );
-                                player.world().send_entity_status(
-                                    player.get_entity(),
-                                    crate::entity::equipment_break_status(
-                                        &EquipmentSlot::MAIN_HAND,
-                                    ),
-                                    ActorEventID::None,
-                                );
                             }
-                            // the Broken statistic event may change the slot
+                            let inventory = player.inventory();
+                            let used = || {
+                                Player::used_hand_stack(
+                                    &inventory.get_stack(slot_index),
+                                    &before,
+                                    &stack,
+                                )
+                            };
                             if let Some(used_stack) = used() {
-                                inventory.set_stack(slot_index, used_stack);
+                                if before.is_damageable() && used_stack.is_empty() {
+                                    player.increment_stat(
+                                        pumpkin_data::statistic::StatisticCategory::Broken,
+                                        item_id as i32,
+                                        1,
+                                    );
+                                    player.world().send_entity_status(
+                                        player.get_entity(),
+                                        crate::entity::equipment_break_status(
+                                            &EquipmentSlot::MAIN_HAND,
+                                        ),
+                                        ActorEventID::None,
+                                    );
+                                }
+                                // the Broken statistic event may change the slot
+                                if let Some(used_stack) = used() {
+                                    inventory.set_stack(slot_index, used_stack);
+                                }
                             }
                         }
                     }
